@@ -211,6 +211,21 @@ export default defineConfig(({ mode }) => {
     plugins: [
       tailwindcss(),
       previewSsgRedirects,
+      {
+        name: "local-weekly-dispatch",
+        configureServer(server) {
+          // Load through Vite so catalog edits also invalidate the handler's in-memory date index.
+          server.middlewares.use("/api/dispatch/weekly", async (request, response, next) => {
+            if (new URL(request.url ?? "/", "http://localhost").pathname !== "/") return next();
+            try {
+              const {default: weeklyDispatch} = await server.ssrLoadModule("/api/dispatch/weekly.ts");
+              weeklyDispatch(request, response);
+            } catch (error) {
+              next(error);
+            }
+          });
+        },
+      },
       localIcons(projectRoot),
       ...dotaVitePlugins({
         root: projectRoot,
