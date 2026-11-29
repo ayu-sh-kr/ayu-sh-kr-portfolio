@@ -71,11 +71,11 @@ export const newsNotes: readonly NewsNote[] = [
     slug: "browser-compute-tabernetes-llm-os",
     date: "2026-11-29",
     title: "Tabernetes runs Kubernetes pods in browser tabs, and LLM.OS runs Qwen",
-    summary: "Tabernetes shares the work of drawing an image across browsers. LLM.OS runs Qwen on one device to choose each move in an arcade game.",
+    summary: "Tabernetes turns browser tabs into Kubernetes workers. LLM.OS runs Qwen on the host CPU to play an arcade game in the same tab.",
     kind: "infra",
     document: "/news/browser-compute-tabernetes-llm-os.md",
     keywords: ["browser compute", "Tabernetes", "Kubernetes in the browser", "LLM.OS", "Qwen WebAssembly", "Zig WebAssembly"],
-    minutes: 2,
+    minutes: 1.5,
     reference: {label: "Tabernetes announcement", href: "https://fzakaria.com/2026/11/27/your-phone-is-a-kubernetes-node"}
   },
   {
