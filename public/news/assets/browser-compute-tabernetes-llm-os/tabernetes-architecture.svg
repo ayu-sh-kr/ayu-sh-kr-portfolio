@@ -1,320 +1,235 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="650" viewBox="0 0 760 650" role="img" aria-labelledby="title desc">
-<title id="title">Tabernetes across a cluster host and a browser worker</title>
-<desc id="desc">An isometric hardware cutaway shows three software layers in the cluster host: k3s API and scheduler, the Tabernetes Go agent, and the tabc sandbox that keeps the pod filesystem and network on the host. The browser on the laptop connects to the Go agent by WebSocket. Once k3s assigns a pod, the Go agent provides an iframe URL and HTTPS loads the pod page. Its WebAssembly Linux kernel runs the workload using the laptop’s CPU and memory. Pod network traffic goes through tabc on the host. The highlighted links show registration, assignment, boot, and request and response, in order. This is a schematic; the layers are programs, not separate servers.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="670" viewBox="0 0 760 670" role="img" aria-labelledby="t d">
+<title id="t">Tabernetes: a browser tab becomes a Kubernetes worker node</title>
+<desc id="d">One exploded stack shows three logical layers. The browser tab above connects over WebSocket to the Tabernetes agent in the middle. The agent creates a worker node for the tab in k3s; matching 01 markers identify the same worker at both layers. The Kubernetes scheduler binds a pod to that worker. The agent launches a tabc sandbox on the host below, then tells the tab to open the pod iframe. WebAssembly Linux runs in the iframe; tabc keeps files and the pod IP on the host. The stack is a schematic, not a single physical computer.</desc>
 <style>
 text{font-family:Arial,sans-serif;fill:#f7f7f6}
-.title{font-size:33px;font-weight:600;letter-spacing:-.45px}
-.label{font-size:25px;font-weight:500}
-.sub{font-size:22px;fill:#c4c4c7}
-.small{font-size:20px;fill:#c4c4c7}
-.accent{fill:#d9e2bd}
-.edge{stroke:#8e8e94;stroke-width:1.22;stroke-linejoin:round}
-.detail{fill:none;stroke:#86868d;stroke-width:.95;stroke-linecap:round;stroke-linejoin:round}
-.silkscreen{stroke:#777981;stroke-width:.7;stroke-linejoin:round}
-.lead{fill:none;stroke:#818188;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
-.link,.data,.internal{fill:none;stroke:#bdce8a;stroke-width:2.05;stroke-linecap:round;stroke-linejoin:round}
-.data{stroke:#a1a1aa}
-.internal{stroke:#888b7c;stroke-width:1.25}
-.live{fill:none;stroke:#e6edca;stroke-width:4.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:18 145}
-.light{fill:none;stroke:#d9e2bd;stroke-width:2.25}
+.title{font-size:35px;font-weight:600;letter-spacing:-.55px}
+.lab{font-size:26px;fill:#e9e9e8;font-weight:500}
+.soft{font-size:23px;fill:#babbbe}
+.id{font-size:19px;font-weight:600;fill:#d9e2bd;text-anchor:middle;dominant-baseline:central}
+.edge{stroke:#909096;stroke-width:1.2;stroke-linejoin:round}
+.silk{stroke:#74767c;stroke-width:.85;stroke-linejoin:round}
+.wire,.lead,.reg,.bind,.run,.back,.sweep,.halo{fill:none;stroke-linejoin:round;stroke-linecap:round}
+.wire{stroke:#777980;stroke-width:1}
+.lead{stroke:#9b9b9f;stroke-width:1.15}
+.reg{stroke:#bdce8a;stroke-width:2.7}
+.bind{stroke:#e2e3e1;stroke-width:2.4}
+.run{stroke:#989b9e;stroke-width:2}
+.back{stroke:#73756f;stroke-width:1.15;stroke-dasharray:3 7}
+.sweep{stroke:#ecf1da;stroke-width:4.2;stroke-dasharray:21 155}
+.halo{stroke:#d9e2bd;stroke-width:2.2}
 @media(prefers-reduced-motion:reduce){.motion{display:none}}
 </style>
-<rect x="1" y="1" width="758" height="648" rx="21" fill="#101011" stroke="#3e3e41" stroke-width="2"/>
-<text x="33" y="49" class="title">A cluster host, a browser worker</text>
-<text x="34" y="82" class="sub">Where a Tabernetes pod actually runs</text>
+<defs>
+<marker id="reg-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M1 1L7 4L1 7" fill="none" stroke="#bdce8a" stroke-width="1.45"/></marker>
+<marker id="bind-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M1 1L7 4L1 7" fill="none" stroke="#e2e3e1" stroke-width="1.45"/></marker>
+<marker id="run-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M1 1L7 4L1 7" fill="none" stroke="#989b9e" stroke-width="1.45"/></marker>
+</defs>
+<rect x="1" y="1" width="758" height="668" rx="22" fill="#101011" stroke="#3e3e41" stroke-width="2"/>
+<text x="36" y="56" class="title">Tabernetes</text>
 
-<polygon points="41.7,331.0 435.8,558.5 435.8,567.5 41.7,340.0" fill="#242427" class="edge"/><polygon points="654.0,432.5 435.8,558.5 435.8,567.5 654.0,441.5" fill="#2b2b2f" class="edge"/><polygon points="259.9,205.0 654.0,432.5 435.8,558.5 41.7,331.0" fill="#1c1c1f" class="edge"/>
-<path d="M276.4,217.5 L63.4,340.5" class="detail" opacity=".13"/>
-<path d="M295.5,228.5 L82.4,351.5" class="detail" opacity=".13"/>
-<path d="M314.5,239.5 L101.5,362.5" class="detail" opacity=".13"/>
-<path d="M333.6,250.5 L120.5,373.5" class="detail" opacity=".13"/>
-<path d="M352.6,261.5 L139.6,384.5" class="detail" opacity=".13"/>
-<path d="M371.7,272.5 L158.6,395.5" class="detail" opacity=".13"/>
-<path d="M390.7,283.5 L177.7,406.5" class="detail" opacity=".13"/>
-<path d="M409.8,294.5 L196.7,417.5" class="detail" opacity=".13"/>
-<path d="M428.8,305.5 L215.8,428.5" class="detail" opacity=".13"/>
-<path d="M447.9,316.5 L234.8,439.5" class="detail" opacity=".13"/>
-<path d="M466.9,327.5 L253.9,450.5" class="detail" opacity=".13"/>
-<path d="M486.0,338.5 L272.9,461.5" class="detail" opacity=".13"/>
-<path d="M505.0,349.5 L292.0,472.5" class="detail" opacity=".13"/>
-<path d="M524.1,360.5 L311.0,483.5" class="detail" opacity=".13"/>
-<path d="M543.1,371.5 L330.1,494.5" class="detail" opacity=".13"/>
-<path d="M562.2,382.5 L349.1,505.5" class="detail" opacity=".13"/>
-<path d="M581.2,393.5 L368.2,516.5" class="detail" opacity=".13"/>
-<path d="M600.3,404.5 L387.3,527.5" class="detail" opacity=".13"/>
-<path d="M619.3,415.5 L406.3,538.5" class="detail" opacity=".13"/>
-<path d="M638.4,426.5 L425.4,549.5" class="detail" opacity=".13"/>
-<path d="M244.4,218.0 L631.5,441.5" class="detail" opacity=".13"/>
-<path d="M225.3,229.0 L612.4,452.5" class="detail" opacity=".13"/>
-<path d="M206.3,240.0 L593.4,463.5" class="detail" opacity=".13"/>
-<path d="M187.2,251.0 L574.3,474.5" class="detail" opacity=".13"/>
-<path d="M168.1,262.0 L555.3,485.5" class="detail" opacity=".13"/>
-<path d="M149.1,273.0 L536.2,496.5" class="detail" opacity=".13"/>
-<path d="M130.0,284.0 L517.2,507.5" class="detail" opacity=".13"/>
-<path d="M111.0,295.0 L498.1,518.5" class="detail" opacity=".13"/>
-<path d="M91.9,306.0 L479.1,529.5" class="detail" opacity=".13"/>
-<path d="M72.9,317.0 L460.0,540.5" class="detail" opacity=".13"/>
-<path d="M53.8,328.0 L440.9,551.5" class="detail" opacity=".13"/>
-<path d="M336.2,233.0 L350.9,241.5 L350.9,317.5 L367.3,327.0 L357.8,332.5 L439.2,379.5 L456.5,369.5 L456.5,307.5" class="link" />
-<path d="M306.7,298.0 L330.1,311.5 L330.1,339.5 L349.1,350.5 L340.5,355.5 L410.6,396.0 L456.5,369.5 L456.5,333.5" class="data" />
-<path d="M282.5,312.0 L314.5,330.5 L314.5,358.5 L341.4,374.0 L333.6,378.5 L402.8,418.5 L472.1,378.5 L472.1,352.5" class="data" />
-<polygon points="133.5,289.0 251.3,357.0 251.3,368.0 133.5,300.0" fill="#202024" class="edge"/><polygon points="357.8,295.5 251.3,357.0 251.3,368.0 357.8,306.5" fill="#333338" class="edge"/><polygon points="240.0,227.5 357.8,295.5 251.3,357.0 133.5,289.0" fill="#414147" class="edge"/>
-<polygon points="236.6,104.5 241.8,107.5 241.8,239.5 236.6,236.5" fill="#45454a" class="edge"/><polygon points="247.0,104.5 241.8,107.5 241.8,239.5 247.0,236.5" fill="#58585e" class="edge"/><polygon points="241.8,101.5 247.0,104.5 241.8,107.5 236.6,104.5" fill="#777781" class="edge"/>
-<polygon points="337.0,162.5 342.2,165.5 342.2,297.5 337.0,294.5" fill="#45454a" class="edge"/><polygon points="347.4,162.5 342.2,165.5 342.2,297.5 347.4,294.5" fill="#58585e" class="edge"/><polygon points="342.2,159.5 347.4,162.5 342.2,165.5 337.0,162.5" fill="#777781" class="edge"/>
-<polygon points="146.5,156.5 151.7,159.5 151.7,291.5 146.5,288.5" fill="#45454a" class="edge"/><polygon points="156.9,156.5 151.7,159.5 151.7,291.5 156.9,288.5" fill="#58585e" class="edge"/><polygon points="151.7,153.5 156.9,156.5 151.7,159.5 146.5,156.5" fill="#777781" class="edge"/>
-<polygon points="151.7,264.5 258.2,326.0 258.2,339.0 151.7,277.5" fill="#242429" class="edge"/><polygon points="347.4,274.5 258.2,326.0 258.2,339.0 347.4,287.5" fill="#35353b" class="edge"/><polygon points="240.9,213.0 347.4,274.5 258.2,326.0 151.7,264.5" fill="#4d4d54" class="edge"/>
-<polygon points="240.9,219.9 334.4,273.9 258.2,317.9 164.7,263.9" fill="#36383c" class="silkscreen"/>
-<circle cx="240.9" cy="225.8" r="1.8" fill="#a1a1a8"/>
-<circle cx="175.1" cy="263.8" r="1.8" fill="#a1a1a8"/>
-<circle cx="321.4" cy="272.3" r="1.8" fill="#a1a1a8"/>
-<circle cx="255.6" cy="310.3" r="1.8" fill="#a1a1a8"/>
-<path d="M164.6,282.1 L168.9,284.6" class="detail" />
-<path d="M174.1,287.6 L178.5,290.1" class="detail" />
-<path d="M183.7,293.1 L188.0,295.6" class="detail" />
-<path d="M193.2,298.6 L197.5,301.1" class="detail" />
-<path d="M202.7,304.1 L207.0,306.6" class="detail" />
-<path d="M212.2,309.6 L216.6,312.1" class="detail" />
-<path d="M221.8,315.1 L226.1,317.6" class="detail" />
-<path d="M334.6,292.1 L334.6,287.1" class="detail" />
-<path d="M326.8,296.6 L326.8,291.6" class="detail" />
-<path d="M319.0,301.1 L319.0,296.1" class="detail" />
-<path d="M311.2,305.6 L311.2,300.6" class="detail" />
-<path d="M303.4,310.1 L303.4,305.1" class="detail" />
-<path d="M295.6,314.6 L295.6,309.6" class="detail" />
-<path d="M287.8,319.1 L287.8,314.1" class="detail" />
-<path d="M280.0,323.6 L280.0,318.6" class="detail" />
-<polygon points="196.7,247.5 236.6,270.5 236.6,278.5 196.7,255.5" fill="#363639" class="edge"/><polygon points="269.5,251.5 236.6,270.5 236.6,278.5 269.5,259.5" fill="#49494e" class="edge"/><polygon points="229.6,228.5 269.5,251.5 236.6,270.5 196.7,247.5" fill="#606067" class="edge"/>
-<polygon points="229.6,233.4 259.1,250.4 236.6,263.4 207.1,246.4" fill="#34353a" class="silkscreen"/>
-<path d="M229.6,236.2 L252.2,249.2" class="detail" />
-<path d="M223.6,239.7 L246.1,252.7" class="detail" />
-<path d="M217.5,243.2 L240.0,256.2" class="detail" />
-<path d="M211.5,246.7 L234.0,259.7" class="detail" />
-<polygon points="275.5,266.0 295.5,277.5 295.5,283.5 275.5,272.0" fill="#444449" class="edge"/><polygon points="301.5,274.0 295.5,277.5 295.5,283.5 301.5,280.0" fill="#525259" class="edge"/><polygon points="281.6,262.5 301.5,274.0 295.5,277.5 275.5,266.0" fill="#82828a" class="edge"/>
-<polygon points="265.1,272.0 285.1,283.5 285.1,289.5 265.1,278.0" fill="#444449" class="edge"/><polygon points="291.1,280.0 285.1,283.5 285.1,289.5 291.1,286.0" fill="#525259" class="edge"/><polygon points="271.2,268.5 291.1,280.0 285.1,283.5 265.1,272.0" fill="#82828a" class="edge"/>
-<polygon points="254.8,278.0 274.7,289.5 274.7,295.5 254.8,284.0" fill="#444449" class="edge"/><polygon points="280.7,286.0 274.7,289.5 274.7,295.5 280.7,292.0" fill="#525259" class="edge"/><polygon points="260.8,274.5 280.7,286.0 274.7,289.5 254.8,278.0" fill="#82828a" class="edge"/>
-<polygon points="151.7,216.5 258.2,278.0 258.2,291.0 151.7,229.5" fill="#242429" class="edge"/><polygon points="347.4,226.5 258.2,278.0 258.2,291.0 347.4,239.5" fill="#35353b" class="edge"/><polygon points="240.9,165.0 347.4,226.5 258.2,278.0 151.7,216.5" fill="#4d4d54" class="edge"/>
-<polygon points="240.9,171.9 334.4,225.9 258.2,269.9 164.7,215.9" fill="#36383c" class="silkscreen"/>
-<circle cx="240.9" cy="177.8" r="1.8" fill="#a1a1a8"/>
-<circle cx="175.1" cy="215.8" r="1.8" fill="#a1a1a8"/>
-<circle cx="321.4" cy="224.3" r="1.8" fill="#a1a1a8"/>
-<circle cx="255.6" cy="262.3" r="1.8" fill="#a1a1a8"/>
-<path d="M164.6,234.1 L168.9,236.6" class="detail" />
-<path d="M174.1,239.6 L178.5,242.1" class="detail" />
-<path d="M183.7,245.1 L188.0,247.6" class="detail" />
-<path d="M193.2,250.6 L197.5,253.1" class="detail" />
-<path d="M202.7,256.1 L207.0,258.6" class="detail" />
-<path d="M212.2,261.6 L216.6,264.1" class="detail" />
-<path d="M221.8,267.1 L226.1,269.6" class="detail" />
-<path d="M334.6,244.1 L334.6,239.1" class="detail" />
-<path d="M326.8,248.6 L326.8,243.6" class="detail" />
-<path d="M319.0,253.1 L319.0,248.1" class="detail" />
-<path d="M311.2,257.6 L311.2,252.6" class="detail" />
-<path d="M303.4,262.1 L303.4,257.1" class="detail" />
-<path d="M295.6,266.6 L295.6,261.6" class="detail" />
-<path d="M287.8,271.1 L287.8,266.1" class="detail" />
-<path d="M280.0,275.6 L280.0,270.6" class="detail" />
-<polygon points="215.8,206.5 251.3,227.0 251.3,235.0 215.8,214.5" fill="#303137" class="edge"/><polygon points="279.0,211.0 251.3,227.0 251.3,235.0 279.0,219.0" fill="#3a3c42" class="edge"/><polygon points="243.5,190.5 279.0,211.0 251.3,227.0 215.8,206.5" fill="#697352" class="edge"/>
-<polygon points="243.5,195.4 270.3,210.9 251.3,221.9 224.4,206.4" fill="#24262a" class="silkscreen"/>
-<path d="M250.4,198.5 L247.0,200.5" class="detail" />
-<path d="M219.2,216.5 L215.8,218.5" class="detail" />
-<path d="M256.5,202.0 L253.0,204.0" class="detail" />
-<path d="M225.3,220.0 L221.8,222.0" class="detail" />
-<path d="M262.5,205.5 L259.1,207.5" class="detail" />
-<path d="M231.4,223.5 L227.9,225.5" class="detail" />
-<path d="M268.6,209.0 L265.1,211.0" class="detail" />
-<path d="M237.4,227.0 L234.0,229.0" class="detail" />
-<path d="M274.7,212.5 L271.2,214.5" class="detail" />
-<path d="M243.5,230.5 L240.0,232.5" class="detail" />
-<path d="M275.5,221.0 L279.0,223.0" class="detail" />
-<path d="M268.6,225.0 L272.1,227.0" class="detail" />
-<path d="M261.7,229.0 L265.1,231.0" class="detail" />
-<path d="M283.3,221.3 L306.7,234.8 L301.5,237.8" class="internal" />
-<path d="M272.9,227.3 L296.3,240.8 L291.1,243.8" class="internal" />
-<path d="M262.5,233.3 L285.9,246.8 L280.7,249.8" class="internal" />
-<polygon points="151.7,166.5 258.2,228.0 258.2,241.0 151.7,179.5" fill="#242429" class="edge"/><polygon points="347.4,176.5 258.2,228.0 258.2,241.0 347.4,189.5" fill="#35353b" class="edge"/><polygon points="240.9,115.0 347.4,176.5 258.2,228.0 151.7,166.5" fill="#4d4d54" class="edge"/>
-<polygon points="240.9,121.9 334.4,175.9 258.2,219.9 164.7,165.9" fill="#36383c" class="silkscreen"/>
-<circle cx="240.9" cy="127.8" r="1.8" fill="#a1a1a8"/>
-<circle cx="175.1" cy="165.8" r="1.8" fill="#a1a1a8"/>
-<circle cx="321.4" cy="174.3" r="1.8" fill="#a1a1a8"/>
-<circle cx="255.6" cy="212.3" r="1.8" fill="#a1a1a8"/>
-<path d="M164.6,184.1 L168.9,186.6" class="detail" />
-<path d="M174.1,189.6 L178.5,192.1" class="detail" />
-<path d="M183.7,195.1 L188.0,197.6" class="detail" />
-<path d="M193.2,200.6 L197.5,203.1" class="detail" />
-<path d="M202.7,206.1 L207.0,208.6" class="detail" />
-<path d="M212.2,211.6 L216.6,214.1" class="detail" />
-<path d="M221.8,217.1 L226.1,219.6" class="detail" />
-<path d="M334.6,194.1 L334.6,189.1" class="detail" />
-<path d="M326.8,198.6 L326.8,193.6" class="detail" />
-<path d="M319.0,203.1 L319.0,198.1" class="detail" />
-<path d="M311.2,207.6 L311.2,202.6" class="detail" />
-<path d="M303.4,212.1 L303.4,207.1" class="detail" />
-<path d="M295.6,216.6 L295.6,211.6" class="detail" />
-<path d="M287.8,221.1 L287.8,216.1" class="detail" />
-<path d="M280.0,225.6 L280.0,220.6" class="detail" />
-<polygon points="207.1,146.5 237.4,164.0 237.4,172.0 207.1,154.5" fill="#303137" class="edge"/><polygon points="269.5,145.5 237.4,164.0 237.4,172.0 269.5,153.5" fill="#3a3c42" class="edge"/><polygon points="239.2,128.0 269.5,145.5 237.4,164.0 207.1,146.5" fill="#565960" class="edge"/>
-<polygon points="239.2,132.9 260.8,145.4 237.4,158.9 215.8,146.4" fill="#24262a" class="silkscreen"/>
-<path d="M246.1,136.0 L242.6,138.0" class="detail" />
-<path d="M210.6,156.5 L207.1,158.5" class="detail" />
-<path d="M252.2,139.5 L248.7,141.5" class="detail" />
-<path d="M216.6,160.0 L213.2,162.0" class="detail" />
-<path d="M258.2,143.0 L254.8,145.0" class="detail" />
-<path d="M222.7,163.5 L219.2,165.5" class="detail" />
-<path d="M264.3,146.5 L260.8,148.5" class="detail" />
-<path d="M228.8,167.0 L225.3,169.0" class="detail" />
-<path d="M266.0,155.5 L269.5,157.5" class="detail" />
-<path d="M259.1,159.5 L262.5,161.5" class="detail" />
-<path d="M252.2,163.5 L255.6,165.5" class="detail" />
-<path d="M245.2,167.5 L248.7,169.5" class="detail" />
-<polygon points="237.4,180.0 264.3,195.5 264.3,203.5 237.4,188.0" fill="#303137" class="edge"/><polygon points="298.9,175.5 264.3,195.5 264.3,203.5 298.9,183.5" fill="#3a3c42" class="edge"/><polygon points="272.1,160.0 298.9,175.5 264.3,195.5 237.4,180.0" fill="#565960" class="edge"/>
-<polygon points="272.1,164.9 290.3,175.4 264.3,190.4 246.1,179.9" fill="#24262a" class="silkscreen"/>
-<path d="M279.0,168.0 L275.5,170.0" class="detail" />
-<path d="M240.9,190.0 L237.4,192.0" class="detail" />
-<path d="M285.1,171.5 L281.6,173.5" class="detail" />
-<path d="M247.0,193.5 L243.5,195.5" class="detail" />
-<path d="M291.1,175.0 L287.7,177.0" class="detail" />
-<path d="M253.0,197.0 L249.6,199.0" class="detail" />
-<path d="M297.2,178.5 L293.7,180.5" class="detail" />
-<path d="M259.1,200.5 L255.6,202.5" class="detail" />
-<path d="M295.5,185.5 L298.9,187.5" class="detail" />
-<path d="M288.5,189.5 L292.0,191.5" class="detail" />
-<path d="M281.6,193.5 L285.1,195.5" class="detail" />
-<path d="M274.7,197.5 L278.1,199.5" class="detail" />
-<path d="M254.8,161.8 L267.7,169.3" class="internal" />
-<path d="M247.0,166.3 L259.9,173.8" class="internal" />
-<path d="M239.2,170.8 L252.2,178.3" class="internal" />
-<path d="M331.0,236.0 L339.6,241.0 L339.6,191.0 L331.0,186.0" class="internal" />
-<path d="M306.7,200.0 L318.0,206.5 L318.0,256.5 L306.7,250.0" class="internal" />
-<path d="M289.4,260.0 L300.7,266.5 L300.7,314.5 L289.4,308.0" class="internal" />
-<polygon points="347.4,430.5 477.3,505.5 477.3,514.5 347.4,439.5" fill="#24242a" class="edge"/><polygon points="595.1,437.5 477.3,505.5 477.3,514.5 595.1,446.5" fill="#34343a" class="edge"/><polygon points="465.2,362.5 595.1,437.5 477.3,505.5 347.4,430.5" fill="#4d4e54" class="edge"/>
-<polygon points="456.5,267.5 586.4,342.5 586.4,442.5 456.5,367.5" fill="#46464c" class="edge"/><polygon points="595.1,337.5 586.4,342.5 586.4,442.5 595.1,437.5" fill="#55555e" class="edge"/><polygon points="465.2,262.5 595.1,337.5 586.4,342.5 456.5,267.5" fill="#6d6d75" class="edge"/>
-<polygon points="460.7,364.1 581.9,434.1 581.9,346.1 460.7,276.1" fill="#17171b" class="edge"/>
-<polygon points="464.0,293.2 578.3,359.2 578.3,347.2 464.0,281.2" fill="#424248" class="edge"/>
-<circle cx="468.2" cy="289.8" r="1.25" fill="#a7a7ad"/>
-<circle cx="473.4" cy="292.8" r="1.25" fill="#a7a7ad"/>
-<circle cx="478.6" cy="295.8" r="1.25" fill="#a7a7ad"/>
-<polygon points="489.9,305.2 567.0,349.8 567.0,344.8 489.9,300.2" fill="#2b2b30" class="edge"/>
-<polygon points="465.6,318.2 573.9,380.8 573.9,361.8 465.6,299.2" fill="#2c2d31" class="edge"/>
-<path d="M472.4,314.4 L477.6,317.4" class="detail" />
-<path d="M481.9,319.9 L487.1,322.9" class="detail" />
-<path d="M492.3,325.9 L497.5,328.9" class="detail" />
-<polygon points="488.9,373.8 573.8,422.8 573.8,386.8 488.9,337.8" fill="#212225" class="edge"/>
-<polygon points="491.4,348.4 570.2,393.9 570.2,387.9 491.4,342.4" fill="#46464e" class="edge"/>
-<path d="M494.7,356.4 L529.4,376.4" class="detail" />
-<path d="M494.7,361.4 L519.0,375.4" class="detail" />
-<path d="M494.7,366.4 L524.2,383.4" class="detail" />
-<path d="M494.7,371.4 L512.9,381.9" class="detail" />
-<polygon points="541.4,398.5 548.3,402.5 548.3,397.5 541.4,393.5" fill="#455037" class="silkscreen"/>
-<polygon points="541.4,392.5 548.3,396.5 548.3,391.5 541.4,387.5" fill="#8c9c65" class="silkscreen"/>
-<polygon points="541.4,386.5 548.3,390.5 548.3,385.5 541.4,381.5" fill="#66754e" class="silkscreen"/>
-<polygon points="550.1,403.5 557.0,407.5 557.0,402.5 550.1,398.5" fill="#66754e" class="silkscreen"/>
-<polygon points="550.1,397.5 557.0,401.5 557.0,396.5 550.1,392.5" fill="#455037" class="silkscreen"/>
-<polygon points="550.1,391.5 557.0,395.5 557.0,390.5 550.1,386.5" fill="#8c9c65" class="silkscreen"/>
-<polygon points="558.7,408.5 565.7,412.5 565.7,407.5 558.7,403.5" fill="#8c9c65" class="silkscreen"/>
-<polygon points="558.7,402.5 565.7,406.5 565.7,401.5 558.7,397.5" fill="#66754e" class="silkscreen"/>
-<polygon points="558.7,396.5 565.7,400.5 565.7,395.5 558.7,391.5" fill="#455037" class="silkscreen"/>
-<polygon points="444.4,387.3 550.9,448.8 479.9,489.8 373.4,428.3" fill="#34363d" class="silkscreen"/>
-<polygon points="415.0,410.2 446.1,428.2 446.1,436.2 415.0,418.2" fill="#303137" class="edge"/><polygon points="473.0,412.7 446.1,428.2 446.1,436.2 473.0,420.7" fill="#3a3c42" class="edge"/><polygon points="441.8,394.7 473.0,412.7 446.1,428.2 415.0,410.2" fill="#697352" class="edge"/>
-<polygon points="441.8,399.6 464.3,412.6 446.1,423.1 423.6,410.1" fill="#24262a" class="silkscreen"/>
-<path d="M448.7,402.7 L445.3,404.7" class="detail" />
-<path d="M418.4,420.2 L415.0,422.2" class="detail" />
-<path d="M454.8,406.2 L451.3,408.2" class="detail" />
-<path d="M424.5,423.7 L421.0,425.7" class="detail" />
-<path d="M460.9,409.7 L457.4,411.7" class="detail" />
-<path d="M430.6,427.2 L427.1,429.2" class="detail" />
-<path d="M466.9,413.2 L463.5,415.2" class="detail" />
-<path d="M436.6,430.7 L433.2,432.7" class="detail" />
-<path d="M473.0,416.7 L469.5,418.7" class="detail" />
-<path d="M442.7,434.2 L439.2,436.2" class="detail" />
-<path d="M469.5,422.7 L473.0,424.7" class="detail" />
-<path d="M462.6,426.7 L466.1,428.7" class="detail" />
-<path d="M455.7,430.7 L459.1,432.7" class="detail" />
-<polygon points="448.7,444.7 454.8,448.2 454.8,453.2 448.7,449.7" fill="#35363c" class="edge"/><polygon points="496.4,424.2 454.8,448.2 454.8,453.2 496.4,429.2" fill="#43444b" class="edge"/><polygon points="490.3,420.7 496.4,424.2 454.8,448.2 448.7,444.7" fill="#53555b" class="edge"/>
-<path d="M487.7,423.1 L492.0,425.6" class="detail" />
-<path d="M481.6,426.6 L486.0,429.1" class="detail" />
-<path d="M475.6,430.1 L479.9,432.6" class="detail" />
-<path d="M469.5,433.6 L473.9,436.1" class="detail" />
-<path d="M463.5,437.1 L467.8,439.6" class="detail" />
-<path d="M457.4,440.6 L461.7,443.1" class="detail" />
-<polygon points="460.0,451.2 466.1,454.7 466.1,459.7 460.0,456.2" fill="#35363c" class="edge"/><polygon points="507.6,430.7 466.1,454.7 466.1,459.7 507.6,435.7" fill="#43444b" class="edge"/><polygon points="501.6,427.2 507.6,430.7 466.1,454.7 460.0,451.2" fill="#53555b" class="edge"/>
-<path d="M499.0,429.6 L503.3,432.1" class="detail" />
-<path d="M492.9,433.1 L497.2,435.6" class="detail" />
-<path d="M486.8,436.6 L491.2,439.1" class="detail" />
-<path d="M480.8,440.1 L485.1,442.6" class="detail" />
-<path d="M474.7,443.6 L479.1,446.1" class="detail" />
-<path d="M468.7,447.1 L473.0,449.6" class="detail" />
-<polygon points="471.3,457.7 477.3,461.2 477.3,466.2 471.3,462.7" fill="#35363c" class="edge"/><polygon points="518.9,437.2 477.3,461.2 477.3,466.2 518.9,442.2" fill="#43444b" class="edge"/><polygon points="512.8,433.7 518.9,437.2 477.3,461.2 471.3,457.7" fill="#53555b" class="edge"/>
-<path d="M510.2,436.1 L514.6,438.6" class="detail" />
-<path d="M504.2,439.6 L508.5,442.1" class="detail" />
-<path d="M498.1,443.1 L502.4,445.6" class="detail" />
-<path d="M492.0,446.6 L496.4,449.1" class="detail" />
-<path d="M486.0,450.1 L490.3,452.6" class="detail" />
-<path d="M479.9,453.6 L484.2,456.1" class="detail" />
-<polygon points="482.5,464.2 488.6,467.7 488.6,472.7 482.5,469.2" fill="#35363c" class="edge"/><polygon points="530.1,443.7 488.6,467.7 488.6,472.7 530.1,448.7" fill="#43444b" class="edge"/><polygon points="524.1,440.2 530.1,443.7 488.6,467.7 482.5,464.2" fill="#53555b" class="edge"/>
-<path d="M521.5,442.6 L525.8,445.1" class="detail" />
-<path d="M515.4,446.1 L519.8,448.6" class="detail" />
-<path d="M509.4,449.6 L513.7,452.1" class="detail" />
-<path d="M503.3,453.1 L507.6,455.6" class="detail" />
-<path d="M497.2,456.6 L501.6,459.1" class="detail" />
-<path d="M491.2,460.1 L495.5,462.6" class="detail" />
-<path d="M473.0,425.5 L479.1,429.0" class="internal" />
-<path d="M466.9,429.0 L473.0,432.5" class="internal" />
-<path d="M460.9,432.5 L466.9,436.0" class="internal" />
-<path d="M454.8,436.0 L460.9,439.5" class="internal" />
-<path d="M382.1,438.0 L385.5,440.0" class="detail" />
-<path d="M389.9,442.5 L393.3,444.5" class="detail" />
-<path d="M397.6,447.0 L401.1,449.0" class="detail" />
-<path d="M405.4,451.5 L408.9,453.5" class="detail" />
-<path d="M413.2,456.0 L416.7,458.0" class="detail" />
-<path d="M421.0,460.5 L424.5,462.5" class="detail" />
-<path d="M428.8,465.0 L432.3,467.0" class="detail" />
-<path d="M436.6,469.5 L440.1,471.5" class="detail" />
-<path d="M444.4,474.0 L447.9,476.0" class="detail" />
-<path d="M452.2,478.5 L455.7,480.5" class="detail" />
-<path d="M460.0,483.0 L463.5,485.0" class="detail" />
-<path d="M480.8,318.5 L492.9,325.5 L492.9,347.5 L506.8,355.5" class="internal" />
-<circle cx="336.2" cy="233.0" r="2.8" fill="#bdce8a"/>
-<circle cx="456.5" cy="307.5" r="2.8" fill="#bdce8a"/>
-<circle cx="306.7" cy="298.0" r="2.8" fill="#a1a1aa"/>
-<circle cx="456.5" cy="333.5" r="2.8" fill="#a1a1aa"/>
-<circle cx="282.5" cy="312.0" r="2.8" fill="#a1a1aa"/>
-<circle cx="472.1" cy="352.5" r="2.8" fill="#a1a1aa"/>
-<text x="34" y="126" class="label">Cluster host</text>
-<text x="726" y="126" text-anchor="end" class="label">Browser worker</text>
-<path class="lead" d="M125 168h66l17 12"/>
-<text x="34" y="173" class="sub">k3s</text>
-<path class="lead" d="M129 229h19l30 17"/>
-<text x="34" y="234" class="sub">Go agent</text>
-<path class="lead" d="M91 292h54l15 11"/>
-<text x="34" y="297" class="sub">tabc</text>
-<path class="lead" d="M542 349l70-74h114"/>
-<text x="726" y="267" text-anchor="end" class="sub">Join page</text>
-<path class="lead" d="M574 403l52-33h100"/>
-<text x="726" y="362" text-anchor="end" class="sub">Pod iframe</text>
-<path class="lead" d="M474 454l41 53h211"/>
-<text x="726" y="499" text-anchor="end" class="sub">CPU + memory</text>
-<text x="34" y="327" class="small">Files + pod IP</text>
-<path d="M34 586H726" stroke="#3e3e41"/>
-<path d="M36 616h29" class="link"/><text x="76" y="622" class="small">WebSocket</text>
-<path d="M214 616h29" class="data"/><text x="254" y="622" class="small">HTTPS / pod I/O</text>
-<text x="726" y="622" class="small" text-anchor="end">Join · assign · boot · serve</text>
-<path d="M456.5,307.5 L456.5,369.5 L439.2,379.5 L357.8,332.5 L367.3,327.0 L350.9,317.5 L350.9,241.5 L336.2,233.0" class="motion live" pathLength="100" opacity="0" stroke-dashoffset="18"><animate attributeName="opacity" dur="15s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.02;0.12;1" values="0;1;0;0"/><animate attributeName="stroke-dashoffset" dur="15s" repeatCount="indefinite" keyTimes="0;0.02;0.12;1" values="18;18;-100;-100"/></path>
-<path d="M331.0,236.0 L339.6,241.0 L339.6,191.0 L331.0,186.0" class="motion live" pathLength="100" opacity="0" stroke-dashoffset="18"><animate attributeName="opacity" dur="15s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.125;0.18;1" values="0;1;0;0"/><animate attributeName="stroke-dashoffset" dur="15s" repeatCount="indefinite" keyTimes="0;0.125;0.18;1" values="18;18;-100;-100"/></path>
-<path d="M306.7,200.0 L318.0,206.5 L318.0,256.5 L306.7,250.0" class="motion live" pathLength="100" opacity="0" stroke-dashoffset="18"><animate attributeName="opacity" dur="15s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.19;0.25;1" values="0;1;0;0"/><animate attributeName="stroke-dashoffset" dur="15s" repeatCount="indefinite" keyTimes="0;0.19;0.25;1" values="18;18;-100;-100"/></path>
-<path d="M289.4,260.0 L300.7,266.5 L300.7,314.5 L289.4,308.0" class="motion live" pathLength="100" opacity="0" stroke-dashoffset="18"><animate attributeName="opacity" dur="15s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.255;0.32;1" values="0;1;0;0"/><animate attributeName="stroke-dashoffset" dur="15s" repeatCount="indefinite" keyTimes="0;0.255;0.32;1" values="18;18;-100;-100"/></path>
-<path d="M336.2,233.0 L350.9,241.5 L350.9,317.5 L367.3,327.0 L357.8,332.5 L439.2,379.5 L456.5,369.5 L456.5,307.5" class="motion live" pathLength="100" opacity="0" stroke-dashoffset="18"><animate attributeName="opacity" dur="15s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.33;0.46;1" values="0;1;0;0"/><animate attributeName="stroke-dashoffset" dur="15s" repeatCount="indefinite" keyTimes="0;0.33;0.46;1" values="18;18;-100;-100"/></path>
-<path d="M456.5,333.5 L456.5,369.5 L410.6,396.0 L340.5,355.5 L349.1,350.5 L330.1,339.5 L330.1,311.5 L306.7,298.0" class="motion live" pathLength="100" opacity="0" stroke-dashoffset="18"><animate attributeName="opacity" dur="15s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.465;0.57;1" values="0;1;0;0"/><animate attributeName="stroke-dashoffset" dur="15s" repeatCount="indefinite" keyTimes="0;0.465;0.57;1" values="18;18;-100;-100"/></path>
-<path d="M480.8,318.5 L492.9,325.5 L492.9,347.5 L506.8,355.5" class="motion live" pathLength="100" opacity="0" stroke-dashoffset="18"><animate attributeName="opacity" dur="15s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.575;0.63;1" values="0;1;0;0"/><animate attributeName="stroke-dashoffset" dur="15s" repeatCount="indefinite" keyTimes="0;0.575;0.63;1" values="18;18;-100;-100"/></path>
-<path d="M282.5,312.0 L314.5,330.5 L314.5,358.5 L341.4,374.0 L333.6,378.5 L402.8,418.5 L472.1,378.5 L472.1,352.5" class="motion live" pathLength="100" opacity="0" stroke-dashoffset="18"><animate attributeName="opacity" dur="15s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.72;0.81;1" values="0;1;0;0"/><animate attributeName="stroke-dashoffset" dur="15s" repeatCount="indefinite" keyTimes="0;0.72;0.81;1" values="18;18;-100;-100"/></path>
-<path d="M472.1,352.5 L472.1,378.5 L402.8,418.5 L333.6,378.5 L341.4,374.0 L314.5,358.5 L314.5,330.5 L282.5,312.0" class="motion live" pathLength="100" opacity="0" stroke-dashoffset="18"><animate attributeName="opacity" dur="15s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.82;0.91;1" values="0;1;0;0"/><animate attributeName="stroke-dashoffset" dur="15s" repeatCount="indefinite" keyTimes="0;0.82;0.91;1" values="18;18;-100;-100"/></path>
-<path d="M238.3,125.5 L314.5,169.5 L264.3,198.5 L188.1,154.5 L238.3,125.5" class="motion light" opacity="0"><animate attributeName="opacity" dur="15s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.14;0.255;1" values="0;1;0;0"/></path>
-<path d="M467.0,319.4 L572.7,380.4 L572.7,361.4 L467.0,300.4 L467.0,319.4" class="motion light" opacity="0"><animate attributeName="opacity" dur="15s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.34;0.47;1" values="0;1;0;0"/></path>
-<path d="M488.5,374.1 L573.4,423.1 L573.4,387.1 L488.5,338.1 L488.5,374.1" class="motion light" opacity="0"><animate attributeName="opacity" dur="15s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.58;0.92;1" values="0;1;0;0"/></path>
-<path d="M441.8,391.0 L478.2,412.0 L446.1,430.5 L409.8,409.5 L441.8,391.0" class="motion light" opacity="0"><animate attributeName="opacity" dur="15s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.6;0.91;1" values="0;1;0;0"/></path>
-<g class="motion"><rect x="468" y="596" width="259" height="42" fill="#101011"/>
-<text class="small accent" x="726" y="622" text-anchor="end" opacity="0">Join · register node<animate attributeName="opacity" dur="15s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.185;1" values="1;0;0"/></text>
-<text class="small accent" x="726" y="622" text-anchor="end" opacity="0">Assign · prepare pod<animate attributeName="opacity" dur="15s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.185;0.33;1" values="0;1;0;0"/></text>
-<text class="small accent" x="726" y="622" text-anchor="end" opacity="0">Boot · launch iframe<animate attributeName="opacity" dur="15s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.33;0.64;1" values="0;1;0;0"/></text>
-<text class="small accent" x="726" y="622" text-anchor="end" opacity="0">Serve · pod active<animate attributeName="opacity" dur="15s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.64;0.93;1" values="0;1;0;0"/></text>
-<text class="small accent" x="726" y="622" text-anchor="end" opacity="0">Disconnect · node removed<animate attributeName="opacity" dur="15s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.93;0.999;1" values="0;1;0;0"/></text>
+<polygon points="131.9,419.5 413.3,582.0 413.3,592.0 131.9,429.5" fill="#222227" class="edge"/><polygon points="606.5,470.5 413.3,582.0 413.3,592.0 606.5,480.5" fill="#2b2b30" class="edge"/><polygon points="325.0,308.0 606.5,470.5 413.3,582.0 131.9,419.5" fill="#1e1e22" class="edge"/>
+<path d="M334.5,315.5 L144.9,425.0" class="wire" opacity=".15"/>
+<path d="M351.0,325.0 L161.3,434.5" class="wire" opacity=".15"/>
+<path d="M367.4,334.5 L177.8,444.0" class="wire" opacity=".15"/>
+<path d="M383.9,344.0 L194.2,453.5" class="wire" opacity=".15"/>
+<path d="M400.3,353.5 L210.7,463.0" class="wire" opacity=".15"/>
+<path d="M416.8,363.0 L227.1,472.5" class="wire" opacity=".15"/>
+<path d="M433.3,372.5 L243.6,482.0" class="wire" opacity=".15"/>
+<path d="M449.7,382.0 L260.0,491.5" class="wire" opacity=".15"/>
+<path d="M466.2,391.5 L276.5,501.0" class="wire" opacity=".15"/>
+<path d="M482.6,401.0 L293.0,510.5" class="wire" opacity=".15"/>
+<path d="M499.1,410.5 L309.4,520.0" class="wire" opacity=".15"/>
+<path d="M515.5,420.0 L325.9,529.5" class="wire" opacity=".15"/>
+<path d="M532.0,429.5 L342.3,539.0" class="wire" opacity=".15"/>
+<path d="M548.4,439.0 L358.8,548.5" class="wire" opacity=".15"/>
+<path d="M564.9,448.5 L375.2,558.0" class="wire" opacity=".15"/>
+<path d="M581.3,458.0 L391.7,567.5" class="wire" opacity=".15"/>
+<path d="M597.8,467.5 L408.1,577.0" class="wire" opacity=".15"/>
+<path d="M314.6,316.0 L592.6,476.5" class="wire" opacity=".15"/>
+<path d="M298.2,325.5 L576.1,486.0" class="wire" opacity=".15"/>
+<path d="M281.7,335.0 L559.7,495.5" class="wire" opacity=".15"/>
+<path d="M265.2,344.5 L543.2,505.0" class="wire" opacity=".15"/>
+<path d="M248.8,354.0 L526.8,514.5" class="wire" opacity=".15"/>
+<path d="M232.3,363.5 L510.3,524.0" class="wire" opacity=".15"/>
+<path d="M215.9,373.0 L493.9,533.5" class="wire" opacity=".15"/>
+<path d="M199.4,382.5 L477.4,543.0" class="wire" opacity=".15"/>
+<path d="M183.0,392.0 L461.0,552.5" class="wire" opacity=".15"/>
+<path d="M166.5,401.5 L444.5,562.0" class="wire" opacity=".15"/>
+<path d="M150.1,411.0 L428.1,571.5" class="wire" opacity=".15"/>
+<path d="M322.4,326.5 L322.4,231.5" class="back" />
+<path d="M564.9,472.5 L564.9,377.5" class="back" />
+<path d="M166.5,416.5 L166.5,321.5" class="back" />
+<path d="M414.2,559.5 L414.2,464.5" class="back" />
+<polygon points="170.8,407.0 383.9,530.0 383.9,541.0 170.8,418.0" fill="#232428" class="edge"/><polygon points="455.8,488.5 383.9,530.0 383.9,541.0 455.8,499.5" fill="#35363c" class="edge"/><polygon points="242.7,365.5 455.8,488.5 383.9,530.0 170.8,407.0" fill="#424348" class="edge"/>
+<polygon points="245.3,372.7 444.5,487.7 385.6,521.7 186.4,406.7" fill="#33353a" class="silk"/>
+<polygon points="223.7,405.5 253.1,422.5 253.1,430.5 223.7,413.5" fill="#37383e" class="edge"/><polygon points="283.4,405.0 253.1,422.5 253.1,430.5 283.4,413.0" fill="#4b4d53" class="edge"/><polygon points="254.0,388.0 283.4,405.0 253.1,422.5 223.7,405.5" fill="#62666c" class="edge"/>
+<polygon points="254.0,391.7 276.5,404.7 253.1,418.2 230.6,405.2" fill="#292a2e" class="silk"/>
+<path d="M261.8,396.5 L258.3,398.5" class="wire" />
+<path d="M228.0,416.0 L224.5,418.0" class="wire" />
+<path d="M267.0,399.5 L263.5,401.5" class="wire" />
+<path d="M233.2,419.0 L229.7,421.0" class="wire" />
+<path d="M272.2,402.5 L268.7,404.5" class="wire" />
+<path d="M238.4,422.0 L234.9,424.0" class="wire" />
+<path d="M277.4,405.5 L273.9,407.5" class="wire" />
+<path d="M243.6,425.0 L240.1,427.0" class="wire" />
+<path d="M282.6,408.5 L279.1,410.5" class="wire" />
+<path d="M248.8,428.0 L245.3,430.0" class="wire" />
+<path d="M279.1,415.5 L282.6,417.5" class="wire" />
+<path d="M273.0,419.0 L276.5,421.0" class="wire" />
+<path d="M267.0,422.5 L270.4,424.5" class="wire" />
+<path d="M260.9,426.0 L264.4,428.0" class="wire" />
+<polygon points="269.6,437.0 289.5,448.5 289.5,453.5 269.6,442.0" fill="#303136" class="edge"/><polygon points="324.1,428.5 289.5,448.5 289.5,453.5 324.1,433.5" fill="#3d3e43" class="edge"/><polygon points="304.2,417.0 324.1,428.5 289.5,448.5 269.6,437.0" fill="#55565d" class="edge"/>
+<path d="M301.6,423.3 L312.9,429.8" class="wire" />
+<path d="M295.6,426.8 L306.8,433.3" class="wire" />
+<path d="M289.5,430.3 L300.8,436.8" class="wire" />
+<path d="M283.4,433.8 L294.7,440.3" class="wire" />
+<polygon points="295.6,452.0 315.5,463.5 315.5,468.5 295.6,457.0" fill="#303136" class="edge"/><polygon points="350.1,443.5 315.5,463.5 315.5,468.5 350.1,448.5" fill="#3d3e43" class="edge"/><polygon points="330.2,432.0 350.1,443.5 315.5,463.5 295.6,452.0" fill="#55565d" class="edge"/>
+<path d="M327.6,438.3 L338.9,444.8" class="wire" />
+<path d="M321.5,441.8 L332.8,448.3" class="wire" />
+<path d="M315.5,445.3 L326.7,451.8" class="wire" />
+<path d="M309.4,448.8 L320.7,455.3" class="wire" />
+<polygon points="321.5,467.0 341.5,478.5 341.5,483.5 321.5,472.0" fill="#303136" class="edge"/><polygon points="376.1,458.5 341.5,478.5 341.5,483.5 376.1,463.5" fill="#3d3e43" class="edge"/><polygon points="356.2,447.0 376.1,458.5 341.5,478.5 321.5,467.0" fill="#55565d" class="edge"/>
+<path d="M353.6,453.3 L364.8,459.8" class="wire" />
+<path d="M347.5,456.8 L358.8,463.3" class="wire" />
+<path d="M341.5,460.3 L352.7,466.8" class="wire" />
+<path d="M335.4,463.8 L346.7,470.3" class="wire" />
+<polygon points="347.5,482.0 367.4,493.5 367.4,498.5 347.5,487.0" fill="#303136" class="edge"/><polygon points="402.1,473.5 367.4,493.5 367.4,498.5 402.1,478.5" fill="#3d3e43" class="edge"/><polygon points="382.2,462.0 402.1,473.5 367.4,493.5 347.5,482.0" fill="#55565d" class="edge"/>
+<path d="M379.6,468.3 L390.8,474.8" class="wire" />
+<path d="M373.5,471.8 L384.8,478.3" class="wire" />
+<path d="M367.4,475.3 L378.7,481.8" class="wire" />
+<path d="M361.4,478.8 L372.6,485.3" class="wire" />
+<polygon points="163.1,328.5 413.3,473.0 413.3,488.0 163.1,343.5" fill="#26272c" class="edge"/><polygon points="575.3,379.5 413.3,473.0 413.3,488.0 575.3,394.5" fill="#393a40" class="edge"/><polygon points="325.0,235.0 575.3,379.5 413.3,473.0 163.1,328.5" fill="#4e5056" class="edge"/>
+<polygon points="325.9,244.3 558.0,378.3 411.6,462.8 179.5,328.8" fill="#303239" class="silk"/>
+<path d="M315.5,256.1 L532.0,381.1" class="wire" opacity=".12"/>
+<path d="M299.0,265.6 L515.5,390.6" class="wire" opacity=".12"/>
+<path d="M282.6,275.1 L499.1,400.1" class="wire" opacity=".12"/>
+<path d="M266.1,284.6 L482.6,409.6" class="wire" opacity=".12"/>
+<path d="M249.7,294.1 L466.2,419.1" class="wire" opacity=".12"/>
+<path d="M233.2,303.6 L449.7,428.6" class="wire" opacity=".12"/>
+<path d="M216.7,313.1 L433.3,438.1" class="wire" opacity=".12"/>
+<path d="M200.3,322.6 L416.8,447.6" class="wire" opacity=".12"/>
+<circle cx="326.7" cy="250.3" r="2.3" fill="#97999d"/>
+<circle cx="192.5" cy="327.8" r="2.3" fill="#97999d"/>
+<circle cx="547.6" cy="377.8" r="2.3" fill="#97999d"/>
+<circle cx="413.3" cy="455.3" r="2.3" fill="#97999d"/>
+<polygon points="213.3,329.5 255.7,354.0 255.7,362.0 213.3,337.5" fill="#37383e" class="edge"/><polygon points="295.6,331.0 255.7,354.0 255.7,362.0 295.6,339.0" fill="#4b4d53" class="edge"/><polygon points="253.1,306.5 295.6,331.0 255.7,354.0 213.3,329.5" fill="#737a61" class="edge"/>
+<polygon points="253.1,310.2 288.6,330.7 255.7,349.7 220.2,329.2" fill="#292a2e" class="silk"/>
+<path d="M260.9,315.0 L257.5,317.0" class="wire" />
+<path d="M217.6,340.0 L214.1,342.0" class="wire" />
+<path d="M266.1,318.0 L262.6,320.0" class="wire" />
+<path d="M222.8,343.0 L219.3,345.0" class="wire" />
+<path d="M271.3,321.0 L267.8,323.0" class="wire" />
+<path d="M228.0,346.0 L224.5,348.0" class="wire" />
+<path d="M276.5,324.0 L273.0,326.0" class="wire" />
+<path d="M233.2,349.0 L229.7,351.0" class="wire" />
+<path d="M281.7,327.0 L278.2,329.0" class="wire" />
+<path d="M238.4,352.0 L234.9,354.0" class="wire" />
+<path d="M286.9,330.0 L283.4,332.0" class="wire" />
+<path d="M243.6,355.0 L240.1,357.0" class="wire" />
+<path d="M292.1,333.0 L288.6,335.0" class="wire" />
+<path d="M248.8,358.0 L245.3,360.0" class="wire" />
+<path d="M291.2,341.5 L294.7,343.5" class="wire" />
+<path d="M285.2,345.0 L288.6,347.0" class="wire" />
+<path d="M279.1,348.5 L282.6,350.5" class="wire" />
+<path d="M273.0,352.0 L276.5,354.0" class="wire" />
+<path d="M267.0,355.5 L270.4,357.5" class="wire" />
+<path d="M260.9,359.0 L264.4,361.0" class="wire" />
+<polygon points="305.1,374.5 345.8,398.0 345.8,406.0 305.1,382.5" fill="#37383e" class="edge"/><polygon points="385.6,375.0 345.8,398.0 345.8,406.0 385.6,383.0" fill="#4b4d53" class="edge"/><polygon points="344.9,351.5 385.6,375.0 345.8,398.0 305.1,374.5" fill="#62666c" class="edge"/>
+<polygon points="344.9,355.2 378.7,374.7 345.8,393.7 312.0,374.2" fill="#292a2e" class="silk"/>
+<path d="M352.7,360.0 L349.2,362.0" class="wire" />
+<path d="M309.4,385.0 L305.9,387.0" class="wire" />
+<path d="M357.9,363.0 L354.4,365.0" class="wire" />
+<path d="M314.6,388.0 L311.1,390.0" class="wire" />
+<path d="M363.1,366.0 L359.6,368.0" class="wire" />
+<path d="M319.8,391.0 L316.3,393.0" class="wire" />
+<path d="M368.3,369.0 L364.8,371.0" class="wire" />
+<path d="M325.0,394.0 L321.5,396.0" class="wire" />
+<path d="M373.5,372.0 L370.0,374.0" class="wire" />
+<path d="M330.2,397.0 L326.7,399.0" class="wire" />
+<path d="M378.7,375.0 L375.2,377.0" class="wire" />
+<path d="M335.4,400.0 L331.9,402.0" class="wire" />
+<path d="M383.9,378.0 L380.4,380.0" class="wire" />
+<path d="M340.6,403.0 L337.1,405.0" class="wire" />
+<path d="M381.3,385.5 L384.8,387.5" class="wire" />
+<path d="M375.2,389.0 L378.7,391.0" class="wire" />
+<path d="M369.2,392.5 L372.6,394.5" class="wire" />
+<path d="M363.1,396.0 L366.6,398.0" class="wire" />
+<path d="M357.0,399.5 L360.5,401.5" class="wire" />
+<path d="M351.0,403.0 L354.4,405.0" class="wire" />
+<path d="M298.2,342.0 L328.5,359.5 L321.5,363.5 L327.6,367.0" class="wire" />
+<path d="M286.9,348.5 L317.2,366.0 L310.3,370.0 L316.3,373.5" class="wire" />
+<path d="M275.6,355.0 L305.9,372.5 L299.0,376.5 L305.1,380.0" class="wire" />
+<polygon points="357.0,411.5 413.3,444.0 413.3,455.0 357.0,422.5" fill="#32362c" class="edge"/><polygon points="451.4,422.0 413.3,444.0 413.3,455.0 451.4,433.0" fill="#4a503e" class="edge"/><polygon points="395.1,389.5 451.4,422.0 413.3,444.0 357.0,411.5" fill="#666c57" class="edge"/>
+<polygon points="396.0,394.6 441.9,421.1 412.5,438.1 366.6,411.6" fill="#2e3726" class="silk"/>
+<path d="M330.2,245.0 L330.2,132.0" class="back" />
+<path d="M552.8,373.5 L552.8,260.5" class="back" />
+<path d="M221.9,307.5 L221.9,194.5" class="back" />
+<path d="M444.5,436.0 L444.5,323.0" class="back" />
+<polygon points="211.6,180.5 446.2,316.0 446.2,329.0 211.6,193.5" fill="#2c2e32" class="edge"/><polygon points="566.6,246.5 446.2,316.0 446.2,329.0 566.6,259.5" fill="#44464d" class="edge"/><polygon points="331.9,111.0 566.6,246.5 446.2,316.0 211.6,180.5" fill="#65666c" class="edge"/>
+<polygon points="331.9,116.7 556.2,246.2 446.2,309.7 221.9,180.2" fill="#202125" class="silk"/>
+<polygon points="331.9,116.5 556.2,246.0 540.6,255.0 316.3,125.5" fill="#43454b" class="silk"/>
+<circle cx="331.1" cy="123.5" r="2" fill="#a8aaad"/>
+<circle cx="338.9" cy="128.0" r="2" fill="#a8aaad"/>
+<circle cx="346.7" cy="132.5" r="2" fill="#a8aaad"/>
+<polygon points="316.3,136.0 401.2,185.0 328.5,227.0 243.6,178.0" fill="#33373a" class="silk"/>
+<polygon points="412.5,191.5 519.9,253.5 447.1,295.5 339.7,233.5" fill="#2c2e33" class="silk"/>
+<polygon points="412.5,198.1 506.9,252.6 446.2,287.6 351.8,233.1" fill="#202126" class="silk"/>
+<path d="M404.7,208.0 L444.5,231.0" class="wire" />
+<path d="M396.0,213.0 L422.9,228.5" class="wire" />
+<path d="M387.4,218.0 L422.9,238.5" class="wire" />
+<path d="M378.7,223.0 L395.1,232.5" class="wire" />
+<polygon points="456.6,240.0 462.7,243.5 456.6,247.0 450.6,243.5" fill="#364131" class="silk"/>
+<polygon points="448.0,245.0 454.0,248.5 448.0,252.0 441.9,248.5" fill="#718158" class="silk"/>
+<polygon points="439.3,250.0 445.4,253.5 439.3,257.0 433.3,253.5" fill="#4e5d3e" class="silk"/>
+<polygon points="464.4,244.5 470.5,248.0 464.4,251.5 458.4,248.0" fill="#4e5d3e" class="silk"/>
+<polygon points="455.8,249.5 461.8,253.0 455.8,256.5 449.7,253.0" fill="#364131" class="silk"/>
+<polygon points="447.1,254.5 453.2,258.0 447.1,261.5 441.0,258.0" fill="#718158" class="silk"/>
+<polygon points="472.2,249.0 478.3,252.5 472.2,256.0 466.2,252.5" fill="#718158" class="silk"/>
+<polygon points="463.6,254.0 469.6,257.5 463.6,261.0 457.5,257.5" fill="#4e5d3e" class="silk"/>
+<polygon points="454.9,259.0 461.0,262.5 454.9,266.0 448.8,262.5" fill="#364131" class="silk"/>
+<path d="M305.9,151.0 L329.3,164.5" class="wire" />
+<path d="M294.7,157.5 L318.1,171.0" class="wire" />
+<path d="M283.4,164.0 L306.8,177.5" class="wire" />
+<path d="M272.2,170.5 L295.6,184.0" class="wire" />
+<path d="M269.6,219.0 L254.0,228.0 L254.0,341.0" class="reg" marker-end="url(#reg-arrow)"/>
+<path d="M274.8,343.0 L252.3,356.0 L382.2,431.0 L384.8,426.5" class="reg" marker-end="url(#reg-arrow)"/>
+<path d="M371.8,383.0 L391.7,394.5 L381.3,397.5" class="bind" marker-end="url(#bind-arrow)"/>
+<path d="M243.6,352.0 L218.5,366.5 L218.5,423.5 L240.1,414.0" class="run" marker-end="url(#run-arrow)"/>
+<path d="M368.3,513.0 L415.1,540.0 L451.4,519.0 L451.4,331.0 L406.4,305.0 L433.3,282.5" class="run" marker-end="url(#run-arrow)"/>
+<circle cx="269.6" cy="219.0" r="3.2" fill="#bdce8a"/>
+<circle cx="274.8" cy="343.0" r="3.2" fill="#bdce8a"/>
+<circle cx="371.8" cy="383.0" r="3.2" fill="#e2e3e1"/>
+<circle cx="368.3" cy="513.0" r="3.2" fill="#989b9e"/>
+<rect x="290" y="174" width="34" height="26" rx="6" fill="#30392a" stroke="#adbc83"/><text x="307" y="187" class="id">01</text>
+<rect x="384" y="388" width="34" height="26" rx="6" fill="#30392a" stroke="#adbc83"/><text x="401" y="401" class="id">01</text>
+<polygon points="416.8,414.0 432.4,423.0 415.1,433.0 399.5,424.0" fill="#404738" class="edge"/>
+<path d="M88 170H227L253 183" class="lead"/>
+<text x="36" y="160" class="lab">Tab</text>
+<path d="M502 257L618 194H724" class="lead"/>
+<text x="724" y="184" text-anchor="end" class="lab">Pod iframe</text>
+<path d="M133 331H212L228 339" class="lead"/>
+<text x="36" y="320" class="lab">Agent</text>
+<path d="M349 358L343 321H335" class="lead"/>
+<text x="329" y="323" text-anchor="end" class="lab">k3s</text>
+<path d="M434 408l31-22h259" class="lead"/>
+<text x="724" y="376" text-anchor="end" class="lab">Worker node</text>
+<path d="M123 522H215L278 471" class="lead"/>
+<text x="36" y="512" class="lab">tabc</text>
+<path d="M35 601H725" stroke="#3e3e41"/>
+<text x="380" y="638" text-anchor="middle" class="soft">Register tab · Bind pod · Boot iframe</text>
+<path d="M269.6,219.0 L254.0,228.0 L254.0,341.0" class="motion sweep" pathLength="100" stroke-dashoffset="21" opacity="0"><animate attributeName="opacity" dur="13s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.02;0.13;1"/><animate attributeName="stroke-dashoffset" dur="13s" repeatCount="indefinite" values="21;21;-100;-100" keyTimes="0;0.02;0.13;1"/></path>
+<path d="M274.8,343.0 L252.3,356.0 L382.2,431.0 L384.8,426.5" class="motion sweep" pathLength="100" stroke-dashoffset="21" opacity="0"><animate attributeName="opacity" dur="13s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.14;0.27;1"/><animate attributeName="stroke-dashoffset" dur="13s" repeatCount="indefinite" values="21;21;-100;-100" keyTimes="0;0.14;0.27;1"/></path>
+<path d="M371.8,383.0 L391.7,394.5 L381.3,397.5" class="motion sweep" pathLength="100" stroke-dashoffset="21" opacity="0"><animate attributeName="opacity" dur="13s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.3;0.44;1"/><animate attributeName="stroke-dashoffset" dur="13s" repeatCount="indefinite" values="21;21;-100;-100" keyTimes="0;0.3;0.44;1"/></path>
+<path d="M243.6,352.0 L218.5,366.5 L218.5,423.5 L240.1,414.0" class="motion sweep" pathLength="100" stroke-dashoffset="21" opacity="0"><animate attributeName="opacity" dur="13s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.48;0.6;1"/><animate attributeName="stroke-dashoffset" dur="13s" repeatCount="indefinite" values="21;21;-100;-100" keyTimes="0;0.48;0.6;1"/></path>
+<path d="M368.3,513.0 L415.1,540.0 L451.4,519.0 L451.4,331.0 L406.4,305.0 L433.3,282.5" class="motion sweep" pathLength="100" stroke-dashoffset="21" opacity="0"><animate attributeName="opacity" dur="13s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.64;0.81;1"/><animate attributeName="stroke-dashoffset" dur="13s" repeatCount="indefinite" values="21;21;-100;-100" keyTimes="0;0.64;0.81;1"/></path>
+<g class="motion" opacity="0"><animate attributeName="opacity" dur="13s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.26;0.9;1"/><rect x="383" y="384" width="36" height="34" rx="8" class="halo"/></g>
+<g class="motion" opacity="0"><animate attributeName="opacity" dur="13s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.44;0.88;1"/><polygon points="399.5,411.0 415.1,420.0 415.1,433.0 399.5,424.0" fill="#69794e" class="edge"/><polygon points="432.4,410.0 415.1,420.0 415.1,433.0 432.4,423.0" fill="#87965f" class="edge"/><polygon points="416.8,401.0 432.4,410.0 415.1,420.0 399.5,411.0" fill="#c6d599" class="edge"/></g>
+<g class="motion" opacity="0"><animate attributeName="opacity" dur="13s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.81;0.94;1"/><path d="M412.5,197.5 L506.0,251.5 L446.2,286.0 L352.7,232.0 L412.5,197.5" class="halo" /></g>
+<g class="motion"><rect x="178" y="609" width="404" height="45" fill="#101011" opacity="0"><animate attributeName="opacity" dur="13s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.01;0.96;1"/></rect>
+<text x="380" y="638" text-anchor="middle" class="soft" style="fill:#d9e2bd" opacity="0">Register tab<animate attributeName="opacity" dur="13s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.01;0.29;1"/></text>
+<text x="380" y="638" text-anchor="middle" class="soft" style="fill:#d9e2bd" opacity="0">Bind pod to node<animate attributeName="opacity" dur="13s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.29;0.48;1"/></text>
+<text x="380" y="638" text-anchor="middle" class="soft" style="fill:#d9e2bd" opacity="0">Prepare host sandbox<animate attributeName="opacity" dur="13s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.48;0.64;1"/></text>
+<text x="380" y="638" text-anchor="middle" class="soft" style="fill:#d9e2bd" opacity="0">Boot pod iframe<animate attributeName="opacity" dur="13s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.64;0.82;1"/></text>
+<text x="380" y="638" text-anchor="middle" class="soft" style="fill:#d9e2bd" opacity="0">Pod running<animate attributeName="opacity" dur="13s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.82;0.96;1"/></text>
 </g></svg>
