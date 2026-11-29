@@ -6,15 +6,20 @@ The two experiments, [Tabernetes](https://fzakaria.com/2026/11/27/your-phone-is-
 
 ## How Tabernetes turns a browser tab into a Kubernetes worker
 
-Farid Zakaria’s [demo](https://tabernet.es/) breaks a picture into tiles. Join from your phone and your tab becomes a **worker** in a Kubernetes cluster. When Kubernetes assigns it a **pod**, the unit it schedules to run a program, your tab can calculate one tile of the picture.
+Farid Zakaria’s [demo](https://tabernet.es/) breaks a picture into tiles. When you join from a phone, your browser tab can run one of the programs that draw the tiles. Kubernetes calls the machine that runs a program a **worker node**, and the unit it schedules a **pod**. In Tabernetes, the tab stands in for the worker.
 
-The browser connects to the host over a WebSocket. An agent on the host registers the tab as a worker, and the Kubernetes scheduler can then assign it a pod. The **tabc** runtime uses [unkernel](https://unkernel.dev/), a Linux kernel compiled to WebAssembly, to run the pod’s program inside the tab. Your device supplies CPU and memory; the host still handles scheduling, files and networking.
+The [Tabernetes agent](https://github.com/fzakaria/tabernetes/blob/cada77f/docs/design.md) sits next to the Kubernetes API and scheduler on the host. The diagram follows a tab from joining the cluster to serving a request:
 
-![Isometric Tabernetes architecture: the host schedules a pod and handles files and networking, while the browser runs the pod on WebAssembly Linux and returns a rendered tile.](/news/assets/browser-compute-tabernetes-llm-os/tabernetes-architecture.svg)
+![Tabernetes architecture showing the k3s control plane, Go agent and tabc sandbox on the host, connected to the browser’s join page and WebAssembly Linux pod iframe.](/news/assets/browser-compute-tabernetes-llm-os/tabernetes-architecture.svg)
 
-If you close the tab, the agent removes that worker and Kubernetes can start a replacement pod on another one. The next worker can draw the missing tile from scratch.
+1. **Join.** The page opens a WebSocket. The agent registers the tab as a node and renews a lease so Kubernetes knows it is still connected.
+2. **Assign.** The scheduler assigns a pod to the node. The agent sees the assignment, sets up the pod’s networking on the host and starts **tabc**, the container runtime.
+3. **Boot.** The agent sends a URL over the WebSocket. The tab opens it in an iframe, which boots [unkernel](https://unkernel.dev/), a WebAssembly build of Linux, and runs the program.
+4. **Serve.** The tab supplies CPU and memory. Files and network connections stay with tabc on the host, so Kubernetes services still reach the pod through its usual cluster IP routing.
 
-> **What can a worker see?** A participating browser can read its pod’s memory. The [Tabernetes design](https://github.com/fzakaria/tabernetes/blob/main/docs/design.md) excludes Kubernetes Secrets. Public, repeatable work like drawing tiles fits this setup.
+If the tab closes, the agent removes the node and its pods. Kubernetes controllers can start replacements, but they don’t transfer the old tab’s memory. In the picture demo, the coordinator retries a missing tile on another browser.
+
+> **What can a worker see?** A participating browser can read its pod’s memory. Tabernetes doesn't support Kubernetes Secrets. Public, repeatable jobs like drawing tiles fit this setup.
 
 ## How LLM.OS runs Qwen in the browser
 
