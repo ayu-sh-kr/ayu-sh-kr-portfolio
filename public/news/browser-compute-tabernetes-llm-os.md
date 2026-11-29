@@ -1,8 +1,8 @@
 # Tabernetes runs Kubernetes pods in browser tabs, and LLM.OS runs Qwen
 
-Farid Zakaria [introduced Tabernetes on November 27](https://fzakaria.com/2026/11/27/your-phone-is-a-kubernetes-node), an experiment that turns an open browser tab into a **Kubernetes worker**. The cluster registers the tab as a Node and schedules a separate **Pod** on it. That Pod describes the workload; the phone or laptop running the tab supplies the CPU and memory.
+Farid Zakaria [introduced Tabernetes on November 27](https://fzakaria.com/2026/11/27/your-phone-is-a-kubernetes-node), an experiment that turns an open browser tab into a **Kubernetes worker**. The cluster registers the tab as a Node and schedules a separate **Pod** on it. That Pod describes the workload; the browser’s host system supplies the CPU and memory.
 
-A tab joins by opening a WebSocket to the [Tabernetes agent](https://github.com/fzakaria/tabernetes/blob/cada77f/docs/design.md), which runs beside the Kubernetes API and scheduler on a server. Once the scheduler assigns a Pod to the tab’s Node, the agent sets up the Pod’s network and starts **tabc** on the server to serve the container’s files and carry its network traffic.
+A browser can join from a separate machine as long as it can reach the [Tabernetes agent](https://github.com/fzakaria/tabernetes/blob/cada77f/docs/design.md) over HTTPS and keep its WebSocket open. The agent registers the Node with Kubernetes, so the browser does not connect directly to the Kubernetes API. When the scheduler binds a Pod using the `tab` runtime class to that Node, the agent prepares its network and starts **tabc** on the server to serve the container’s files and carry its network traffic.
 
 The agent then sends the tab a URL to open in an iframe, a page embedded within the tab. A [Linux kernel compiled to WebAssembly](https://unkernel.dev/) boots in that frame and runs the container’s program. In the illustration, matching **01** labels connect the browser tab to its Node record on the server.
 
