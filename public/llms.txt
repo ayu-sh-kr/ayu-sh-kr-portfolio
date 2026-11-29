@@ -49,6 +49,7 @@
 
 ## Recent Dispatch notes
 
+- [Tabernetes runs Kubernetes pods in browser tabs, and LLM.OS runs Qwen](https://www.ayu-sh-kr.com/news/browser-compute-tabernetes-llm-os/): Tabernetes shares the work of drawing an image across browsers. LLM.OS runs Qwen on one device to choose each move in an arcade game. [Article Markdown](https://www.ayu-sh-kr.com/news/browser-compute-tabernetes-llm-os.md).
 - [Poly gives monorepos one CLI for dependency updates](https://www.ayu-sh-kr.com/news/poly-dependency-manager-monorepos/): Poly routes dependency commands to tools like pnpm, uv and Cargo, then checks whether a monorepo’s manifests and lockfiles match a shared snapshot. [Article Markdown](https://www.ayu-sh-kr.com/news/poly-dependency-manager-monorepos.md).
 - [Cloud data updates: Spark on GKE and Amazon Timestream for InfluxDB](https://www.ayu-sh-kr.com/news/managed-apache-spark-gke-v2/): Google previews managed Apache Spark on GKE Standard, while AWS lets InfluxDB 3 Enterprise teams size readers, writers and compactors separately. [Article Markdown](https://www.ayu-sh-kr.com/news/managed-apache-spark-gke-v2.md).
 - [Graphvein maps API routes across repositories without an LLM](https://www.ayu-sh-kr.com/news/graphvein-cross-repo-code-mapping/): Graphvein uses local static analysis to connect frontend calls, API handlers and database tables, with a read-only MCP server for coding agents. [Article Markdown](https://www.ayu-sh-kr.com/news/graphvein-cross-repo-code-mapping.md).
