@@ -15,6 +15,8 @@ Keep changes to guidance/skills in their own focused commit, apart from content 
 
 ## Code and content
 
+Read and apply [code-format](.agents/skills/code-quality/code-format/SKILL.md) when writing, editing, or reviewing code. Use it for the final readability pass.
+
 For implementation changes, consult [clean-code](.agents/skills/code-quality/clean-code/SKILL.md), [code-structure](.agents/skills/code-quality/code-structure/SKILL.md), and [code-documentation](.agents/skills/documentation/code-documentation/SKILL.md) as relevant to the files being edited. Follow their ownership, maintainability, and TSDoc guidance; document actual behavior.
 
 For blog articles and Dispatch news, use [portfolio-writing](.agents/skills/content/portfolio-writing/SKILL.md) with [application-voice](.agents/skills/content/application-voice/SKILL.md) and [content-seo-publishing](.agents/skills/content/content-seo-publishing/SKILL.md). The publishing skill coordinates [seo-optimization](.agents/skills/content/seo-optimization/SKILL.md) and [blog-wiring](.agents/skills/content/blog-wiring/SKILL.md), distinguishes `/blog/` from `/news/`, and checks every required publishing surface.
