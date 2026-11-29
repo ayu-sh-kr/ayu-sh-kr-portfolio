@@ -1,18 +1,22 @@
 # Tabernetes runs Kubernetes pods in browser tabs, and LLM.OS runs Qwen
 
-Five devices drew one picture in Farid Zakaria’s [Tabernetes demonstration](https://fzakaria.com/2026/11/27/your-phone-is-a-kubernetes-node). Their browsers shared the work of drawing its 64 tiles. In Konark Modi’s [LLM.OS](https://tesseracted.com/experiments-llm-os/), one browser runs an arcade game and the Qwen language model that plays it.
+Farid Zakaria’s [Tabernetes](https://fzakaria.com/2026/11/27/your-phone-is-a-kubernetes-node) lets a browser tab join a Kubernetes cluster as a worker. The cluster schedules the work from a server, but the program itself runs on the device with the open tab. In Konark Modi’s [LLM.OS](https://tesseracted.com/experiments-llm-os/), a browser runs both an arcade game and the Qwen model that plays it.
 
-Both experiments use **WebAssembly**, which lets a browser run compiled programs. Close one of those tabs mid-game and the ship stops moving. Close one mid-picture and the remaining browsers can still finish the image.
+Both experiments use **WebAssembly** to run compiled programs in the browser. The difference is who coordinates the work and what happens when the tab closes.
 
-## How a browser joins the Tabernetes cluster
+## What runs in the browser and what stays on the server
 
-Open the [Tabernetes demo](https://tabernet.es/) on a phone and a program on the server registers the tab with Kubernetes as a **worker node**. Kubernetes can then assign it a **pod**, the unit that holds the program the phone will run. In the illustration, the two **01** labels connect the tab on the phone to its entry in the cluster.
+Tabernetes uses the **browser tab as the worker**. The **Pod** is a separate Kubernetes object that describes the workload assigned to that worker. The phone or laptop supplies the CPU and memory; the Kubernetes cluster stays on the server.
 
-![Tab 01 on a phone corresponds to worker node 01 on the server. The scheduler assigns a pod to that node, and the tab runs it.](/news/assets/browser-compute-tabernetes-llm-os/tabernetes-architecture.svg)
+![Tab 01 maps to worker node 01 on the host. The host assigns a Pod and prepares its files and network; the workload runs inside the tab’s iframe.](/news/assets/browser-compute-tabernetes-llm-os/tabernetes-architecture.svg)
 
-Once Kubernetes assigns a pod, the [Tabernetes agent](https://github.com/fzakaria/tabernetes/blob/cada77f/docs/design.md) sends the tab a URL. The tab opens it in an embedded frame, where [a Linux kernel compiled to WebAssembly](https://unkernel.dev/) starts the program. For the picture demo, the phone supplies the CPU and memory to draw tiles. The server handles files and networking.
+**On the server**, k3s runs the Kubernetes API and scheduler alongside the [Tabernetes agent](https://github.com/fzakaria/tabernetes/blob/cada77f/docs/design.md). The tab opens a WebSocket to the agent, which registers it as a Node in Kubernetes. The scheduler assigns a Pod to that Node. The agent sees the assignment, prepares the Pod’s network and starts **tabc**, which serves the container’s files and handles its network traffic from the host.
 
-> A volunteer can inspect the memory of a pod running in their browser. Tabernetes has no support for Kubernetes Secrets. A public image needs none.
+**In the browser**, the tab loads the URL from the agent in an iframe, an embedded page. Inside that frame, [a Linux kernel compiled to WebAssembly](https://unkernel.dev/) boots and runs the container’s program. The two **01** labels in the illustration show the same worker from both sides: the tab and its Node record.
+
+When a tab disconnects, the agent removes the Node and its Pods. A Kubernetes controller can create a replacement Pod for another worker. The replacement starts a new process; the old tab’s memory does not move with it.
+
+> The person running the tab can inspect the workload’s memory. Tabernetes does not support Kubernetes Secrets.
 
 ## How Qwen plays an arcade game in LLM.OS
 
@@ -22,4 +26,4 @@ In the [arcade demo](https://tesseracted.com/experiments-llm-os/#how-the-model-p
 
 Consecutive frames often have much the same description. Reusing the part Qwen had already processed cut model time from **19 ms to 8.3 ms per decision** in Modi’s tests. In 30-second games in headless Chrome, using eight CPU threads on an Apple M3 Max, the model made **60 decisions per second**, the game’s refresh-rate limit.
 
-Closing the arcade tab ends the game and with it the need for another move. In Tabernetes, the unfinished picture still belongs to the group. If a phone disconnects halfway through a tile, the coordinator sends that tile to another browser to draw again.
+Closing the LLM.OS tab ends both the game and the model session. Tabernetes loses a worker when a tab closes, but scheduling stays on the server. That split is what lets the cluster assign replacement work to a tab that’s still open.
