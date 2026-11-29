@@ -1,5 +1,9 @@
 # Tabernetes runs Kubernetes pods in browser tabs, and LLM.OS runs Qwen
 
+Two WebAssembly experiments put browser compute to work in different ways: one runs workloads assigned by a Kubernetes cluster, while the other runs a game and the model that plays it in a single tab.
+
+## Tabernetes brings browser tabs into a live Kubernetes cluster
+
 Farid Zakaria [introduced Tabernetes on November 27](https://fzakaria.com/2026/11/27/your-phone-is-a-kubernetes-node), an experiment that turns an open browser tab into a **Kubernetes worker**. The cluster registers the tab as a Node and schedules a separate **Pod** on it. That Pod describes the workload; the browser’s host system supplies the CPU and memory.
 
 A browser can join from a separate machine as long as it can reach the [Tabernetes agent](https://github.com/fzakaria/tabernetes/blob/cada77f/docs/design.md) over HTTPS and keep its WebSocket open. The agent registers the Node with Kubernetes, so the browser does not connect directly to the Kubernetes API. When the scheduler binds a Pod using the `tab` runtime class to that Node, the agent prepares its network and starts **tabc** on the server to serve the container’s files and carry its network traffic.
