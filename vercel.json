@@ -356,6 +356,11 @@
       "permanent": true
     },
     {
+      "source": "/news/browser-compute-tabernetes-llm-os",
+      "destination": "/news/browser-compute-tabernetes-llm-os/",
+      "permanent": true
+    },
+    {
       "source": "/news/claude-code-mods-typescript",
       "destination": "/news/claude-code-mods-typescript/",
       "permanent": true
