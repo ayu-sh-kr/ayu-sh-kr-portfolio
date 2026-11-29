@@ -1,36 +1,25 @@
-# Browser compute: Tabernetes runs pods and LLM.OS runs Qwen
+# Tabernetes runs Kubernetes pods in browser tabs, and LLM.OS runs Qwen
 
-Close a tab halfway through drawing a picture, and someone else’s browser can pick up the work. Close a tab where Qwen is playing an arcade game, and there’s no next move to make. The browser does the work in both cases. What changes is who needs it to finish.
+Five devices drew one picture in Farid Zakaria’s [Tabernetes demonstration](https://fzakaria.com/2026/11/27/your-phone-is-a-kubernetes-node). Their browsers shared the work of drawing its 64 tiles. In Konark Modi’s [LLM.OS](https://tesseracted.com/experiments-llm-os/), one browser runs an arcade game and the Qwen language model that plays it.
 
-The two experiments, [Tabernetes](https://fzakaria.com/2026/11/27/your-phone-is-a-kubernetes-node) and [LLM.OS](https://tesseracted.com/experiments-llm-os/), both use **WebAssembly**, a format that lets browsers run compiled programs. One lends your device’s computing power to a cluster; the other uses it for the session in front of you.
+Both experiments use **WebAssembly**, which lets a browser run compiled programs. Close one of those tabs mid-game and the ship stops moving. Close one mid-picture and the remaining browsers can still finish the image.
 
-## How Tabernetes turns a browser tab into a Kubernetes worker
+## How a browser joins the Tabernetes cluster
 
-Farid Zakaria’s [demo](https://tabernet.es/) breaks a picture into tiles. When you join from a phone, your browser tab can run one of the programs that draw the tiles. Kubernetes calls the machine that runs a program a **worker node**, and the unit it schedules a **pod**. In Tabernetes, the tab stands in for the worker.
+Open the [Tabernetes demo](https://tabernet.es/) on a phone and a program on the server registers the tab with Kubernetes as a **worker node**. Kubernetes can then assign it a **pod**, the unit that holds the program the phone will run. In the illustration, the two **01** labels connect the tab on the phone to its entry in the cluster.
 
-The [Tabernetes agent](https://github.com/fzakaria/tabernetes/blob/cada77f/docs/design.md) sits next to the Kubernetes API and scheduler on the host. The exploded stack shows how a tab joins the cluster. The matching **01** marks the same browser tab and its worker node in Kubernetes. The layers show how the software fits together; the browser and host still run on different devices.
+![Tab 01 on a phone corresponds to worker node 01 on the server. The scheduler assigns a pod to that node, and the tab runs it.](/news/assets/browser-compute-tabernetes-llm-os/tabernetes-architecture.svg)
 
-![Exploded Tabernetes stack: tab 01 registers through the Go agent as worker node 01, k3s binds a pod to it, and tabc boots the pod iframe in the tab.](/news/assets/browser-compute-tabernetes-llm-os/tabernetes-architecture.svg)
+Once Kubernetes assigns a pod, the [Tabernetes agent](https://github.com/fzakaria/tabernetes/blob/cada77f/docs/design.md) sends the tab a URL. The tab opens it in an embedded frame, where [a Linux kernel compiled to WebAssembly](https://unkernel.dev/) starts the program. For the picture demo, the phone supplies the CPU and memory to draw tiles. The server handles files and networking.
 
-1. **Join.** The page opens a WebSocket. The agent registers the tab as a node and renews a lease so Kubernetes knows it is still connected.
-2. **Assign.** The scheduler assigns a pod to the node. The agent sees the assignment, sets up the pod’s networking on the host and starts **tabc**, the container runtime.
-3. **Boot.** The agent sends a URL over the WebSocket. The tab opens it in an iframe, which boots [unkernel](https://unkernel.dev/), a WebAssembly build of Linux, and runs the program.
-4. **Serve.** The tab supplies CPU and memory. Files and network connections stay with tabc on the host, so Kubernetes services still reach the pod through its usual cluster IP routing.
+> A volunteer can inspect the memory of a pod running in their browser. Tabernetes has no support for Kubernetes Secrets. A public image needs none.
 
-If the tab closes, the agent removes the node and its pods. Kubernetes controllers can start replacements, but they don’t transfer the old tab’s memory. In the picture demo, the coordinator retries a missing tile on another browser.
+## How Qwen plays an arcade game in LLM.OS
 
-> **What can a worker see?** A participating browser can read its pod’s memory. Tabernetes doesn't support Kubernetes Secrets. Public, repeatable jobs like drawing tiles fit this setup.
+In LLM.OS, all the work for a move happens on one device. Modi wrote the software that runs Qwen in Zig and compiled it to WebAssembly. The browser downloads the model weights separately and uses the device’s CPU to run the model.
 
-## How LLM.OS runs Qwen in the browser
+In the [arcade demo](https://tesseracted.com/experiments-llm-os/#how-the-model-plays-a-game-60-times-a-second), the game tracks the ship, enemies and incoming shots. It describes the scene in a few words, and Qwen3.5-0.8B picks one of four buttons. Where [Saltline used AI to build a browser game](/news/saltline-ai-browser-3d-evolution/), Modi gives the model the controls while the game is running.
 
-Tabernetes uses the browser to help finish a shared job. Konark Modi’s LLM.OS uses the same device for work that matters to the person who has the tab open. The **inference engine** that runs Qwen is written in Zig and compiled to WebAssembly. The model weights download separately; the engine uses the device’s CPU instead of sending the chat to a model server.
+Consecutive frames often have much the same description. Reusing the part Qwen had already processed cut model time from **19 ms to 8.3 ms per decision** in Modi’s tests. In 30-second games in headless Chrome, using eight CPU threads on an Apple M3 Max, the model made **60 decisions per second**, the game’s refresh-rate limit.
 
-In the [arcade demo](https://tesseracted.com/experiments-llm-os/#how-the-model-plays-a-game-60-times-a-second), the game works out where the enemies and incoming shots are, then describes the scene in a few words. Qwen3.5-0.8B chooses one of four moves, such as steering left or firing. The game still runs the world; the model decides which button to press. That’s a different role from [using AI to build a browser game like Saltline](/news/saltline-ai-browser-3d-evolution/).
-
-Modi reused the model’s state so it could process only the part of the scene description that changed. In his test, model time fell from **19 ms to 8.3 ms per decision**. The demo reached **60 decisions per second** in his refresh-capped headless Chrome test on an M3 Max.
-
-## What should happen when the tab closes?
-
-If you leave the picture half drawn, other people are still waiting for it. The cluster needs enough information to give that tile to another worker. If you leave the arcade game, the work can stop with you.
-
-That’s a useful test before moving a job into a browser: **who still needs the result after the visitor leaves?** If someone does, keep enough state outside the tab to retry the job. If the work only serves the open session, it can end there.
+Closing the arcade tab ends the game and with it the need for another move. In Tabernetes, the unfinished picture still belongs to the group. If a phone disconnects halfway through a tile, the coordinator sends that tile to another browser to draw again.
