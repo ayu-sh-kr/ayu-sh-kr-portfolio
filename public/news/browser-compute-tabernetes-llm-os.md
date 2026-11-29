@@ -8,9 +8,9 @@ The two experiments, [Tabernetes](https://fzakaria.com/2026/11/27/your-phone-is-
 
 Farid Zakaria’s [demo](https://tabernet.es/) breaks a picture into tiles. When you join from a phone, your browser tab can run one of the programs that draw the tiles. Kubernetes calls the machine that runs a program a **worker node**, and the unit it schedules a **pod**. In Tabernetes, the tab stands in for the worker.
 
-The [Tabernetes agent](https://github.com/fzakaria/tabernetes/blob/cada77f/docs/design.md) sits next to the Kubernetes API and scheduler on the host. The diagram follows a tab from joining the cluster to serving a request:
+The [Tabernetes agent](https://github.com/fzakaria/tabernetes/blob/cada77f/docs/design.md) sits next to the Kubernetes API and scheduler on the host. The cutaway shows where each piece runs as a tab joins the cluster and starts serving requests. The layers in the server represent software, not separate machines.
 
-![Tabernetes architecture showing the k3s control plane, Go agent and tabc sandbox on the host, connected to the browser’s join page and WebAssembly Linux pod iframe.](/news/assets/browser-compute-tabernetes-llm-os/tabernetes-architecture.svg)
+![Isometric cutaway of the cluster host and browser worker: k3s, the Go agent and tabc stay on the host; the pod iframe runs WebAssembly Linux on the laptop’s CPU and memory.](/news/assets/browser-compute-tabernetes-llm-os/tabernetes-architecture.svg)
 
 1. **Join.** The page opens a WebSocket. The agent registers the tab as a node and renews a lease so Kubernetes knows it is still connected.
 2. **Assign.** The scheduler assigns a pod to the node. The agent sees the assignment, sets up the pod’s networking on the host and starts **tabc**, the container runtime.
