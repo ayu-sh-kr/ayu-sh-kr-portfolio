@@ -361,6 +361,11 @@
       "permanent": true
     },
     {
+      "source": "/news/cirg-cryptographic-break-disclosure",
+      "destination": "/news/cirg-cryptographic-break-disclosure/",
+      "permanent": true
+    },
+    {
       "source": "/news/claude-code-mods-typescript",
       "destination": "/news/claude-code-mods-typescript/",
       "permanent": true
