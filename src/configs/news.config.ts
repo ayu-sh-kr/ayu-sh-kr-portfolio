@@ -68,6 +68,17 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "cirg-cryptographic-break-disclosure",
+    date: "2026-11-30",
+    title: "Cryptographers form CIRG as Anthropic research draws attention",
+    summary: "The Cryptography Incident Review Group brings together 21 experts to advise on disclosure. Here is what the MIT workshop record and a cryptographer’s account establish about the unpublished Anthropic result.",
+    kind: "infra",
+    document: "/news/cirg-cryptographic-break-disclosure.md",
+    keywords: ["Cryptography Incident Review Group", "CIRG", "Anthropic cryptanalysis", "Lattice Frontier Workshop", "cryptographic disclosure"],
+    minutes: 1.5,
+    reference: {label: "Cryptography Incident Review Group", href: "https://cirg.org/"}
+  },
+  {
     slug: "browser-compute-tabernetes-llm-os",
     date: "2026-11-29",
     title: "Tabernetes runs Kubernetes pods in browser tabs, and LLM.OS runs Qwen",

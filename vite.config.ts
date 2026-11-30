@@ -38,6 +38,7 @@ const showcaseRoutes = [
   "/showcase/dota-rest",
 ];
 const newsRoutes = [
+  "/news/cirg-cryptographic-break-disclosure",
   "/news/browser-compute-tabernetes-llm-os",
   "/news/poly-dependency-manager-monorepos",
   "/news/managed-apache-spark-gke-v2",
