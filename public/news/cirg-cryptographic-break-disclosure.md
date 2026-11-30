@@ -1,15 +1,15 @@
-# Cryptographers form CIRG to coordinate disclosure of cryptographic breaks
+# Cryptographers form CIRG as Anthropic research draws attention
 
-A flaw in one app has a maintainer. A weakness in a cryptographic algorithm can leave certificate issuers, software vendors, and customers all needing to respond. Who do you tell first when the fix belongs to more than one team?
+The [Cryptography Incident Review Group](https://cirg.org/), or **CIRG**, brings together 21 cryptographers to advise on how to disclose weaknesses in cryptographic algorithms and notify the people affected. The group surfaced as researchers were discussing a forthcoming result. The question for anyone running software that depends on those algorithms is what applies to the systems they use today.
 
-The [Cryptography Incident Review Group](https://cirg.org/), or **CIRG**, brings together 21 cryptographers to advise on that question. Its members include Stanford’s Dan Boneh, Johns Hopkins’ Matthew Green, and MIT’s Yael Tauman Kalai. They serve in a personal capacity. The group says it will review advances in cryptanalysis, advise researchers on disclosure, and help communicate findings to people who may need to act.
+## What the workshop agenda shows
 
-## From a research result to a coordinated response
+MIT hosted the invitation-only [Lattice Frontier Workshop](https://latticefrontier.org/#program) on November 16–17. It included a panel on responsible disclosure with two NIST researchers. A [November 29 edit to the public agenda](https://github.com/zkpstandard/latticefrontier/commit/fc671dd0f4bb6ebe8156477cb852e426be9b2fe3) renamed the November 17 noon panel from “Understanding the Anthropic results” to “Discussion.” The edit shows what was scheduled, but does not tell us what was presented.
 
-A result can weaken an experimental scheme or make a simplified version of an algorithm easier to break. What operators need to know is whether it applies to the version and settings they use. In July, [Anthropic reported AI-assisted results](https://www.anthropic.com/research/discovering-cryptographic-weaknesses) on the experimental HAWK signature scheme and a reduced-round version of AES. Anthropic said neither result required changes to production software.
+That distinction matters because the agenda change surfaced alongside two separate developments. On November 27, computer scientist [Scott Aaronson](https://scottaaronson.blog/?p=10387) said he was aware of a forthcoming theoretical advance that posed no immediate danger to deployed systems. On November 30, cryptographer [Nadim Kobeissi](https://x.com/kaepora/status/2127356379153211694) said he had seen an unpublished Anthropic result, that it appeared to have been found by prompting Claude, and that it did **not concern RSA**. Anthropic has yet to publish the finding.
 
-Steve Weis, an Anthropic engineer, shared CIRG’s site on November 29. As speculation about RSA spread, he [clarified that the group is independent of Anthropic](https://www.coindesk.com/tech/2026/11/29/top-cryptographers-form-review-group-as-rumors-swirl-over-ai-breakthroughs-in-encryption). As of November 30, CIRG’s [first statement](https://cirg.org/statements/1/) remains unpublished, and the group has not named a compromised algorithm.
+## What CIRG changes for operators
 
-## What teams can prepare now
+Several workshop participants also appear on CIRG’s roster, including Dan Boneh and Matthew Green. Anthropic engineer Steve Weis, who shared the group’s site on November 29, [said it is independent of the company](https://www.coindesk.com/tech/2026/11/29/top-cryptographers-form-review-group-as-rumors-swirl-over-ai-breakthroughs-in-encryption). CIRG’s [first statement](https://cirg.org/statements/1/) is still unpublished, so it is unclear whether it concerns the result Kobeissi described.
 
-[NIST’s crypto agility guidance](https://csrc.nist.gov/projects/crypto-agility) addresses the work on the other side of disclosure: knowing which systems rely on which algorithms and being able to swap them without taking a service down. If a signing algorithm needs replacing, issuing new keys is only part of the job. Every tool that verifies those signatures needs to recognise the replacement too. That is why the people who have to make the change need to hear about it early.
+A signing algorithm can sit behind software updates, certificates, and other systems run by different teams. If a published finding affects the version they use, issuing fresh keys is only part of the response. The people who verify those signatures need time to support a replacement too. CIRG’s role is to help get the finding to those people so they can plan the change together.

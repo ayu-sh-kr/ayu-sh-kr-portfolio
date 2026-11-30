@@ -70,11 +70,11 @@ export const newsNotes: readonly NewsNote[] = [
   {
     slug: "cirg-cryptographic-break-disclosure",
     date: "2026-11-30",
-    title: "Cryptographers form CIRG to coordinate disclosure of cryptographic breaks",
-    summary: "The Cryptography Incident Review Group brings together 21 researchers to advise on how to disclose a break, notify affected teams, and prepare to replace vulnerable cryptography.",
+    title: "Cryptographers form CIRG as Anthropic research draws attention",
+    summary: "The Cryptography Incident Review Group brings together 21 experts to advise on disclosure. Here is what the MIT workshop record and a cryptographer’s account establish about the unpublished Anthropic result.",
     kind: "infra",
     document: "/news/cirg-cryptographic-break-disclosure.md",
-    keywords: ["Cryptography Incident Review Group", "CIRG", "cryptographic disclosure", "crypto agility"],
+    keywords: ["Cryptography Incident Review Group", "CIRG", "Anthropic cryptanalysis", "Lattice Frontier Workshop", "cryptographic disclosure"],
     minutes: 1.5,
     reference: {label: "Cryptography Incident Review Group", href: "https://cirg.org/"}
   },
