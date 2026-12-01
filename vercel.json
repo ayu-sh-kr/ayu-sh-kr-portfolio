@@ -361,6 +361,11 @@
       "permanent": true
     },
     {
+      "source": "/news/olmicro-granite-docling-v2",
+      "destination": "/news/olmicro-granite-docling-v2/",
+      "permanent": true
+    },
+    {
       "source": "/news/cirg-cryptographic-break-disclosure",
       "destination": "/news/cirg-cryptographic-break-disclosure/",
       "permanent": true

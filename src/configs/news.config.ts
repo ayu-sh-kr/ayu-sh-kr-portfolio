@@ -68,6 +68,16 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "olmicro-granite-docling-v2",
+    date: "2026-12-01",
+    title: "Ai2’s Olmicro and IBM’s Granite Docling V2 take small AI models in two directions",
+    summary: "Ai2 releases five Olmicro language models with their training checkpoints. IBM’s Granite Docling V2 turns PDF pages into structured data, with a measurable speed and accuracy trade-off.",
+    kind: "shipped",
+    document: "/news/olmicro-granite-docling-v2.md",
+    keywords: ["Ai2 Olmicro", "Granite Docling V2", "small language models", "training checkpoints", "PDF parsing", "DocLang"],
+    minutes: 2.5,
+  },
+  {
     slug: "cirg-cryptographic-break-disclosure",
     date: "2026-11-30",
     title: "Cryptographers form CIRG as Anthropic research draws attention",
