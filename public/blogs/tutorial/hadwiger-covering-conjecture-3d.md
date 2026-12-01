@@ -1,16 +1,12 @@
 # Why eight smaller copies can cover any convex 3D shape
 
-You choose a solid. I get eight smaller copies of it, all facing the same way. I choose how much to shrink them and can slide them around, even through one another. **Can you hand me a shape that leaves a gap however I arrange my eight copies?** The puzzle allows any convex solid, meaning a straight line segment between any two of its points stays inside.
+![Eight half-size cubes assemble into a cube. Six half-size wedges leave a triangular gap. Increasing their scale to two-thirds closes the gap and covers the wedge.](/blogs/tutorial/assets/hadwiger-covering-conjecture-3d/cube-and-wedge.svg)
 
-Try a cube of cheese. Three cuts through its centre give eight smaller cubes that fit back together. Seven would leave at least one corner uncovered. Now try a lopsided cheese with a rounded base and a pointed top. The same cuts give pieces of different shapes. Could that cheese force me to use a ninth copy?
-
-That was the open question in Hugo Hadwiger’s 1957 covering conjecture for three dimensions. Mathematicians could already [guarantee a cover with fourteen copies](https://arxiv.org/abs/2112.10698) for any convex solid. In a [November 24 preprint](https://arxiv.org/abs/2611.32334), Dror Aiger, Sariel Har-Peled and Goran Žužić bring that guarantee down to **eight**. The scale of the copies and where you put them can depend on the shape.
-
-An older theorem connects lights to copies. Eight directions that illuminate the whole surface guarantee eight copies that cover the whole solid. The new proof asks what *two lights on opposite sides both miss*. For shapes beyond the cube family, the authors prove there is always an angle where the missed points form a loop short enough for six more lights to reach all of it. That brings the entire surface within reach of eight lights, even when the shape has no symmetry to guide their placement.
+A cube needs eight smaller copies. Six overlapping copies cover the wedge beside it. **Could any convex solid need nine?** Hadwiger asked that question in 1957. A [new proof by Dror Aiger, Sariel Har-Peled and Goran Žužić](https://arxiv.org/abs/2611.32334) shows that eight always suffice.
 
 ## What counts as covering a shape?
 
-Imagine that the original cheese and its replicas are transparent models on a screen. You can slide one model through another. To check your arrangement, pick any point in the original, whether it lies on the rind or deep in the middle. At least one replica must contain that point. A single uncovered point means there is still a gap.
+On the triangular end of the wedge, three half-size copies leave the hatched patch exposed. At two-thirds scale, those three cover the end. A second layer covers the remaining depth. Every point of the original cheese now lies inside or on at least one replica. That is a **cover**.
 
 Try the convexity test with a skewer. It can join any two points in a brick without emerging into the air between them. Take a deep bite out of the brick-shaped cheese and the skewer might cross air between the two lips of the bite. Convexity rules out that inward dent. It will let us follow a light ray through the cheese from one entry point to one exit point.
 
@@ -26,7 +22,7 @@ Could seven slightly smaller cubes work if you placed them more cleverly? Put tw
 
 Even a copy measuring 3.99 centimetres on each side falls short along the axis that matters. Wherever you slide it, it can contain **at most one original corner**. Eight corners therefore require eight copies.
 
-For the pear-shaped cheese, there are no eight matching corners to guide the placement. A copy tucked against the pointed end might leave part of the broad base exposed. You could keep sliding replicas until you covered this particular pear, but the next person could hand you an entirely different solid. Hadwiger’s conjecture called for a reason eight would work for *whatever came next*.
+The [previous proof guaranteed fourteen copies](https://arxiv.org/abs/2112.10698) for an arbitrary convex solid. For a pear-shaped cheese, there are no eight matching corners to guide the placement. A copy tucked against the pointed end might leave part of the broad base exposed. You could keep sliding replicas until you covered this particular pear, but the next person could hand you an entirely different solid. Hadwiger’s conjecture called for a reason eight would work for *whatever came next*.
 
 ## How light turns a covering problem into a counting problem
 

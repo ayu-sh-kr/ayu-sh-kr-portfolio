@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="368" viewBox="0 0 660 368" role="img" aria-labelledby="title desc">
+<title id="title">Could a shape need a ninth copy?</title>
+<desc id="desc">Eight half-size cheese cubes slide together. Beside them, three parallel wedges in each of two layers leave a triangular gap at half scale. Growing all six to two-thirds scale covers the prism, including the gap.</desc>
+<defs><pattern id="rind" width="31" height="26" patternUnits="userSpaceOnUse">
+<ellipse cx="7" cy="7" rx="2.3" ry="1.55" fill="#83592c" opacity=".50"/><path d="M5.1 7.8q1.5 1.8 3.4 .2" fill="none" stroke="#f7df9e" stroke-width=".75"/>
+<circle cx="23" cy="18" r="1.25" fill="#916839" opacity=".65"/><circle cx="12" cy="22" r=".65" fill="#f0d49b"/>
+</pattern>
+<pattern id="gap-hatch" patternUnits="userSpaceOnUse" width="6" height="6"><path d="M-1 1l8 8M4 -2l4 4" stroke="#d1daa8" stroke-width="1"/></pattern></defs>
+<style>text{font-family:"DM Sans",system-ui,sans-serif;text-anchor:middle;font-weight:400}
+.title{font-size:23px;fill:#f8f8f4;letter-spacing:-.4px}.label{font-size:18px;fill:#c6d99e}.caption{font-size:17px;fill:#d5d6cd}
+.outline{stroke:#aaa690;stroke-width:1.1;fill:none;stroke-dasharray:4 4}
+.faces{stroke-width:1;stroke-linejoin:round}
+@keyframes small-to-large{0%,42%,100%{transform:scale(.5)}60%,88%{transform:scale(.6666667)}}
+.wedge{transform:scale(.6666667);animation:small-to-large 12s ease-in-out infinite}
+@keyframes close-layers{0%,23%,100%{transform:translate(14px,-14px)}39%,89%{transform:translate(0,0)}}
+.tier{animation:close-layers 12s ease-in-out infinite}
+@keyframes no-gap{0%,43%,100%{transform:scale(1);opacity:1}60%,89%{transform:scale(0);opacity:0}}
+.gap{transform:scale(0);opacity:0;animation:no-gap 12s ease-in-out infinite}
+.early{opacity:0;animation:early 12s infinite}.late{opacity:1;animation:late 12s infinite}
+@keyframes early{0%,43%,100%{opacity:1}48%,91%{opacity:0}}
+@keyframes late{0%,48%,100%{opacity:0}59%,89%{opacity:1}}
+
+.c000{animation:c000 12s ease-in-out infinite} @keyframes c000{0%,16%,100%{transform:translate(-16.5px,-9.0px)}35%,85%{transform:translate(0,0)}}
+.c100{animation:c100 12s ease-in-out infinite} @keyframes c100{0%,16%,100%{transform:translate(-2.5px,0.0px)}35%,85%{transform:translate(0,0)}}
+.c010{animation:c010 12s ease-in-out infinite} @keyframes c010{0%,16%,100%{transform:translate(-30.5px,0.0px)}35%,85%{transform:translate(0,0)}}
+.c110{animation:c110 12s ease-in-out infinite} @keyframes c110{0%,16%,100%{transform:translate(-16.5px,9.0px)}35%,85%{transform:translate(0,0)}}
+.c001{animation:c001 12s ease-in-out infinite} @keyframes c001{0%,16%,100%{transform:translate(16.5px,-48.0px)}35%,85%{transform:translate(0,0)}}
+.c101{animation:c101 12s ease-in-out infinite} @keyframes c101{0%,16%,100%{transform:translate(30.5px,-39.0px)}35%,85%{transform:translate(0,0)}}
+.c011{animation:c011 12s ease-in-out infinite} @keyframes c011{0%,16%,100%{transform:translate(2.5px,-39.0px)}35%,85%{transform:translate(0,0)}}
+.c111{animation:c111 12s ease-in-out infinite} @keyframes c111{0%,16%,100%{transform:translate(16.5px,-30.0px)}35%,85%{transform:translate(0,0)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<rect x="1" y="1" width="658" height="366" rx="18" fill="#161618" stroke="#414145"/>
+<text x="330" y="39" class="title">Could a shape need a ninth copy?</text>
+<g class="c000"><path d="M183 157 212.44 174 183 191 153.56 174Z" fill="#e8d29b" stroke="#b49464" stroke-width="0.9" stroke-linejoin="round" /><path d="M183 157 212.44 174 183 191 153.56 174Z" fill="url(#rind)" stroke="none" stroke-width="0" stroke-linejoin="round" /><path d="M153.56 174 183 191 183 225 153.56 208Z" fill="#cfac72" stroke="#b49464" stroke-width="0.9" stroke-linejoin="round" /><path d="M153.56 174 183 191 183 225 153.56 208Z" fill="url(#rind)" stroke="none" stroke-width="0" stroke-linejoin="round" /><path d="M183 191 212.44 174 212.44 208 183 225Z" fill="#ab8552" stroke="#b49464" stroke-width="0.9" stroke-linejoin="round" /><path d="M183 191 212.44 174 212.44 208 183 225Z" fill="url(#rind)" stroke="none" stroke-width="0" stroke-linejoin="round" /></g>
+<g class="c100"><path d="M212.44 174 241.89 191 212.44 208 183 191Z" fill="#e8d29b" stroke="#b49464" stroke-width="0.9" stroke-linejoin="round" /><path d="M212.44 174 241.89 191 212.44 208 183 191Z" fill="url(#rind)" stroke="none" stroke-width="0" stroke-linejoin="round" /><path d="M183 191 212.44 208 212.44 242 183 225Z" fill="#cfac72" stroke="#b49464" stroke-width="0.9" stroke-linejoin="round" /><path d="M183 191 212.44 208 212.44 242 183 225Z" fill="url(#rind)" stroke="none" stroke-width="0" stroke-linejoin="round" /><path d="M212.44 208 241.89 191 241.89 225 212.44 242Z" fill="#ab8552" stroke="#b49464" stroke-width="0.9" stroke-linejoin="round" /><path d="M212.44 208 241.89 191 241.89 225 212.44 242Z" fill="url(#rind)" stroke="none" stroke-width="0" stroke-linejoin="round" /></g>
+<g class="c010"><path d="M153.56 174 183 191 153.56 208 124.11 191Z" fill="#e8d29b" stroke="#b49464" stroke-width="0.9" stroke-linejoin="round" /><path d="M153.56 174 183 191 153.56 208 124.11 191Z" fill="url(#rind)" stroke="none" stroke-width="0" stroke-linejoin="round" /><path d="M124.11 191 153.56 208 153.56 242 124.11 225Z" fill="#cfac72" stroke="#b49464" stroke-width="0.9" stroke-linejoin="round" /><path d="M124.11 191 153.56 208 153.56 242 124.11 225Z" fill="url(#rind)" stroke="none" stroke-width="0" stroke-linejoin="round" /><path d="M153.56 208 183 191 183 225 153.56 242Z" fill="#ab8552" stroke="#b49464" stroke-width="0.9" stroke-linejoin="round" /><path d="M153.56 208 183 191 183 225 153.56 242Z" fill="url(#rind)" stroke="none" stroke-width="0" stroke-linejoin="round" /></g>
+<g class="c110"><path d="M183 191 212.44 208 183 225 153.56 208Z" fill="#e8d29b" stroke="#b49464" stroke-width="0.9" stroke-linejoin="round" /><path d="M183 191 212.44 208 183 225 153.56 208Z" fill="url(#rind)" stroke="none" stroke-width="0" stroke-linejoin="round" /><path d="M153.56 208 183 225 183 259 153.56 242Z" fill="#cfac72" stroke="#b49464" stroke-width="0.9" stroke-linejoin="round" /><path d="M153.56 208 183 225 183 259 153.56 242Z" fill="url(#rind)" stroke="none" stroke-width="0" stroke-linejoin="round" /><path d="M183 225 212.44 208 212.44 242 183 259Z" fill="#ab8552" stroke="#b49464" stroke-width="0.9" stroke-linejoin="round" /><path d="M183 225 212.44 208 212.44 242 183 259Z" fill="url(#rind)" stroke="none" stroke-width="0" stroke-linejoin="round" /></g>
+<g class="c001"><path d="M183 123 212.44 140 183 157 153.56 140Z" fill="#e8d29b" stroke="#b49464" stroke-width="0.9" stroke-linejoin="round" /><path d="M183 123 212.44 140 183 157 153.56 140Z" fill="url(#rind)" stroke="none" stroke-width="0" stroke-linejoin="round" /><path d="M153.56 140 183 157 183 191 153.56 174Z" fill="#cfac72" stroke="#b49464" stroke-width="0.9" stroke-linejoin="round" /><path d="M153.56 140 183 157 183 191 153.56 174Z" fill="url(#rind)" stroke="none" stroke-width="0" stroke-linejoin="round" /><path d="M183 157 212.44 140 212.44 174 183 191Z" fill="#ab8552" stroke="#b49464" stroke-width="0.9" stroke-linejoin="round" /><path d="M183 157 212.44 140 212.44 174 183 191Z" fill="url(#rind)" stroke="none" stroke-width="0" stroke-linejoin="round" /></g>
+<g class="c101"><path d="M212.44 140 241.89 157 212.44 174 183 157Z" fill="#e8d29b" stroke="#b49464" stroke-width="0.9" stroke-linejoin="round" /><path d="M212.44 140 241.89 157 212.44 174 183 157Z" fill="url(#rind)" stroke="none" stroke-width="0" stroke-linejoin="round" /><path d="M183 157 212.44 174 212.44 208 183 191Z" fill="#cfac72" stroke="#b49464" stroke-width="0.9" stroke-linejoin="round" /><path d="M183 157 212.44 174 212.44 208 183 191Z" fill="url(#rind)" stroke="none" stroke-width="0" stroke-linejoin="round" /><path d="M212.44 174 241.89 157 241.89 191 212.44 208Z" fill="#ab8552" stroke="#b49464" stroke-width="0.9" stroke-linejoin="round" /><path d="M212.44 174 241.89 157 241.89 191 212.44 208Z" fill="url(#rind)" stroke="none" stroke-width="0" stroke-linejoin="round" /></g>
+<g class="c011"><path d="M153.56 140 183 157 153.56 174 124.11 157Z" fill="#e8d29b" stroke="#b49464" stroke-width="0.9" stroke-linejoin="round" /><path d="M153.56 140 183 157 153.56 174 124.11 157Z" fill="url(#rind)" stroke="none" stroke-width="0" stroke-linejoin="round" /><path d="M124.11 157 153.56 174 153.56 208 124.11 191Z" fill="#cfac72" stroke="#b49464" stroke-width="0.9" stroke-linejoin="round" /><path d="M124.11 157 153.56 174 153.56 208 124.11 191Z" fill="url(#rind)" stroke="none" stroke-width="0" stroke-linejoin="round" /><path d="M153.56 174 183 157 183 191 153.56 208Z" fill="#ab8552" stroke="#b49464" stroke-width="0.9" stroke-linejoin="round" /><path d="M153.56 174 183 157 183 191 153.56 208Z" fill="url(#rind)" stroke="none" stroke-width="0" stroke-linejoin="round" /></g>
+<g class="c111"><path d="M183 157 212.44 174 183 191 153.56 174Z" fill="#e8d29b" stroke="#b49464" stroke-width="0.9" stroke-linejoin="round" /><path d="M183 157 212.44 174 183 191 153.56 174Z" fill="url(#rind)" stroke="none" stroke-width="0" stroke-linejoin="round" /><path d="M153.56 174 183 191 183 225 153.56 208Z" fill="#cfac72" stroke="#b49464" stroke-width="0.9" stroke-linejoin="round" /><path d="M153.56 174 183 191 183 225 153.56 208Z" fill="url(#rind)" stroke="none" stroke-width="0" stroke-linejoin="round" /><path d="M183 191 212.44 174 212.44 208 183 225Z" fill="#ab8552" stroke="#b49464" stroke-width="0.9" stroke-linejoin="round" /><path d="M183 191 212.44 174 212.44 208 183 225Z" fill="url(#rind)" stroke="none" stroke-width="0" stroke-linejoin="round" /></g>
+<g transform="translate(462 191)">
+<path d="M-24 18 117 18 -24 -92Z" fill="none" stroke="#767870" stroke-width="0.9" stroke-linejoin="round" stroke-dasharray="3 4"/>
+<path d="M-69 49L-24 18" class="outline"/>
+<path d="M72 49L117 18" class="outline"/>
+<path d="M-69 -61L-24 -92" class="outline"/>
+<g class="tier">
+<g transform="translate(-24 18)"><g class="wedge">
+<path d="M0 -110 141 0 96 31 -45 -79Z" fill="#ebd29b" stroke="#c7a877" stroke-width="0.9" stroke-linejoin="round" />
+<path d="M-45 31 96 31 -45 -79Z" fill="#d6b47a" stroke="#8b734e" stroke-width="1.9" stroke-linejoin="round" />
+<path d="M-45 31 96 31 -45 -79Z" fill="url(#rind)" stroke="none" stroke-width="0" stroke-linejoin="round" />
+</g></g>
+<g transform="translate(117 18)"><g class="wedge">
+<path d="M-141 -110 0 0 -45 31 -186 -79Z" fill="#ebd29b" stroke="#c7a877" stroke-width="0.9" stroke-linejoin="round" />
+<path d="M-186 31 -45 31 -186 -79Z" fill="#e3c78d" stroke="#8b734e" stroke-width="1.9" stroke-linejoin="round" />
+<path d="M-186 31 -45 31 -186 -79Z" fill="url(#rind)" stroke="none" stroke-width="0" stroke-linejoin="round" />
+</g></g>
+<g transform="translate(-24 -92)"><g class="wedge">
+<path d="M0 0 141 110 96 141 -45 31Z" fill="#ebd29b" stroke="#c7a877" stroke-width="0.9" stroke-linejoin="round" />
+<path d="M-45 141 96 141 -45 31Z" fill="#c39b61" stroke="#8b734e" stroke-width="1.9" stroke-linejoin="round" />
+<path d="M-45 141 96 141 -45 31Z" fill="url(#rind)" stroke="none" stroke-width="0" stroke-linejoin="round" />
+</g></g>
+</g>
+<g>
+<g transform="translate(-69 49)"><g class="wedge">
+<path d="M45 -141 186 -31 141 0 0 -110Z" fill="#ebd29b" stroke="#c7a877" stroke-width="0.9" stroke-linejoin="round" />
+<path d="M0 0 141 0 0 -110Z" fill="#d6b47a" stroke="#8b734e" stroke-width="1.9" stroke-linejoin="round" />
+<path d="M0 0 141 0 0 -110Z" fill="url(#rind)" stroke="none" stroke-width="0" stroke-linejoin="round" />
+</g></g>
+<g transform="translate(72 49)"><g class="wedge">
+<path d="M-96 -141 45 -31 0 0 -141 -110Z" fill="#ebd29b" stroke="#c7a877" stroke-width="0.9" stroke-linejoin="round" />
+<path d="M-141 0 0 0 -141 -110Z" fill="#e3c78d" stroke="#8b734e" stroke-width="1.9" stroke-linejoin="round" />
+<path d="M-141 0 0 0 -141 -110Z" fill="url(#rind)" stroke="none" stroke-width="0" stroke-linejoin="round" />
+</g></g>
+<g transform="translate(-69 -61)"><g class="wedge">
+<path d="M45 -31 186 79 141 110 0 0Z" fill="#ebd29b" stroke="#c7a877" stroke-width="0.9" stroke-linejoin="round" />
+<path d="M0 110 141 110 0 0Z" fill="#c39b61" stroke="#8b734e" stroke-width="1.9" stroke-linejoin="round" />
+<path d="M0 110 141 110 0 0Z" fill="url(#rind)" stroke="none" stroke-width="0" stroke-linejoin="round" />
+</g></g>
+</g>
+<path d="M-69 49 72 49 -69 -61Z" fill="none" stroke="#d4c7a3" stroke-width="1" stroke-linejoin="round" />
+<g transform="translate(-22 12.33)"><g class="gap"><path d="M23.5 36.67 23.5 -18.33 -47 -18.33Z" fill="#2d322c" stroke="#d5e4af" stroke-width="1.2" stroke-linejoin="round" /><path d="M23.5 36.67 23.5 -18.33 -47 -18.33Z" fill="url(#gap-hatch)" stroke="none" stroke-width="0" stroke-linejoin="round" /></g></g>
+</g>
+<text x="183" y="292" class="label">Cube · eight copies</text>
+<text x="464" y="292" class="label">Wedge · six copies</text>
+<path d="M43 309H617" stroke="#404044"/>
+<g class="early"><text x="330" y="342" class="caption">At half size, the wedges leave the hatched triangle exposed.</text></g>
+<g class="late"><text x="330" y="342" class="caption">At two-thirds size, the wedges overlap and cover the gap.</text></g>
+</svg>
