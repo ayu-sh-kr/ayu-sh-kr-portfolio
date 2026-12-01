@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="660" height="306" viewBox="0 0 660 306" role="img" aria-labelledby="title desc">
-  <title id="title">Where the two lights miss</title>
-  <desc id="desc">A hexagonal bipyramid receives parallel light from above and below. The beams graze its equatorial rim. The overhead view shows the same rim divided at six points, with one arc highlighted.</desc>
+  <title id="title">How six lights finish the shadow boundary</title>
+  <desc id="desc">A hexagonal bipyramid receives parallel light from above and below. The beams graze its equatorial rim. The animation traces this rim, then six inward beams light its six arcs in turn. The final view shows full coverage.</desc>
   <style>
     text { font-family: "DM Sans", system-ui, sans-serif; text-anchor: middle; }
     .title { fill: #fafaf8; font-size: 20px; }
@@ -9,9 +9,40 @@
     .seam { stroke: #76777c; stroke-width: 1; stroke-linejoin: round; }
     .rim { fill: none; stroke: #bacd85; stroke-width: 2; stroke-linejoin: round; }
     .beam { fill: none; stroke: #cccfc5; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .polar-flow { stroke: #e1eacb; stroke-width: 2; stroke-dasharray: 5 13; fill: none; animation: polar-flow 1.2s linear infinite, polar-on 14s infinite; }
+    .outline-sweep { fill: none; stroke: #e0ebc7; stroke-width: 3; stroke-dasharray: 1; animation: trace-loop 14s infinite; }
+    .rim-ray,.arc-on { opacity: 0; animation-duration: 14s; animation-iteration-count: infinite; }
+    .rim-ray { fill: none; stroke: #cadba4; stroke-width: 1.6; }
+    .arc-on { fill: none; stroke: #dfedc3; stroke-width: 4; stroke-linecap: round; }
+    @keyframes polar-flow { to { stroke-dashoffset: -18; } }
+    @keyframes polar-on { 0%,21% {opacity:1} 28%,100% {opacity:0} }
+    @keyframes trace-loop { 0%,18% {stroke-dashoffset:1;opacity:0} 20% {opacity:1} 39% {stroke-dashoffset:0;opacity:1} 45%,100% {stroke-dashoffset:0;opacity:0} }
+    .ray-0 { animation-name: ray-0; } .arc-0 { animation-name: arc-0; }
+    @keyframes ray-0 { 0%,38% {opacity:0;stroke-dasharray:18;stroke-dashoffset:18} 41%,45% {opacity:1;stroke-dashoffset:0} 49%,100% {opacity:0;stroke-dashoffset:0} }
+    @keyframes arc-0 { 0%,40% {opacity:0} 43%,94% {opacity:1} 99%,100% {opacity:0} }
+    .ray-1 { animation-name: ray-1; } .arc-1 { animation-name: arc-1; }
+    @keyframes ray-1 { 0%,45% {opacity:0;stroke-dasharray:18;stroke-dashoffset:18} 48%,52% {opacity:1;stroke-dashoffset:0} 56%,100% {opacity:0;stroke-dashoffset:0} }
+    @keyframes arc-1 { 0%,47% {opacity:0} 50%,94% {opacity:1} 99%,100% {opacity:0} }
+    .ray-2 { animation-name: ray-2; } .arc-2 { animation-name: arc-2; }
+    @keyframes ray-2 { 0%,52% {opacity:0;stroke-dasharray:18;stroke-dashoffset:18} 55%,59% {opacity:1;stroke-dashoffset:0} 63%,100% {opacity:0;stroke-dashoffset:0} }
+    @keyframes arc-2 { 0%,54% {opacity:0} 57%,94% {opacity:1} 99%,100% {opacity:0} }
+    .ray-3 { animation-name: ray-3; } .arc-3 { animation-name: arc-3; }
+    @keyframes ray-3 { 0%,59% {opacity:0;stroke-dasharray:18;stroke-dashoffset:18} 62%,66% {opacity:1;stroke-dashoffset:0} 70%,100% {opacity:0;stroke-dashoffset:0} }
+    @keyframes arc-3 { 0%,61% {opacity:0} 64%,94% {opacity:1} 99%,100% {opacity:0} }
+    .ray-4 { animation-name: ray-4; } .arc-4 { animation-name: arc-4; }
+    @keyframes ray-4 { 0%,66% {opacity:0;stroke-dasharray:18;stroke-dashoffset:18} 69%,73% {opacity:1;stroke-dashoffset:0} 77%,100% {opacity:0;stroke-dashoffset:0} }
+    @keyframes arc-4 { 0%,68% {opacity:0} 71%,94% {opacity:1} 99%,100% {opacity:0} }
+    .ray-5 { animation-name: ray-5; } .arc-5 { animation-name: arc-5; }
+    @keyframes ray-5 { 0%,73% {opacity:0;stroke-dasharray:18;stroke-dashoffset:18} 76%,80% {opacity:1;stroke-dashoffset:0} 84%,100% {opacity:0;stroke-dashoffset:0} }
+    @keyframes arc-5 { 0%,75% {opacity:0} 78%,94% {opacity:1} 99%,100% {opacity:0} }
+    @media (prefers-reduced-motion: reduce) {
+      .polar-flow,.outline-sweep,.rim-ray,.arc-on { animation: none; }
+      .polar-flow,.outline-sweep { display: none; }
+      .rim-ray { opacity: .8; } .arc-on { opacity: .85; }
+    }
   </style>
   <rect x="1" y="1" width="658" height="304" rx="17" fill="#161618" stroke="#404044"/>
-  <text x="330" y="36" class="title">Where the two lights miss</text>
+  <text x="330" y="36" class="title">How six lights finish the shadow boundary</text>
   <g transform="translate(184 157)">
     <g class="seam">
       <path d="M0 -64 -90 0 -45 17Z" fill="#33383a"/>
@@ -23,7 +54,9 @@
     </g>
     <path class="rim" d="M-90 0 -45 -17H45L90 0" stroke-dasharray="3 5" opacity=".85"/>
     <path class="rim" d="M-90 0 -45 17H45L90 0"/>
+    <path class="outline-sweep" pathLength="1" d="M-90 0 -45 17H45L90 0"/>
     <g class="beam" id="rays">
+      <path class="polar-flow" d="M-33 -96v33M0 -96v23M33 -96v33"/>
       <path d="M-33 -96v33m-4 -6 4 6 4 -6 M0 -96v23m-4 -6 4 6 4 -6 M33 -96v33m-4 -6 4 6 4 -6"/>
     </g>
     <use href="#rays" transform="rotate(180)"/>
@@ -33,15 +66,27 @@
     <path d="M-83 0 0 0 -41.5 -72Z M41.5 -72 0 0 83 0Z M41.5 72 0 0 -41.5 72Z" fill="#3c4141"/>
     <path d="M-83 0H83 M-41.5 -72 41.5 72 M41.5 -72 -41.5 72" fill="none" class="seam"/>
     <path class="rim" d="M-83 0 -41.5 -72H41.5L83 0 41.5 72H-41.5Z"/>
-    <path d="M41.5 -72 83 0" fill="none" stroke="#e3efc6" stroke-width="4"/>
+    <path class="outline-sweep" pathLength="1" d="M-83 0 -41.5 -72H41.5L83 0 41.5 72H-41.5Z"/>
+    <path class="rim-ray ray-0" d="M-3.2 -91.0l-0.0 16.0 M0.0 -91.0l-0.0 16.0 M3.2 -91.0l-0.0 16.0"/>
+    <path class="arc-on arc-0" d="M-41.5 -72 41.5 -72"/>
+    <path class="rim-ray ray-1" d="M77.1 -48.3l-13.9 8.0 M78.7 -45.5l-13.9 8.0 M80.3 -42.7l-13.9 8.0"/>
+    <path class="arc-on arc-1" d="M41.5 -72 83 0"/>
+    <path class="rim-ray ray-2" d="M80.3 42.7l-13.9 -8.0 M78.7 45.5l-13.9 -8.0 M77.1 48.3l-13.9 -8.0"/>
+    <path class="arc-on arc-2" d="M83 0 41.5 72"/>
+    <path class="rim-ray ray-3" d="M3.2 91.0l-0.0 -16.0 M0.0 91.0l-0.0 -16.0 M-3.2 91.0l-0.0 -16.0"/>
+    <path class="arc-on arc-3" d="M41.5 72 -41.5 72"/>
+    <path class="rim-ray ray-4" d="M-77.1 48.3l13.9 -8.0 M-78.7 45.5l13.9 -8.0 M-80.3 42.7l13.9 -8.0"/>
+    <path class="arc-on arc-4" d="M-41.5 72 -83 0"/>
+    <path class="rim-ray ray-5" d="M-80.3 -42.7l13.9 8.0 M-78.7 -45.5l13.9 8.0 M-77.1 -48.3l13.9 8.0"/>
+    <path class="arc-on arc-5" d="M-83 0 -41.5 -72"/>
     <g fill="#bacd85" stroke="#161618" stroke-width="1.5">
       <circle cx="-83" cy="0" r="4.5"/><circle cx="-41.5" cy="-72" r="4.5"/>
       <circle cx="41.5" cy="-72" r="4.5"/><circle cx="83" cy="0" r="4.5"/>
       <circle cx="41.5" cy="72" r="4.5"/><circle cx="-41.5" cy="72" r="4.5"/>
     </g>
   </g>
-  <path d="M535 119 550 103H571" fill="none" stroke="#999c97"/>
-  <text x="596" y="108" class="label">1 arc</text>
+  <path d="M525 105 545 84H561" fill="none" stroke="#999c97"/>
+  <text x="586" y="89" class="label">1 arc</text>
   <text x="184" y="281" class="caption">Side view · two opposite lights</text>
   <text x="472" y="281" class="caption">Top view · six arcs on the rim</text>
 </svg>

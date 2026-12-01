@@ -10,13 +10,17 @@ Take any two corners of the original cube. Along at least one axis, they sit a f
 
 Hadwiger’s question was whether some lopsided solid could be harder to cover than a cube. A result by the geometer Vladimir Boltyanski gives a different way to count the copies. Imagine shining distant lights at the solid, each sending parallel rays from one direction. A surface point counts as lit if a ray continued through that point would enter the interior. A ray that merely grazes it leaves it unlit. The fewest directions that light the whole surface equals the fewest smaller copies that cover the solid.
 
+On a cube-shaped Earth, a satellite looking straight at a face would graze its edges. For a ray to enter at a corner, it must head inward past all three faces meeting there. Each corner requires a different combination of left or right, front or back, and up or down. Watch which corner lights up as each satellite takes its turn. One sits on the far side of the planet.
+
+![Eight satellites illuminate the corners of a cube-shaped Earth in sequence. Each lit corner adds one mark below the planet.](/news/assets/hadwiger-covering-conjecture-3d/cube-planet.svg)
+
 ## Two opposite lights leave one loop
 
 Picture a globe lit from directly above the North Pole. Add a second light below the South Pole. Between them they reach both hemispheres, yet at every point along the equator both beams skim the surface. That equator is the globe’s **shadow boundary** for this pair of lights.
 
-An irregular convex solid has its own version of the equator. Choose a direction that avoids shining exactly along a straight edge on the surface, and the missed points form a single closed loop. The drawing shows the same loop from the side and from above.
+An irregular convex solid has its own version of the equator. Choose a direction that avoids shining exactly along a straight edge on the surface, and the missed points form a single closed loop. In the side view below, the two beams graze the rim. Follow that rim into the overhead view, where each new direction reaches one section of it.
 
-![Two opposite beams graze the middle rim of a faceted solid. Seen from above, six dots divide that same rim into six arcs.](/news/assets/hadwiger-covering-conjecture-3d/shadow-boundary.svg)
+![Opposite beams leave a thin rim unlit on a faceted solid. An overhead view traces the rim, then six inward beams light its six arcs in order.](/news/assets/hadwiger-covering-conjecture-3d/shadow-boundary.svg)
 
 ## Why six more directions suffice
 
