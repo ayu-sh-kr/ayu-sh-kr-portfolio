@@ -52,6 +52,18 @@ export type BlogPost = {
 export const blogPosts: readonly BlogPost[] = [
 
   {
+    slug: "hadwiger-covering-conjecture-3d",
+    date: "2026-12-01",
+    writer: siteIdentity.name,
+    header: "Why eight smaller copies can cover any convex 3D shape",
+    description: "Hadwiger’s 3D covering conjecture asks whether eight smaller copies can cover any convex solid. Follow the proof from a cube of cheese to a loop of shadow.",
+    keywords: ["Hadwiger covering conjecture", "convex geometry", "illumination problem", "shadow boundary", "Gemini 4 Carbon", "Lean 4"],
+    category: "tutorial",
+    tags: ["mathematics", "ai"],
+    source: "/blogs/tutorial/hadwiger-covering-conjecture-3d.md",
+    minutes: 10,
+  },
+  {
     slug: "ui-design-trends-skeuomorphism-isometric-glass",
     date: "2026-10-04",
     writer: siteIdentity.name,

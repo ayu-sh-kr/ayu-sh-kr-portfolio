@@ -14,6 +14,26 @@
   ],
   "redirects": [
     {
+      "source": "/news/hadwiger-covering-conjecture-3d",
+      "destination": "/blog/hadwiger-covering-conjecture-3d/",
+      "permanent": true
+    },
+    {
+      "source": "/news/hadwiger-covering-conjecture-3d/",
+      "destination": "/blog/hadwiger-covering-conjecture-3d/",
+      "permanent": true
+    },
+    {
+      "source": "/news/hadwiger-covering-conjecture-3d.md",
+      "destination": "/blogs/tutorial/hadwiger-covering-conjecture-3d.md",
+      "permanent": true
+    },
+    {
+      "source": "/news/assets/hadwiger-covering-conjecture-3d/:file",
+      "destination": "/blogs/tutorial/assets/hadwiger-covering-conjecture-3d/:file",
+      "permanent": true
+    },
+    {
       "source": "/news/praveen-kumar-ascii-web-section-design",
       "destination": "/news/ascii-animation-web-design/",
       "permanent": true
@@ -93,6 +113,11 @@
     {
       "source": "/blog/eventbridge-scheduler-quirks",
       "destination": "/blog/eventbridge-scheduler-quirks/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/hadwiger-covering-conjecture-3d",
+      "destination": "/blog/hadwiger-covering-conjecture-3d/",
       "permanent": true
     },
     {
@@ -508,11 +533,6 @@
     {
       "source": "/news/hacktron-meta-heic-image-bounty",
       "destination": "/news/hacktron-meta-heic-image-bounty/",
-      "permanent": true
-    },
-    {
-      "source": "/news/hadwiger-covering-conjecture-3d",
-      "destination": "/news/hadwiger-covering-conjecture-3d/",
       "permanent": true
     },
     {
