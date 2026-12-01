@@ -2,13 +2,15 @@
 
 Take a solid piece of cheese with no holes or inward dents. **Can eight smaller copies of its shape cover every point of the original, from rind to centre?** You choose how much to shrink them. Even 99% of the original length counts, as long as every length shrinks in the same proportion. You can slide the copies, let them overlap and even let them stick out past the rind. You can’t turn or tilt them.
 
-![Six copies of a wedge grow in two layers. The enlarged end face shows a dark central gap closing as green striped regions of overlap expand. Along the depth, two 4 cm layers share the middle 2 cm.](/blogs/tutorial/assets/hadwiger-covering-conjecture-3d/cube-and-wedge.svg)
+![The wedge opens onto triangular cross-sections. At half size a seventh copy patches the front, but a cut through the rear still shows a hole. Six two-thirds-size copies cover both sections.](/blogs/tutorial/assets/hadwiger-covering-conjecture-3d/cube-and-wedge.svg)
 
-Start with the cheese wedge. Three half-size copies at the corners of its triangular end leave a hole. Grow each copy until a 6 cm edge is 4 cm long. From each corner, the centre is **two-thirds of the way** to the midpoint of the opposite side. At that scale the last gap closes. The stripes show where copies overlap. A second layer of three reaches the back, so six copies cover the whole wedge.
+Start with six half-size wedges, three at the front and three at the back. The triangular hole you see on the end runs all the way through. Slide a **seventh half-size wedge** into the middle at the front. That copy extends only 3 cm into the 6 cm wedge. Cut the original 4.5 cm back from the front and the cut still exposes an uncovered triangle.
 
-Now try a cube. Pick two corners. Along at least one axis they sit a full cube-width apart. A smaller cube falls short along that axis wherever you slide it, even at 99% size. **Each corner needs its own copy.** Four half-size cubes fill the bottom layer and four fill the top, so eight also suffice.
+Now return to six copies and grow each one until its 6 cm edge measures 4 cm. Why **two-thirds**? On the triangular end, the centre lies two-thirds of the way from each corner to the midpoint of the opposite side. Once all three corner copies reach that point, the last hole closes. The front and back layers are now each 4 cm deep, so they share the middle 2 cm. The same cut through the rear now shows solid coverage.
 
-![On a square face, a smaller copy slides between two corners and can reach only one at a time. Beside it, two layers of four half-size cubes slide together to fill the original cube.](/blogs/tutorial/assets/hadwiger-covering-conjecture-3d/eight-cube-corners.svg)
+Try seven half-size cubes next. Four fill the bottom layer. Three fill the top, leaving a whole corner empty. Could sliding them, or making them a little bigger, rescue that corner? Pick any two corners of the original cube. Along at least one axis they are a full cube-width apart. Even a 99%-size copy falls short. **Seven copies can reach at most seven corners.** The eighth half-size cube fills the open space exactly.
+
+![Two isometric cubes share the same arrangement of seven copies. The first shows a cutout at the top front and marks the missing original corner. In the second, the eighth copy slides into the cutout.](/blogs/tutorial/assets/hadwiger-covering-conjecture-3d/eight-cube-corners.svg)
 
 ## Could any shape need a ninth copy?
 
@@ -22,15 +24,21 @@ The best [previous general guarantee was fourteen](https://arxiv.org/abs/2112.10
 
 ## Why a light direction counts as a copy
 
-The way into the proof is an older theorem of Vladimir Boltyanski. Imagine a distant lamp sending parallel rays toward a solid. A surface point is **illuminated** if a ray continued through that point enters the interior. A ray that skims along a face leaves the point unlit. At a cube corner, the ray has to head inward past all three adjoining faces. Each of the eight corners requires a different combination of directions, as the satellites show.
+Put a closed book flat on a table and mark a dot in the middle of its cover. Imagine a lamp directly overhead. Follow one ray down to the dot and imagine extending it a little farther. Where would it go? **Into the pages.** That is what it means for a direction to illuminate a point.
 
-![The view orbits a cube-shaped Earth. Eight satellites send beams to different corners, lighting the faces they enter. Markers record the corners reached.](/blogs/tutorial/assets/hadwiger-covering-conjecture-3d/cube-planet.svg)
+Keep the dot still and move the lamp level with the cover. This time the ray runs along the cover. Even extended past the dot, it never enters the book. The diagram shows both directions from the side. The dotted part is the ray’s imagined continuation.
 
-> **The link to covering.** Place a transparent copy exactly over the solid, then slide it a little toward a lamp. A point where a ray entered the original now lies inside the copy. That gives you room to shrink the copy slightly and still cover the point.
+![Two side views of the same book and dot. A downward ray extended past the dot enters the pages. A horizontal ray extended past it stays on the cover.](/blogs/tutorial/assets/hadwiger-covering-conjecture-3d/enter-or-graze.svg)
 
-![In a side view, a transparent copy moves toward a lamp and shrinks slightly. The marked centre of the original face ends up inside the smaller copy.](/blogs/tutorial/assets/hadwiger-covering-conjecture-3d/light-to-copy.svg)
+> **From a ray to a copy.** Return the lamp overhead. Lay an imaginary transparent copy exactly over the book, then slide the copy a little *up* toward the lamp. Its top cover rises above the original dot. The dot is now inside the copy, with room to shrink the copy slightly around it.
 
-Boltyanski’s [covering–illumination theorem](https://arxiv.org/html/2611.32334v3) makes this correspondence exact for the whole body. The minimum number of directions needed to illuminate its surface equals the minimum number of smaller copies needed to cover its volume. It turns a search for eight placements in three-dimensional space into a question about the surface. **Which points are still dark?**
+![Three side views keep the original book and its dot fixed. A transparent copy slides upward, then shrinks. The original dot is still inside the smaller outline.](/blogs/tutorial/assets/hadwiger-covering-conjecture-3d/light-to-copy.svg)
+
+That picture follows one point. Boltyanski’s [covering–illumination theorem](https://arxiv.org/html/2611.32334v3) connects the two counts for the entire solid. If eight light directions together illuminate every surface point, eight smaller copies can cover the whole volume. The converse holds too.
+
+Return to the cube. A ray entering at a corner has to pass inside all three faces that meet there. A ray pointing inward at one corner points outward across at least one face at every other corner. The satellites below show why the cube needs eight directions. The harder question is how to find eight for a shape with no such tidy arrangement.
+
+![The view slowly turns around a cube-shaped Earth. Eight satellites send rays inward from different directions, one for each corner.](/blogs/tutorial/assets/hadwiger-covering-conjecture-3d/cube-planet.svg)
 
 ## Two opposite lights leave a single curve
 

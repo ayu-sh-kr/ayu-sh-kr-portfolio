@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="218" viewBox="0 0 660 218" role="img" aria-labelledby="title desc">
+<title id="title">Does the ray enter the book?</title>
+<desc id="desc">Two side views share the same dot on the top cover. A downward ray continues into the pages. A sideways ray continues along the cover.</desc>
+<style>
+  text { font-family: "DM Sans", system-ui, sans-serif; text-anchor: middle; }
+  .title { fill: #fafaf8; font-size: 22px; }
+  .label { fill: #d2dfb2; font-size: 18px; }
+  .caption { fill: #cbcec5; font-size: 17px; }
+  .ray { fill: none; stroke: #d8e7b5; stroke-width: 2.7; marker-end: url(#tip); }
+  .ghost { fill: #bad59a; fill-opacity: .27; stroke: #d1e4ad; stroke-width: 2.2; }
+  .mark { fill: #f8df97; stroke: #292c27; stroke-width: 2; }
+  @media (prefers-reduced-motion: no-preference) {
+    .travel { animation: travel 14s ease-in-out infinite; }
+    @keyframes travel { 0%, 15%, 100% { opacity: .7; } 45%, 75% { opacity: 1; } }
+  }
+</style>
+<defs>
+  <marker id="inside-tip" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0 4 2.5 0 5" fill="none" stroke="#2b3c24" stroke-width="1.2"/></marker>
+  <marker id="tip" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0 4 2.5 0 5" fill="none" stroke="#d8e7b5" stroke-width="1.1"/></marker>
+  <!-- Side view of the same closed book in all frames; its top surface is y=0. -->
+  <g id="book">
+    <rect x="-60" width="120" height="42" fill="#c7ac7f" stroke="#f0dcb5" stroke-width="1.4"/>
+    <path d="M-54 11H55m-100 7h99m-107 7h104m-98 7h102" fill="none" stroke="#917859" stroke-width="1"/>
+    <path d="M-60 1H60m-120 39H60" stroke="#9c815d" stroke-width="3"/>
+  </g>
+</defs>
+<rect x="1" y="1" width="658" height="216" rx="17" fill="#19191c" stroke="#404044"/>
+<text x="330" y="34" class="title">Does the ray enter the book?</text>
+
+<path d="M330 61v120" stroke="#424341"/>
+<g transform="translate(166 123)">
+  <use href="#book"/>
+  <path class="ray" d="M0-60v45"/>
+  <path class="ray travel" style="stroke:#2b3c24;marker-end:url(#inside-tip)" stroke-dasharray="4 3" d="M0 4v27"/>
+  <circle class="mark" r="5"/>
+</g>
+<g transform="translate(492 123)">
+  <use href="#book"/>
+  <path class="ray" d="M-110 0h97"/>
+  <path class="ray travel" stroke-dasharray="4 3" d="M7 0h74"/>
+  <circle class="mark" r="5"/>
+</g>
+<text class="label" x="166" y="198">Into the pages · lit</text>
+<text class="label" x="492" y="198">Along the cover · unlit</text>
+</svg>

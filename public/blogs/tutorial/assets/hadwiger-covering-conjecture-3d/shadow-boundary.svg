@@ -14,59 +14,59 @@ text {font-family:"DM Sans",system-ui,sans-serif;text-anchor:middle;font-weight:
 .small {fill:#c1c2bd;font-size:15px}
 .accent {fill:#c0d491;font-size:15px}
 @keyframes wire {0% {opacity:0;transform:translateY(-36px)} 4% {opacity:1;transform:translateY(-34px)} 6% {opacity:1;transform:translateY(44px)} 7% {opacity:0;transform:translateY(46px)} 100% {opacity:0;transform:translateY(46px)}}
-.wire{animation:wire 15s ease-in-out infinite;opacity:0}
+.wire{animation:wire 28s ease-in-out infinite;opacity:0}
 @keyframes piece000 {0% {transform:translate(0,0)} 15% {transform:translate(0,0)} 31% {transform:translate(-23.23px,-26px)} 78% {transform:translate(-23.23px,-26px)} 94% {transform:translate(0,0)} 100% {transform:translate(0,0)}}
-.piece000{animation:piece000 15s cubic-bezier(.45,0,.22,1) infinite}
+.piece000{animation:piece000 28s cubic-bezier(.45,0,.22,1) infinite}
 @keyframes piece010 {0% {transform:translate(0,0)} 15% {transform:translate(0,0)} 31% {transform:translate(-49.21px,-11px)} 78% {transform:translate(-49.21px,-11px)} 94% {transform:translate(0,0)} 100% {transform:translate(0,0)}}
-.piece010{animation:piece010 15s cubic-bezier(.45,0,.22,1) infinite}
+.piece010{animation:piece010 28s cubic-bezier(.45,0,.22,1) infinite}
 @keyframes piece100 {0% {transform:translate(0,0)} 15% {transform:translate(0,0)} 31% {transform:translate(6.21px,-9px)} 78% {transform:translate(6.21px,-9px)} 94% {transform:translate(0,0)} 100% {transform:translate(0,0)}}
-.piece100{animation:piece100 15s cubic-bezier(.45,0,.22,1) infinite}
+.piece100{animation:piece100 28s cubic-bezier(.45,0,.22,1) infinite}
 @keyframes piece110 {0% {transform:translate(0,0)} 15% {transform:translate(0,0)} 31% {transform:translate(-19.77px,6px)} 78% {transform:translate(-19.77px,6px)} 94% {transform:translate(0,0)} 100% {transform:translate(0,0)}}
-.piece110{animation:piece110 15s cubic-bezier(.45,0,.22,1) infinite}
+.piece110{animation:piece110 28s cubic-bezier(.45,0,.22,1) infinite}
 @keyframes piece001 {0% {transform:translate(0,0)} 15% {transform:translate(0,0)} 31% {transform:translate(19.77px,-75px)} 78% {transform:translate(19.77px,-75px)} 94% {transform:translate(0,0)} 100% {transform:translate(0,0)}}
-.piece001{animation:piece001 15s cubic-bezier(.45,0,.22,1) infinite}
+.piece001{animation:piece001 28s cubic-bezier(.45,0,.22,1) infinite}
 @keyframes piece011 {0% {transform:translate(0,0)} 15% {transform:translate(0,0)} 31% {transform:translate(-6.21px,-60px)} 78% {transform:translate(-6.21px,-60px)} 94% {transform:translate(0,0)} 100% {transform:translate(0,0)}}
-.piece011{animation:piece011 15s cubic-bezier(.45,0,.22,1) infinite}
+.piece011{animation:piece011 28s cubic-bezier(.45,0,.22,1) infinite}
 @keyframes piece101 {0% {transform:translate(0,0)} 15% {transform:translate(0,0)} 31% {transform:translate(49.21px,-58px)} 78% {transform:translate(49.21px,-58px)} 94% {transform:translate(0,0)} 100% {transform:translate(0,0)}}
-.piece101{animation:piece101 15s cubic-bezier(.45,0,.22,1) infinite}
+.piece101{animation:piece101 28s cubic-bezier(.45,0,.22,1) infinite}
 @keyframes piece111 {0% {transform:translate(0,0)} 15% {transform:translate(0,0)} 31% {transform:translate(23.23px,-43px)} 78% {transform:translate(23.23px,-43px)} 94% {transform:translate(0,0)} 100% {transform:translate(0,0)}}
-.piece111{animation:piece111 15s cubic-bezier(.45,0,.22,1) infinite}
+.piece111{animation:piece111 28s cubic-bezier(.45,0,.22,1) infinite}
 @keyframes crosscut {0% {transform:translate(0,0);opacity:0} 6% {transform:translate(0,0);opacity:0} 6.7% {transform:translate(0,0);opacity:1} 11% {transform:translate(0px,71px);opacity:1} 11.8% {transform:translate(0px,71px);opacity:0} 100% {opacity:0}}
-.crosscut{animation:crosscut 15s linear infinite;opacity:0}
+.crosscut{animation:crosscut 28s linear infinite;opacity:0}
 @keyframes levelcut {0% {transform:translate(0,0);opacity:0} 11% {transform:translate(0,0);opacity:0} 11.7% {transform:translate(0,0);opacity:1} 16.8% {transform:translate(-69.3px,40px);opacity:1} 17.6% {transform:translate(-69.3px,40px);opacity:0} 100% {opacity:0}}
-.levelcut{animation:levelcut 15s linear infinite;opacity:0}
+.levelcut{animation:levelcut 28s linear infinite;opacity:0}
 @keyframes ghost {0% {opacity:1} 52% {opacity:1} 66% {opacity:.63} 83% {opacity:.63} 95% {opacity:1} 100% {opacity:1}}
-.rind{animation:ghost 15s ease-in-out infinite}
+.rind{animation:ghost 28s ease-in-out infinite}
 @keyframes capTop {0% {opacity:0} 22% {opacity:0} 28% {opacity:1} 52% {opacity:1} 60% {opacity:0} 100% {opacity:0}}
-.capTop{animation:capTop 15s ease-in-out infinite;opacity:0}
+.capTop{animation:capTop 28s ease-in-out infinite;opacity:0}
 @keyframes capLow {0% {opacity:0} 31% {opacity:0} 37% {opacity:1} 52% {opacity:1} 60% {opacity:0} 100% {opacity:0}}
-.capLow{animation:capLow 15s ease-in-out infinite;opacity:0}
+.capLow{animation:capLow 28s ease-in-out infinite;opacity:0}
 @keyframes lift {0% {transform:translate(0,0) scaleY(1)} 51% {transform:translate(0,0) scaleY(1)} 66% {transform:translate(80px,-25px) scaleY(1.86)} 85% {transform:translate(80px,-25px) scaleY(1.86)} 98% {transform:translate(0,0) scaleY(1)} 100% {transform:translate(0,0) scaleY(1)}}
-.lift{animation:lift 15s cubic-bezier(.45,0,.24,1) infinite}
+.lift{animation:lift 28s cubic-bezier(.45,0,.24,1) infinite}
 @keyframes trace {0% {stroke-dashoffset:1;opacity:0} 38% {stroke-dashoffset:1;opacity:0} 40% {stroke-dashoffset:1;opacity:1} 53% {stroke-dashoffset:0;opacity:1} 60% {stroke-dashoffset:0;opacity:0} 100% {stroke-dashoffset:0;opacity:0}}
-.tracing{animation:trace 15s linear infinite;opacity:0;stroke-dasharray:1}
+.tracing{animation:trace 28s linear infinite;opacity:0;stroke-dasharray:1}
 @keyframes arc0 {0% {opacity:0} 57% {opacity:0} 59% {opacity:1} 87% {opacity:1} 94% {opacity:0} 100% {opacity:0}}
-.arc0{animation:arc0 15s linear infinite;opacity:1}
+.arc0{animation:arc0 28s linear infinite;opacity:1}
 @keyframes arc1 {0% {opacity:0} 60.6% {opacity:0} 62.6% {opacity:1} 87% {opacity:1} 94% {opacity:0} 100% {opacity:0}}
-.arc1{animation:arc1 15s linear infinite;opacity:1}
+.arc1{animation:arc1 28s linear infinite;opacity:1}
 @keyframes arc2 {0% {opacity:0} 64.2% {opacity:0} 66.2% {opacity:1} 87% {opacity:1} 94% {opacity:0} 100% {opacity:0}}
-.arc2{animation:arc2 15s linear infinite;opacity:1}
+.arc2{animation:arc2 28s linear infinite;opacity:1}
 @keyframes arc3 {0% {opacity:0} 67.8% {opacity:0} 69.8% {opacity:1} 87% {opacity:1} 94% {opacity:0} 100% {opacity:0}}
-.arc3{animation:arc3 15s linear infinite;opacity:1}
+.arc3{animation:arc3 28s linear infinite;opacity:1}
 @keyframes arc4 {0% {opacity:0} 71.4% {opacity:0} 73.4% {opacity:1} 87% {opacity:1} 94% {opacity:0} 100% {opacity:0}}
-.arc4{animation:arc4 15s linear infinite;opacity:1}
+.arc4{animation:arc4 28s linear infinite;opacity:1}
 @keyframes arc5 {0% {opacity:0} 75% {opacity:0} 77% {opacity:1} 87% {opacity:1} 94% {opacity:0} 100% {opacity:0}}
-.arc5{animation:arc5 15s linear infinite;opacity:1}
+.arc5{animation:arc5 28s linear infinite;opacity:1}
 @keyframes guide {0% {opacity:0;stroke-dashoffset:1} 53% {opacity:0;stroke-dashoffset:1} 66% {opacity:.75;stroke-dashoffset:0} 84% {opacity:.75;stroke-dashoffset:0} 97% {opacity:0;stroke-dashoffset:1} 100% {opacity:0;stroke-dashoffset:1}}
-.rim-guide{animation:guide 15s ease-in-out infinite;opacity:0}
+.rim-guide{animation:guide 28s ease-in-out infinite;opacity:0}
 @keyframes caption0 {0% {opacity:1} 15% {opacity:1} 16.5% {opacity:0} 96% {opacity:0} 98% {opacity:1} 100% {opacity:1}}
-.caption0{animation:caption0 15s linear infinite;opacity:0}
+.caption0{animation:caption0 28s linear infinite;opacity:0}
 @keyframes caption1 {0% {opacity:0} 15% {opacity:0} 17% {opacity:1} 35% {opacity:1} 36.5% {opacity:0} 98% {opacity:0} 100% {opacity:0}}
-.caption1{animation:caption1 15s linear infinite;opacity:0}
+.caption1{animation:caption1 28s linear infinite;opacity:0}
 @keyframes caption2 {0% {opacity:0} 35% {opacity:0} 37% {opacity:1} 57% {opacity:1} 58.5% {opacity:0} 98% {opacity:0} 100% {opacity:0}}
-.caption2{animation:caption2 15s linear infinite;opacity:0}
+.caption2{animation:caption2 28s linear infinite;opacity:0}
 @keyframes caption3 {0% {opacity:0} 57% {opacity:0} 59% {opacity:1} 94% {opacity:1} 95.5% {opacity:0} 98% {opacity:0} 100% {opacity:0}}
-.caption3{animation:caption3 15s linear infinite;opacity:0}
+.caption3{animation:caption3 28s linear infinite;opacity:0}
 .still{display:none}@media(prefers-reduced-motion:reduce){*{animation:none!important}.still{display:block}.wire,.tracing{display:none}.capTop,.capLow{opacity:.75}}
 </style>
 <rect x="1" y="1" width="678" height="432" rx="18" fill="#161618" stroke="#414145"/>
