@@ -1,6 +1,6 @@
 # Ai2 Olmicro and IBM Granite Docling V2: Training and PDF Parsing
 
-If a small model gives you the wrong answer, what can you inspect? For researchers, it helps to see how the model learned. For teams processing PDFs, it helps to trace a result back to the page. On November 30, Ai2 released **Olmicro** for the first job, and IBM released **Granite Docling V2** for the second.
+A math benchmark tells you how a model scored, but not when it picked up the skill. A number pulled from a PDF can be correct and still end up in the wrong row. Two small-model launches on November 30 make those results easier to check: Ai2’s **Olmicro** lets researchers revisit training, while IBM’s **Granite Docling V2** keeps extracted content tied to its place on the page.
 
 ## Ai2 Olmicro: Five open language models with training checkpoints
 
@@ -25,4 +25,4 @@ IBM reported the following in its launch evaluation. The score measures how clos
 
 Both weights are available under **Apache 2.0**, with local inference on Apple silicon through MLX-VLM. The smaller model is the faster starting point in IBM’s test. For a real PDF pipeline, the better test is whether it preserves the rows, headings, and footnotes your application actually uses.
 
-Both releases make a result easier to investigate. With Olmicro, you can go back to the training step. With Docling, you can go back to the page.
+To find out when Olmicro picked up a skill, run the same test against checkpoints from different stages of training. To see whether Docling is ready for a PDF pipeline, start with the reports that already cause trouble and check that each number stays with the right row and column. The benchmark gives you a starting point; those checks tell you whether the model does the job you need.
