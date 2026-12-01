@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="660" height="493" viewBox="0 0 660 493" role="img" aria-labelledby="title desc">
 <title id="title">How six smaller wedges cover one</title>
 <desc id="desc">Six aligned copies form two layers of three. The dark crosshatched hole on the end face closes as the copies grow from half to two-thirds size. Green stripes show the exact areas covered by two corner triangles. Cut through the front and rear halves. A seventh half-size copy over the middle in front still leaves a triangular tunnel behind it. At two-thirds scale the rear slice has no hole.</desc>
-<defs><pattern id="empty" patternUnits="userSpaceOnUse" width="9" height="9"><rect width="9" height="9" fill="#292622"/><path d="m0 0 9 9m-9 0 9 -9" fill="none" stroke="#cb9e65" stroke-width="1.5"/></pattern>
-<pattern id="shared" patternUnits="userSpaceOnUse" width="6" height="6"><rect width="6" height="6" fill="#b6cc8a"/><path d="M-1 1 1 -1M-1 7 7 -1M5 7 7 5" stroke="#506544" stroke-width="1.6"/></pattern>
+<defs><pattern id="empty" patternUnits="userSpaceOnUse" width="9" height="9"><rect width="9" height="9" fill="#28292d"/><path d="m0 0 9 9m-9 0 9 -9" fill="none" stroke="#939498" stroke-width="1.5"/></pattern>
+<pattern id="shared" patternUnits="userSpaceOnUse" width="6" height="6"><rect width="6" height="6" fill="#bacd85"/><path d="M-1 1 1 -1M-1 7 7 -1M5 7 7 5" stroke="#545c44" stroke-width="1.6"/></pattern>
 <pattern id="grain" patternUnits="userSpaceOnUse" width="39" height="27"><circle cx="8" cy="9" r=".85" fill="#8a653c"/><circle cx="26" cy="20" r="1.1" fill="#8a653c"/><circle cx="28" cy="7" r=".7" fill="#e4c995"/></pattern>
 <linearGradient id="skin" x2=".4" y2="1"><stop stop-color="#c69959"/><stop offset="1" stop-color="#88633d"/></linearGradient>
-<linearGradient id="cut" x2="0" y2="1"><stop stop-color="#fae3a9"/><stop offset="1" stop-color="#d2ad71"/></linearGradient><g id="face"><path d="M0 0 198 0 0 -155Z" fill="url(#empty)" stroke="#bab5a5" stroke-width="1.5"/>
+<linearGradient id="cut" x2="0" y2="1"><stop stop-color="#fae3a9"/><stop offset="1" stop-color="#d2ad71"/></linearGradient><g id="face"><path d="M0 0 198 0 0 -155Z" fill="url(#empty)" stroke="#77777d" stroke-width="1.5"/>
 <g transform="translate(0 0)"><g class="copy">
 <path d="M0 0 198 0 0 -155Z" fill="#ceaa70" stroke="#ede0b8" stroke-width="1.4"/>
 <path d="M0 0 198 0 0 -155Z" fill="url(#grain)" opacity=".58"/>
@@ -18,13 +18,13 @@
 <path d="M0 155 198 155 0 0Z" fill="#ead19a" stroke="#ede0b8" stroke-width="1.4"/>
 <path d="M0 155 198 155 0 0Z" fill="url(#grain)" opacity=".58"/>
 </g></g>
-<g transform="translate(99 0)"><g class="shared"><path d="M-33 0 33 0 -33 -51.67Z" fill="url(#shared)" stroke="#d6e3ae" stroke-width="1"/></g></g>
-<g transform="translate(99 -77.5)"><g class="shared"><path d="M33 25.83 -33 -25.83 -33 25.83Z" fill="url(#shared)" stroke="#d6e3ae" stroke-width="1"/></g></g>
-<g transform="translate(0 -77.5)"><g class="shared"><path d="M0 -25.83 0 25.83 66 25.83Z" fill="url(#shared)" stroke="#d6e3ae" stroke-width="1"/></g></g></g><clipPath id="skin-clip"><path d="M78 113 145 71 285 199 218 241Z" /></clipPath></defs>
+<g transform="translate(99 0)"><g class="shared"><path d="M-33 0 33 0 -33 -51.67Z" fill="url(#shared)" stroke="#a6b680" stroke-width="1"/></g></g>
+<g transform="translate(99 -77.5)"><g class="shared"><path d="M33 25.83 -33 -25.83 -33 25.83Z" fill="url(#shared)" stroke="#a6b680" stroke-width="1"/></g></g>
+<g transform="translate(0 -77.5)"><g class="shared"><path d="M0 -25.83 0 25.83 66 25.83Z" fill="url(#shared)" stroke="#a6b680" stroke-width="1"/></g></g></g><clipPath id="skin-clip"><path d="M78 113 145 71 285 199 218 241Z" /></clipPath></defs>
 <style>
-text{font-family:"DM Sans",system-ui,sans-serif;text-anchor:middle;font-weight:400}
-.title{fill:#fafaf8;font-size:22px;letter-spacing:-.4px}
-.label{fill:#d2dfb2;font-size:17px}.minor{fill:#c6c8c1;font-size:16px}
+text {font-family:system-ui, sans-serif;text-anchor:middle;font-weight:400}
+.title {fill:#fafaf8;font-size:19px; letter-spacing:-.4px; }
+.label {fill:#bdc0c3;font-size:15px}.minor {fill:#c8c9cc;font-size:15px}
 .copy,.shared,.depth,.core,.early,.late{animation-duration:16s;animation-iteration-count:infinite;animation-timing-function:cubic-bezier(.42,0,.38,1)}
 .copy{transform:scale(.66666667);animation-name:grow}.shared{transform:scale(1);animation-name:intersect}
 .depth{transform:scaleX(1);animation-name:extend}.core{transform:scaleX(1);animation-name:band}
@@ -40,8 +40,10 @@ text{font-family:"DM Sans",system-ui,sans-serif;text-anchor:middle;font-weight:4
   .seventh { animation: patch 16s ease-in-out infinite; }
   @keyframes patch { 0%,12%,100% {transform:translate(-18px,8px);opacity:0} 32%,83% {transform:translate(0,0);opacity:1} }
 }
+  .footer {fill:#c8c9cc;font-size:14px}
+  .pointer-label {fill:#bacd85;font-size:15px}
 </style>
-<rect x="1" y="1" width="658" height="491" rx="17" fill="#161618" stroke="#424246"/>
+<rect x="1" y="1" width="658" height="491" rx="17" fill="#161618" stroke="#404044"/>
 <text x="330" y="36" class="title">How six smaller wedges cover one</text>
 <path d="M78 113 145 71 285 199 218 241Z" fill="url(#skin)" stroke="#d3ad73" stroke-width="1.1"/>
 <g clip-path="url(#skin-clip)">
@@ -206,25 +208,25 @@ text{font-family:"DM Sans",system-ui,sans-serif;text-anchor:middle;font-weight:4
 <ellipse cx="131.9" cy="229.7" rx="0.5" ry="0.3" transform="rotate(35 131.9 229.7)" fill="#f7d79a" opacity=".27"/>
 <ellipse cx="155.2" cy="116.2" rx="2.1" ry="1.1" transform="rotate(35 155.2 116.2)" fill="#f7d79a" opacity=".27"/>
 </g>
-<g transform="matrix(67 -42 140 128 111.5 92)"><g class="core"><rect x="-.16666667" y="0" width=".33333334" height="1" fill="#c7dba0" opacity=".61"/></g></g>
+<g transform="matrix(67 -42 140 128 111.5 92)"><g class="core"><rect x="-.16666667" y="0" width=".33333334" height="1" fill="#bacd85" opacity=".61"/></g></g>
 <use href="#face" transform="matrix(.70707 .08586 0 .71613 78 224)"/>
 <path d="m128.25 81.5 140 128" stroke="#3c372b" fill="none" stroke-width="3.4"/>
 <path d="m128.25 81.5 140 128" stroke="#efe8c9" stroke-dasharray="6 4" fill="none" stroke-width="2"/>
-<path d="m212 152 20-21h21" stroke="#e0dbbc" fill="none"/>
-<text x="280" y="135" class="minor">Rear cut</text>
-<path d="M221 237 276 249 353 201" fill="none" stroke="#99a292" stroke-dasharray="3 4"/>
+<path d="m212 152 20-21h21" stroke="#848688" fill="none"/>
+<text x="280" y="135" class="pointer-label">Rear cut</text>
+<path d="M221 237 276 249 353 201" fill="none" stroke="#848688" stroke-dasharray="3 4"/>
 <g class="early"><text x="472" y="68" class="minor">½ scale · 3 cm edge</text></g>
 <g class="late"><text x="472" y="68" class="minor">⅔ scale · 4 cm edge</text></g>
 <use href="#face" transform="translate(374 236)"/>
 <!-- The three corner copies first meet at the original triangle's centroid. -->
-<path d="m444 181 55-55h25" fill="none" stroke="#242922" stroke-width="3"/>
-<path d="m444 181 55-55h25" fill="none" stroke="#d2dfb2" stroke-width="1.4"/>
-<circle cx="440" cy="184.33" r="4.5" fill="none" stroke="#263022" stroke-width="3"/>
-<circle cx="440" cy="184.33" r="4.5" fill="none" stroke="#f0f4e8" stroke-width="1.6"/>
-<text x="557" y="131" class="label">Centre</text>
+<path d="m444 181 55-55h25" fill="none" stroke="#24262a" stroke-width="3"/>
+<path d="m444 181 55-55h25" fill="none" stroke="#bdc0c3" stroke-width="1.4"/>
+<circle cx="440" cy="184.33" r="4.5" fill="none" stroke="#24262a" stroke-width="3"/>
+<circle cx="440" cy="184.33" r="4.5" fill="none" stroke="#fafaf4" stroke-width="1.6"/>
+<text x="557" y="131" class="pointer-label">Centre</text>
 <text x="170" y="271" class="label">Two layers of three</text>
 <text x="471" y="271" class="label">Triangular end, enlarged</text>
-<path d="M42 290H618" stroke="#3e4240"/>
+<path d="M42 290H618" stroke="#38393d"/>
 <text x="214" y="319" class="label">Seven at half size</text>
 <text x="532" y="319" class="label">Six at two-thirds size</text>
 <defs>
@@ -244,19 +246,19 @@ text{font-family:"DM Sans",system-ui,sans-serif;text-anchor:middle;font-weight:4
   </g>
 </defs>
 <!-- The same triangular void at two depths. Longitudinal guides trace it through the prism. -->
-<path d="M115.36 443l159-14M52 393.4l159-14M115.36 393.4l159-14" fill="none" stroke="#b8925f" stroke-width="1.5" stroke-dasharray="4 5"/>
+<path d="M115.36 443l159-14M52 393.4l159-14M115.36 393.4l159-14" fill="none" stroke="#848688" stroke-width="1.5" stroke-dasharray="4 5"/>
 <g transform="translate(211 429) scale(.64)">
-  <use href="#half-section"/><circle cx="66" cy="-51.667" r="5.5" fill="#1e211c" stroke="#ffdf9d" stroke-width="3"/>
+  <use href="#half-section"/><circle cx="66" cy="-51.667" r="5.5" fill="#24262a" stroke="#fafaf4" stroke-width="3"/>
 </g>
 <g transform="translate(52 443) scale(.64)">
   <use href="#half-section"/>
-  <g class="seventh"><use href="#section" transform="translate(33 -25.833) scale(.5)" fill="#b4ca96" stroke="#3b4934" stroke-width="3"/>
+  <g class="seventh"><use href="#section" transform="translate(33 -25.833) scale(.5)" fill="#bacd85" stroke="#3b4934" stroke-width="3"/>
     <path d="m34-27 95 0-94-73" fill="none" stroke="#e8efcd" stroke-width="1.8"/>
   </g>
 </g>
-<path d="M394 337v127" stroke="#464640"/>
-<g transform="translate(468 429) scale(.68)"><use href="#full-section"/><circle cx="66" cy="-51.667" r="4" fill="#e2edbd" stroke="#47543a" stroke-width="2"/></g>
-<text x="111" y="470" class="minor">Front · 1.5 cm</text>
-<text x="284" y="456" class="minor">Rear · 4.5 cm</text>
-<text x="533" y="457" class="minor">Same rear cut</text>
+<path d="M394 337v127" stroke="#38393d"/>
+<g transform="translate(468 429) scale(.68)"><use href="#full-section"/><circle cx="66" cy="-51.667" r="4" fill="#c3d695" stroke="#47543a" stroke-width="2"/></g>
+<text x="111" y="470" class="footer">Front · 1.5 cm</text>
+<text x="284" y="456" class="footer">Rear · 4.5 cm</text>
+<text x="533" y="457" class="footer">Same rear cut</text>
 </svg>
