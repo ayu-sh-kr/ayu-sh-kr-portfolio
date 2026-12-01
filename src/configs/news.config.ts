@@ -70,11 +70,11 @@ export const newsNotes: readonly NewsNote[] = [
   {
     slug: "olmicro-granite-docling-v2",
     date: "2026-12-01",
-    title: "Ai2’s Olmicro and IBM’s Granite Docling V2 take small AI models in two directions",
-    summary: "Ai2 releases five Olmicro language models with their training checkpoints. IBM’s Granite Docling V2 turns PDF pages into structured data, with a measurable speed and accuracy trade-off.",
+    title: "Ai2 Olmicro and IBM Granite Docling V2: Training and PDF Parsing",
+    summary: "Ai2 releases five Olmicro language models with 1,707 training checkpoints. Compare IBM Granite Docling V2’s 500M and 2B models for PDF parsing speed and accuracy.",
     kind: "shipped",
     document: "/news/olmicro-granite-docling-v2.md",
-    keywords: ["Ai2 Olmicro", "Granite Docling V2", "small language models", "training checkpoints", "PDF parsing", "DocLang"],
+    keywords: ["Ai2 Olmicro", "Granite Docling V2", "open language models", "model training checkpoints", "PDF parsing", "document conversion benchmarks", "DocLang"],
     minutes: 2.5,
   },
   {
