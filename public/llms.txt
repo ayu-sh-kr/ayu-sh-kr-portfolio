@@ -49,6 +49,7 @@
 
 ## Recent Dispatch notes
 
+- [Ai2 Olmicro and IBM Granite Docling V2: Training and PDF Parsing](https://www.ayu-sh-kr.com/news/olmicro-granite-docling-v2/): Ai2 releases five Olmicro language models with 1,707 training checkpoints. Compare IBM Granite Docling V2’s 500M and 2B models for PDF parsing speed and accuracy. [Article Markdown](https://www.ayu-sh-kr.com/news/olmicro-granite-docling-v2.md).
 - [CIRG reviews Anthropic’s quantum attack on lattice cryptography](https://www.ayu-sh-kr.com/news/cirg-cryptographic-break-disclosure/): CIRG explains why Anthropic’s theoretical quantum attack does not compromise ML-KEM or ML-DSA and why teams should keep migrating to post-quantum cryptography. [Article Markdown](https://www.ayu-sh-kr.com/news/cirg-cryptographic-break-disclosure.md).
 - [Tabernetes runs Kubernetes pods in browser tabs, and LLM.OS runs Qwen](https://www.ayu-sh-kr.com/news/browser-compute-tabernetes-llm-os/): Tabernetes turns browser tabs into Kubernetes workers. LLM.OS runs Qwen on the host CPU to play an arcade game in the same tab. [Article Markdown](https://www.ayu-sh-kr.com/news/browser-compute-tabernetes-llm-os.md).
 - [Poly gives monorepos one CLI for dependency updates](https://www.ayu-sh-kr.com/news/poly-dependency-manager-monorepos/): Poly routes dependency commands to tools like pnpm, uv and Cargo, then checks whether a monorepo’s manifests and lockfiles match a shared snapshot. [Article Markdown](https://www.ayu-sh-kr.com/news/poly-dependency-manager-monorepos.md).
