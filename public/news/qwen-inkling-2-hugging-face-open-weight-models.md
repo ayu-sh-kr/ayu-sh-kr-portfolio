@@ -14,7 +14,7 @@ The model pages add a second view. These are rounded counts from the official re
 | [Inkling 2 Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini) | 265,000 |
 | [Inkling 2 Small](https://huggingface.co/thinkingmachines/Inkling-2-Small) | 143,000 |
 
-> Hugging Face [counts requests for selected model files](https://huggingface.co/docs/hub/main/en/models-download-stats). A download count measures repository activity, not unique users or deployments.
+> Hugging Face counts a download when a tool or browser [requests one of the files it tracks](https://huggingface.co/docs/hub/main/en/models-download-stats) in a model repository.
 
 ## The open-weight advantage shows up in what people build
 
