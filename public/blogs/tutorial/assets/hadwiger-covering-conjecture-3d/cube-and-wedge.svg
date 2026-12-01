@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="660" height="440" viewBox="0 0 660 440" role="img" aria-labelledby="title desc">
-<title id="title">Where the six wedges overlap</title>
+<title id="title">How six smaller wedges cover one</title>
 <desc id="desc">Six aligned copies form two layers of three. The dark crosshatched hole on the end face closes as the copies grow from half to two-thirds size. Green stripes show the exact areas covered by two corner triangles. The depth bars show the front and back layers overlapping by two centimetres.</desc>
 <defs><pattern id="empty" patternUnits="userSpaceOnUse" width="9" height="9"><rect width="9" height="9" fill="#24282a"/><path d="m0 0 9 9m-9 0 9 -9" fill="none" stroke="#606663" stroke-width=".7"/></pattern>
 <pattern id="shared" patternUnits="userSpaceOnUse" width="6" height="6"><rect width="6" height="6" fill="#b6cc8a"/><path d="M-1 1 1 -1M-1 7 7 -1M5 7 7 5" stroke="#506544" stroke-width="1.6"/></pattern>
@@ -38,7 +38,7 @@ text{font-family:"DM Sans",system-ui,sans-serif;text-anchor:middle;font-weight:4
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 <rect x="1" y="1" width="658" height="438" rx="17" fill="#161618" stroke="#424246"/>
-<text x="330" y="36" class="title">Where the six wedges overlap</text>
+<text x="330" y="36" class="title">How six smaller wedges cover one</text>
 <path d="M78 113 145 71 285 199 218 241Z" fill="url(#skin)" stroke="#d3ad73" stroke-width="1.1"/>
 <g clip-path="url(#skin-clip)">
 <ellipse cx="143.3" cy="203.6" rx="0.7" ry="0.4" transform="rotate(35 143.3 203.6)" fill="#f7d79a" opacity=".27"/>
@@ -208,6 +208,12 @@ text{font-family:"DM Sans",system-ui,sans-serif;text-anchor:middle;font-weight:4
 <g class="early"><text x="472" y="68" class="minor">½ scale · 3 cm edge</text></g>
 <g class="late"><text x="472" y="68" class="minor">⅔ scale · 4 cm edge</text></g>
 <use href="#face" transform="translate(374 236)"/>
+<!-- The three corner copies first meet at the original triangle's centroid. -->
+<path d="m444 181 55-55h25" fill="none" stroke="#242922" stroke-width="3"/>
+<path d="m444 181 55-55h25" fill="none" stroke="#d2dfb2" stroke-width="1.4"/>
+<circle cx="440" cy="184.33" r="4.5" fill="none" stroke="#263022" stroke-width="3"/>
+<circle cx="440" cy="184.33" r="4.5" fill="none" stroke="#f0f4e8" stroke-width="1.6"/>
+<text x="557" y="131" class="label">Centre</text>
 <text x="170" y="271" class="label">Two layers of three</text>
 <text x="471" y="271" class="label">Triangular end, enlarged</text>
 <path d="M42 290H618" stroke="#3e4240"/>

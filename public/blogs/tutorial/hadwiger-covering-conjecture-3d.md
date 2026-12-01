@@ -1,22 +1,24 @@
 # Why eight smaller copies can cover any convex 3D shape
 
-Choose a solid piece of cheese and make eight smaller copies of exactly the same shape. You can slide the copies around and let them overlap. **Can they cover the original, with every point from rind to centre inside at least one copy?** You choose the scale. On the wedge below, a 6 cm edge becomes 3 cm at half size or 4 cm at two-thirds size. Every other length shrinks in the same proportion.
+Take a solid piece of cheese with no holes or inward dents. **Can eight smaller copies of its shape cover every point of the original, from rind to centre?** You choose how much to shrink them. Even 99% of the original length counts, as long as every length shrinks in the same proportion. You can slide the copies, let them overlap and even let them stick out past the rind. You can’t turn or tilt them.
 
 ![Six copies of a wedge grow in two layers. The enlarged end face shows a dark central gap closing as green striped regions of overlap expand. Along the depth, two 4 cm layers share the middle 2 cm.](/blogs/tutorial/assets/hadwiger-covering-conjecture-3d/cube-and-wedge.svg)
 
-On the triangular end, start one copy at each corner. At half size they meet along the outside edges but leave a triangular hole. Why two-thirds? From any corner, the triangle’s centre is two-thirds of the way to the midpoint of the opposite side. When the copies reach that point, the last gap closes. The green stripes show where two copies already overlap. A second set of three covers the back of the wedge, with the two layers sharing the middle 2 cm. Six copies cover this shape. **Could a different shape need nine?**
+Start with the cheese wedge. Three half-size copies at the corners of its triangular end leave a hole. Grow each copy until a 6 cm edge is 4 cm long. From each corner, the centre is **two-thirds of the way** to the midpoint of the opposite side. At that scale the last gap closes. The stripes show where copies overlap. A second layer of three reaches the back, so six copies cover the whole wedge.
 
-## Why eight was the number to prove
+Now try a cube. Pick two corners. Along at least one axis they sit a full cube-width apart. A smaller cube falls short along that axis wherever you slide it, even at 99% size. **Each corner needs its own copy.** Four half-size cubes fill the bottom layer and four fill the top, so eight also suffice.
 
-Hadwiger asked that question in 1957 for **convex** solids. The copies keep their orientation and shrink by the same proportion in every direction.
+![On a square face, a smaller copy slides between two corners and can reach only one at a time. Beside it, two layers of four half-size cubes slide together to fill the original cube.](/blogs/tutorial/assets/hadwiger-covering-conjecture-3d/eight-cube-corners.svg)
+
+## Could any shape need a ninth copy?
+
+Six work for the wedge. Eight are necessary for the cube. Hadwiger’s 1957 conjecture asked whether eight would always be enough for **every convex solid** in three dimensions.
 
 > **The convexity test.** Pick any two points in the solid or on its surface. The whole straight line segment between them must stay in or on the solid, for every pair you could pick. Take a bite from the wedge below and the segment from A to B crosses air. That one pair is enough to rule out convexity.
 
 ![The same triangular end of a cheese wedge before and after a bite. A and B stay fixed. The segment between them lies on cheese in the intact wedge. A dashed portion crosses the gap in the bitten wedge.](/blogs/tutorial/assets/hadwiger-covering-conjecture-3d/convexity-test.svg)
 
-The cube already settles half the question. Cut it in half along each axis and its eight pieces fit back together. To see why seven cannot work, pick any two corners. Along at least one axis they are a full cube-width apart. Even a slightly shrunken cube falls short of that distance, wherever you slide it. Each original corner needs its own copy.
-
-So eight was a **lower bound on the worst case**. The best [previous general guarantee was fourteen](https://arxiv.org/abs/2112.10698). The gap between those numbers was about shapes nobody had ruled out. A lopsided solid could conceivably require a ninth copy, even though familiar shapes were easy to cover. In a [November 24 preprint](https://arxiv.org/abs/2611.32334), Dror Aiger, Sariel Har-Peled and Goran Žužić close that gap. Their proof lets the placement depend on the shape while keeping the count at eight.
+The best [previous general guarantee was fourteen](https://arxiv.org/abs/2112.10698). The gap between those numbers was about shapes nobody had ruled out. A lopsided solid could conceivably require a ninth copy, even though familiar shapes were easy to cover. In a [November 24 preprint](https://arxiv.org/abs/2611.32334), Dror Aiger, Sariel Har-Peled and Goran Žužić close that gap. Their proof lets the placement depend on the shape while keeping the count at eight.
 
 ## Why a light direction counts as a copy
 
@@ -32,9 +34,9 @@ Boltyanski’s [covering–illumination theorem](https://arxiv.org/html/2611.323
 
 ## Two opposite lights leave a single curve
 
-Send light toward a solid from above and below. A vertical line through its interior cuts out a single segment, because the solid is convex. The upper light reaches the top endpoint. The lower light reaches the bottom endpoint. This accounts for every surface point on every such line, including lines very close to the edge.
+Set a cube flat on a table and shine parallel rays straight down and straight up. Its four upright faces stay dark because the rays run along them. Tilt the pair of lights and the shadow changes. Now follow any line parallel to the rays that passes through the interior. Convexity makes its intersection with the solid a single segment. One light reaches the nearer endpoint and the opposite light reaches the farther one. This accounts for every surface point on every such line, including lines very close to the edge.
 
-What both lamps miss are points where the line only touches the solid. Look down on the pear-shaped cheese below. Trace its outline with your eye, then imagine tracing the corresponding points with a finger **on the rind**. That curve in space is the *shadow boundary*. On a sphere it is an equator. On an angular solid it can turn sharply and rise or dip as it goes around.
+What both lamps miss are points where the line only touches the solid. Look along the rays at the pear-shaped cheese below. Trace its outline with your eye, then imagine tracing the corresponding points with a finger **on the rind**. That curve in space is the *shadow boundary*. On a sphere it is an equator. On an angular solid it can turn sharply and rise or dip as it goes around.
 
 ![A cube of cheese separates into eight smaller cubes over a cutting board. Beside it, opposite lights graze the widest ring of a pear-shaped cheese. The ring tips into view and six more directions illuminate its arcs.](/blogs/tutorial/assets/hadwiger-covering-conjecture-3d/shadow-boundary.svg)
 

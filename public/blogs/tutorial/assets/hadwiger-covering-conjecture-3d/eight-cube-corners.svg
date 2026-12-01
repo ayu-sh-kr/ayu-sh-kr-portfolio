@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="320" viewBox="0 0 660 320" role="img" aria-labelledby="title desc">
+  <title id="title">Why a cube needs all eight copies</title>
+  <desc id="desc">Left, a smaller square slides across the top edge of a cube face. It can touch either end but never both. Right, two layers of four half-size cubes slide together without rotating, filling the original.</desc>
+  <style>
+    text { font-family: "DM Sans", system-ui, sans-serif; text-anchor: middle; }
+    .title { fill: #fafaf8; font-size: 22px; }
+    .label { fill: #d2dfb2; font-size: 18px; }
+    .caption { fill: #c6c8c1; font-size: 17px; }
+    .edge { stroke: #344234; stroke-width: 1.6; stroke-linejoin: round; }
+    .upper { transform: translateY(-35px); }
+    @media (prefers-reduced-motion: no-preference) {
+      .slider, .upper { animation-duration: 7s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+      .slider { animation-name: slide; }
+      .upper { animation-name: stack; }
+      @keyframes slide {
+        0%, 15%, 100% { transform: translateX(0); }
+        44%, 70% { transform: translateX(34px); }
+      }
+      @keyframes stack {
+        0%, 15%, 100% { transform: translateY(-35px); }
+        44%, 70% { transform: translateY(0); }
+      }
+    }
+  </style>
+  <defs>
+    <pattern id="paper" width="12" height="12" patternUnits="userSpaceOnUse">
+      <path d="M0 12 12 0" stroke="#d7e5be" stroke-width=".8" opacity=".27"/>
+    </pattern>
+    <!-- Half-cube axes project to (+30,17.32), (-30,17.32), and (0,-34.64). -->
+    <g id="unit" class="edge">
+      <path fill="#788b63" d="m-30-17.32 30 17.32v34.64l-30-17.32Z"/>
+      <path fill="#a3b988" d="m0 0 30-17.32v34.64L0 34.64Z"/>
+      <path fill="#d3dfbc" d="m0-34.64 30 17.32L0 0l-30-17.32Z"/>
+    </g>
+    <g id="layer">
+      <use href="#unit"/>
+      <use href="#unit" x="-30" y="17.32"/>
+      <use href="#unit" x="30" y="17.32"/>
+      <use href="#unit" y="34.64"/>
+    </g>
+  </defs>
+  <rect x="1" y="1" width="658" height="318" rx="17" fill="#19191c" stroke="#404044"/>
+  <text class="title" x="330" y="34">Why a cube needs all eight copies</text>
+  <path d="M330 64v185M34 264h592" stroke="#383937"/>
+  <text class="label" x="169" y="75">One copy, seen face-on</text>
+  <text class="label" x="493" y="75">Four below, four above</text>
+  <g transform="translate(101 107)">
+    <rect width="136" height="136" fill="#292d2b" stroke="#d6dccd" stroke-width="1.6"/>
+    <g class="slider">
+      <rect width="102" height="102" fill="#576a50" stroke="#cfdfb7" stroke-width="2"/>
+      <rect width="102" height="102" fill="url(#paper)"/>
+    </g>
+    <g fill="#19211a" stroke="#e0eacb" stroke-width="2.2">
+      <circle r="4.5"/><circle cx="136" r="4.5"/>
+    </g>
+  </g>
+  <g transform="translate(493 183) scale(.9)">
+    <use href="#layer"/>
+    <g transform="translate(0 -34.64)"><g class="upper"><use href="#layer"/></g></g>
+  </g>
+  <text class="caption" x="169" y="292">Too short to span two corners</text>
+  <text class="caption" x="493" y="292">Eight half-size copies fill it</text>
+</svg>
