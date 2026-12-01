@@ -756,6 +756,11 @@
       "permanent": true
     },
     {
+      "source": "/news/qwen-inkling-2-hugging-face-open-weight-models",
+      "destination": "/news/qwen-inkling-2-hugging-face-open-weight-models/",
+      "permanent": true
+    },
+    {
       "source": "/news/rayclay-1-c-app-framework",
       "destination": "/news/rayclay-1-c-app-framework/",
       "permanent": true

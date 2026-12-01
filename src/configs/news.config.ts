@@ -68,6 +68,16 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "qwen-inkling-2-hugging-face-open-weight-models",
+    date: "2026-12-01",
+    title: "Qwen and Inkling 2: What Hugging Face reveals about open-weight AI",
+    summary: "Hugging Face’s fall report shows how quickly Qwen3.8-27B and Inkling 2 Mini drew attention, and what downloads and model variants reveal about China’s lead.",
+    kind: "take",
+    document: "/news/qwen-inkling-2-hugging-face-open-weight-models.md",
+    keywords: ["Qwen3.8-27B", "Inkling 2 Mini", "Inkling 2 Small", "Hugging Face Fall 2026 report", "open-weight AI models", "model downloads"],
+    minutes: 2.5,
+  },
+  {
     slug: "granite-embedding-vision-r2-pdf-search",
     date: "2026-12-01",
     title: "IBM Granite Embedding Vision R2 searches PDFs without OCR",
