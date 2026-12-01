@@ -80,13 +80,13 @@ export const newsNotes: readonly NewsNote[] = [
   {
     slug: "cirg-cryptographic-break-disclosure",
     date: "2026-11-30",
-    title: "Cryptographers form CIRG as Anthropic research draws attention",
-    summary: "The Cryptography Incident Review Group brings together 21 experts to advise on disclosure. Here is what the MIT workshop record and a cryptographer’s account establish about the unpublished Anthropic result.",
+    title: "CIRG reviews Anthropic’s quantum attack on lattice cryptography",
+    summary: "CIRG explains why Anthropic’s theoretical quantum attack does not compromise ML-KEM or ML-DSA and why teams should keep migrating to post-quantum cryptography.",
     kind: "infra",
     document: "/news/cirg-cryptographic-break-disclosure.md",
-    keywords: ["Cryptography Incident Review Group", "CIRG", "Anthropic cryptanalysis", "Lattice Frontier Workshop", "cryptographic disclosure"],
+    keywords: ["Cryptography Incident Review Group", "CIRG", "Anthropic lattice cryptography", "post-quantum cryptography", "ML-KEM", "ML-DSA"],
     minutes: 1.5,
-    reference: {label: "Cryptography Incident Review Group", href: "https://cirg.org/"}
+    reference: {label: "CIRG’s initial assessment", href: "https://cirg.org/statements/1/"}
   },
   {
     slug: "browser-compute-tabernetes-llm-os",
