@@ -511,6 +511,11 @@
       "permanent": true
     },
     {
+      "source": "/news/hadwiger-covering-conjecture-3d",
+      "destination": "/news/hadwiger-covering-conjecture-3d/",
+      "permanent": true
+    },
+    {
       "source": "/news/hatchzip-in-place-archive-extraction",
       "destination": "/news/hatchzip-in-place-archive-extraction/",
       "permanent": true

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="306" viewBox="0 0 660 306" role="img" aria-labelledby="title desc">
+  <title id="title">Where the two lights miss</title>
+  <desc id="desc">A hexagonal bipyramid receives parallel light from above and below. The beams graze its equatorial rim. The overhead view shows the same rim divided at six points, with one arc highlighted.</desc>
+  <style>
+    text { font-family: "DM Sans", system-ui, sans-serif; text-anchor: middle; }
+    .title { fill: #fafaf8; font-size: 20px; }
+    .label { fill: #c3d695; font-size: 16px; }
+    .caption { fill: #bdc0c3; font-size: 15px; }
+    .seam { stroke: #76777c; stroke-width: 1; stroke-linejoin: round; }
+    .rim { fill: none; stroke: #bacd85; stroke-width: 2; stroke-linejoin: round; }
+    .beam { fill: none; stroke: #cccfc5; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect x="1" y="1" width="658" height="304" rx="17" fill="#161618" stroke="#404044"/>
+  <text x="330" y="36" class="title">Where the two lights miss</text>
+  <g transform="translate(184 157)">
+    <g class="seam">
+      <path d="M0 -64 -90 0 -45 17Z" fill="#33383a"/>
+      <path d="M0 -64 -45 17 45 17Z" fill="#414647"/>
+      <path d="M0 -64 45 17 90 0Z" fill="#505654"/>
+      <path d="M0 62 -90 0 -45 17Z" fill="#252729"/>
+      <path d="M0 62 -45 17 45 17Z" fill="#333538"/>
+      <path d="M0 62 45 17 90 0Z" fill="#404244"/>
+    </g>
+    <path class="rim" d="M-90 0 -45 -17H45L90 0" stroke-dasharray="3 5" opacity=".85"/>
+    <path class="rim" d="M-90 0 -45 17H45L90 0"/>
+    <g class="beam" id="rays">
+      <path d="M-33 -96v33m-4 -6 4 6 4 -6 M0 -96v23m-4 -6 4 6 4 -6 M33 -96v33m-4 -6 4 6 4 -6"/>
+    </g>
+    <use href="#rays" transform="rotate(180)"/>
+  </g>
+  <g transform="translate(472 157)">
+    <path d="M-83 0 -41.5 -72H41.5L83 0 41.5 72H-41.5Z" fill="#303435"/>
+    <path d="M-83 0 0 0 -41.5 -72Z M41.5 -72 0 0 83 0Z M41.5 72 0 0 -41.5 72Z" fill="#3c4141"/>
+    <path d="M-83 0H83 M-41.5 -72 41.5 72 M41.5 -72 -41.5 72" fill="none" class="seam"/>
+    <path class="rim" d="M-83 0 -41.5 -72H41.5L83 0 41.5 72H-41.5Z"/>
+    <path d="M41.5 -72 83 0" fill="none" stroke="#e3efc6" stroke-width="4"/>
+    <g fill="#bacd85" stroke="#161618" stroke-width="1.5">
+      <circle cx="-83" cy="0" r="4.5"/><circle cx="-41.5" cy="-72" r="4.5"/>
+      <circle cx="41.5" cy="-72" r="4.5"/><circle cx="83" cy="0" r="4.5"/>
+      <circle cx="41.5" cy="72" r="4.5"/><circle cx="-41.5" cy="72" r="4.5"/>
+    </g>
+  </g>
+  <path d="M535 119 550 103H571" fill="none" stroke="#999c97"/>
+  <text x="596" y="108" class="label">1 arc</text>
+  <text x="184" y="281" class="caption">Side view · two opposite lights</text>
+  <text x="472" y="281" class="caption">Top view · six arcs on the rim</text>
+</svg>

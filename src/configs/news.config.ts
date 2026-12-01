@@ -68,6 +68,17 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "hadwiger-covering-conjecture-3d",
+    date: "2026-12-01",
+    title: "Why eight lights settle Hadwiger’s covering conjecture in 3D",
+    summary: "How two opposing lights and six arcs of a shadow boundary prove that eight smaller copies can cover any convex solid in three dimensions.",
+    kind: "explainer",
+    document: "/news/hadwiger-covering-conjecture-3d.md",
+    keywords: ["Hadwiger covering conjecture", "convex geometry", "shadow boundary", "illumination problem", "Gemini 4 Carbon", "Lean 4"],
+    minutes: 4,
+    reference: {label: "Hadwiger’s Covering Conjecture in Three Dimensions", href: "https://arxiv.org/abs/2611.32334"},
+  },
+  {
     slug: "olmicro-granite-docling-v2",
     date: "2026-12-01",
     title: "Ai2 Olmicro and IBM Granite Docling V2: Training and PDF Parsing",
