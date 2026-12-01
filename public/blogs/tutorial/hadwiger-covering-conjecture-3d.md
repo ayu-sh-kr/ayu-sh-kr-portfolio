@@ -16,7 +16,9 @@ Try seven half-size cubes next. Four fill the bottom layer. Three fill the top, 
 
 Six work for the wedge. Eight are necessary for the cube. Hadwiger’s 1957 conjecture asked whether eight would always be enough for **every convex solid** in three dimensions.
 
-> **The convexity test.** Pick any two points in the solid or on its surface. The whole straight line segment between them must stay in or on the solid, for every pair you could pick. Take a bite from the wedge below and the segment from A to B crosses air. That one pair is enough to rule out convexity.
+> **The convexity test.** Pick any two points in or on the cheese. The wedge is convex if the straight segment between them stays in the cheese for **every** pair. In the bitten wedge below, the line from A to B crosses air.
+>
+> **Why it matters.** A ray passing through a convex solid enters once and exits once. At a dent, the ray can leave the cheese and meet it again, so one wall can block light from reaching the other. That breaks a step in the proof. Eight copies might still cover the bitten wedge, but the theorem no longer guarantees it.
 
 ![The same triangular end of a cheese wedge before and after a bite. A and B stay fixed. The segment between them lies on cheese in the intact wedge. A dashed portion crosses the gap in the bitten wedge.](/blogs/tutorial/assets/hadwiger-covering-conjecture-3d/convexity-test.svg)
 
