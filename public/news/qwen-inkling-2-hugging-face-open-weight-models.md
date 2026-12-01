@@ -18,7 +18,7 @@ The model pages add a second view. These are rounded counts from the official re
 
 ## The open-weight advantage shows up in what people build
 
-Hugging Face counted **more than 170,000 derivatives across Qwen**, including versions people adapted for different tasks or compressed to run on less memory. That number is for Qwen broadly, not just the 27B release. With Qwen, Kimi and DeepSeek among the most-liked models, China’s lead on the Hub extends beyond any one launch.
+Qwen, Kimi and DeepSeek all ranked among the Hub’s most-liked models, giving Chinese labs several spots near the top. Across the Qwen family, Hugging Face counted **more than 170,000 derivatives**, from versions developers adapted for specific tasks to smaller builds that run on less memory.
 
 Inkling shows how quickly a Western release can start building a similar ecosystem. At the same snapshot, [Unsloth’s smaller-file GGUF build of Mini](https://huggingface.co/unsloth/Inkling-2-Mini-GGUF) showed **4.56 million downloads** in the past month. The official upload alone misses that activity. It also helps explain why the hardware a model can run on matters to its reach: [Mini’s local runtimes](/news/inkling-2-mini/) give developers ways to try it without booking server GPUs, while the [much larger Inkling 2 Small](/news/inkling-2-four-bit-training/) serves a different deployment tier despite its name.
 
