@@ -1,6 +1,8 @@
 # Ai2 Olmicro and IBM Granite Docling V2: Training and PDF Parsing
 
-A math benchmark tells you how a model scored, but not when it picked up the skill. A number pulled from a PDF can be correct and still end up in the wrong row. Two small-model launches on November 30 make those results easier to check: Ai2’s **Olmicro** lets researchers revisit training, while IBM’s **Granite Docling V2** keeps extracted content tied to its place on the page.
+Ask an AI to explain a concept or pull a figure from a PDF, and both answers show up as text in the same chat window. The work behind them is different: one task draws on what a model learned during training; the other depends on reading what’s actually on the page.
+
+Two releases on November 30 put those jobs in focus. Ai2’s **Olmicro** is a family of small language models that lets researchers follow how skills develop during training. IBM’s **Granite Docling V2** reads documents and keeps the tables, headings, and reading order that give the text its meaning.
 
 ## Ai2 Olmicro: Five open language models with training checkpoints
 
@@ -25,4 +27,4 @@ IBM reported the following in its launch evaluation. The score measures how clos
 
 Both weights are available under **Apache 2.0**, with local inference on Apple silicon through MLX-VLM. The smaller model is the faster starting point in IBM’s test. For a real PDF pipeline, the better test is whether it preserves the rows, headings, and footnotes your application actually uses.
 
-To find out when Olmicro picked up a skill, run the same test against checkpoints from different stages of training. To see whether Docling is ready for a PDF pipeline, start with the reports that already cause trouble and check that each number stays with the right row and column. The benchmark gives you a starting point; those checks tell you whether the model does the job you need.
+For researchers, Olmicro makes it possible to see what a model could do before it finished training. For tools that read PDFs, Docling gives readers a way to trace an answer back to the document. If you ask what a report says, the model that writes the reply is only part of the story. The tool that reads the page has to get it right first.
