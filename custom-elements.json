@@ -36,6 +36,58 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/design-showcases/hadwiger-study/hadwiger-study.component.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "HadwigerStudyComponent",
+          "customElement": true,
+          "tagName": "hadwiger-study",
+          "superclass": {
+            "name": "ArticleShowcaseElement"
+          },
+          "members": [
+            {
+              "kind": "field",
+              "name": "scene",
+              "attribute": "scene",
+              "type": {
+                "text": "StringProperty"
+              },
+              "default": "wedge"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "scene",
+              "fieldName": "scene",
+              "type": {
+                "text": "StringProperty"
+              },
+              "default": "wedge"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "HadwigerStudyComponent",
+          "declaration": {
+            "name": "HadwigerStudyComponent"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "hadwiger-study",
+          "declaration": {
+            "name": "HadwigerStudyComponent"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/design-showcases/ui-ascii-showcase/ui-ascii-showcase.component.js",
       "declarations": [
         {
