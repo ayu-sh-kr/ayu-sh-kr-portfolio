@@ -1,91 +1,85 @@
 # Why eight smaller copies can cover any convex 3D shape
 
-Take a solid piece of cheese with no holes or inward dents. **Can eight smaller copies of its shape cover every point of the original, from rind to centre?** You choose how much to shrink them. Even 99% of the original length counts, as long as every length shrinks in the same proportion. You can slide the copies, let them overlap and even let them stick out past the rind. You can’t turn or tilt them.
+A cube needs eight smaller cubes to cover it. A triangular wedge of cheese can make do with six smaller wedges. **Could a solid with no holes or inward dents ever need a ninth copy?** In 1957, Hugo Hadwiger conjectured that eight would always be enough in three dimensions. A [November 2026 proof](https://arxiv.org/abs/2611.32334) shows he was right.
 
-![The wedge opens onto triangular cross-sections. At half size a seventh copy patches the front, but a cut through the rear still shows a hole. Six two-thirds-size copies cover both sections.](/blogs/tutorial/assets/hadwiger-covering-conjecture-3d/cube-and-wedge.svg)
+To try it, make copies of the original solid, shrinking every length by the same proportion. You choose the scale. Even 99% counts. You can slide the copies around, overlap them and let them stick out past the original. You can’t turn or tilt them. To **cover** the solid, every point of the original, including its interior, must lie inside or on at least one copy.
 
-Start with six half-size wedges, three at the front and three at the back. The triangular hole you see on the end runs all the way through. Slide a **seventh half-size wedge** into the middle at the front. That copy extends only 3 cm into the 6 cm wedge. Cut the original 4.5 cm back from the front and the cut still exposes an uncovered triangle.
+![Seven half-size cubes leave the top front corner empty. Beside them, an eighth cube slides into the gap to complete two layers of four.](/blogs/tutorial/assets/hadwiger-covering-conjecture-3d/eight-cube-corners.svg)
 
-Now return to six copies and grow each one until its 6 cm edge measures 4 cm. Why **two-thirds**? On the triangular end, the centre lies two-thirds of the way from each corner to the midpoint of the opposite side. Once all three corner copies reach that point, the last hole closes. The front and back layers are now each 4 cm deep, so they share the middle 2 cm. The same cut through the rear now shows solid coverage.
+A cube cut in half along all three axes gives two layers of four little cubes. Put the pieces back and you have a cover. Why couldn’t seven *larger* copies do the job? Pick any two corners of the original. In at least one direction, left to right, front to back, or top to bottom, they are a full cube-width apart. Even a 99%-size cube falls short. Each copy can reach at most one original corner, and there are eight to reach.
 
-Try seven half-size cubes next. Four fill the bottom layer. Three fill the top, leaving a whole corner empty. Could sliding them, or making them a little bigger, rescue that corner? Pick any two corners of the original cube. Along at least one axis they are a full cube-width apart. Even a 99%-size copy falls short. **Seven copies can reach at most seven corners.** The eighth half-size cube fills the open space exactly.
+The wedge shows why the freedom to choose a size matters. Watch the hole in its triangular end as the copies grow.
 
-![Two isometric cubes share the same arrangement of seven copies. The first shows a cutout at the top front and marks the missing original corner. In the second, the eighth copy slides into the cutout.](/blogs/tutorial/assets/hadwiger-covering-conjecture-3d/eight-cube-corners.svg)
+![At half size a seventh wedge reaches the front gap but a cut through the rear still shows an uncovered triangle. Six two-thirds-size wedges close the gap at both depths.](/blogs/tutorial/assets/hadwiger-covering-conjecture-3d/cube-and-wedge.svg)
 
-## Could any shape need a ninth copy?
+Place three half-size wedges at the front corners and three at the back. A triangular tunnel runs between them. A seventh half-size wedge pushed into the front reaches only halfway through. The rear cut in the illustration still has a hole.
 
-Six work for the wedge. Eight are necessary for the cube. Hadwiger’s 1957 conjecture asked whether eight would always be enough for **every convex solid** in three dimensions.
+Now use just the original six and make them **two-thirds size**. From any corner of a triangle, its centre is two-thirds of the way to the midpoint of the opposite side. That’s where the three growing copies close the last gap on the triangular end. They also reach far enough into the wedge. In a wedge 6 cm deep, each layer now reaches 4 cm, so the two layers overlap by 2 cm. Two-thirds is the scale that makes *this arrangement* work. The conjecture lets you choose a different scale for a different shape.
 
-> **The convexity test.** Pick any two points in or on the cheese. The wedge is convex if the straight segment between them stays in the cheese for **every** pair. In the bitten wedge below, the line from A to B crosses air.
->
-> **Why it matters.** A ray passing through a convex solid enters once and exits once. At a dent, the ray can leave the cheese and meet it again, so one wall can block light from reaching the other. That breaks a step in the proof. Eight copies might still cover the bitten wedge, but the theorem no longer guarantees it.
+> **Which shapes count?** A solid is *convex* if the straight segment joining any two of its points stays in or on the solid. In the bitten wedge below, the segment from A to B crosses air. That matters later in the proof. Along a line through the bite, one piece of cheese can block a light ray from reaching the next. The eight-copy guarantee applies to the intact wedge.
 
-![The same triangular end of a cheese wedge before and after a bite. A and B stay fixed. The segment between them lies on cheese in the intact wedge. A dashed portion crosses the gap in the bitten wedge.](/blogs/tutorial/assets/hadwiger-covering-conjecture-3d/convexity-test.svg)
+![The same points A and B stay fixed before and after a bite. Their connecting segment stays on the intact cheese and crosses air in the bitten wedge.](/blogs/tutorial/assets/hadwiger-covering-conjecture-3d/convexity-test.svg)
 
-The best [previous general guarantee was fourteen](https://arxiv.org/abs/2112.10698). The gap between those numbers was about shapes nobody had ruled out. A lopsided solid could conceivably require a ninth copy, even though familiar shapes were easy to cover. In a [November 24 preprint](https://arxiv.org/abs/2611.32334), Dror Aiger, Sariel Har-Peled and Goran Žužić close that gap. Their proof lets the placement depend on the shape while keeping the count at eight.
+The cube establishes that a guarantee of seven is impossible. The wedge shows that some shapes need fewer than eight. Neither example settles what happens for an unfamiliar shape with a mixture of curves, edges and corners. Before this proof, the [best guarantee for every convex solid was fourteen](https://arxiv.org/abs/2112.10698).
 
-## Why a light direction counts as a copy
+## Why trade copies for lights?
 
-Put a closed book flat on a table and mark a dot in the middle of its cover. Imagine a lamp directly overhead. Follow one ray down to the dot and imagine extending it a little farther. Where would it go? **Into the pages.** That is what it means for a direction to illuminate a point.
+With a new shape in your hands, where would you put the first copy? It’s hard even to tell what gap it might leave deep inside. An older theorem by Vladimir Boltyanski offers a different question with the **same numerical answer**. Imagine distant lamps, each sending parallel rays from one direction. How many directions would illuminate the entire *surface*? If eight directions suffice, eight smaller copies cover the entire *volume*.
 
-Keep the dot still and move the lamp level with the cover. This time the ray runs along the cover. Even extended past the dot, it never enters the book. The diagram shows both directions from the side. The dotted part is the ray’s imagined continuation.
+The advantage is that two lights, aimed from opposite sides, can reach everything except a loop on the surface. That gives the researchers something much smaller to study. To see how, it helps to follow a single ray first.
 
-![Two side views of the same book and dot. A downward ray extended past the dot enters the pages. A horizontal ray extended past it stays on the cover.](/blogs/tutorial/assets/hadwiger-covering-conjecture-3d/enter-or-graze.svg)
+Put a dot in the middle of a closed book’s cover. Imagine light coming straight down. Extend a ray through the dot and it goes into the pages. That is the geometric meaning of **illuminated**. Now bring the lamp level with the cover. A ray can pass through the very same dot and keep going along the cover. It only grazes the book, so this direction leaves the dot unlit.
 
-> **From a ray to a copy.** Return the lamp overhead. Lay an imaginary transparent copy exactly over the book, then slide the copy a little *up* toward the lamp. Its top cover rises above the original dot. The dot is now inside the copy, with room to shrink the copy slightly around it.
+![A side view shows a downward ray continuing through the marked dot into the book. A horizontal ray through the same dot stays on the cover.](/blogs/tutorial/assets/hadwiger-covering-conjecture-3d/enter-or-graze.svg)
 
-![Three side views keep the original book and its dot fixed. A transparent copy slides upward, then shrinks. The original dot is still inside the smaller outline.](/blogs/tutorial/assets/hadwiger-covering-conjecture-3d/light-to-copy.svg)
+> **How a ray leads to a copy.** With the lamp overhead, lay a transparent copy exactly over the book. Slide the copy a little *up* toward the lamp. Its cover rises above the original dot, which is now inside the copy. You can shrink the copy slightly and still keep the dot inside.
 
-That picture follows one point. Boltyanski’s [covering–illumination theorem](https://arxiv.org/html/2611.32334v3) connects the two counts for the entire solid. If eight light directions together illuminate every surface point, eight smaller copies can cover the whole volume. The converse holds too.
+![The original book and its dot stay fixed. A transparent copy slides up toward the lamp, then shrinks with the dot still inside its outline.](/blogs/tutorial/assets/hadwiger-covering-conjecture-3d/light-to-copy.svg)
 
-Return to the cube. A ray entering at a corner has to pass inside all three faces that meet there. A ray pointing inward at one corner points outward across at least one face at every other corner. The satellites below show why the cube needs eight directions. The harder question is how to find eight for a shape with no such tidy arrangement.
+The dot explains the connection at one point. [Boltyanski’s theorem](https://arxiv.org/html/2611.32334v3#S2) establishes it for the whole solid. You can see the count agree for a cube. A beam entering one corner must point inward past all three faces that meet there. At every other corner, that beam points outward across at least one face. The eight satellites below supply the eight different directions.
 
-![The view slowly turns around a cube-shaped Earth. Eight satellites send rays inward from different directions, one for each corner.](/blogs/tutorial/assets/hadwiger-covering-conjecture-3d/cube-planet.svg)
+![Eight distant satellites send light into different corners of a cube. The markers record which corners the beams have reached.](/blogs/tutorial/assets/hadwiger-covering-conjecture-3d/cube-planet.svg)
 
-## Two opposite lights leave a single curve
+## What two opposite lights leave behind
 
-Set a cube flat on a table and shine parallel rays straight down and straight up. Its four upright faces stay dark because the rays run along them. Tilt the pair of lights and the shadow changes. Now follow any line parallel to the rays that passes through the interior. Convexity makes its intersection with the solid a single segment. One light reaches the nearer endpoint and the opposite light reaches the farther one. This accounts for every surface point on every such line, including lines very close to the edge.
+Imagine looking straight down on a convex solid with a lamp on your side and another directly opposite. Through the interior, each line of sight cuts out one continuous stretch of material. Your lamp reaches its near end. The other lamp reaches its far end. Convexity is doing the work here. There’s no hidden third surface between the two ends.
 
-What both lamps miss are points where the line only touches the solid. Look along the rays at the pear-shaped cheese below. Trace its outline with your eye, then imagine tracing the corresponding points with a finger **on the rind**. That curve in space is the *shadow boundary*. On a sphere it is an equator. On an angular solid it can turn sharply and rise or dip as it goes around.
+Now move your eye to the silhouette. At its edge, a line of sight can just touch the solid, so neither beam enters there. On a ball lit from above and below, the missed points form the equator. On the curved cheese below, imagine running your finger around the corresponding outline **on the rind**. That loop is called the *shadow boundary*.
 
-![A cube of cheese separates into eight smaller cubes over a cutting board. Beside it, opposite lights graze the widest ring of a pear-shaped cheese. The ring tips into view and six more directions illuminate its arcs.](/blogs/tutorial/assets/hadwiger-covering-conjecture-3d/shadow-boundary.svg)
+![Opposite lights illuminate the curved cheese from above and below. A trace remains on the rind as the shadow boundary lifts into view and six directions reach its arcs.](/blogs/tutorial/assets/hadwiger-covering-conjecture-3d/shadow-boundary.svg)
 
-A poorly chosen direction can graze an entire flat face. The proof chooses a direction parallel to no straight segment on the surface. Then the missed points form one closed loop. Two lights have accounted for the rest of the surface, leaving six directions to spend on that loop.
+The angle matters. Shine straight down and up on a cube resting flat and both beams skim all four upright faces. That leaves entire faces dark. For the general proof, the researchers choose a direction that avoids grazing a whole straight segment of the surface. Then the missed points form one closed curve.
 
-Dividing a loop into six pieces is easy. **Why should one light reach a whole piece?** The direction that enters the solid at one end of an arc might graze the other end. The authors need two facts to hold together: a sufficiently short arc can be lit from one direction, and the first pair of lamps can be oriented to leave a sufficiently short loop.
+Two of the eight directions are now spoken for. **Can the first pair be aimed so that six more directions reach the whole loop?** Dividing a loop into six pieces is easy. Finding one direction that enters the solid at *every point* of a given piece is the hard part.
 
-## What “short” means on this particular solid
+## When one light can reach a whole piece
 
-Length in centimetres alone cannot decide whether an arc fits in a smaller copy. Stretch a solid and all its covering copies together, and the cover still works, even though some distances have changed. A useful measure of length has to account for how much room the solid has **in the direction of travel**.
+The authors prove that one direction suffices for a short enough stretch of the loop, called an *arc*. But short compared with what? A centimetre along the length of a cheese block and a centimetre across its thin edge are the same distance on a ruler. They use very different fractions of the space inside the block.
 
-Trace the arc in tiny straight steps. For each step, find the longest line segment that fits anywhere inside the solid parallel to that step. Measure the step as a fraction of that span. The paper gives a full span a value of two units. On the block below, the same one-centimetre step therefore costs 0.2 units lengthwise and one unit across.
+![A 1 cm mark uses a tenth of a 10 cm block’s length and half of its 2 cm thickness. The proof’s ruler assigns those steps 0.2 units and 1 unit.](/blogs/tutorial/assets/hadwiger-covering-conjecture-3d/directional-ruler.svg)
 
-![Two 1 cm marks on a 10 cm by 2 cm cheese block. The lengthwise mark uses a tenth of the full span, while the crosswise mark uses half of it.](/blogs/tutorial/assets/hadwiger-covering-conjecture-3d/directional-ruler.svg)
+The proof measures each small step along the arc against the longest straight segment that fits inside the solid **in that direction**. A full span counts as two units. On the illustrated block, a 1 cm step along its 10 cm length costs a tenth of two, or 0.2 units. Turn the same step across its 2 cm thickness and it costs half of two, or one unit. Add those costs as you trace the curve.
 
-These fractions have a geometric meaning. A step using a tenth of the available span fits along a segment in a tenth-scale copy. Convexity lets the authors combine successive steps into a single copy whose scale is bounded by the sum of the fractions. By taking finer steps, their argument extends from sampled points to the entire arc.
+Why use this ruler? Each step fits along a segment in a scaled copy of the solid. Convexity lets the authors combine successive steps into a single copy, adding their scale factors as they go. If an entire arc measures **less than two units**, those fractions add to less than one full span. A strictly smaller copy can contain the arc, and its placement gives one light direction that reaches every point along it.
 
-This gives a precise threshold. **An arc shorter than two units fits in a strictly smaller copy**. The placement of that copy supplies one direction from which every point on the arc is illuminated. This works even when the solid and the arc are asymmetric.
+## Why the six remaining lights suffice
 
-## Why six arcs are enough
+Now the number the proof needs is **twelve**. If a loop measures less than twelve, divide it into six arcs of equal measured length. Each is shorter than two, so each gets one light. In the animation the loop measures 11.4 units. Unroll it and each of its six arcs occupies 1.9 units on the ruler.
 
-The researchers can now work backward. If the loop measures **less than twelve units**, six equal arcs each measure less than two. One lamp suffices for each. The animation uses 11.4 units to show the arithmetic. The number the proof must beat is twelve.
+![A loop rolls one full turn along a ruler. Its six equal arcs each lay down 1.9 units, ending at 11.4, just short of twelve.](/blogs/tutorial/assets/hadwiger-covering-conjecture-3d/six-arc-lengths.svg)
 
-![A ring rolls one full turn, laying six equal arcs end to end along a ruler. Each arc measures 1.9 units, for a total of 11.4.](/blogs/tutorial/assets/hadwiger-covering-conjecture-3d/six-arc-lengths.svg)
+**What guarantees a short enough loop in the first place?** Turn the pair of lamps and a different outline comes into view. The researchers consider all viewing directions together. If the average length is below twelve, at least one direction must produce a loop below twelve. That one direction is all the proof needs.
 
-What if the first loop is longer? Rotate the pair of lights and a different loop appears. The authors prove that, outside the cube family, at least one direction gives the required short loop. The argument uses **an average over viewing directions**, which lets them establish that a suitable view exists even though the six directions can be different for each solid.
+For a solid with flat faces, this average can be computed edge by edge. A long edge that often appears on the silhouette contributes more than a short edge that rarely appears. Measured along the actual edges in space, the average outline length turns out to be four times the solid’s *mean width*.
 
-Start with a solid made of flat faces. An edge appears on the outline when one adjoining face turns toward the viewer and the other turns away. Trace that edge on the solid, including any rise or dip. Its contribution to the average depends on its actual length and how often it appears as the viewer moves around. Add those contributions over all edges and the result has a surprising connection to the solid’s width.
+> **Mean width** is the distance between two parallel planes touching opposite sides of the solid, averaged as the planes turn. The authors can stretch the shape to make the calculation easier. Any cover stretches along with it, and undoing the stretch gives a cover of the original.
 
-After the authors stretch the geometry into a standard position, the solid’s mean width is **less than three** outside the cube family. For a flat-faced solid the average outline length, in ordinary distance, is **four times** its mean width. In this position the proof’s directional ruler can only shorten that measurement. Four times a width below three puts the average below twelve. At least one viewing direction must beat twelve too.
+In the position the authors choose, the mean width is below three for shapes outside the cube family. Four times that width is below twelve, and the proof’s directional ruler can only shorten the measurement. For curved shapes, the authors [use increasingly close, flat-faced outer shells](https://arxiv.org/html/2611.32334v3#S3.SS4) to show that a suitable loop exists on the original surface. Cubes and their stretched or skewed versions already have the eight-piece construction from the opening.
 
-> **Mean width** is the average distance between two parallel planes that just touch opposite sides of the solid as the planes turn. Stretching the solid is legitimate because a cover stretches with it and can be carried back to the original shape.
+This is what settles Hadwiger’s question. The first pair of lights reaches everything off the chosen loop. Six more reach everything on it. The covering theorem turns those eight directions back into eight smaller copies. **The shape determines where the copies go. Even the most awkward convex solid in three dimensions never needs a ninth.**
 
-For a curved solid, the authors work with progressively closer outer shells made of flat faces. A close fit alone would be insufficient. A shell can hug a ball while its outline zigzags around the equator, making a long trip in a narrow strip. The [averaging and limiting argument](https://arxiv.org/html/2611.32334v3#S3.SS4) transfers the bound to a loop **on the original solid**. Cubes and their stretched or skewed versions already have the eight-piece construction.
+## Who found and checked the proof?
 
-Three dimensions matter here. The missed set is a curve, so its length tells us how to divide it into six consecutive pieces. In four dimensions the missed set is itself a surface, and this division by length no longer applies. Two opposite lights cover everything off the chosen loop. Six directions cover the loop. Boltyanski’s theorem carries that count back to the original volume. The wedge may take fewer copies and the cube demands all eight, but no convex solid in three dimensions can force a ninth.
+Dror Aiger, Sariel Har-Peled and Goran Žužić posted the [preprint on November 24, 2026](https://arxiv.org/abs/2611.32334). They credit an experimental system built on Gemini 4 Carbon with discovering the argument under guidance from Aiger and Žužić. A second system using the same model produced a formal proof in Lean 4. All three authors checked the mathematics and refined the written explanation.
 
-## How the proof was found and checked
-
-The authors credit an experimental system built on **Gemini 4 Carbon** with discovering the argument, with guidance from Aiger and Žužić. A second system using the same model produced a formal version in **Lean 4**. All three authors checked the mathematics and refined the exposition. The [paper includes the Lean files](https://arxiv.org/abs/2611.32334).
-
-As in the earlier [work on quantum circuits](/news/gemini-lean-quantum-circuits/), discovery and verification served different purposes. A candidate argument suggested where to look for the eight directions. The formal proof checked that the reasoning applies to every solid satisfying the assumptions, including shapes nobody had drawn or tested.
+As in the earlier [work on quantum circuits](/news/gemini-lean-quantum-circuits/), the formal check serves a different purpose from the illustrations. A drawing lets us see the last gap close in one particular wedge. The formal proof checks the argument that covers every shape allowed by the rules.

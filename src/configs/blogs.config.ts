@@ -56,7 +56,7 @@ export const blogPosts: readonly BlogPost[] = [
     date: "2026-12-01",
     writer: siteIdentity.name,
     header: "Why eight smaller copies can cover any convex 3D shape",
-    description: "Hadwiger’s 3D covering conjecture asks whether eight smaller copies can cover any convex solid. Follow the proof from a cube of cheese to a loop of shadow.",
+    description: "A cube needs eight smaller copies. Could another convex solid need nine? See how a proof of Hadwiger’s 3D covering conjecture uses light to settle the question.",
     keywords: ["Hadwiger covering conjecture", "convex geometry", "illumination problem", "shadow boundary", "Gemini 4 Carbon", "Lean 4"],
     category: "tutorial",
     tags: ["mathematics", "ai"],
