@@ -68,6 +68,17 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "granite-embedding-vision-r2-pdf-search",
+    date: "2026-12-01",
+    title: "IBM Granite Embedding Vision R2 searches PDFs without OCR",
+    summary: "IBM’s 748M Granite Embedding Vision R2 finds relevant pages in PDFs without OCR. See how its two embedding types trade index size for ranking quality.",
+    kind: "shipped",
+    document: "/news/granite-embedding-vision-r2-pdf-search.md",
+    keywords: ["Granite Embedding Vision R2", "IBM Granite", "visual document search", "PDF retrieval without OCR", "multi-vector embeddings"],
+    minutes: 2,
+    reference: {label: "IBM’s Granite Embedding Vision R2 release", href: "https://huggingface.co/blog/ibm-granite/granite-embedding-748m-vision-r2"}
+  },
+  {
     slug: "olmicro-granite-docling-v2",
     date: "2026-12-01",
     title: "Ai2 Olmicro and IBM Granite Docling V2: Training and PDF Parsing",

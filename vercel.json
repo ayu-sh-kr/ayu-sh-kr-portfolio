@@ -361,11 +361,6 @@
       "permanent": true
     },
     {
-      "source": "/news/olmicro-granite-docling-v2",
-      "destination": "/news/olmicro-granite-docling-v2/",
-      "permanent": true
-    },
-    {
       "source": "/news/cirg-cryptographic-break-disclosure",
       "destination": "/news/cirg-cryptographic-break-disclosure/",
       "permanent": true
@@ -498,6 +493,11 @@
     {
       "source": "/news/gpt-6-2-microsoft-mai-gemini-4-neon",
       "destination": "/news/gpt-6-2-microsoft-mai-gemini-4-neon/",
+      "permanent": true
+    },
+    {
+      "source": "/news/granite-embedding-vision-r2-pdf-search",
+      "destination": "/news/granite-embedding-vision-r2-pdf-search/",
       "permanent": true
     },
     {
@@ -638,6 +638,11 @@
     {
       "source": "/news/mit-weight-space-programming-gpt-6-astra-qwen",
       "destination": "/news/mit-weight-space-programming-gpt-6-astra-qwen/",
+      "permanent": true
+    },
+    {
+      "source": "/news/olmicro-granite-docling-v2",
+      "destination": "/news/olmicro-granite-docling-v2/",
       "permanent": true
     },
     {
