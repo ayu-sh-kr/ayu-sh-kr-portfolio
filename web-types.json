@@ -1882,40 +1882,6 @@
           }
         },
         {
-          "name": "hadwiger-study",
-          "source": {
-            "file": "./src/components/design-showcases/hadwiger-study/hadwiger-study.component.ts",
-            "offset": 476
-          },
-          "attributes": [
-            {
-              "name": "scene",
-              "default": "wedge",
-              "required": false,
-              "value": {
-                "type": "StringProperty"
-              },
-              "source": {
-                "file": "./src/components/design-showcases/hadwiger-study/hadwiger-study.component.ts",
-                "offset": 585
-              }
-            }
-          ],
-          "js": {
-            "properties": [
-              {
-                "name": "scene",
-                "type": "StringProperty",
-                "default": "wedge",
-                "source": {
-                  "file": "./src/components/design-showcases/hadwiger-study/hadwiger-study.component.ts",
-                  "offset": 585
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "news-article",
           "source": {
             "file": "./src/components/pages/news/article/news-article/news-article.component.ts",

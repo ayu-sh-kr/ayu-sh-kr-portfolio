@@ -11,17 +11,19 @@
     @media (prefers-reduced-motion: no-preference) {
       .last { animation: fit 16s ease-in-out infinite; }
       @keyframes fit {
-        0%, 24%, 100% { transform: translateY(-31px); opacity: .35; }
-        53%, 82% { transform: translateY(0); opacity: 1; }
+        0%, 24%, 100% { transform: translate(48px,-39px); }
+        53%, 82% { transform: translate(0,0); }
       }
     }
   </style>
   <defs>
     <!-- Half-cube axes project to (+30,17.32), (-30,17.32), and (0,-34.64). -->
     <g id="unit" class="edge">
-      <path fill="#788b63" d="m-30-17.32 30 17.32v34.64l-30-17.32Z"/>
-      <path fill="#a3b988" d="m0 0 30-17.32v34.64L0 34.64Z"/>
-      <path fill="#d3dfbc" d="m0-34.64 30 17.32L0 0l-30-17.32Z"/>
+      <path fill="url(#leftFace)" d="m-30-17.32 30 17.32v34.64l-30-17.32Z"/>
+      <path fill="url(#rightFace)" d="m0 0 30-17.32v34.64L0 34.64Z"/>
+      <path fill="url(#topFace)" d="m0-34.64 30 17.32L0 0l-30-17.32Z"/>
+      <path d="m-27-16 27-15.6L27-16M-28-14v28" fill="none" stroke="#e9f0d3" stroke-width="1" opacity=".74"/>
+      <path d="m0 0 30-17.32v34.64L0 34.64Z" fill="url(#endgrain)" stroke="none"/>
     </g>
     <g id="layer">
       <use href="#unit"/>
@@ -39,26 +41,35 @@
         <use href="#unit"/><use href="#unit" x="-30" y="17.32"/><use href="#unit" x="30" y="17.32"/>
       </g>
     </g>
-  </defs>
+  <linearGradient id="leftFace" x1="0" x2=".75" y1="0" y2="1"><stop offset="0" stop-color="#b4c39b"/><stop offset="1" stop-color="#758967"/></linearGradient><linearGradient id="rightFace" x1="0" x2=".75" y1="0" y2="1"><stop offset="0" stop-color="#97ac88"/><stop offset="1" stop-color="#596d55"/></linearGradient><linearGradient id="topFace" x1="0" x2=".75" y1="0" y2="1"><stop offset="0" stop-color="#e8ecd6"/><stop offset="1" stop-color="#bfcda8"/></linearGradient>
+<pattern id="endgrain" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 2h4m1 4h2" stroke="#718060" stroke-width=".7" opacity=".4"/></pattern>
+<g id="seat">
+  <path d="M0-34.64 30-17.32v34.64L0 0Z" fill="#46493e" stroke="#37372e"/>
+  <path d="m0-34.64-30 17.32v34.64L0 0Z" fill="#615f4e" stroke="#37372e"/>
+  <path d="m0 0 30 17.32L0 34.64l-30-17.32Z" fill="url(#exposed)" stroke="#37372e"/>
+</g>
+</defs>
   <rect x="1" y="1" width="658" height="318" rx="17" fill="#19191c" stroke="#404044"/>
   <text class="title" x="330" y="34">Why a cube needs all eight copies</text>
   <path d="M330 54v172M34 237h592" stroke="#383937"/>
   <text class="label" x="167" y="66">Seven leave a corner open</text>
   <text class="label" x="493" y="66">The eighth fills it</text>
-  <g transform="translate(163 151)">
+  <g transform="translate(163 151) scale(1.12)">
     <use href="#seven"/>
     <!-- The exposed floor and two inside walls bound the missing octant. -->
-    <path d="M0-34.64 30-17.32v34.64L0 0Z" fill="#555247" stroke="#37372e"/>
-    <path d="m0-34.64-30 17.32v34.64L0 0Z" fill="#655f50" stroke="#37372e"/>
-    <path d="m0 0 30 17.32L0 34.64l-30-17.32Z" fill="url(#exposed)" stroke="#37372e"/>
+    <use href="#seat"/>
     <path d="M-30-17.32 0 0l30-17.32M0 0v34.64" fill="none" stroke="#f1cf8c" stroke-width="2.5" stroke-dasharray="4 3"/>
     <circle r="4.5" fill="#19191c" stroke="#f1cf8c" stroke-width="2.5"/>
     <path d="m6 1 44 8h17" fill="none" stroke="#f1cf8c" stroke-width="1.3"/>
     <text x="95" y="15" class="caption">Gap</text>
   </g>
-  <g transform="translate(492 151)">
+  <g transform="translate(492 151) scale(1.12)">
     <use href="#seven"/>
-    <g class="last"><use href="#unit"/><path d="m0-34.64 30 17.32L0 0l-30-17.32Z" fill="#e5d3a1" stroke="#46523e" stroke-width="1.5"/></g>
+    <use href="#seat"/>
+    <path d="M0 0 48-39" stroke="#cfbc91" stroke-width="1.3" stroke-dasharray="3 5"/>
+    <g class="last">
+      <path d="m-30-17.32 30 17.32v34.64l-30-17.32Z" fill="#c79c62" stroke="#594f3d"/>
+      <path d="m0 0 30-17.32v34.64L0 34.64Z" fill="#a97d49" stroke="#594f3d"/><path d="m0-34.64 30 17.32L0 0l-30-17.32Z" fill="#e5d3a1" stroke="#46523e" stroke-width="1.5"/></g>
   </g>
   <g transform="translate(54 267)">
     <path d="M0 0h148" stroke="#d8daca" stroke-width="2"/>

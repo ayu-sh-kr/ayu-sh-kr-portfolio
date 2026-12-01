@@ -10,11 +10,18 @@
   .green { fill: #c8dca0; font-size: 18px; }
   .measure { fill: none; stroke: #b9beb1; stroke-width: 1.2; stroke-linecap: round; }
   .leader { fill: none; stroke: #90958d; stroke-width: 1.15; stroke-linejoin: round; }
-  .step {fill:none;stroke:#344939;stroke-width:4;stroke-linecap:round;stroke-dasharray:35;animation:mark 7s ease-in-out infinite}
+  .step {fill:none;stroke:#344939;stroke-width:4;stroke-linecap:round;stroke-dasharray:35;animation:mark 12s ease-in-out infinite}
   .short {animation-name:cross}
   @keyframes mark {0%,7%,100%{stroke-dashoffset:35} 28%,87%{stroke-dashoffset:0}}
   @keyframes cross {0%,35%,100%{stroke-dashoffset:35} 56%,87%{stroke-dashoffset:0}}
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+.cost-long,.cost-short{transform-box:fill-box;transform-origin:left center}
+  @media(prefers-reduced-motion:no-preference){
+    .cost-long {animation:long-fill 12s ease-in-out infinite}
+    .cost-short {animation:short-fill 12s ease-in-out infinite}
+    @keyframes long-fill{0%,7%,100%{transform:scaleX(0)}28%,87%{transform:scaleX(1)}}
+    @keyframes short-fill{0%,35%,100%{transform:scaleX(0)}56%,87%{transform:scaleX(1)}}
+  }
 </style>
 <rect x="1" y="1" width="638" height="330" rx="17" fill="#161618" stroke="#404044"/>
 <text x="320" y="34" class="title">One centimetre, two different costs</text>
@@ -60,15 +67,18 @@
 <path class="measure" d="M116 82v8m0 -4h350m0 -4v8M501 114h8m-4 0v70m-4 0h8"/>
 <text x="291" y="73" class="small">10 cm</text>
 <text x="537" y="155" class="small">2 cm</text>
+<!-- The top and side scales share one physical spacing: 35 drawing units per centimetre. -->
+<path d="M116 82v8M151 82v8M186 82v8M221 82v8M256 82v8M291 82v8M326 82v8M361 82v8M396 82v8M431 82v8M466 82v8M501 149h8" fill="none" stroke="#c3cbb7" stroke-width="1.35"/>
+<path d="M138 166h35M430 164v-35" fill="none" stroke="#f2dfac" stroke-width="1.5" stroke-dasharray="2 3"/>
 <path d="M138 156h35" class="step long"/><path d="M420 164v-35" class="step short"/>
 <path d="M138 152v8m35 -8v8M416 164h8m-8 -35h8" fill="none" stroke="#3d4637" stroke-width="1.8"/>
 <text x="203" y="218" class="label">Along the 10 cm span</text>
 <text x="447" y="218" class="label">Across the 2 cm span</text>
 <rect x="126" y="233" width="154" height="9" rx="4.5" fill="#363a35"/>
-<rect x="126" y="233" width="15.4" height="9" rx="4.5" fill="#bbd38e"/>
+<rect class="cost-long" x="126" y="233" width="15.4" height="9" rx="4.5" fill="#bbd38e"/>
 <text x="203" y="269" class="green">0.2 units</text>
 <rect x="370" y="233" width="154" height="9" rx="4.5" fill="#363a35"/>
-<rect x="370" y="233" width="77.0" height="9" rx="4.5" fill="#bbd38e"/>
+<rect class="cost-short" x="370" y="233" width="77.0" height="9" rx="4.5" fill="#bbd38e"/>
 <text x="447" y="269" class="green">1 unit</text>
 <path d="M40 286H600" stroke="#3d3e40"/>
 <text x="320" y="314" class="small">Both steps are 1 cm. Each complete span counts as 2 units.</text>

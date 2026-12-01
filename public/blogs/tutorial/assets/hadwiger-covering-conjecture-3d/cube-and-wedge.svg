@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="660" height="470" viewBox="0 0 660 470" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="493" viewBox="0 0 660 493" role="img" aria-labelledby="title desc">
 <title id="title">How six smaller wedges cover one</title>
 <desc id="desc">Six aligned copies form two layers of three. The dark crosshatched hole on the end face closes as the copies grow from half to two-thirds size. Green stripes show the exact areas covered by two corner triangles. Cut through the front and rear halves. A seventh half-size copy over the middle in front still leaves a triangular tunnel behind it. At two-thirds scale the rear slice has no hole.</desc>
-<defs><pattern id="empty" patternUnits="userSpaceOnUse" width="9" height="9"><rect width="9" height="9" fill="#24282a"/><path d="m0 0 9 9m-9 0 9 -9" fill="none" stroke="#606663" stroke-width=".7"/></pattern>
+<defs><pattern id="empty" patternUnits="userSpaceOnUse" width="9" height="9"><rect width="9" height="9" fill="#292622"/><path d="m0 0 9 9m-9 0 9 -9" fill="none" stroke="#cb9e65" stroke-width="1.5"/></pattern>
 <pattern id="shared" patternUnits="userSpaceOnUse" width="6" height="6"><rect width="6" height="6" fill="#b6cc8a"/><path d="M-1 1 1 -1M-1 7 7 -1M5 7 7 5" stroke="#506544" stroke-width="1.6"/></pattern>
 <pattern id="grain" patternUnits="userSpaceOnUse" width="39" height="27"><circle cx="8" cy="9" r=".85" fill="#8a653c"/><circle cx="26" cy="20" r="1.1" fill="#8a653c"/><circle cx="28" cy="7" r=".7" fill="#e4c995"/></pattern>
 <linearGradient id="skin" x2=".4" y2="1"><stop stop-color="#c69959"/><stop offset="1" stop-color="#88633d"/></linearGradient>
@@ -36,8 +36,12 @@ text{font-family:"DM Sans",system-ui,sans-serif;text-anchor:middle;font-weight:4
 @keyframes early{0%,16%,100%{opacity:1}28%,90%{opacity:0}}
 @keyframes late{0%,43%,90%,100%{opacity:0}54%,76%{opacity:1}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media (prefers-reduced-motion:no-preference) {
+  .seventh { animation: patch 16s ease-in-out infinite; }
+  @keyframes patch { 0%,12%,100% {transform:translate(-18px,8px);opacity:0} 32%,83% {transform:translate(0,0);opacity:1} }
+}
 </style>
-<rect x="1" y="1" width="658" height="468" rx="17" fill="#161618" stroke="#424246"/>
+<rect x="1" y="1" width="658" height="491" rx="17" fill="#161618" stroke="#424246"/>
 <text x="330" y="36" class="title">How six smaller wedges cover one</text>
 <path d="M78 113 145 71 285 199 218 241Z" fill="url(#skin)" stroke="#d3ad73" stroke-width="1.1"/>
 <g clip-path="url(#skin-clip)">
@@ -221,7 +225,8 @@ text{font-family:"DM Sans",system-ui,sans-serif;text-anchor:middle;font-weight:4
 <text x="170" y="271" class="label">Two layers of three</text>
 <text x="471" y="271" class="label">Triangular end, enlarged</text>
 <path d="M42 290H618" stroke="#3e4240"/>
-<text x="330" y="317" class="label">Inside the wedge · what a cut reveals</text>
+<text x="214" y="319" class="label">Seven at half size</text>
+<text x="532" y="319" class="label">Six at two-thirds size</text>
 <defs>
   <!-- Cross-sections perpendicular to the prism's depth, in the original triangular face coordinates. -->
   <path id="section" d="M0 0H198L0-155Z"/>
@@ -238,20 +243,20 @@ text{font-family:"DM Sans",system-ui,sans-serif;text-anchor:middle;font-weight:4
     <path d="M66 0h66L66-51.667ZM0-51.667h66L0-103.333ZM66-51.667h66L66-103.333Z" fill="url(#shared)"/>
   </g>
 </defs>
-<g transform="translate(60 420) scale(.54)">
-  <use href="#half-section"/>
-  <use href="#section" transform="translate(33 -25.833) scale(.5)" fill="#b4c89a" stroke="#36472f" stroke-width="3"/>
+<!-- The same triangular void at two depths. Longitudinal guides trace it through the prism. -->
+<path d="M115.36 443l159-14M52 393.4l159-14M115.36 393.4l159-14" fill="none" stroke="#b8925f" stroke-width="1.5" stroke-dasharray="4 5"/>
+<g transform="translate(211 429) scale(.64)">
+  <use href="#half-section"/><circle cx="66" cy="-51.667" r="5.5" fill="#1e211c" stroke="#ffdf9d" stroke-width="3"/>
 </g>
-<g transform="translate(277 420) scale(.54)">
+<g transform="translate(52 443) scale(.64)">
   <use href="#half-section"/>
-  <circle cx="66" cy="-51.667" r="5" fill="none" stroke="#f5dc9f" stroke-width="3"/>
+  <g class="seventh"><use href="#section" transform="translate(33 -25.833) scale(.5)" fill="#b4ca96" stroke="#3b4934" stroke-width="3"/>
+    <path d="m34-27 95 0-94-73" fill="none" stroke="#e8efcd" stroke-width="1.8"/>
+  </g>
 </g>
-<g transform="translate(490 420) scale(.54)"><use href="#full-section"/></g>
-<text x="150" y="365" class="minor">1.5 cm in</text>
-<text x="365" y="365" class="minor">4.5 cm in</text>
-<text x="576" y="365" class="minor">4.5 cm in</text>
-<path d="M218 343v105M435 343v105" stroke="#424341"/>
-<text x="112" y="445" class="minor">Front · 7th copy added</text>
-<text x="330" y="445" class="minor">Rear · hole remains</text>
-<text x="548" y="445" class="minor">6 larger copies · no hole</text>
+<path d="M394 337v127" stroke="#464640"/>
+<g transform="translate(468 429) scale(.68)"><use href="#full-section"/><circle cx="66" cy="-51.667" r="4" fill="#e2edbd" stroke="#47543a" stroke-width="2"/></g>
+<text x="111" y="470" class="minor">Front · 1.5 cm</text>
+<text x="284" y="456" class="minor">Rear · 4.5 cm</text>
+<text x="533" y="457" class="minor">Same rear cut</text>
 </svg>

@@ -10,24 +10,24 @@
   .green { fill: #c8dca0; font-size: 18px; }
   .measure { fill: none; stroke: #b9beb1; stroke-width: 1.2; stroke-linecap: round; }
   .leader { fill: none; stroke: #90958d; stroke-width: 1.15; stroke-linejoin: round; }
-  .roll {transform:translateX(345.575px);animation:roll 10s infinite;}
-  .turn {animation:turn 10s infinite;}
+  .roll {transform:translateX(345.575px);animation:roll 18s infinite;}
+  .turn {animation:turn 18s infinite;}
   .interval {stroke-dasharray:1;stroke-dashoffset:0;}
-  @keyframes roll {0%,8%{transform:translateX(0)} 75%,93%{transform:translateX(345.575px)}100%{transform:translateX(0)}}
-  @keyframes turn {0%,8%{transform:rotate(0deg)}75%,93%{transform:rotate(360deg)}100%{transform:rotate(0deg)}}
+  @keyframes roll {0%,10%{transform:translateX(0)} 57%,77%{transform:translateX(345.575px)}100%{transform:translateX(0)}}
+  @keyframes turn {0%,10%{transform:rotate(0deg)}57%,77%{transform:rotate(360deg)}100%{transform:rotate(0deg)}}
   .turn,.roll {animation-timing-function:linear}
-  .i0 {animation:arc0 10s linear infinite}
-  @keyframes arc0 {0%,8.000%{stroke-dashoffset:1} 19.167%,98.833%{stroke-dashoffset:0} 100.000%,100%{stroke-dashoffset:1}}
-  .i1 {animation:arc1 10s linear infinite}
-  @keyframes arc1 {0%,19.167%{stroke-dashoffset:1} 30.333%,97.667%{stroke-dashoffset:0} 98.833%,100%{stroke-dashoffset:1}}
-  .i2 {animation:arc2 10s linear infinite}
-  @keyframes arc2 {0%,30.333%{stroke-dashoffset:1} 41.500%,96.500%{stroke-dashoffset:0} 97.667%,100%{stroke-dashoffset:1}}
-  .i3 {animation:arc3 10s linear infinite}
-  @keyframes arc3 {0%,41.500%{stroke-dashoffset:1} 52.667%,95.333%{stroke-dashoffset:0} 96.500%,100%{stroke-dashoffset:1}}
-  .i4 {animation:arc4 10s linear infinite}
-  @keyframes arc4 {0%,52.667%{stroke-dashoffset:1} 63.833%,94.167%{stroke-dashoffset:0} 95.333%,100%{stroke-dashoffset:1}}
-  .i5 {animation:arc5 10s linear infinite}
-  @keyframes arc5 {0%,63.833%{stroke-dashoffset:1} 75.000%,93.000%{stroke-dashoffset:0} 94.167%,100%{stroke-dashoffset:1}}
+  .i0 {animation:arc0 18s linear infinite}
+  @keyframes arc0 {0%,10.000%{stroke-dashoffset:1} 17.833%,96.167%{stroke-dashoffset:0} 100.000%,100%{stroke-dashoffset:1}}
+  .i1 {animation:arc1 18s linear infinite}
+  @keyframes arc1 {0%,17.833%{stroke-dashoffset:1} 25.667%,92.333%{stroke-dashoffset:0} 96.167%,100%{stroke-dashoffset:1}}
+  .i2 {animation:arc2 18s linear infinite}
+  @keyframes arc2 {0%,25.667%{stroke-dashoffset:1} 33.500%,88.500%{stroke-dashoffset:0} 92.333%,100%{stroke-dashoffset:1}}
+  .i3 {animation:arc3 18s linear infinite}
+  @keyframes arc3 {0%,33.500%{stroke-dashoffset:1} 41.333%,84.667%{stroke-dashoffset:0} 88.500%,100%{stroke-dashoffset:1}}
+  .i4 {animation:arc4 18s linear infinite}
+  @keyframes arc4 {0%,41.333%{stroke-dashoffset:1} 49.167%,80.833%{stroke-dashoffset:0} 84.667%,100%{stroke-dashoffset:1}}
+  .i5 {animation:arc5 18s linear infinite}
+  @keyframes arc5 {0%,49.167%{stroke-dashoffset:1} 57.000%,77.000%{stroke-dashoffset:0} 80.833%,100%{stroke-dashoffset:1}}
 
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
 </style>
@@ -48,9 +48,13 @@
 <path d="M358.38 212v6" stroke="#a7ad9f"/>
 <path d="M415.98 212v6" stroke="#a7ad9f"/>
 <path d="M473.58 212v6" stroke="#a7ad9f"/>
-<g transform="translate(128 149)"><g class="roll"><g class="turn"><circle r="55" fill="#272d29" stroke="#5a6659"/><path d="M-0.000 55.000A55 55 0 0 1 -47.631 27.500" fill="none" stroke="#a4c3b8" stroke-width="4.5"/><path d="M0 0L-0.000 55.000" stroke="#788373" stroke-width="1" opacity=".67"/><circle cx="-0.000" cy="55.000" r="3.5" fill="#ebeede" stroke="#414c3c"/><path d="M-47.631 27.500A55 55 0 0 1 -47.631 -27.500" fill="none" stroke="#d7bb86" stroke-width="4.5"/><path d="M0 0L-47.631 27.500" stroke="#788373" stroke-width="1" opacity=".67"/><circle cx="-47.631" cy="27.500" r="3.5" fill="#ebeede" stroke="#414c3c"/><path d="M-47.631 -27.500A55 55 0 0 1 -0.000 -55.000" fill="none" stroke="#c5dba1" stroke-width="4.5"/><path d="M0 0L-47.631 -27.500" stroke="#788373" stroke-width="1" opacity=".67"/><circle cx="-47.631" cy="-27.500" r="3.5" fill="#ebeede" stroke="#414c3c"/><path d="M-0.000 -55.000A55 55 0 0 1 47.631 -27.500" fill="none" stroke="#a4c3b8" stroke-width="4.5"/><path d="M0 0L-0.000 -55.000" stroke="#788373" stroke-width="1" opacity=".67"/><circle cx="-0.000" cy="-55.000" r="3.5" fill="#ebeede" stroke="#414c3c"/><path d="M47.631 -27.500A55 55 0 0 1 47.631 27.500" fill="none" stroke="#d7bb86" stroke-width="4.5"/><path d="M0 0L47.631 -27.500" stroke="#788373" stroke-width="1" opacity=".67"/><circle cx="47.631" cy="-27.500" r="3.5" fill="#ebeede" stroke="#414c3c"/><path d="M47.631 27.500A55 55 0 0 1 0.000 55.000" fill="none" stroke="#c5dba1" stroke-width="4.5"/><path d="M0 0L47.631 27.500" stroke="#788373" stroke-width="1" opacity=".67"/><circle cx="47.631" cy="27.500" r="3.5" fill="#ebeede" stroke="#414c3c"/><circle cy="47" r="3" fill="#f9fae9"/><circle r="4" fill="#c6cebc"/></g></g></g>
+<g transform="translate(128 149)"><g class="roll"><g class="turn"><circle r="55" fill="#272d29" stroke="#5a6659"/><path d="M-0.000 55.000A55 55 0 0 1 -47.631 27.500" fill="none" stroke="#a4c3b8" stroke-width="4.5"/><path d="M0 0L-0.000 55.000" stroke="#788373" stroke-width="1" opacity=".67"/><circle cx="-0.000" cy="55.000" r="3.5" fill="#ebeede" stroke="#414c3c"/><path d="M-47.631 27.500A55 55 0 0 1 -47.631 -27.500" fill="none" stroke="#d7bb86" stroke-width="4.5"/><path d="M0 0L-47.631 27.500" stroke="#788373" stroke-width="1" opacity=".67"/><circle cx="-47.631" cy="27.500" r="3.5" fill="#ebeede" stroke="#414c3c"/><path d="M-47.631 -27.500A55 55 0 0 1 -0.000 -55.000" fill="none" stroke="#c5dba1" stroke-width="4.5"/><path d="M0 0L-47.631 -27.500" stroke="#788373" stroke-width="1" opacity=".67"/><circle cx="-47.631" cy="-27.500" r="3.5" fill="#ebeede" stroke="#414c3c"/><path d="M-0.000 -55.000A55 55 0 0 1 47.631 -27.500" fill="none" stroke="#a4c3b8" stroke-width="4.5"/><path d="M0 0L-0.000 -55.000" stroke="#788373" stroke-width="1" opacity=".67"/><circle cx="-0.000" cy="-55.000" r="3.5" fill="#ebeede" stroke="#414c3c"/><path d="M47.631 -27.500A55 55 0 0 1 47.631 27.500" fill="none" stroke="#d7bb86" stroke-width="4.5"/><path d="M0 0L47.631 -27.500" stroke="#788373" stroke-width="1" opacity=".67"/><circle cx="47.631" cy="-27.500" r="3.5" fill="#ebeede" stroke="#414c3c"/><path d="M47.631 27.500A55 55 0 0 1 0.000 55.000" fill="none" stroke="#c5dba1" stroke-width="4.5"/><path d="M0 0L47.631 27.500" stroke="#788373" stroke-width="1" opacity=".67"/><circle cx="47.631" cy="27.500" r="3.5" fill="#ebeede" stroke="#414c3c"/><circle cy="47" r="3" fill="#f9fae9"/><circle r="44" fill="none" stroke="#84987c" stroke-width="1" stroke-dasharray="1 5"/>
+<circle r="10" fill="#384537" stroke="#839678"/><circle r="4" fill="#d4dfbc"/></g></g></g>
+<path d="M473.58 215v14h18.18v-14" stroke="#e8c98c" fill="none" stroke-width="1.6"/>
+<text x="515" y="243" class="green">12</text>
+<path d="M491.76 226l11 7" stroke="#e8c98c" fill="none"/>
 <text x="128" y="244" class="small">0</text>
-<text x="473.57519189487726" y="244" class="small">11.4</text>
+<text x="455" y="244" class="small">11.4</text>
 <path d="M128 259v7m0 -3h57.60m0 -4v7" class="measure"/>
 <text x="156.79793265790644" y="286" class="green">1.9 units</text>
 <path d="M40 303H600" stroke="#3d3e40"/>
