@@ -8,7 +8,11 @@ On the triangular end, start one copy at each corner. At half size they meet alo
 
 ## Why eight was the number to prove
 
-Hadwiger asked that question in 1957 for **convex** solids. A solid is convex if the straight segment joining any two of its points stays inside it. That allows curved surfaces, flat faces and sharp corners, in any combination. The copies keep their orientation and shrink by the same proportion in every direction.
+Hadwiger asked that question in 1957 for **convex** solids. The copies keep their orientation and shrink by the same proportion in every direction.
+
+> **The convexity test.** Pick any two points in the solid or on its surface. The whole straight line segment between them must stay in or on the solid, for every pair you could pick. Take a bite from the wedge below and the segment from A to B crosses air. That one pair is enough to rule out convexity.
+
+![The same triangular end of a cheese wedge before and after a bite. A and B stay fixed. The segment between them lies on cheese in the intact wedge. A dashed portion crosses the gap in the bitten wedge.](/blogs/tutorial/assets/hadwiger-covering-conjecture-3d/convexity-test.svg)
 
 The cube already settles half the question. Cut it in half along each axis and its eight pieces fit back together. To see why seven cannot work, pick any two corners. Along at least one axis they are a full cube-width apart. Even a slightly shrunken cube falls short of that distance, wherever you slide it. Each original corner needs its own copy.
 

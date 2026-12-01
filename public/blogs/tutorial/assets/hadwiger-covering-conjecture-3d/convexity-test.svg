@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="274" viewBox="0 0 660 274"
+     role="img" aria-labelledby="title desc">
+  <title id="title">The convexity test on the end of a cheese wedge</title>
+  <desc id="desc">Before and after a bite, A and B mark the same points on the triangular face.
+    The intact wedge contains the whole segment. After the bite, the dashed middle crosses air.</desc>
+  <style>
+    text { font-family: "DM Sans", system-ui, sans-serif; text-anchor: middle; }
+    .heading { fill: #fafaf8; font-size: 22px; }
+    .caption { fill: #d2dfb2; font-size: 18px; }
+    .point { fill: #fafaf8; font-size: 18px; text-anchor: end; }
+    .trace { opacity: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      .trace { animation: follow 5s ease-in-out infinite; }
+      @keyframes follow {
+        0%, 12% { transform: translateY(0); opacity: 0; }
+        20% { transform: translateY(0); opacity: 1; }
+        72% { transform: translateY(107px); opacity: 1; }
+        81%, 100% { transform: translateY(107px); opacity: 0; }
+      }
+    }
+  </style>
+  <defs>
+    <path id="triangle" d="M0 0 198 155H0Z"/>
+    <clipPath id="bitten-face">
+      <path d="M0 0 198 155H0V123a38 38 0 0 0 0-76Z"/>
+    </clipPath>
+    <pattern id="grain" width="31" height="23" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="7" r=".8" fill="#9c7747"/>
+      <circle cx="22" cy="18" r="1" fill="#b18b55"/>
+    </pattern>
+    <g id="cheese">
+      <use href="#triangle" fill="#ead19a"/>
+      <use href="#triangle" fill="url(#grain)"/>
+      <path d="M0 0 198 155H188L0 8Z" fill="#be965f"/>
+      <path d="M0 151H193L198 155H0Z" fill="#c8a46f"/>
+      <g fill="#cba76d">
+        <ellipse cx="56" cy="72" rx="3.5" ry="2.2"/>
+        <ellipse cx="79" cy="123" rx="5" ry="2.8"/>
+        <ellipse cx="146" cy="139" rx="3" ry="2"/>
+      </g>
+      <use href="#triangle" fill="none" stroke="#f4dfad" stroke-width="1.5" stroke-linejoin="round"/>
+    </g>
+    <g id="points">
+      <g fill="#28322a" stroke="#fff3cf" stroke-width="1.8">
+        <circle cx="18" cy="35" r="4.7"/>
+        <circle cx="18" cy="142" r="4.7"/>
+      </g>
+      <text class="point" x="-7" y="41">A</text>
+      <text class="point" x="-7" y="148">B</text>
+      <circle class="trace" cx="18" cy="35" r="3.5" fill="#d2dfb2" stroke="#28322a" stroke-width="1.6"/>
+    </g>
+  </defs>
+  <rect x="1" y="1" width="658" height="272" rx="17" fill="#19191c" stroke="#3c3d3c"/>
+  <path d="M330 40V234" stroke="#383937"/>
+  <g transform="translate(72 58)">
+    <text class="heading" x="94" y="-23">Intact wedge</text>
+    <use href="#cheese"/>
+    <path d="M18 35V142" stroke="#354337" stroke-width="4"/>
+    <use href="#points"/>
+    <text class="caption" x="94" y="190">Passes · all cheese</text>
+  </g>
+  <g transform="translate(400 58)">
+    <text class="heading" x="94" y="-23">After a bite</text>
+    <use href="#cheese" clip-path="url(#bitten-face)"/>
+    <path d="M0 123a38 38 0 0 0 0-76" fill="none" stroke="#f4dfad" stroke-width="2"/>
+    <!-- Intersections of the test segment x = 18 with the circular bite. -->
+    <path d="M18 35V51.53M18 118.47V142" stroke="#354337" stroke-width="4"/>
+    <path d="M18 51.53V118.47" fill="none" stroke="#d2dfb2" stroke-width="3.2" stroke-dasharray="5 4"/>
+    <use href="#points"/>
+    <text class="caption" x="94" y="190">Fails · crosses air</text>
+  </g>
+</svg>
