@@ -1,12 +1,18 @@
 # Why eight smaller copies can cover any convex 3D shape
 
-![Eight half-size cubes assemble into a cube. Six half-size wedges leave a triangular gap. Increasing their scale to two-thirds closes the gap and covers the wedge.](/blogs/tutorial/assets/hadwiger-covering-conjecture-3d/cube-and-wedge.svg)
+Choose a solid piece of cheese and make eight smaller copies of exactly the same shape. You can slide the copies around and let them overlap. **Can they cover the original, with every point from rind to centre inside at least one copy?** You choose the scale. On the wedge below, a 6 cm edge becomes 3 cm at half size or 4 cm at two-thirds size. Every other length shrinks in the same proportion.
 
-A cube needs eight smaller copies. Six overlapping copies cover the wedge beside it. **Could any convex solid need nine?** Hadwiger asked that question in 1957. A [new proof by Dror Aiger, Sariel Har-Peled and Goran Žužić](https://arxiv.org/abs/2611.32334) shows that eight always suffice.
+![Eight half-size cubes fit together. On the wedge’s triangular end, three half-size copies leave the middle triangle empty. Three two-thirds-size copies reach all nine grid triangles. Two overlapping layers cover the depth.](/blogs/tutorial/assets/hadwiger-covering-conjecture-3d/cube-and-wedge.svg)
 
-## What counts as covering a shape?
+## Why two-thirds size covers the wedge
 
-On the triangular end of the wedge, three half-size copies leave the hatched patch exposed. At two-thirds scale, those three cover the end. A second layer covers the remaining depth. Every point of the original cheese now lies inside or on at least one replica. That is a **cover**.
+Look straight at the triangular end. **Half size** turns a 6 cm edge into a 3 cm edge. Put one little triangle at each corner. The three cover the corners but leave the upside-down triangle in the middle empty.
+
+At **two-thirds size**, that same edge is 4 cm. In the right-hand drawing, each edge is marked in thirds. A corner copy now reaches two grid steps along both adjoining edges and covers four little triangles. Trace the three corner copies. Together they reach **all nine** little triangles, with some covered twice. That is why the gap closes.
+
+Now look from front to back. If the original wedge is 6 cm deep, each copy is 4 cm deep as well. One set of three covers the first 4 cm. A second set covers the last 4 cm. They overlap for 2 cm in the middle. That gives a cover of the entire wedge with six copies.
+
+The cube works at half size. For the wedge we chose two-thirds. Hadwiger’s 1957 question was whether **eight copies always suffice** for any convex solid when you can choose the scale and placement to suit it. A [new proof by Dror Aiger, Sariel Har-Peled and Goran Žužić](https://arxiv.org/abs/2611.32334) shows that they do.
 
 Try the convexity test with a skewer. It can join any two points in a brick without emerging into the air between them. Take a deep bite out of the brick-shaped cheese and the skewer might cross air between the two lips of the bite. Convexity rules out that inward dent. It will let us follow a light ray through the cheese from one entry point to one exit point.
 
