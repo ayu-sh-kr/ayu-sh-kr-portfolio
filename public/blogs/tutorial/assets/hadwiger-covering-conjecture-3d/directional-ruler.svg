@@ -1,86 +1,74 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="332" viewBox="0 0 640 332" role="img" aria-labelledby="title desc">
-<title id="title">One centimetre, two different costs</title>
-<desc id="desc">A cheese block ten centimetres long and two centimetres thick carries two equal one-centimetre marks. Along its length the mark uses one tenth of the span, or 0.2 units. Across its thickness it uses half the span, or one unit.</desc>
-<defs></defs>
-<style>
-  text { font-family: system-ui, sans-serif; text-anchor: middle; font-weight: 400; }
-  .title { fill: #fafaf8; font-size:18.4px; letter-spacing:-.4px; }
-  .label { fill: #bdc0c3; font-size:14.5px; }
-  .small { fill: #c8c9cc; font-size:14.5px; }
-  .green { fill: #bacd85; font-size:14.5px; }
-  .measure { fill: none; stroke: #83858c; stroke-width: 1.2; stroke-linecap: round; }
-  .leader { fill: none; stroke: #848688; stroke-width: 1.15; stroke-linejoin: round; }
-  .step {fill:none;stroke:#34363a;stroke-width:4;stroke-linecap:round;stroke-dasharray:35;animation:mark 12s ease-in-out infinite}
-  .short {animation-name:cross}
-  @keyframes mark {0%,7%,100%{stroke-dashoffset:35} 28%,87%{stroke-dashoffset:0}}
-  @keyframes cross {0%,35%,100%{stroke-dashoffset:35} 56%,87%{stroke-dashoffset:0}}
-  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
-.cost-long,.cost-short{transform-box:fill-box;transform-origin:left center}
-  @media(prefers-reduced-motion:no-preference){
-    .cost-long {animation:long-fill 12s ease-in-out infinite}
-    .cost-short {animation:short-fill 12s ease-in-out infinite}
-    @keyframes long-fill{0%,7%,100%{transform:scaleX(0)}28%,87%{transform:scaleX(1)}}
-    @keyframes short-fill{0%,35%,100%{transform:scaleX(0)}56%,87%{transform:scaleX(1)}}
-  }
-  .footer {fill:#c8c9cc;font-size:13.6px}
-</style>
-<rect x="1" y="1" width="638" height="330" rx="17" fill="#161618" stroke="#404044"/>
-<text x="320" y="34" class="title">One centimetre, two different costs</text>
-<path d="M116 114l18 -12h350l-18 12Z" fill="#e8c98c" stroke="#d4b678"/><path d="M466 114l18 -12v70l-18 12Z" fill="#a77c48" stroke="#be965e"/>
-<rect x="116" y="114" width="350" height="70" fill="#cba361" stroke="#e5c98c"/>
-<ellipse cx="337.4" cy="120.5" rx="1.6" ry="1.1" fill="#a37c47" opacity=".68"/>
-<ellipse cx="195.9" cy="163.2" rx="2.4" ry="1.6" fill="#a37c47" opacity=".68"/>
-<ellipse cx="423.3" cy="124.2" rx="1.8" ry="1.3" fill="#a37c47" opacity=".68"/>
-<ellipse cx="130.1" cy="132.1" rx="2.0" ry="1.4" fill="#a37c47" opacity=".68"/>
-<ellipse cx="129.0" cy="130.9" rx="2.3" ry="1.6" fill="#a37c47" opacity=".68"/>
-<ellipse cx="305.3" cy="132.2" rx="2.2" ry="1.5" fill="#a37c47" opacity=".68"/>
-<ellipse cx="395.2" cy="119.4" rx="2.6" ry="1.8" fill="#a37c47" opacity=".68"/>
-<ellipse cx="357.4" cy="139.4" rx="1.3" ry="0.9" fill="#a37c47" opacity=".68"/>
-<ellipse cx="445.5" cy="139.2" rx="1.2" ry="0.8" fill="#a37c47" opacity=".68"/>
-<ellipse cx="152.9" cy="169.8" rx="2.2" ry="1.5" fill="#a37c47" opacity=".68"/>
-<ellipse cx="394.4" cy="162.8" rx="2.1" ry="1.4" fill="#a37c47" opacity=".68"/>
-<ellipse cx="450.9" cy="141.7" rx="2.1" ry="1.4" fill="#a37c47" opacity=".68"/>
-<ellipse cx="402.0" cy="156.1" rx="2.7" ry="1.9" fill="#a37c47" opacity=".68"/>
-<ellipse cx="316.3" cy="161.3" rx="1.1" ry="0.7" fill="#a37c47" opacity=".68"/>
-<ellipse cx="197.5" cy="136.4" rx="1.2" ry="0.8" fill="#a37c47" opacity=".68"/>
-<ellipse cx="199.1" cy="125.1" rx="1.6" ry="1.1" fill="#a37c47" opacity=".68"/>
-<ellipse cx="336.1" cy="140.9" rx="1.7" ry="1.2" fill="#a37c47" opacity=".68"/>
-<ellipse cx="191.2" cy="135.0" rx="2.9" ry="2.0" fill="#a37c47" opacity=".68"/>
-<ellipse cx="340.3" cy="155.5" rx="1.3" ry="0.9" fill="#a37c47" opacity=".68"/>
-<ellipse cx="367.9" cy="128.8" rx="1.8" ry="1.2" fill="#a37c47" opacity=".68"/>
-<ellipse cx="456.4" cy="157.4" rx="2.1" ry="1.4" fill="#a37c47" opacity=".68"/>
-<ellipse cx="352.8" cy="169.6" rx="2.6" ry="1.7" fill="#a37c47" opacity=".68"/>
-<ellipse cx="197.9" cy="120.9" rx="1.6" ry="1.1" fill="#a37c47" opacity=".68"/>
-<ellipse cx="211.0" cy="131.7" rx="2.9" ry="2.0" fill="#a37c47" opacity=".68"/>
-<ellipse cx="418.0" cy="137.9" rx="2.3" ry="1.6" fill="#a37c47" opacity=".68"/>
-<ellipse cx="254.5" cy="173.9" rx="1.9" ry="1.3" fill="#a37c47" opacity=".68"/>
-<ellipse cx="210.1" cy="133.8" rx="2.1" ry="1.4" fill="#a37c47" opacity=".68"/>
-<ellipse cx="209.3" cy="154.1" rx="2.8" ry="1.9" fill="#a37c47" opacity=".68"/>
-<ellipse cx="255.8" cy="132.2" rx="3.0" ry="2.0" fill="#a37c47" opacity=".68"/>
-<ellipse cx="293.2" cy="124.5" rx="1.1" ry="0.7" fill="#a37c47" opacity=".68"/>
-<ellipse cx="157.3" cy="156.6" rx="2.6" ry="1.8" fill="#a37c47" opacity=".68"/>
-<ellipse cx="263.5" cy="122.8" rx="1.8" ry="1.2" fill="#a37c47" opacity=".68"/>
-<ellipse cx="458.7" cy="150.7" rx="2.9" ry="2.0" fill="#a37c47" opacity=".68"/>
-<ellipse cx="412.7" cy="119.7" rx="2.4" ry="1.7" fill="#a37c47" opacity=".68"/>
-<ellipse cx="351.8" cy="151.2" rx="1.5" ry="1.0" fill="#a37c47" opacity=".68"/>
-<ellipse cx="337.9" cy="125.7" rx="1.9" ry="1.3" fill="#a37c47" opacity=".68"/>
-<ellipse cx="274.3" cy="176.2" rx="2.8" ry="1.9" fill="#a37c47" opacity=".68"/>
-<path class="measure" d="M116 82v8m0 -4h350m0 -4v8M501 114h8m-4 0v70m-4 0h8"/>
-<text x="291" y="73" class="small">10 cm</text>
-<text x="537" y="155" class="small">2 cm</text>
-<!-- The top and side scales share one physical spacing: 35 drawing units per centimetre. -->
-<path d="M116 82v8M151 82v8M186 82v8M221 82v8M256 82v8M291 82v8M326 82v8M361 82v8M396 82v8M431 82v8M466 82v8M501 149h8" fill="none" stroke="#848688" stroke-width="1.35"/>
-<path d="M138 166h35M430 164v-35" fill="none" stroke="#f2dfac" stroke-width="1.5" stroke-dasharray="2 3"/>
-<path d="M138 156h35" class="step long"/><path d="M420 164v-35" class="step short"/>
-<path d="M138 152v8m35 -8v8M416 164h8m-8 -35h8" fill="none" stroke="#37393d" stroke-width="1.8"/>
-<text x="203" y="218" class="label">Along the 10 cm span</text>
-<text x="447" y="218" class="label">Across the 2 cm span</text>
-<rect x="126" y="233" width="154" height="9" rx="4.5" fill="#333438"/>
-<rect class="cost-long" x="126" y="233" width="15.4" height="9" rx="4.5" fill="#bacd85"/>
-<text x="203" y="269" class="green">0.2 units</text>
-<rect x="370" y="233" width="154" height="9" rx="4.5" fill="#333438"/>
-<rect class="cost-short" x="370" y="233" width="77.0" height="9" rx="4.5" fill="#bacd85"/>
-<text x="447" y="269" class="green">1 unit</text>
-<path d="M40 286H600" stroke="#3d3e40"/>
-<text x="320" y="314" class="footer">Both steps are 1 cm. Each complete span counts as 2 units.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="324" viewBox="0 0 640 324" role="img" aria-labelledby="title desc">
+  <title id="title">How much of the shadow can one light reach?</title>
+  <desc id="desc">Left, from above, the shadow loop follows the outline of the cheese. Three parallel rays arriving from the left enter the rind along the highlighted arc. Right, two equally long marks on a cheese block show how one centimetre counts as 0.2 units along its length and 1 unit across its thickness.</desc>
+  <defs>
+    <radialGradient id="rind" cx=".63" cy=".36" r=".76">
+      <stop stop-color="#efd398"/><stop offset=".69" stop-color="#d5af6c"/><stop offset="1" stop-color="#af854c"/>
+    </radialGradient>
+    <marker id="arrow" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="m1 1 5.5 3L1 7" fill="none" stroke="#bacd85" stroke-width="1.4" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: system-ui, sans-serif; text-anchor: middle; fill: #c8c9cc; font-size: 18px; }
+    .title { fill: #fafaf8; font-size: 21px; letter-spacing: -.4px; }
+    .panel { fill: #fafaf8; font-size: 19px; }
+    .value { fill: #bacd85; }
+    .rays { fill: none; stroke: #bacd85; stroke-width: 2; marker-end: url(#arrow); }
+    .ticks { fill: none; stroke: #929398; stroke-width: 1.4; }
+    .step { fill: none; stroke: #403929; stroke-width: 3.5; stroke-linecap: round; }
+    @media (prefers-reduced-motion: no-preference) {
+      .travel { stroke-dasharray: 1; animation: enter 8s ease-out infinite; }
+      .trace { stroke-dasharray: 1; animation: trace 8s ease-in-out infinite; }
+      @keyframes enter { 0%, 8% { stroke-dashoffset: 1; } 34%, 100% { stroke-dashoffset: 0; } }
+      @keyframes trace { 0%, 30% { stroke-dashoffset: 1; } 56%, 100% { stroke-dashoffset: 0; } }
+    }
+  </style>
+  <rect x="1" y="1" width="638" height="322" rx="17" fill="#161618" stroke="#404044"/>
+  <text x="320" y="33" class="title">How much of the shadow can one light reach?</text>
+  <path d="M308 56v202M22 276h596" fill="none" stroke="#404044"/>
+
+  <g aria-label="The third light, seen from above">
+    <text x="156" y="71" class="panel">The third light</text>
+    <ellipse cx="187" cy="163" rx="74" ry="58" fill="url(#rind)" stroke="#e5c98c" stroke-width="1.6"/>
+    <g fill="#ac8349" opacity=".52">
+      <ellipse cx="174" cy="123" rx="3.4" ry="2"/><ellipse cx="196" cy="128" rx="2" ry="1.4"/>
+      <ellipse cx="218" cy="149" rx="3" ry="2.4"/><ellipse cx="152" cy="165" rx="2.3" ry="1.6"/>
+      <ellipse cx="170" cy="191" rx="3.2" ry="1.9"/><ellipse cx="232" cy="174" rx="2" ry="1.2"/>
+      <ellipse cx="213" cy="198" rx="2.8" ry="2"/><ellipse cx="188" cy="153" rx="1.8" ry="1.3"/>
+    </g>
+    <!-- In plan view the silhouette is the shadow loop left by the vertical lights. -->
+    <path d="M131.7 124.4A74 58 0 0 0 131.7 201.6" fill="none" stroke="#4d533d" stroke-width="6.5"/>
+    <path class="trace" d="M131.7 124.4A74 58 0 0 0 131.7 201.6" pathLength="1" fill="none" stroke="#bacd85" stroke-width="4"/>
+    <g fill="#dce9ba" stroke="#494c3c"><circle cx="131.7" cy="124.4" r="3.5"/><circle cx="131.7" cy="201.6" r="3.5"/></g>
+    <g stroke="#6b7654" fill="none"><path d="M39 143h89M39 163h85M39 183h89"/></g>
+    <g class="rays">
+      <path class="travel" pathLength="1" d="M39 143h89"/><path class="travel" pathLength="1" d="M39 163h85"/><path class="travel" pathLength="1" d="M39 183h89"/>
+    </g>
+    <text x="157" y="251">One arc, seen from above</text>
+  </g>
+
+  <g aria-label="Measure a one-centimetre step">
+    <text x="474" y="71" class="panel">Measure a 1 cm step</text>
+    <!-- The front face uses 20 drawing units per centimetre on both axes. -->
+    <path class="ticks" d="M345 118h200M345 113v10m20 -8v6m20 -6v6m20 -6v6m20 -6v6m20 -8v10m20 -8v6m20 -6v6m20 -6v6m20 -6v6m20 -8v10"/>
+    <text x="445" y="106">10 cm</text>
+    <path d="M345 143l12 -9h200l-12 9Z" fill="#e8c98c" stroke="#d4b678"/>
+    <path d="M545 143l12 -9v40l-12 9Z" fill="#a77c48" stroke="#be965e"/>
+    <path d="M345 143h200v40H345Z" fill="#cba361" stroke="#e5c98c"/>
+    <g fill="#a37c47" opacity=".65">
+      <ellipse cx="363" cy="155" rx="2.1" ry="1.2"/><ellipse cx="403" cy="173" rx="2.6" ry="1.6"/>
+      <ellipse cx="430" cy="153" rx="3" ry="1.8"/><ellipse cx="451" cy="169" rx="1.8" ry="1.5"/>
+      <ellipse cx="476" cy="154" rx="2.8" ry="1.8"/><ellipse cx="500" cy="173" rx="1.6" ry="1.3"/>
+      <ellipse cx="532" cy="159" rx="2.1" ry="1.2"/>
+    </g>
+    <path class="ticks" d="M569 143v40m-5 -40h10m-8 20h6m-8 20h10"/>
+    <text x="599" y="169">2 cm</text>
+    <path class="step" d="M370 164h20M515 153v20"/>
+    <path d="M370 160v8m20 -8v8M511 153h8m-8 20h8" stroke="#403929" stroke-width="1.7"/>
+    <path class="ticks" d="M380 185v13m135 -13v13"/>
+    <text x="383" y="220">Lengthwise</text><text x="528" y="220">Across</text>
+    <text x="383" y="249" class="value">0.2 units</text><text x="528" y="249" class="value">1 unit</text>
+  </g>
+  <text x="320" y="305">A full span in each direction counts as two units.</text>
 </svg>

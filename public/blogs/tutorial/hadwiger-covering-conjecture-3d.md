@@ -48,23 +48,23 @@ Now move your eye to the silhouette. At its edge, a line of sight can just touch
 
 ![Opposite lights illuminate the curved cheese from above and below. A trace remains on the rind as the shadow boundary lifts into view and six directions reach its arcs.](/blogs/tutorial/assets/hadwiger-covering-conjecture-3d/shadow-boundary.svg)
 
-The angle matters. Shine straight down and up on a cube resting flat and both beams skim all four upright faces. That leaves entire faces dark. For the general proof, the researchers choose a direction that avoids grazing a whole straight segment of the surface. Then the missed points form one closed curve.
-
-Two of the eight directions are now spoken for. **Can the first pair be aimed so that six more directions reach the whole loop?** Dividing a loop into six pieces is easy. Finding one direction that enters the solid at *every point* of a given piece is the hard part.
+The angle matters. Shine straight down and up on a cube resting flat and both beams skim all four upright faces. That leaves entire faces dark. For the loop argument, the researchers choose a direction that avoids grazing a whole straight segment of the surface. The two lights then reach everything except a single loop. Turn the pair and a different part of the rind can become the outline.
 
 ## When one light can reach a whole piece
 
-The authors prove that one direction suffices for a short enough stretch of the loop, called an *arc*. But short compared with what? A centimetre along the length of a cheese block and a centimetre across its thin edge are the same distance on a ruler. They use very different fractions of the space inside the block.
+Keep the first two lights in place. Looking down on the cheese, mark a short piece of the shadow loop facing you. That piece is an *arc*. Shine a third light from your side. Its rays can enter the rind all along the marked arc, even though they meet it at different angles. **How much of the loop can we assign to one fixed light direction?**
 
-![A 1 cm mark uses a tenth of a 10 cm block’s length and half of its 2 cm thickness. The proof’s ruler assigns those steps 0.2 units and 1 unit.](/blogs/tutorial/assets/hadwiger-covering-conjecture-3d/directional-ruler.svg)
+![Seen from above, parallel rays from a third light reach a marked arc of the shadow loop. Beside it, two 1 cm steps on a block show how to measure movement along an arc.](/blogs/tutorial/assets/hadwiger-covering-conjecture-3d/directional-ruler.svg)
 
-The proof measures each small step along the arc against the longest straight segment that fits inside the solid **in that direction**. A full span counts as two units. On the illustrated block, a 1 cm step along its 10 cm length costs a tenth of two, or 0.2 units. Turn the same step across its 2 cm thickness and it costs half of two, or one unit. Add those costs as you trace the curve.
+Trace the shadow line with your finger. Each tiny movement is a step along the arc. The block beside the loop shows how the proof measures a step. Compare it with the longest straight segment that fits inside the solid **parallel to that step**. The ruler counts that full span as two units.
 
-Why use this ruler? Each step fits along a segment in a scaled copy of the solid. Convexity lets the authors combine successive steps into a single copy, adding their scale factors as they go. If an entire arc measures **less than two units**, those fractions add to less than one full span. A strictly smaller copy can contain the arc, and its placement gives one light direction that reaches every point along it.
+On the block, a 1 cm step lengthwise uses one tenth of the 10 cm span, so it counts as **0.2 units**. A 1 cm step across the 2 cm thickness uses half the span, so it counts as **one unit**. As your finger follows the loop around a bend, the direction changes. Measure each step in its own direction and add the results.
+
+If the arc measures **less than two units**, each step uses a fraction of a full span and those fractions sum to less than one. Each step fits in a copy scaled by its fraction. Convexity lets the authors combine those copies into one that contains the arc and is still smaller than the original solid. Its placement gives a single direction from which light enters the solid at every point of the arc.
 
 ## Why the six remaining lights suffice
 
-Now the number the proof needs is **twelve**. If a loop measures less than twelve, divide it into six arcs of equal measured length. Each is shorter than two, so each gets one light. In the animation the loop measures 11.4 units. Unroll it and each of its six arcs occupies 1.9 units on the ruler.
+In the animation below, the whole loop measures **11.4 units**. Divide it into six arcs of equal measured length and each measures **1.9**. That is under two, so a third light can cover the first arc, a fourth can cover the next, and so on through the eighth light. The same reasoning works for any loop measuring **less than twelve units**.
 
 ![A loop rolls one full turn along a ruler. Its six equal arcs each lay down 1.9 units, ending at 11.4, just short of twelve.](/blogs/tutorial/assets/hadwiger-covering-conjecture-3d/six-arc-lengths.svg)
 
