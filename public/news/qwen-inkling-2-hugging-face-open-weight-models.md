@@ -4,7 +4,7 @@ A model can get thousands of likes at launch. The more useful question is what d
 
 ## Qwen set the pace; Inkling 2 Mini drew a fast response
 
-Qwen3.8-27B earned **more than 13,000 likes in its first month** and passed **18,000 within three months**. Inkling 2 Mini reached **1,000 in four days** and **6,921 in 13 days**, putting it at No. 17 in the report’s Hub ranking. Those are different launch windows, so the milestones tell us how fast each found an audience rather than who would have led on the same day.
+Qwen3.8-27B drew **more than 13,000 likes in its first month** and passed **18,000 within three months**. Inkling 2 Mini picked up its **first 1,000 likes in four days**. By day 13, it had **6,921 likes** and ranked 17th on the Hub.
 
 The model pages add a second view. These are rounded counts from the official repositories on December 1, separate from the report’s launch figures.
 
