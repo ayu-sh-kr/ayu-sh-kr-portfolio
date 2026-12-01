@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="332" viewBox="0 0 640 332" role="img" aria-labelledby="title desc">
+<title id="title">One centimetre, two different costs</title>
+<desc id="desc">A cheese block ten centimetres long and two centimetres thick carries two equal one-centimetre marks. Along its length the mark uses one tenth of the span, or 0.2 units. Across its thickness it uses half the span, or one unit.</desc>
+<defs></defs>
+<style>
+  text { font-family: "DM Sans", system-ui, sans-serif; text-anchor: middle; font-weight: 400; }
+  .title { fill: #fafaf8; font-size: 22px; letter-spacing: -.35px; }
+  .label { fill: #efefe9; font-size: 18px; }
+  .small { fill: #c6c7c1; font-size: 18px; }
+  .green { fill: #c8dca0; font-size: 18px; }
+  .measure { fill: none; stroke: #b9beb1; stroke-width: 1.2; stroke-linecap: round; }
+  .leader { fill: none; stroke: #90958d; stroke-width: 1.15; stroke-linejoin: round; }
+  .step {fill:none;stroke:#344939;stroke-width:4;stroke-linecap:round;stroke-dasharray:35;animation:mark 7s ease-in-out infinite}
+  .short {animation-name:cross}
+  @keyframes mark {0%,7%,100%{stroke-dashoffset:35} 28%,87%{stroke-dashoffset:0}}
+  @keyframes cross {0%,35%,100%{stroke-dashoffset:35} 56%,87%{stroke-dashoffset:0}}
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<rect x="1" y="1" width="638" height="330" rx="17" fill="#161618" stroke="#404044"/>
+<text x="320" y="34" class="title">One centimetre, two different costs</text>
+<path d="M116 114l18 -12h350l-18 12Z" fill="#e8c98c" stroke="#d4b678"/><path d="M466 114l18 -12v70l-18 12Z" fill="#a77c48" stroke="#be965e"/>
+<rect x="116" y="114" width="350" height="70" fill="#cba361" stroke="#e5c98c"/>
+<ellipse cx="337.4" cy="120.5" rx="1.6" ry="1.1" fill="#a37c47" opacity=".68"/>
+<ellipse cx="195.9" cy="163.2" rx="2.4" ry="1.6" fill="#a37c47" opacity=".68"/>
+<ellipse cx="423.3" cy="124.2" rx="1.8" ry="1.3" fill="#a37c47" opacity=".68"/>
+<ellipse cx="130.1" cy="132.1" rx="2.0" ry="1.4" fill="#a37c47" opacity=".68"/>
+<ellipse cx="129.0" cy="130.9" rx="2.3" ry="1.6" fill="#a37c47" opacity=".68"/>
+<ellipse cx="305.3" cy="132.2" rx="2.2" ry="1.5" fill="#a37c47" opacity=".68"/>
+<ellipse cx="395.2" cy="119.4" rx="2.6" ry="1.8" fill="#a37c47" opacity=".68"/>
+<ellipse cx="357.4" cy="139.4" rx="1.3" ry="0.9" fill="#a37c47" opacity=".68"/>
+<ellipse cx="445.5" cy="139.2" rx="1.2" ry="0.8" fill="#a37c47" opacity=".68"/>
+<ellipse cx="152.9" cy="169.8" rx="2.2" ry="1.5" fill="#a37c47" opacity=".68"/>
+<ellipse cx="394.4" cy="162.8" rx="2.1" ry="1.4" fill="#a37c47" opacity=".68"/>
+<ellipse cx="450.9" cy="141.7" rx="2.1" ry="1.4" fill="#a37c47" opacity=".68"/>
+<ellipse cx="402.0" cy="156.1" rx="2.7" ry="1.9" fill="#a37c47" opacity=".68"/>
+<ellipse cx="316.3" cy="161.3" rx="1.1" ry="0.7" fill="#a37c47" opacity=".68"/>
+<ellipse cx="197.5" cy="136.4" rx="1.2" ry="0.8" fill="#a37c47" opacity=".68"/>
+<ellipse cx="199.1" cy="125.1" rx="1.6" ry="1.1" fill="#a37c47" opacity=".68"/>
+<ellipse cx="336.1" cy="140.9" rx="1.7" ry="1.2" fill="#a37c47" opacity=".68"/>
+<ellipse cx="191.2" cy="135.0" rx="2.9" ry="2.0" fill="#a37c47" opacity=".68"/>
+<ellipse cx="340.3" cy="155.5" rx="1.3" ry="0.9" fill="#a37c47" opacity=".68"/>
+<ellipse cx="367.9" cy="128.8" rx="1.8" ry="1.2" fill="#a37c47" opacity=".68"/>
+<ellipse cx="456.4" cy="157.4" rx="2.1" ry="1.4" fill="#a37c47" opacity=".68"/>
+<ellipse cx="352.8" cy="169.6" rx="2.6" ry="1.7" fill="#a37c47" opacity=".68"/>
+<ellipse cx="197.9" cy="120.9" rx="1.6" ry="1.1" fill="#a37c47" opacity=".68"/>
+<ellipse cx="211.0" cy="131.7" rx="2.9" ry="2.0" fill="#a37c47" opacity=".68"/>
+<ellipse cx="418.0" cy="137.9" rx="2.3" ry="1.6" fill="#a37c47" opacity=".68"/>
+<ellipse cx="254.5" cy="173.9" rx="1.9" ry="1.3" fill="#a37c47" opacity=".68"/>
+<ellipse cx="210.1" cy="133.8" rx="2.1" ry="1.4" fill="#a37c47" opacity=".68"/>
+<ellipse cx="209.3" cy="154.1" rx="2.8" ry="1.9" fill="#a37c47" opacity=".68"/>
+<ellipse cx="255.8" cy="132.2" rx="3.0" ry="2.0" fill="#a37c47" opacity=".68"/>
+<ellipse cx="293.2" cy="124.5" rx="1.1" ry="0.7" fill="#a37c47" opacity=".68"/>
+<ellipse cx="157.3" cy="156.6" rx="2.6" ry="1.8" fill="#a37c47" opacity=".68"/>
+<ellipse cx="263.5" cy="122.8" rx="1.8" ry="1.2" fill="#a37c47" opacity=".68"/>
+<ellipse cx="458.7" cy="150.7" rx="2.9" ry="2.0" fill="#a37c47" opacity=".68"/>
+<ellipse cx="412.7" cy="119.7" rx="2.4" ry="1.7" fill="#a37c47" opacity=".68"/>
+<ellipse cx="351.8" cy="151.2" rx="1.5" ry="1.0" fill="#a37c47" opacity=".68"/>
+<ellipse cx="337.9" cy="125.7" rx="1.9" ry="1.3" fill="#a37c47" opacity=".68"/>
+<ellipse cx="274.3" cy="176.2" rx="2.8" ry="1.9" fill="#a37c47" opacity=".68"/>
+<path class="measure" d="M116 82v8m0 -4h350m0 -4v8M501 114h8m-4 0v70m-4 0h8"/>
+<text x="291" y="73" class="small">10 cm</text>
+<text x="537" y="155" class="small">2 cm</text>
+<path d="M138 156h35" class="step long"/><path d="M420 164v-35" class="step short"/>
+<path d="M138 152v8m35 -8v8M416 164h8m-8 -35h8" fill="none" stroke="#3d4637" stroke-width="1.8"/>
+<text x="203" y="218" class="label">Along the 10 cm span</text>
+<text x="447" y="218" class="label">Across the 2 cm span</text>
+<rect x="126" y="233" width="154" height="9" rx="4.5" fill="#363a35"/>
+<rect x="126" y="233" width="15.4" height="9" rx="4.5" fill="#bbd38e"/>
+<text x="203" y="269" class="green">0.2 units</text>
+<rect x="370" y="233" width="154" height="9" rx="4.5" fill="#363a35"/>
+<rect x="370" y="233" width="77.0" height="9" rx="4.5" fill="#bbd38e"/>
+<text x="447" y="269" class="green">1 unit</text>
+<path d="M40 286H600" stroke="#3d3e40"/>
+<text x="320" y="314" class="small">Both steps are 1 cm. Each complete span counts as 2 units.</text>
+</svg>

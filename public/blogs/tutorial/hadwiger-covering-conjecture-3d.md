@@ -16,6 +16,8 @@ The word **convex** sets the scope of the puzzle. Pick two points anywhere in th
 
 Why allow overlap? Try covering the four-centimetre cube with eight **three-centimetre** cubes. Place one at each corner, with its outer faces flush against the corresponding faces of the original. The small cubes overlap in the middle, and the whole block is covered. This arrangement and the eight pieces on the cutting board both solve the same puzzle. For an unfamiliar shape, that freedom to overlap matters.
 
+![Face-on slices through two covers of a 4 cm cube. Four 2 cm squares meet edge to edge. Four 3 cm squares overlap in the middle. A second layer completes each cover.](/blogs/tutorial/assets/hadwiger-covering-conjecture-3d/overlapping-copies.svg)
+
 ## Why the cube needs precisely eight
 
 Could seven slightly smaller cubes work if you placed them more cleverly? Choose any two corners of the original. They differ by the full four centimetres in at least one direction. Two corners on the same edge are four centimetres apart along that edge. Two diagonally opposite corners differ by four centimetres along all three axes.
@@ -36,6 +38,10 @@ That rule makes the satellite illustration easier to read. Follow a beam aimed d
 
 Vladimir Boltyanski proved the general connection behind that experiment. If a collection of light directions illuminates the entire surface of a convex solid, the **same number of smaller copies** can cover the whole solid, interior included. The reverse also holds. The [paper gives the equivalence in Proposition 2.15](https://arxiv.org/html/2611.32334v3). It lets the researchers work on the surface for the rest of the proof. Every direction they can account for there counts toward the original covering problem.
 
+Watch the white point on the original face. As the green copy moves toward the lamp and shrinks, that point stays put. The space between the point and the green outline is the margin the light direction gives us.
+
+![In a side view, a transparent copy moves toward a lamp and shrinks slightly. The marked centre of the original face ends up inside the smaller copy.](/blogs/tutorial/assets/hadwiger-covering-conjecture-3d/light-to-copy.svg)
+
 ## Two lights reduce the problem to one loop
 
 Picture the pear-shaped cheese suspended between two distant lamps, one overhead and one below. Follow a vertical line through the middle of the cheese. It enters at the top and leaves at the bottom. The upper lamp reaches the first point, and the lower lamp reaches the second. The same reasoning works along every vertical line that passes through the interior, even a little way in from the edge.
@@ -50,9 +56,11 @@ There are six lamps left in the budget. A loop is convenient because you can sta
 
 ## How short must a section be for one lamp to reach it?
 
-A centimetre has different significance depending on which way you travel across the cheese. Imagine a piece ten centimetres tall and only two centimetres wide. A one-centimetre step in the long direction uses a tenth of the available span. The same step sideways uses half. If you want to know whether a smaller replica can contain a curved strip, those fractions tell you more than the distance alone.
+A centimetre has different significance depending on which way you travel across the cheese. Imagine a piece ten centimetres long and only two centimetres thick. A one-centimetre step in the long direction uses a tenth of the available span. The same step sideways uses half. If you want to know whether a smaller replica can contain a curved strip, those fractions tell you more than the distance alone.
 
 The proof measures a trip around the rind in those terms. Break the trip into tiny straight steps. For each step, find the longest straight segment that would fit anywhere inside the cheese **parallel to that step**. Compare the step with that segment, then add up the contributions along the trip. In the authors’ units, a full available span counts as two. In our example, the one-centimetre step lengthwise costs 0.2 units. Sideways it costs one.
+
+![Two 1 cm marks on a 10 cm by 2 cm cheese block. The lengthwise mark uses a tenth of the full span, while the crosswise mark uses half of it.](/blogs/tutorial/assets/hadwiger-covering-conjecture-3d/directional-ruler.svg)
 
 Here is what that choice of ruler buys. Each short step can fit along a segment in a scaled copy. A step using a tenth of an available span needs only a tenth-scale copy for its two ends. Convexity lets the proof combine successive steps: the sampled points along the walk fit into one copy whose scale is at most the sum of those fractions. Take finer and finer steps and the argument covers the curve between the sample points as well.
 
@@ -61,6 +69,10 @@ If a section of rind measures **less than two units**, those fractions add up to
 ## Where the last six directions come from
 
 Suppose you can find a view whose loop measures 11.4 units. Walk around it and make a mark every 1.9 units. On returning to your starting point, you have six sections. Each falls below the two-unit threshold. Each therefore gets one lighting direction. The arithmetic works for **any loop shorter than twelve**. What the researchers still owe us is a reason that every shape has a suitable view.
+
+Picture the measured length as a ring rolling along a ruler. Each time a mark touches down, another 1.9 units have gone by. The ring stands for the distance along the rind; the actual shadow boundary can bend out of a plane.
+
+![A ring rolls one full turn, laying six equal arcs end to end along a ruler. Each arc measures 1.9 units, for a total of 11.4.](/blogs/tutorial/assets/hadwiger-covering-conjecture-3d/six-arc-lengths.svg)
 
 They start with solids made of flat faces. Turn one in your hand and watch its outline. An edge appears on the outline when one of the faces meeting there turns toward you and the other turns away. Over many viewing angles, an edge’s contribution depends on its length and on how often that happens. This gives the authors a way to average the outline length over directions without guessing which view to use.
 
