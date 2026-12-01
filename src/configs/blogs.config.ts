@@ -61,7 +61,7 @@ export const blogPosts: readonly BlogPost[] = [
     category: "tutorial",
     tags: ["mathematics", "ai"],
     source: "/blogs/tutorial/hadwiger-covering-conjecture-3d.md",
-    minutes: 10,
+    minutes: 7,
   },
   {
     slug: "ui-design-trends-skeuomorphism-isometric-glass",
