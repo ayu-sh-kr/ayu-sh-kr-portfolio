@@ -6,7 +6,7 @@ import {Consent, type ConsentChoice, type ConsentMode, type ConsentState} from "
 /** Authored copy and action definitions for the two supported notice modes. */
 const COPY: Record<ConsentMode, {title: string; description: string; actions: readonly {choice: ConsentChoice; label: string; className: string}[]}> = {
   notice: {
-    title: "No advertising or cross-site tracking.",
+    title: "No ad trackers or cross-site tracking.",
     description: "Anonymous, cookieless analytics measure page use, reading depth, and form outcomes. A small number of preferences stays on your device.",
     actions: [{choice: "ack", label: "Got it", className: "consent-notice__button--solid"}],
   },
