@@ -51,7 +51,7 @@
     }
   </style>
   <rect x="1" y="1" width="556" height="332" rx="17" fill="#161618" stroke="#404044"/>
-  <text x="279" y="34" class="title centre">What’s still dark on the rind?</text>
+  <text x="279" y="34" class="title centre">What’s still dark on the equator?</text>
   <text x="279" y="58" class="small centre">Top view · the upper and lower lamps stay on</text>
   <g transform="translate(160 183)">
     <use href="#cheese"/>
@@ -66,7 +66,7 @@
   <path d="M274 86v187" class="line" opacity=".55"/>
   <g transform="translate(300 92)">
     <text class="small" y="1">Lamps on</text>
-    <g transform="translate(0 25)"><circle cx="4" cy="-2" r="4" class="track"/><circle cx="4" cy="-2" r="4" class="active stage0"/><text x="18" y="2" class="panel">Top and bottom</text><text x="18" y="20" class="small">Whole rim in shadow</text></g>
+    <g transform="translate(0 25)"><circle cx="4" cy="-2" r="4" class="track"/><circle cx="4" cy="-2" r="4" class="active stage0"/><text x="18" y="2" class="panel">Top and bottom</text><text x="18" y="20" class="small">Whole circle in shadow</text></g>
     <g transform="translate(0 72)"><circle cx="4" cy="-2" r="4" class="track"/><circle cx="4" cy="-2" r="4" class="active stage1"/><text x="18" y="2" class="panel">Add nine o’clock</text><text x="18" y="20" class="small">Right half still dark</text></g>
     <g transform="translate(0 119)"><circle cx="4" cy="-2" r="4" class="track"/><circle cx="4" cy="-2" r="4" class="active stage2"/><text x="18" y="2" class="panel">Add one o’clock</text><text x="18" y="20" class="small">Four to six still dark</text></g>
     <g transform="translate(0 166)"><circle cx="4" cy="-2" r="4" class="track"/><circle cx="4" cy="-2" r="4" class="active stage3"/><text x="18" y="2" class="panel">Add five o’clock</text><text x="18" y="20" class="small">Whole surface lit</text></g>

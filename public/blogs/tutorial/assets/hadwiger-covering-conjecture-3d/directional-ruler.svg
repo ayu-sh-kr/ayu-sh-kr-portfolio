@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 558 350" width="558" height="350" role="img" aria-labelledby="title desc">
-  <title id="title">The arc, the ruler and the copy</title>
-  <desc id="desc">Two top views of the same ten-centimetre cheese ball. A pencil traces the rind from eight to ten o’clock. This curved walk is 5.24 cm, about 1.05 shape units. The straight diameter is 10 cm or two units. At right a transparent copy slides left towards the lamp, then shrinks. Its outline encloses the marked arc, including both ends.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 558 346" width="558" height="346" role="img" aria-labelledby="title desc">
+  <title id="title">A smaller ball centred at nine o’clock</title>
+  <desc id="desc">A ten-centimetre cheese ball seen from above. The arc from eight to ten measures 5.24 cm. From its midpoint at nine, either endpoint is 2.62 cm along the circle and closer in a straight line. A copy centred at nine grows to that radius, enclosing the marked arc at about 52% scale.</desc>
   <defs>
     <radialGradient id="rind" cx="37%" cy="28%" r="78%">
       <stop stop-color="#f2d79d"/><stop offset=".65" stop-color="#d6af6e"/><stop offset="1" stop-color="#a77c48"/>
@@ -15,63 +15,60 @@
       </g>
       <path d="M-36 -41q8 -8 19 -10m-26 18 3 -4" fill="none" stroke="#f7e6bf" stroke-width="2" stroke-linecap="round" opacity=".65"/>
     </g>
-    <g id="beam" fill="none" stroke="#bacd85" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M-110 -11h48m-4 -3 4 3 -4 3M-114 0h50m-4 -3 4 3 -4 3M-110 11h48m-4 -3 4 3 -4 3"/>
-      <path d="m-123 -8 8 3v10l-8 3z" fill="#849262"/><path d="M-125 -5h-5v10h5"/>
-    </g>
   </defs>
   <style>
-    text { font-family: system-ui, sans-serif; fill:#fafaf8; }
+    text { font-family:system-ui,sans-serif; fill:#fafaf8; text-anchor:middle; }
     .title { font-size:21px; font-weight:550; letter-spacing:-.45px; }
-    .label { font-size:16px; } .small { font-size:15px; fill:#c8c9cc; }
-    .accent { fill:#cadba4; } .line { fill:none; stroke:#616169; stroke-width:1.2; }
-    .rim { fill:none; stroke:#bacd85; stroke-width:5; }
-    .rim-base { fill:none; stroke:#423a30; stroke-width:6; }
-    .shadow { fill:none; stroke:#f5e8cc; stroke-width:2; stroke-dasharray:1 5; stroke-linecap:round; }
-    .clock { font-size:12px; fill:#493b29; font-weight:600; text-anchor:middle; }
-    .centre { text-anchor:middle; }
-    .arc { fill:none; stroke:#473a28; stroke-width:5; stroke-linecap:round; }
-    .chalk { fill:none; stroke:#fff4d8; stroke-width:2.4; stroke-linecap:round; }
-    .pin { fill:#fff4d8; stroke:#493b29; stroke-width:1.5; }
-    .copy { transform:translateX(-17px) scale(.90); fill:#bacd85; fill-opacity:.12; stroke:#cedfa8; stroke-width:3; }
+    .label { font-size:17px; } .small { font-size:15px; fill:#c8c9cc; }
+    .hour {font-size:14px;fill:#483927;font-weight:600;}
+    .edge { fill:none; stroke:#483927; stroke-width:5; stroke-linecap:round; }
+    .arc { fill:none; stroke:#fff2d6; stroke-width:2.4; stroke-linecap:round; }
+    .pin { fill:#fff5db; stroke:#493b29; stroke-width:1.5; }
+    .copy { fill:#bacd85; fill-opacity:.22; stroke:#c9dda0; stroke-width:2.5; }
+    .radius { fill:none;stroke:#e3edcc;stroke-width:1.8; }
+    .half,.copy,.radius { transform-origin:0 0; }
     @media (prefers-reduced-motion:no-preference) {
-      .trace { stroke-dasharray:1; animation:trace 18s ease-in-out infinite; }
-      .copy { animation:fit 18s ease-in-out infinite; }
-      @keyframes trace { 0%,8%,100%{stroke-dashoffset:1} 32%,95%{stroke-dashoffset:0} }
-      @keyframes fit {
-        0%,35%,100%{transform:translateX(0) scale(1);opacity:0}
-        41%{transform:translateX(0) scale(1);opacity:1}
-        58%,64%{transform:translateX(-17px) scale(1);opacity:1}
-        77%,95%{transform:translateX(-17px) scale(.9);opacity:1}
-      }
+      .half { stroke-dasharray:1; animation:trace 17s ease-in-out infinite; }
+      .copy,.radius { animation:grow 17s ease-in-out infinite; }
+      @keyframes trace { 0%,9%,100%{stroke-dashoffset:1} 36%,95%{stroke-dashoffset:0} }
+      @keyframes grow { 0%,36%,100%{transform:scale(.03);opacity:0} 42%{opacity:1} 68%,95%{transform:scale(1);opacity:1} }
     }
   </style>
-  <rect x="1" y="1" width="556" height="348" rx="17" fill="#161618" stroke="#404044"/>
-  <text x="279" y="34" class="title centre">One pencil mark, one smaller copy</text>
-  <text x="279" y="58" class="small centre">The same round cheese, seen from above</text>
-  <path d="M279 83v208M24 303h510" class="line" opacity=".55"/>
-  <text x="141" y="95" class="label centre">Measure along the rind</text>
-  <text x="418" y="95" class="label centre">Slide towards the lamp</text>
+  <rect x="1" y="1" width="556" height="344" rx="17" fill="#161618" stroke="#404044"/>
+  <text x="279" y="34" class="title">Why a smaller copy reaches both ends</text>
+  <text x="279" y="58" class="small">The same 10 cm cheese ball, seen from above</text>
+  <path d="M279 80v207M24 295h510" fill="none" stroke="#404044"/>
+  <text x="138" y="100" class="label">Halve the marked arc</text>
+  <text x="420" y="100" class="label">Centre a copy at nine</text>
   <defs>
-    <path id="arc" d="M-58.89 34A68 68 0 0 1 -58.89 -34" pathLength="1"/>
-    <g id="ends"><circle class="pin" cx="-58.89" cy="34" r="3.7"/><circle class="pin" cx="-58.89" cy="-34" r="3.7"/></g>
+    <path id="lower" d="M-68 0A68 68 0 0 0 -58.89 34" pathLength="1"/>
+    <path id="upper" d="M-68 0A68 68 0 0 1 -58.89 -34" pathLength="1"/>
+    <g id="marked"><use href="#lower" class="edge"/><use href="#upper" class="edge"/>
+      <use href="#lower" class="arc"/><use href="#upper" class="arc"/></g>
+    <g id="marks"><circle cx="-58.89" cy="-34" r="3" class="pin"/>
+      <circle cx="-58.89" cy="34" r="3" class="pin"/><circle cx="-68" r="3" class="pin"/></g>
   </defs>
-  <g transform="translate(151 187)">
+  <g transform="translate(144 185)">
     <use href="#cheese"/>
-    <use href="#arc" class="arc"/><use href="#arc" class="chalk trace"/>
-    <use href="#ends"/>
-    <text x="-72" y="-33" class="small" text-anchor="end">10</text>
-    <text x="-72" y="40" class="small" text-anchor="end">8</text>
+    <use href="#lower" class="edge"/><use href="#upper" class="edge"/>
+    <use href="#lower" class="arc half"/><use href="#upper" class="arc half"/>
+    <use href="#marks"/>
+    <g class="small"><text x="-76" y="-32">10</text><text x="-82" y="5">9</text><text x="-75" y="39">8</text></g>
     <path d="M0 -68V68m-5 -136h10m-10 136h10" fill="none" stroke="#614c32" stroke-width="1.5"/>
     <rect x="-28" y="-12" width="56" height="24" rx="6" fill="#edd29a"/>
-    <text y="5" class="centre" style="font-size:15px;fill:#463926">10 cm</text>
+    <text y="5" class="hour">10 cm</text>
   </g>
-  <g transform="translate(433 187)">
-    <use href="#cheese"/><use href="#beam"/>
-    <circle r="68" class="copy"/>
-    <use href="#arc" class="arc"/><use href="#arc" class="chalk"/><use href="#ends"/>
+  <g transform="translate(438 185)">
+    <use href="#cheese"/>
+    <g transform="translate(-68 0)">
+      <!-- The radius is half the length of a 60-degree arc on a radius-68 circle. -->
+      <circle r="35.605" class="copy"/>
+      <path d="M0 0h-35.605m0 -3v6" class="radius"/>
+    </g>
+    <use href="#marked"/><use href="#marks"/>
+    <text x="-49" y="-35" class="hour">10</text><text x="-52" y="5" class="hour">9</text><text x="-48" y="40" class="hour">8</text>
   </g>
-  <text x="139" y="278" class="small centre">Curved walk ≈ 5.24 cm</text>
-  <path d="M330 273h20" class="rim"/><text x="360" y="278" class="small">Smaller copy</text>
-  <text x="279" y="329" class="small centre">10 cm across = 2 units · Marked arc ≈ 1.05 units</text>
+  <text x="139" y="276" class="small">Each half ≈ 2.62 cm</text>
+  <text x="416" y="276" class="small">Copy radius ≈ 2.62 cm</text>
+  <text x="279" y="325" class="label" style="fill:#ccdfaa">Copy diameter ≈ 5.24 cm · Original diameter 10 cm</text>
 </svg>
