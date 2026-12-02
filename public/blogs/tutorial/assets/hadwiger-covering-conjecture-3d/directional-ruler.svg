@@ -38,7 +38,7 @@
     }
   </style>
   <rect x="1" y="1" width="658" height="318" rx="17" fill="#161618" stroke="#404044"/>
-  <text x="330" y="33" class="title">Why a smaller copy reaches both ends</text>
+  <text x="330" y="33" class="title">One sixth of the equator, from eight to ten</text>
   <path class="divider" d="M330 60v184M24 271h612"/>
   <defs>
     <path id="lower" d="M-68 0A68 68 0 0 0 -58.89 34" pathLength="1"/>
@@ -72,5 +72,5 @@
   </g>
   <text x="171" y="249" class="label">Half the arc ≈ 2.62 cm</text>
   <text x="489" y="249" class="label">Copy radius ≈ 2.62 cm</text>
-  <text x="330" y="299" class="footer">Centred at nine, a 5.24 cm copy covers the arc from eight to ten.</text>
+  <text x="330" y="299" class="footer">A 5.24 cm copy covers this marked arc. The lamp reaches farther.</text>
 </svg>
