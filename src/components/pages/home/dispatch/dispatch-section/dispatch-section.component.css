@@ -65,6 +65,17 @@ portfolio-dispatch .dispatch-panel h3 {
   text-wrap: pretty;
 }
 
+portfolio-dispatch .dispatch-story h3 {
+  font-weight: 500;
+}
+
+portfolio-dispatch .dispatch-read-time {
+  color: var(--muted-color);
+  font-size: var(--type-compact-size);
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+}
+
 portfolio-dispatch .dispatch-stage .editorial-summary {
   max-inline-size: 45ch;
 }

@@ -12,6 +12,8 @@ import {CoffeeSizePickerComponent} from "@app/components/pages/coffee/order/coff
 import {PrivacyDocumentHeaderComponent} from "@app/components/pages/privacy/document/privacy-document-header/privacy-document-header.component.ts";
 import {TermsDocumentHeaderComponent} from "@app/components/pages/terms/document/terms-document-header/terms-document-header.component.ts";
 import {blogPosts, getBlogPath, getBlogPostsForIndex, getLatestBlogPost, getRelatedBlogPosts, type BlogPost} from "@app/configs/blogs.config.ts";
+import {getNewsNote} from "@app/configs/news.config.ts";
+import {portfolioContent} from "@app/data/portfolio-content.ts";
 import {coffeeContent} from "@app/data/coffee-content.ts";
 import {escapeHtml} from "@app/utils/html.utils.ts";
 
@@ -71,6 +73,21 @@ it("renders each homepage editorial section in its own component", () => {
     expect([...root.querySelectorAll(":scope > section")].map((section) => section.id)).toEqual([sectionId]);
     view.dispose();
   }
+});
+
+it("shows the published reading estimate after each curated Dispatch headline", () => {
+  const root = document.createElement("div");
+  const view = render(root, new PortfolioDispatchComponent().render());
+  const {stories, readTimeLabel} = portfolioContent.editorial.dispatch;
+  const estimates = [...root.querySelectorAll(".dispatch-story h3 + .dispatch-read-time")];
+
+  expect(estimates.map((estimate) => estimate.textContent?.trim())).toEqual(stories.map(({slug}) => {
+    const note = getNewsNote(slug);
+    expect(note).toBeDefined();
+    return `${note!.minutes} ${readTimeLabel}`;
+  }));
+  expect(root.querySelector(".dispatch-sponsor .dispatch-read-time")).toBeNull();
+  view.dispose();
 });
 
 it("features the newest published Blog post even if it is added at the end of the catalog", () => {

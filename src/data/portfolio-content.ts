@@ -133,6 +133,7 @@ export const portfolioContent = {
       summary: "I cover developer tools, AI, and infrastructure. Each Dispatch explains what shipped, how it works, and what it changes for the people building with it.",
       storyPickerLabel: "Explore The Dispatch",
       compactStoriesLabel: "Selected stories",
+      readTimeLabel: "min read",
       stories: [
         {
           slug: "browser-compute-tabernetes-llm-os",

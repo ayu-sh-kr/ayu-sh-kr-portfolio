@@ -2006,7 +2006,7 @@
           "name": "portfolio-dispatch",
           "source": {
             "file": "./src/components/pages/home/dispatch/dispatch-section/dispatch-section.component.ts",
-            "offset": 618
+            "offset": 631
           },
           "attributes": [],
           "js": {

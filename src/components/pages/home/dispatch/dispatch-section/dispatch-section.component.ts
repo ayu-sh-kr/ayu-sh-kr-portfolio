@@ -1,6 +1,6 @@
 import { BaseElement, Component } from "@ayu-sh-kr/dota-wrap/core";
 import { html, type TemplateResult } from "@ayu-sh-kr/dota-wrap/rendering";
-import { newsNotes } from "@app/configs/news.config.ts";
+import { getNewsNote, newsNotes } from "@app/configs/news.config.ts";
 import { portfolioContent } from "@app/data/portfolio-content.ts";
 
 const { dispatch } = portfolioContent.editorial;
@@ -15,7 +15,7 @@ const countFormat = new Intl.NumberFormat("en");
   shadow: false,
 })
 export class PortfolioDispatchComponent extends BaseElement {
-  /** Renders the curated stories, archive, and sponsor actions. */
+  /** Renders curated stories with their published reading estimates, plus archive and sponsor actions. */
   render(): TemplateResult {
     return html`
       <section id="dispatch" class="editorial-section dispatch-section layout-page" aria-labelledby="dispatch-title">
@@ -41,17 +41,24 @@ export class PortfolioDispatchComponent extends BaseElement {
             <div class="dispatch-ledger">
               <p class="motion-eyebrow dispatch-compact-stories-label">${dispatch.compactStoriesLabel}</p>
               <ol class="dispatch-stories" role="list">
-                ${dispatch.stories.map((story, index) => html`
-                  <li id="dispatch-story-${index + 1}" class="dispatch-panel dispatch-story">
-                    <article class="dispatch-story-copy motion-reveal">
-                      <p class="dispatch-story-label motion-eyebrow">${story.topic}</p>
-                      <h3>
-                        <a class="app-link app-link--card" href="/news/${story.slug}/">${story.title}</a>
-                      </h3>
-                      <p class="editorial-summary">${story.summary}</p>
-                    </article>
-                  </li>
-                `)}
+                ${dispatch.stories.map((story, index) => {
+                  const note = getNewsNote(story.slug);
+
+                  return html`
+                    <li id="dispatch-story-${index + 1}" class="dispatch-panel dispatch-story">
+                      <article class="dispatch-story-copy motion-reveal">
+                        <p class="dispatch-story-label motion-eyebrow">${story.topic}</p>
+                        <h3>
+                          <a class="app-link app-link--card" href="/news/${story.slug}/">${story.title}</a>
+                        </h3>
+                        ${note ? html`
+                          <span class="dispatch-read-time">${note.minutes} ${dispatch.readTimeLabel}</span>
+                        ` : null}
+                        <p class="editorial-summary">${story.summary}</p>
+                      </article>
+                    </li>
+                  `;
+                })}
                 <li id="dispatch-sponsor" class="dispatch-panel dispatch-sponsor">
                   <div class="dispatch-story-copy">
                     <p class="motion-eyebrow">${dispatch.partnership.eyebrow}</p>
