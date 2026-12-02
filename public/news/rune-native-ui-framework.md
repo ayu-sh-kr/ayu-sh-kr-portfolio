@@ -14,11 +14,11 @@ Rune splits the work between the application and the renderer. The application d
 
 The **render thread** advances animations and draws each frame on the GPU. When a panel slides open, the app can calculate its destination once. The render thread draws the movement without asking the app to rebuild the view tree for each frame. On macOS, Rune defaults to its own Metal backend and also offers wgpu.
 
-## How Rune connects to OpenCode
+## Where Rune runs today: Hex and OpenCode Desktop
 
-Anomaly wants a shared native UI toolkit for its apps, and its roadmap names **OpenCode Desktop** as the flagship test. Rune would provide the interface layer for the desktop client, including its controls, text and animations. The decision about replacing its existing desktop stack remains open.
+Anomaly set out to build a shared UI toolkit for its desktop apps. It was already using Rune for settings and floating overlays in **Hex**, its voice dictation app, when it named **OpenCode Desktop** as the flagship test for the framework. That test now has a [downloadable Rune build](https://github.com/anomalyco/opencode-rune/releases/tag/v0.0.0-dev-522), available on a development channel alongside the regular Electron app.
 
-Anomaly already uses Rune in **Hex, its voice dictation app**, for settings and floating overlays. That gives the framework an existing application to develop against while the broader desktop plans take shape.
+Rune draws the app interface. The first time you open OpenCode’s embedded browser pane, the app [downloads the Chromium runtime separately](https://github.com/anomalyco/opencode-rune/blob/v0.0.0-dev-522/docs/releasing.md#embedded-browser-engine). Anomaly lists the runtime download at roughly **127–142 MB**, depending on the platform.
 
 For a look at how another Rust framework handles the same rendering work, see [how Zed and Discord use GPUI](/news/rust-native-apps-discord-gpui-rune/).
 
