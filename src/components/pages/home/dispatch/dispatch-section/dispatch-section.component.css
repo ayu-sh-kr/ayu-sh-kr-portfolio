@@ -92,14 +92,16 @@ portfolio-dispatch .dispatch-section:not([data-dispatch-stepped])
   display: none;
 }
 
-portfolio-dispatch .dispatch-section:not([data-dispatch-stepped]) .dispatch-story:first-child {
-  padding-block: var(--layout-space-4);
-}
+@media (min-width: 48rem) {
+  portfolio-dispatch .dispatch-section:not([data-dispatch-stepped]) .dispatch-story:first-child {
+    padding-block: var(--layout-space-4);
+  }
 
-portfolio-dispatch .dispatch-section:not([data-dispatch-stepped]) .dispatch-story:not(:first-child) h3 {
-  font-size: clamp(1rem, 2vw, 1.3rem);
-  line-height: 1.4;
-  max-inline-size: none;
+  portfolio-dispatch .dispatch-section:not([data-dispatch-stepped]) .dispatch-story:not(:first-child) h3 {
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    line-height: 1.4;
+    max-inline-size: none;
+  }
 }
 
 portfolio-dispatch .dispatch-section:not([data-dispatch-stepped]) .dispatch-panel h3 a {
@@ -248,18 +250,26 @@ portfolio-dispatch .dispatch-picker button:is(:hover, [aria-current]) {
     font-size: clamp(2.25rem, 8.5vw, 3.25rem);
   }
 
-  portfolio-dispatch .dispatch-story:first-child {
+  portfolio-dispatch .dispatch-section:not([data-dispatch-stepped]) .dispatch-story {
     padding-block: var(--layout-space-3);
+  }
+
+  portfolio-dispatch .dispatch-story-copy {
+    gap: var(--layout-space-1);
   }
 
   portfolio-dispatch .dispatch-story:first-child .editorial-summary {
     display: none;
   }
 
-  portfolio-dispatch .dispatch-story:first-child h3 {
-    font-size: 1.125rem;
+  portfolio-dispatch .dispatch-section:not([data-dispatch-stepped]) .dispatch-story h3 {
+    font-size: 1.0625rem;
     line-height: 1.4;
     max-inline-size: none;
+  }
+
+  portfolio-dispatch .dispatch-read-time {
+    font-size: var(--type-eyebrow-size);
   }
 
   portfolio-dispatch .dispatch-actions > .app-link--text {
