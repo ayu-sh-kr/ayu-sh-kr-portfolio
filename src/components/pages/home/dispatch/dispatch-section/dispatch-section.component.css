@@ -93,11 +93,11 @@ portfolio-dispatch .dispatch-section:not([data-dispatch-stepped])
 }
 
 @media (min-width: 48rem) {
-  portfolio-dispatch .dispatch-section:not([data-dispatch-stepped]) .dispatch-story:first-child {
+  portfolio-dispatch .dispatch-section:not([data-dispatch-stepped]) .dispatch-story:where(:first-child) {
     padding-block: var(--layout-space-4);
   }
 
-  portfolio-dispatch .dispatch-section:not([data-dispatch-stepped]) .dispatch-story:not(:first-child) h3 {
+  portfolio-dispatch .dispatch-section:not([data-dispatch-stepped]) .dispatch-story:where(:not(:first-child)) h3 {
     font-size: clamp(1rem, 2vw, 1.3rem);
     line-height: 1.4;
     max-inline-size: none;
@@ -124,8 +124,52 @@ portfolio-dispatch .dispatch-section:not([data-dispatch-stepped]) .dispatch-pane
     align-items: start;
   }
 
-  portfolio-dispatch .dispatch-section:not([data-dispatch-stepped]) .dispatch-story:first-child {
+  portfolio-dispatch .dispatch-section:not([data-dispatch-stepped]) .dispatch-story:where(:first-child) {
     grid-row: span 2;
+  }
+}
+
+/* Desktop-site mode can widen the viewport without giving a touch device a mouse. */
+@media (min-width: 54rem) and (pointer: coarse) {
+  portfolio-dispatch .dispatch-section:not([data-dispatch-stepped]) .dispatch-stage {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "intro stories"
+      "links stories";
+    column-gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+
+  portfolio-dispatch .dispatch-section:not([data-dispatch-stepped]) .editorial-header {
+    grid-area: intro;
+  }
+
+  portfolio-dispatch .dispatch-section:not([data-dispatch-stepped]) .dispatch-actions {
+    grid-area: links;
+  }
+
+  portfolio-dispatch .dispatch-section:not([data-dispatch-stepped]) .dispatch-ledger {
+    grid-area: stories;
+  }
+
+  portfolio-dispatch .dispatch-section:not([data-dispatch-stepped]) .dispatch-stories {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  portfolio-dispatch .dispatch-section:not([data-dispatch-stepped]) .dispatch-story {
+    grid-row: auto;
+    padding-block: var(--layout-space-2);
+  }
+
+  portfolio-dispatch .dispatch-section:not([data-dispatch-stepped]) .dispatch-story h3 {
+    max-inline-size: none;
+    font-size: clamp(1rem, 1.85vw, 1.25rem);
+    line-height: 1.4;
+  }
+
+  portfolio-dispatch .dispatch-section:not([data-dispatch-stepped]) .dispatch-story .editorial-summary {
+    display: none;
   }
 }
 
