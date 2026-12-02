@@ -529,7 +529,7 @@ export const newsNotes: readonly NewsNote[] = [
     slug: "rune-native-ui-framework",
     date: "2026-11-06",
     title: "Rune is Anomaly’s native Rust UI framework for desktop apps",
-    summary: "How Anomaly’s Rune UI framework uses Taffy layout and GPU rendering, where Hex uses it today, and what OpenCode Desktop would test.",
+    summary: "How Anomaly’s Rune UI framework draws desktop apps in Rust, where Hex uses it, and how to try the OpenCode Desktop dev build.",
     kind: "reading",
     document: "/news/rune-native-ui-framework.md",
     keywords: ["Anomaly Rune UI framework", "Rust native desktop UI", "Rune Taffy layout", "OpenCode Desktop", "Hex dictation app"],
