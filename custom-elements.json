@@ -3063,6 +3063,39 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/pages/home/editorial/editorial-section/editorial-section.component.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "PortfolioEditorialComponent",
+          "customElement": true,
+          "tagName": "portfolio-editorial",
+          "superclass": {
+            "name": "BaseElement"
+          },
+          "members": [],
+          "attributes": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "PortfolioEditorialComponent",
+          "declaration": {
+            "name": "PortfolioEditorialComponent"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "portfolio-editorial",
+          "declaration": {
+            "name": "PortfolioEditorialComponent"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/pages/home/hero/hero-section/hero-section.component.js",
       "declarations": [
         {

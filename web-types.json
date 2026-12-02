@@ -1992,6 +1992,17 @@
           }
         },
         {
+          "name": "portfolio-editorial",
+          "source": {
+            "file": "./src/components/pages/home/editorial/editorial-section/editorial-section.component.ts",
+            "offset": 715
+          },
+          "attributes": [],
+          "js": {
+            "properties": []
+          }
+        },
+        {
           "name": "portfolio-hero",
           "source": {
             "file": "./src/components/pages/home/hero/hero-section/hero-section.component.ts",
