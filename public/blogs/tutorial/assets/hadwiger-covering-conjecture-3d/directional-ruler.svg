@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 558 346" width="558" height="346" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 320" width="660" height="320" role="img" aria-labelledby="title desc">
   <title id="title">A smaller ball centred at nine o’clock</title>
   <desc id="desc">A ten-centimetre cheese ball seen from above. The arc from eight to ten measures 5.24 cm. From its midpoint at nine, either endpoint is 2.62 cm along the circle and closer in a straight line. A copy centred at nine grows to that radius, enclosing the marked arc at about 52% scale.</desc>
   <defs>
@@ -17,29 +17,29 @@
     </g>
   </defs>
   <style>
-    text { font-family:system-ui,sans-serif; fill:#fafaf8; text-anchor:middle; }
-    .title { font-size:21px; font-weight:550; letter-spacing:-.45px; }
-    .label { font-size:17px; } .small { font-size:15px; fill:#c8c9cc; }
+    text { font-family:system-ui,sans-serif; text-anchor:middle; fill:#fafaf8; }
+    .title { font-size:19px; font-weight:400; letter-spacing:-.4px; }
+    .label { font-size:15px; fill:#bdc0c3; }
+    .footer { font-size:14px; fill:#c8c9cc; }
+    .divider { fill:none; stroke:#404044; stroke-width:1; }
     .hour {font-size:14px;fill:#483927;font-weight:600;}
     .edge { fill:none; stroke:#483927; stroke-width:5; stroke-linecap:round; }
     .arc { fill:none; stroke:#fff2d6; stroke-width:2.4; stroke-linecap:round; }
     .pin { fill:#fff5db; stroke:#493b29; stroke-width:1.5; }
     .copy { fill:#bacd85; fill-opacity:.22; stroke:#c9dda0; stroke-width:2.5; }
-    .radius { fill:none;stroke:#e3edcc;stroke-width:1.8; }
-    .half,.copy,.radius { transform-origin:0 0; }
+    .compass {fill:none; stroke:#e3edcc; stroke-width:1.4;}
     @media (prefers-reduced-motion:no-preference) {
-      .half { stroke-dasharray:1; animation:trace 17s ease-in-out infinite; }
-      .copy,.radius { animation:grow 17s ease-in-out infinite; }
-      @keyframes trace { 0%,9%,100%{stroke-dashoffset:1} 36%,95%{stroke-dashoffset:0} }
-      @keyframes grow { 0%,36%,100%{transform:scale(.03);opacity:0} 42%{opacity:1} 68%,95%{transform:scale(1);opacity:1} }
+      .half {stroke-dasharray:1;animation:trace 20s ease-in-out infinite}
+      .copy-growth {animation:grow 20s ease-in-out infinite}
+      .compass {animation:sweep 20s ease-in-out infinite}
+      @keyframes trace {0%,6%,100%{stroke-dashoffset:1} 31%,95%{stroke-dashoffset:0}}
+      @keyframes grow {0%,31%,100%{transform:scale(.02);opacity:0} 38%{opacity:1} 58%,95%{transform:scale(1);opacity:1}}
+      @keyframes sweep {0%,57%,100%{transform:rotate(-75deg)} 69%,75%{transform:rotate(0deg)} 87%,95%{transform:rotate(75deg)}}
     }
   </style>
-  <rect x="1" y="1" width="556" height="344" rx="17" fill="#161618" stroke="#404044"/>
-  <text x="279" y="34" class="title">Why a smaller copy reaches both ends</text>
-  <text x="279" y="58" class="small">The same 10 cm cheese ball, seen from above</text>
-  <path d="M279 80v207M24 295h510" fill="none" stroke="#404044"/>
-  <text x="138" y="100" class="label">Halve the marked arc</text>
-  <text x="420" y="100" class="label">Centre a copy at nine</text>
+  <rect x="1" y="1" width="658" height="318" rx="17" fill="#161618" stroke="#404044"/>
+  <text x="330" y="33" class="title">Why a smaller copy reaches both ends</text>
+  <path class="divider" d="M330 60v184M24 271h612"/>
   <defs>
     <path id="lower" d="M-68 0A68 68 0 0 0 -58.89 34" pathLength="1"/>
     <path id="upper" d="M-68 0A68 68 0 0 1 -58.89 -34" pathLength="1"/>
@@ -48,27 +48,29 @@
     <g id="marks"><circle cx="-58.89" cy="-34" r="3" class="pin"/>
       <circle cx="-58.89" cy="34" r="3" class="pin"/><circle cx="-68" r="3" class="pin"/></g>
   </defs>
-  <g transform="translate(144 185)">
+  <g transform="translate(171 145)">
     <use href="#cheese"/>
     <use href="#lower" class="edge"/><use href="#upper" class="edge"/>
     <use href="#lower" class="arc half"/><use href="#upper" class="arc half"/>
     <use href="#marks"/>
-    <g class="small"><text x="-76" y="-32">10</text><text x="-82" y="5">9</text><text x="-75" y="39">8</text></g>
+    <g class="label"><text x="-76" y="-32">10</text><text x="-82" y="5">9</text><text x="-75" y="39">8</text></g>
     <path d="M0 -68V68m-5 -136h10m-10 136h10" fill="none" stroke="#614c32" stroke-width="1.5"/>
     <rect x="-28" y="-12" width="56" height="24" rx="6" fill="#edd29a"/>
     <text y="5" class="hour">10 cm</text>
   </g>
-  <g transform="translate(438 185)">
+  <g transform="translate(499 145)">
     <use href="#cheese"/>
     <g transform="translate(-68 0)">
       <!-- The radius is half the length of a 60-degree arc on a radius-68 circle. -->
-      <circle r="35.605" class="copy"/>
-      <path d="M0 0h-35.605m0 -3v6" class="radius"/>
+      <g class="copy-growth">
+        <circle r="35.605" class="copy"/>
+        <g class="compass"><path d="M0 0H35.605"/><circle cx="35.605" r="2" fill="#e3edcc"/></g>
+      </g>
     </g>
     <use href="#marked"/><use href="#marks"/>
-    <text x="-49" y="-35" class="hour">10</text><text x="-52" y="5" class="hour">9</text><text x="-48" y="40" class="hour">8</text>
+    <text x="-42" y="-32" class="hour">10</text><text x="-52" y="5" class="hour">9</text><text x="-42" y="39" class="hour">8</text>
   </g>
-  <text x="139" y="276" class="small">Each half ≈ 2.62 cm</text>
-  <text x="416" y="276" class="small">Copy radius ≈ 2.62 cm</text>
-  <text x="279" y="325" class="label" style="fill:#ccdfaa">Copy diameter ≈ 5.24 cm · Original diameter 10 cm</text>
+  <text x="171" y="249" class="label">Half the arc ≈ 2.62 cm</text>
+  <text x="489" y="249" class="label">Copy radius ≈ 2.62 cm</text>
+  <text x="330" y="299" class="footer">Centred at nine, a 5.24 cm copy covers the arc from eight to ten.</text>
 </svg>
