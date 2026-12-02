@@ -1981,6 +1981,17 @@
           }
         },
         {
+          "name": "portfolio-blog",
+          "source": {
+            "file": "./src/components/pages/home/blog/blog-section/blog-section.component.ts",
+            "offset": 630
+          },
+          "attributes": [],
+          "js": {
+            "properties": []
+          }
+        },
+        {
           "name": "portfolio-contact",
           "source": {
             "file": "./src/components/pages/home/contact/about-contact-section/about-contact-section.component.ts",
@@ -1992,10 +2003,10 @@
           }
         },
         {
-          "name": "portfolio-editorial",
+          "name": "portfolio-dispatch",
           "source": {
-            "file": "./src/components/pages/home/editorial/editorial-section/editorial-section.component.ts",
-            "offset": 634
+            "file": "./src/components/pages/home/dispatch/dispatch-section/dispatch-section.component.ts",
+            "offset": 618
           },
           "attributes": [],
           "js": {
