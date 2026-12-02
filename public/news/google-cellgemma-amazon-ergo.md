@@ -22,3 +22,5 @@ At launch, [Artificial Analysis](https://artificialanalysis.ai/models/amazon-erg
 | FrontierCode 2.0.1 · working in a code repository | 29% | 25% |
 
 That puts Ergo 35 percentage points ahead on terminal tasks and four points ahead on repository work. On AutomationBench, which asks agents to carry out workflows in business software, Ergo earned 69% partial credit and completed **40% of tasks** from start to finish.
+
+With the weights available, a lab can use its own cell data to ask CellGemma which drug looks worth testing next. An engineering team can give Ergo a bug from its backlog and see whether the patch passes the tests that caught it.

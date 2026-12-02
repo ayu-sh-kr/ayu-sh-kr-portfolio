@@ -79,6 +79,17 @@ export const newsNotes: readonly NewsNote[] = [
     reference: {label: "Amazon’s Ergo launch announcement", href: "https://www.aboutamazon.com/amazon-ergo"}
   },
   {
+    slug: "subscriber-dev-lifecycle-email",
+    date: "2026-12-02",
+    title: "Subscriber.dev runs email workflows through your own provider",
+    summary: "Subscriber.dev is an open-source lifecycle email tool that automates onboarding, Stripe-triggered reminders and broadcasts through your existing email provider.",
+    kind: "shipped",
+    document: "/news/subscriber-dev-lifecycle-email.md",
+    keywords: ["Subscriber.dev", "lifecycle email automation", "self-hosted email workflows", "Stripe email workflows"],
+    minutes: 1.5,
+    reference: {label: "Subscriber.dev project and documentation", href: "https://subscriber.dev/"}
+  },
+  {
     slug: "qwen-inkling-2-hugging-face-open-weight-models",
     date: "2026-12-01",
     title: "Qwen and Inkling 2: What Hugging Face reveals about open-weight AI",
