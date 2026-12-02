@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="322" viewBox="0 0 640 322" role="img" aria-labelledby="title desc">
+<title id="title">Two ways to cover the same cube</title>
+<desc id="desc">Face-on views of a four-centimetre cube. Four two-centimetre squares meet in the middle. Four three-centimetre squares overlap in a central two-centimetre square. A second layer completes each three-dimensional cover.</desc>
+<defs><pattern id="grid" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M14 0H0V14" fill="none" stroke="#d4ddc5" opacity=".16" stroke-width=".8"/></pattern></defs>
+<style>
+  text { font-family: "DM Sans", system-ui, sans-serif; text-anchor: middle; font-weight: 400; }
+  .title { fill: #fafaf8; font-size: 22px; letter-spacing: -.35px; }
+  .label { fill: #efefe9; font-size: 18px; }
+  .small { fill: #c6c7c1; font-size: 18px; }
+  .green { fill: #c8dca0; font-size: 18px; }
+  .measure { fill: none; stroke: #b9beb1; stroke-width: 1.2; stroke-linecap: round; }
+  .leader { fill: none; stroke: #90958d; stroke-width: 1.15; stroke-linejoin: round; }
+  .land00 { animation: land00 8s ease-in-out infinite; }
+  @keyframes land00 { 0%,7% { transform:translate(-11px,-11px); opacity:.35 } 23%,80% { transform:translate(0,0); opacity:1 } 100% { transform:translate(-11px,-11px); opacity:.35 } }
+  .land01 { animation: land01 8s ease-in-out infinite; }
+  @keyframes land01 { 0%,12% { transform:translate(11px,-11px); opacity:.35 } 28%,80% { transform:translate(0,0); opacity:1 } 100% { transform:translate(11px,-11px); opacity:.35 } }
+  .land02 { animation: land02 8s ease-in-out infinite; }
+  @keyframes land02 { 0%,17% { transform:translate(-11px,11px); opacity:.35 } 33%,80% { transform:translate(0,0); opacity:1 } 100% { transform:translate(-11px,11px); opacity:.35 } }
+  .land03 { animation: land03 8s ease-in-out infinite; }
+  @keyframes land03 { 0%,22% { transform:translate(11px,11px); opacity:.35 } 38%,80% { transform:translate(0,0); opacity:1 } 100% { transform:translate(11px,11px); opacity:.35 } }
+  .land10 { animation: land10 8s ease-in-out infinite; }
+  @keyframes land10 { 0%,7% { transform:translate(-11px,-11px); opacity:.35 } 23%,80% { transform:translate(0,0); opacity:1 } 100% { transform:translate(-11px,-11px); opacity:.35 } }
+  .land11 { animation: land11 8s ease-in-out infinite; }
+  @keyframes land11 { 0%,12% { transform:translate(11px,-11px); opacity:.35 } 28%,80% { transform:translate(0,0); opacity:1 } 100% { transform:translate(11px,-11px); opacity:.35 } }
+  .land12 { animation: land12 8s ease-in-out infinite; }
+  @keyframes land12 { 0%,17% { transform:translate(-11px,11px); opacity:.35 } 33%,80% { transform:translate(0,0); opacity:1 } 100% { transform:translate(-11px,11px); opacity:.35 } }
+  .land13 { animation: land13 8s ease-in-out infinite; }
+  @keyframes land13 { 0%,22% { transform:translate(11px,11px); opacity:.35 } 38%,80% { transform:translate(0,0); opacity:1 } 100% { transform:translate(11px,11px); opacity:.35 } }
+
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<rect x="1" y="1" width="638" height="320" rx="17" fill="#161618" stroke="#404044"/>
+<text x="320" y="34" class="title">Two ways to cover the same cube</text>
+<text x="161" y="68" class="label">2 cm copies</text>
+<rect x="97" y="91" width="128" height="128" fill="#26292a" stroke="#939b90"/>
+<g class="land00"><rect x="97" y="91" width="64" height="64" fill="#bbd492" fill-opacity=".23" stroke="#bdd29d" stroke-width="1.2"/><rect x="97" y="91" width="64" height="64" fill="url(#grid)"/></g>
+<g class="land01"><rect x="161" y="91" width="64" height="64" fill="#bbd492" fill-opacity=".23" stroke="#bdd29d" stroke-width="1.2"/><rect x="161" y="91" width="64" height="64" fill="url(#grid)"/></g>
+<g class="land02"><rect x="97" y="155" width="64" height="64" fill="#bbd492" fill-opacity=".23" stroke="#bdd29d" stroke-width="1.2"/><rect x="97" y="155" width="64" height="64" fill="url(#grid)"/></g>
+<g class="land03"><rect x="161" y="155" width="64" height="64" fill="#bbd492" fill-opacity=".23" stroke="#bdd29d" stroke-width="1.2"/><rect x="161" y="155" width="64" height="64" fill="url(#grid)"/></g>
+<path class="measure" d="M97 233v7m0 -3h128m0 -4v7"/>
+<text x="161" y="261" class="small">4 cm face</text>
+<text x="478" y="68" class="label">3 cm copies</text>
+<rect x="414" y="91" width="128" height="128" fill="#26292a" stroke="#939b90"/>
+<g class="land10"><rect x="414" y="91" width="96" height="96" fill="#bbd492" fill-opacity=".23" stroke="#bdd29d" stroke-width="1.2"/><rect x="414" y="91" width="96" height="96" fill="url(#grid)"/></g>
+<g class="land11"><rect x="446" y="91" width="96" height="96" fill="#bbd492" fill-opacity=".23" stroke="#bdd29d" stroke-width="1.2"/><rect x="446" y="91" width="96" height="96" fill="url(#grid)"/></g>
+<g class="land12"><rect x="414" y="123" width="96" height="96" fill="#bbd492" fill-opacity=".23" stroke="#bdd29d" stroke-width="1.2"/><rect x="414" y="123" width="96" height="96" fill="url(#grid)"/></g>
+<g class="land13"><rect x="446" y="123" width="96" height="96" fill="#bbd492" fill-opacity=".23" stroke="#bdd29d" stroke-width="1.2"/><rect x="446" y="123" width="96" height="96" fill="url(#grid)"/></g>
+<path class="measure" d="M414 233v7m0 -3h128m0 -4v7"/>
+<text x="478" y="261" class="small">4 cm face</text>
+<circle cx="482" cy="154" r="2.5" fill="#d6e7b5"/><path class="leader" d="M485 157l13 13h53"/>
+<text x="582" y="175" class="green">overlap</text>
+<path d="M40 276H600" stroke="#3d3e40"/>
+<text x="320" y="304" class="small">Face-on slice · four copies in each of two layers</text>
+</svg>

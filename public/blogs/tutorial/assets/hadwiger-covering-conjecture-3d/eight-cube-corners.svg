@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="320" viewBox="0 0 660 320" role="img" aria-labelledby="title desc">
+  <title id="title">Why a cube needs all eight copies</title>
+  <desc id="desc">Four half-size cubes fill the bottom. Three more fill the back and sides of the upper layer. The empty front corner is outlined on the left. On the right the eighth cube slides into that space. A width comparison below shows why a smaller copy cannot reach two original corners.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; text-anchor: middle; font-weight:400; }
+    .title { fill: #fafaf8; font-size:19px; letter-spacing:-.4px; }
+    .label { fill: #bdc0c3; font-size:15px; }
+    .caption { fill: #c8c9cc; font-size:14px; }
+    .edge { stroke: #626369; stroke-width: 1; stroke-linejoin: round; }
+    .last { transform: translateY(0); }
+    @media (prefers-reduced-motion: no-preference) {
+      .last { animation: fit 16s ease-in-out infinite; }
+      @keyframes fit {
+        0%, 24%, 100% { transform: translate(48px,-39px); }
+        53%, 82% { transform: translate(0,0); }
+      }
+    }
+    .footer {fill:#c8c9cc;font-size:14px}
+</style>
+  <defs>
+    <!-- Half-cube axes project to (+30,17.32), (-30,17.32), and (0,-34.64). -->
+    <g id="unit" class="edge">
+      <path fill="url(#leftFace)" d="m-30-17.32 30 17.32v34.64l-30-17.32Z"/>
+      <path fill="url(#rightFace)" d="m0 0 30-17.32v34.64L0 34.64Z"/>
+      <path fill="url(#topFace)" d="m0-34.64 30 17.32L0 0l-30-17.32Z"/>
+      <path d="m-27-16 27-15.6L27-16M-28-14v28" fill="none" stroke="#a0a1a5" stroke-width="1" opacity=".74"/>
+      <path d="m0 0 30-17.32v34.64L0 34.64Z" fill="url(#endgrain)" stroke="none"/>
+    </g>
+    <g id="layer">
+      <use href="#unit"/>
+      <use href="#unit" x="-30" y="17.32"/>
+      <use href="#unit" x="30" y="17.32"/>
+      <use href="#unit" y="34.64"/>
+    </g>
+    <pattern id="exposed" width="7" height="7" patternUnits="userSpaceOnUse">
+      <rect width="7" height="7" fill="#232428"/>
+      <path d="M-1 1 1-1m-2 9L8-1m-2 9 2-2" fill="none" stroke="#73757c" stroke-width="1.2"/>
+    </pattern>
+    <g id="seven">
+      <use href="#layer"/>
+      <g transform="translate(0 -34.64)">
+        <use href="#unit"/><use href="#unit" x="-30" y="17.32"/><use href="#unit" x="30" y="17.32"/>
+      </g>
+    </g>
+  <linearGradient id="leftFace" x1="0" x2=".75" y1="0" y2="1"><stop offset="0" stop-color="#73757c"/><stop offset="1" stop-color="#54555c"/></linearGradient><linearGradient id="rightFace" x1="0" x2=".75" y1="0" y2="1"><stop offset="0" stop-color="#56575e"/><stop offset="1" stop-color="#3e3f45"/></linearGradient><linearGradient id="topFace" x1="0" x2=".75" y1="0" y2="1"><stop offset="0" stop-color="#939499"/><stop offset="1" stop-color="#74757b"/></linearGradient>
+<pattern id="endgrain" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 2h4m1 4h2" stroke="#53545b" stroke-width=".7" opacity=".4"/></pattern>
+<g id="seat">
+  <path d="M0-34.64 30-17.32v34.64L0 0Z" fill="#25262a" stroke="#45464b"/>
+  <path d="m0-34.64-30 17.32v34.64L0 0Z" fill="#303136" stroke="#45464b"/>
+  <path d="m0 0 30 17.32L0 34.64l-30-17.32Z" fill="url(#exposed)" stroke="#45464b"/>
+</g>
+</defs>
+  <rect x="1" y="1" width="658" height="318" rx="17" fill="#161618" stroke="#404044"/>
+  <text class="title" x="330" y="34">Why a cube needs all eight copies</text>
+  <path d="M330 54v172M34 237h592" stroke="#38393d"/>
+  <text class="label" x="167" y="66">Seven leave a corner open</text>
+  <text class="label" x="493" y="66">The eighth fills it</text>
+  <g transform="translate(163 151) scale(1.12)">
+    <use href="#seven"/>
+    <!-- The exposed floor and two inside walls bound the missing octant. -->
+    <use href="#seat"/>
+    <path d="M-30-17.32 0 0l30-17.32M0 0v34.64" fill="none" stroke="#c3d695" stroke-width="1.6" stroke-dasharray="4 3"/>
+    <circle r="4.5" fill="#161618" stroke="#c3d695" stroke-width="2.5"/>
+    <path d="m6 1 44 8h17" fill="none" stroke="#c3d695" stroke-width="1.3"/>
+    <text x="95" y="15" class="caption">Gap</text>
+  </g>
+  <g transform="translate(492 151) scale(1.12)">
+    <use href="#seven"/>
+    <use href="#seat"/>
+    <path d="M0 0 48-39" stroke="#848688" stroke-width="1.3" stroke-dasharray="3 5"/>
+    <g class="last">
+      <path d="m-30-17.32 30 17.32v34.64l-30-17.32Z" fill="#a4b477" stroke="#65666b"/>
+      <path d="m0 0 30-17.32v34.64L0 34.64Z" fill="#869465" stroke="#65666b"/><path d="m0-34.64 30 17.32L0 0l-30-17.32Z" fill="#c3d695" stroke="#65666b" stroke-width="1.5"/></g>
+  </g>
+  <g transform="translate(54 267)">
+    <path d="M0 0h148" stroke="#bfc0c3" stroke-width="2"/>
+    <path d="M0 9h111v9H0Z" fill="#bacd85"/>
+    <path d="M111 14h37" stroke="#92959a" stroke-dasharray="3 3"/>
+    <g fill="#24262a" stroke="#dcddda" stroke-width="2"><circle r="4"/><circle cx="148" r="4"/></g>
+  </g>
+  <text class="caption" x="418" y="270">A smaller copy spans less than a full edge.</text>
+  <text class="footer" x="418" y="298">Each corner needs a different copy.</text>
+</svg>

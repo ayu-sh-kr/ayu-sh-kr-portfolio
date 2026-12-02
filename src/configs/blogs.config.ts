@@ -52,6 +52,19 @@ export type BlogPost = {
 export const blogPosts: readonly BlogPost[] = [
 
   {
+    slug: "hadwiger-covering-conjecture-3d",
+    date: "2026-12-01",
+    updated: "2026-12-02",
+    writer: siteIdentity.name,
+    header: "Why eight copies suffice in Hadwiger’s 3D covering conjecture",
+    description: "See why eight smaller copies can cover any convex solid in 3D. Follow the proof from a cube’s eight corners to the shadow curve left by two opposite lights.",
+    keywords: ["Hadwiger covering conjecture", "3D illumination problem", "convex body covering", "smaller homothetic copies", "shadow boundary", "convex geometry"],
+    category: "tutorial",
+    tags: ["mathematics", "ai"],
+    source: "/blogs/tutorial/hadwiger-covering-conjecture-3d.md",
+    minutes: 10,
+  },
+  {
     slug: "ui-design-trends-skeuomorphism-isometric-glass",
     date: "2026-10-04",
     writer: siteIdentity.name,
