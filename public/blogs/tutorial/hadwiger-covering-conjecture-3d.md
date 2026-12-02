@@ -26,11 +26,11 @@ Put a dot on the cover of a closed book and shine a lamp straight down. Imagine 
 
 ![A side view shows a downward ray continuing through the marked dot into the book. A horizontal ray through the same dot stays on the cover.](/blogs/tutorial/assets/hadwiger-covering-conjecture-3d/enter-or-graze.svg)
 
-> **From a ray to a copy.** Lay a transparent copy over the book. Slide it a little towards the overhead lamp. The dot on the original cover now sits just inside the transparent book. There’s room to shrink the copy a little and still keep the dot inside.
+> **What does a copy cover?** Picture a transparent duplicate of the closed book sitting exactly over it. Lift the duplicate a millimetre towards the lamp. The marked dot stays on the original cover, but now it sits *inside* the duplicate. Shrink the duplicate a little and the dot is still inside. The same move works for a whole patch around the dot.
 
 ![The original book and its dot stay fixed. A transparent copy slides up toward the lamp, then shrinks with the dot still inside its outline.](/blogs/tutorial/assets/hadwiger-covering-conjecture-3d/light-to-copy.svg)
 
-That small movement connects the two versions of the puzzle. For a convex solid, the fewest directions that illuminate its entire surface equals the fewest smaller copies that cover its whole volume. This [equivalence goes back to Vladimir Boltyanski](https://arxiv.org/html/2611.32334v3#S2). A distant lamp supplies one direction because its rays arrive parallel.
+A lamp gives us a direction in which to slide a copy. If the whole surface is lit, every surface point has at least one copy that can move over it this way. Start with the copies almost full size and move them only a little. They overlap through the middle of the book while covering its outside, so the pages are covered too. For a convex solid, the two counts agree. The fewest lamp directions that light its surface is the fewest smaller copies that cover the solid. That’s [Boltyanski’s covering theorem](https://arxiv.org/html/2611.32334v3#S2).
 
 Look at a corner of the cube below. A ray has to head inward past all three faces that meet there. Follow a parallel ray to any other corner and at least one of those directions is wrong for entering the cube. Each satellite lights its own corner. For the cube, where to put the lamps is almost as easy to see as where to put the copies. On a rounded piece of cheese, there are no corners to tell us where to aim.
 
@@ -46,25 +46,37 @@ A lopsided piece of cheese has no obvious equator. Look straight down at it from
 
 The angle matters here. Look straight down on a cube resting flat and the lamps graze four entire upright faces. On the curved cheese in the illustration, what’s left in shadow is a loop you could trace with a pencil. The researchers choose the first pair of lights at an angle that gives them this second kind of outline. Now every point still needing light lies along one curve.
 
-## How far can a third light reach?
+## Lighting the last line on a round cheese
 
-Leave those two lamps on and bring a third around to the side. In the left panel below, follow the parallel rays into the highlighted part of the rind. One lamp reaches that whole stretch of the shadow, called an *arc*. Farther around the bend the rind turns away. Another direction can pick up there.
+Keep the top and bottom lamps on. Imagine the cheese is a ball and you’re looking straight down on it. The equator now looks like the rim of a clock. **Our job is to get light onto every point of that rim.** The rest of the rind already has light.
 
-![Seen from above, parallel rays from a third light reach a marked arc of the shadow loop. Beside it, two 1 cm steps on a block show how to measure movement along an arc.](/blogs/tutorial/assets/hadwiger-covering-conjecture-3d/directional-ruler.svg)
+Switch on a third distant lamp at nine o’clock. Its parallel rays enter the cheese all along the left half of the rim. At twelve and six they only skim it. So the entire right half, including those two endpoints, still needs light. In the animation, follow the dotted line. That’s the part still in shadow.
 
-How much of the loop should we give that third lamp? Centimetres alone tell us very little. Enlarge the cheese until it’s twice as tall and twice as wide. Its equator is twice as long, yet the same lamp directions still work. We need a way to describe a walk around the rind that takes the size **and shape** of the cheese into account.
+![A round cheese seen from above. With only the two polar lamps, its equator is dotted all the way round. Side lamps at nine, one and five o’clock turn the rim solid green until the last dotted stretch disappears.](/blogs/tutorial/assets/hadwiger-covering-conjecture-3d/six-arc-lengths.svg)
 
-The block on the right shows how the ruler works. Take a 1 cm step along its 10 cm side. You’ve travelled a tenth of the distance the block can span that way. Turn and take a 1 cm step across its 2 cm thickness. This time you’ve used up half the span. On the authors’ scale a full span counts as two units, so those steps measure **0.2 units** and **one unit**.
+Leave that third lamp on. A fourth lamp at one o’clock reaches across twelve and around the right side. Its ray at four o’clock just grazes the rind. The dotted line now runs only from four to six, including both ends. A fifth lamp at five o’clock faces that last stretch and lights it end to end. The whole ball is illuminated. Some patches get light from two directions. Overlap is fine.
 
-Trace an arc the same way. At each tiny step, compare how far you’ve moved with the longest straight segment that fits inside the cheese in that direction. Add those measurements as you go. The authors found that **any arc measuring less than two units fits in one smaller copy**. By the connection we saw with the book, one lamp can illuminate that entire arc. It might also catch points farther around the rind. The marked arc is the part we can count on.
+## How much rind can we give one lamp?
 
-## Finding a loop that six lamps can finish
+On a ball we could see exactly where each lamp’s light ended. On an unfamiliar shape the rim might sweep gently around one side and turn sharply on the other. We have six lamps left after the first two. We’d like to mark out six stretches **before placing those lamps**, knowing that each stretch can be lit from some single direction. A stretch of the original shadow loop between two marks is called an *arc*.
 
-Suppose the whole shadow loop measures 11.4 on that ruler, as it does in the animation. Mark it off into six equal lengths. The third lamp takes the first 1.9 units, leaving five stretches of 1.9 for the other lamps. Each stretch can have its own direction. This works whenever the whole loop comes in under twelve.
+Go back to our round cheese and put pencil marks at eight and ten o’clock. Trace the short way between them, past nine. **That strip of rind is the arc we’re measuring.** We can mark it while all the side lamps are off. When the lamp at nine comes on, it lights both marks and everything between them. It also lights beyond the marks, as we saw above. The marks tell us which piece we’ve given the lamp.
 
-![A loop rolls one full turn along a ruler. Its six equal arcs each lay down 1.9 units, ending at 11.4, just short of twelve.](/blogs/tutorial/assets/hadwiger-covering-conjecture-3d/six-arc-lengths.svg)
+![Two views of the same cheese. On the left a mark traces the rind between eight and ten, beside a line through the cheese showing its diameter. On the right a transparent copy slides towards the lamp and shrinks, with both marks and the arc between them still inside.](/blogs/tutorial/assets/hadwiger-covering-conjecture-3d/directional-ruler.svg)
 
-So how do we find a loop that short? Go back to the first two lamps. Turn them together and a different outline comes into view. Some angles give the cheese a long silhouette. Others give it a shorter one. The authors [work out what happens on average as the viewing angle changes](https://arxiv.org/html/2611.32334v3#S3.SS4). They start with flat-faced solids, where each edge contributes to the average only when it appears on the outline. After a suitable stretch, the average comes in below twelve, apart from cubes and their stretched or skewed relatives. At least one view must then give a loop short enough for six lamps. For a curved rind, the authors use successively closer flat-faced shells to find such a view on the rind itself.
+Suppose the cheese is **10 cm across**. That’s a straight measurement through its centre. The walk *along the rind* from eight to ten is about **5.24 cm**, one sixth of the way around. If we doubled the size of the cheese, the walk would double too. The lamp at nine would still reach exactly the same clock marks.
+
+So the researchers use the cheese itself as a ruler. They call a full span across it **two units**. On our 10 cm ball, 5 cm makes one unit, and the marked arc measures about **1.05 units** (5.24 ÷ 5). On a lopsided cheese, the span depends on which way you’re going. For each little step along the rind, use the longest straight line that fits inside the cheese parallel to that step. A centimetre along a 10 cm span costs 0.2 units. Across a 2 cm span the same step costs one unit. Add up the steps on that scale to get the arc’s length.
+
+Here’s what that measurement buys us. The authors found that [any arc shorter than two of these units fits in a single smaller copy](https://arxiv.org/html/2611.32334v3#S3.SS1). Look at the outline of the smaller cheese on the right. It sits a little to the left of the original, and the marked rind lies inside it from eight to ten. A lamp on that side shines inward along the whole arc. On a more awkward cheese, the same length rule tells us that a suitable direction exists. We don’t have to guess how far a beam will reach around the next bend.
+
+## Why the length of the whole loop matters
+
+On the ball, all six arcs like the one from eight to ten add up to about **6.28 units** for the whole equator. We could give each arc its own lamp. We happened to finish with fewer because a lamp on a ball reaches well past its pencil marks.
+
+Now run the ruler around the **entire original shadow loop** of a less regular cheese. If the total comes in under twelve units, mark it into six pieces of equal measured length. Each piece comes in under two. Give one lamp to each piece and even their endpoints get light. The lamps may overlap or finish early, as they did on our round cheese. Six is how many we can afford.
+
+That leaves a choice we made at the start. Where should the first two lamps go? Turn them together and a lopsided cheese presents a different outline. The researchers [compare the loops seen from different directions](https://arxiv.org/html/2611.32334v3#S3.SS4). After a suitable stretch, the average for a flat-faced solid comes in below twelve, apart from cubes and their stretched or skewed relatives. Among those views there must be one with a short enough loop. For a curved rind, they use successively closer flat-faced shells to find such a view on the rind itself.
 
 > **Why stretch the shape?** Imagine stretching the cheese and all its light rays sideways together. A ray that entered the rind still enters it, and a grazing ray still grazes. The directions can change, but the count stays the same. That lets the authors choose proportions that make the average easier to calculate, then carry the directions back to the original cheese.
 
