@@ -796,6 +796,11 @@
       "permanent": true
     },
     {
+      "source": "/news/subscriber-dev-lifecycle-email",
+      "destination": "/news/subscriber-dev-lifecycle-email/",
+      "permanent": true
+    },
+    {
       "source": "/news/t3-code-telemetry-controversy",
       "destination": "/news/t3-code-telemetry-controversy/",
       "permanent": true
