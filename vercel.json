@@ -506,6 +506,11 @@
       "permanent": true
     },
     {
+      "source": "/news/google-cellgemma-amazon-ergo",
+      "destination": "/news/google-cellgemma-amazon-ergo/",
+      "permanent": true
+    },
+    {
       "source": "/news/google-fervo-geothermal-396mw",
       "destination": "/news/google-fervo-geothermal-396mw/",
       "permanent": true
@@ -818,6 +823,11 @@
     {
       "source": "/news/spring-november-release-train-boot-4-2",
       "destination": "/news/spring-november-release-train-boot-4-2/",
+      "permanent": true
+    },
+    {
+      "source": "/news/subscriber-dev-lifecycle-email",
+      "destination": "/news/subscriber-dev-lifecycle-email/",
       "permanent": true
     },
     {
