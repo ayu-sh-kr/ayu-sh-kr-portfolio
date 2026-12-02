@@ -154,7 +154,7 @@ portfolio-editorial .motion-reveal:focus-within {
 }
 
 portfolio-editorial .dispatch-section {
-  --dispatch-travel: 26svh;
+  --dispatch-travel: clamp(16rem, 38svh, 26rem);
   --dispatch-sticky-top: var(--layout-nav-h);
 
   align-content: start;
@@ -255,7 +255,8 @@ portfolio-editorial [data-dispatch-stepped] .dispatch-panel {
 
 portfolio-editorial [data-dispatch-stepped] .dispatch-panel.is-current {
   opacity: var(--dispatch-reveal-opacity, 1);
-  transform: translate3d(var(--dispatch-reveal-x, 0px), 0, 0);
+  transform: scale(var(--dispatch-reveal-scale, 1));
+  transform-origin: left center;
   visibility: visible;
 }
 

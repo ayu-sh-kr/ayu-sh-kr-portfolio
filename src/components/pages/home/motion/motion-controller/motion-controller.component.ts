@@ -169,7 +169,7 @@ export class PortfolioMotionControllerComponent extends BaseElement {
     if (!stepped) {
       if (!track.querySelector(".dispatch-panel.is-current")) return;
 
-      stories.style.removeProperty("--dispatch-reveal-x");
+      stories.style.removeProperty("--dispatch-reveal-scale");
       stories.style.removeProperty("--dispatch-reveal-opacity");
       panels.forEach((panel) => {
         panel.inert = false;
@@ -181,16 +181,20 @@ export class PortfolioMotionControllerComponent extends BaseElement {
 
     const stickyTop = Number.parseFloat(getComputedStyle(stage).top) || 0;
     const travel = track.offsetHeight - stage.offsetHeight;
-    const progress = travel > 0 ? clamp((stickyTop - track.getBoundingClientRect().top) / travel, 0, 1) : 0;
-
-    // The outgoing and incoming stories meet in the same slot, never outside it.
+    const offset = stickyTop - track.getBoundingClientRect().top;
+    const progress = travel > 0 ? clamp(offset / travel, 0, 1) : 0;
     const position = progress * panels.length;
     const active = Math.min(panels.length - 1, Math.floor(position));
     const phase = position - active;
-    const enter = active > 0 ? 1 - clamp(phase / 0.2, 0, 1) : 0;
-    const exit = active < panels.length - 1 ? clamp((phase - 0.8) / 0.2, 0, 1) : 0;
-    stories.style.setProperty("--dispatch-reveal-x", `${(enter - exit) * 12}px`);
-    stories.style.setProperty("--dispatch-reveal-opacity", String(1 - (enter + exit) * 0.22));
+
+    // Bring the first story in on approach so the deep link opens on readable text.
+    const entry = active === 0 ? 1 + offset / (window.innerHeight * 0.24) : phase / 0.36;
+    const remaining = active === panels.length - 1 ? 1 : (1 - phase) / 0.24;
+    const reveal = clamp(Math.min(entry, remaining), 0, 1);
+    const scale = reveal * reveal * (3 - 2 * reveal);
+
+    stories.style.setProperty("--dispatch-reveal-scale", String(scale));
+    stories.style.setProperty("--dispatch-reveal-opacity", String(Math.sqrt(scale)));
 
     const previous = track.querySelector(".dispatch-panel.is-current");
     if (previous === panels[active]) return;
