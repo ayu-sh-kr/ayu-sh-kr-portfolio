@@ -1995,7 +1995,7 @@
           "name": "portfolio-editorial",
           "source": {
             "file": "./src/components/pages/home/editorial/editorial-section/editorial-section.component.ts",
-            "offset": 711
+            "offset": 634
           },
           "attributes": [],
           "js": {
