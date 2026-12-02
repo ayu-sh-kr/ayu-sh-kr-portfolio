@@ -129,13 +129,16 @@ export const portfolioContent = {
   editorial: {
     dispatch: {
       eyebrow: "The Dispatch",
-      title: "What changed in tech, and why it matters",
-      summary: "I cover developer tools, AI models, and infrastructure. I read the source material, explain how things work, and put launch claims in context.",
-      countLabel: "Dispatch articles",
-      archive: { label: "Read The Dispatch", href: "/news/" },
+      title: "What’s new in tech, and how it works",
+      summary: "I cover developer tools, AI models, and infrastructure, with a focus on what changed and what you can do with it.",
+      countLabel: "published dispatches",
+      readingLabel: "From the Dispatch",
+      featuredSlug: "rune-native-ui-framework",
+      relatedSlugs: ["browser-compute-tabernetes-llm-os", "inkling-2-mini"],
+      archive: { label: "Browse The Dispatch", href: "/news/" },
       partnership: {
         title: "Sponsor The Dispatch",
-        body: "I’m open to paid placements for developer tools and technical products that fit the publication. Sponsored work is clearly labelled.",
+        body: "Building a tool for developers? I’m open to paid, clearly labelled coverage that shows readers what your product does and how it fits into their work.",
         link: {
           label: "Discuss a sponsorship",
           href: MAILTO.helloSubject("Dispatch sponsorship inquiry"),
@@ -145,22 +148,14 @@ export const portfolioContent = {
     blog: {
       eyebrow: "The Blog",
       title: "Notes from building software",
-      summary: "I write about decisions I’ve made, problems I’ve worked through, and technologies I’ve wanted to understand better. Expect walkthroughs, diagrams, and trade-offs you can apply to your own work.",
-      countLabel: "Blog posts",
-      archive: { label: "Explore the blog", href: "/blog/" },
-      readingLabel: "Selected reading",
+      summary: "What I’ve learned building for the web and working on backend systems, plus deeper dives into technologies I want to understand.",
+      countLabel: "published posts",
+      archive: { label: "Browse the blog", href: "/blog/" },
+      readingLabel: "From the blog",
       featuredSlugs: [
         "distributed-locks-redis",
         "java-native-builds-graalvm-vs-leyden",
         "ui-design-trends-skeuomorphism-isometric-glass",
-      ],
-    },
-    reach: {
-      eyebrow: "Portfolio search reach",
-      period: "Google Search Console · Nov 3–30, 2026 · sitewide",
-      metrics: [
-        { value: "9,620", label: "Search impressions" },
-        { value: "118", label: "Search clicks" },
       ],
     },
   },
