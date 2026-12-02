@@ -6,15 +6,16 @@ import {ShowcaseArticleHeaderComponent} from "@app/components/pages/showcase/art
 import {BlogListComponent} from "@app/components/pages/blog/index/archive/blog-list/blog-list.component.ts";
 import {BlogHighlightedBlogComponent} from "@app/components/pages/blog/index/archive/blog-highlighted-blog/blog-highlighted-blog.component.ts";
 import {BlogRelatedPostsComponent} from "@app/components/pages/blog/article/blog-related-posts/blog-related-posts.component.ts";
+import {PortfolioEditorialComponent} from "@app/components/pages/home/editorial/editorial-section/editorial-section.component.ts";
 import {CoffeeSizePickerComponent} from "@app/components/pages/coffee/order/coffee-size-picker/coffee-size-picker.component.ts";
 import {PrivacyDocumentHeaderComponent} from "@app/components/pages/privacy/document/privacy-document-header/privacy-document-header.component.ts";
 import {TermsDocumentHeaderComponent} from "@app/components/pages/terms/document/terms-document-header/terms-document-header.component.ts";
-import {blogPosts, getBlogPostsForIndex, getLatestBlogPost, getRelatedBlogPosts} from "@app/configs/blogs.config.ts";
+import {blogPosts, getBlogPath, getBlogPostsForIndex, getLatestBlogPost, getRelatedBlogPosts, type BlogPost} from "@app/configs/blogs.config.ts";
 import {coffeeContent} from "@app/data/coffee-content.ts";
 import {escapeHtml} from "@app/utils/html.utils.ts";
 
 const text = `R&D <em>literal</em> "quotes" 'apostrophes' &amp; </script><script>unsafe()</script>`;
-const components = [BlogArticleHeaderComponent, ShowcaseArticleHeaderComponent, BlogListComponent, BlogHighlightedBlogComponent, BlogRelatedPostsComponent, CoffeeSizePickerComponent, PrivacyDocumentHeaderComponent, TermsDocumentHeaderComponent];
+const components = [BlogArticleHeaderComponent, ShowcaseArticleHeaderComponent, BlogListComponent, BlogHighlightedBlogComponent, BlogRelatedPostsComponent, PortfolioEditorialComponent, CoffeeSizePickerComponent, PrivacyDocumentHeaderComponent, TermsDocumentHeaderComponent];
 for (const Component of components) customElements.define(`contract-${Component.name.toLowerCase()}`, Component);
 
 it.each([BlogArticleHeaderComponent, ShowcaseArticleHeaderComponent])("preserves literal header copy through mount, serialization, hydration, and update", (Component) => {
@@ -60,6 +61,27 @@ it("keeps archive rows ordered, complete, and free from array separators", () =>
   expect([...root.querySelectorAll(".blog-row")].map((row) => row.getAttribute("data-analytics-slug"))).toEqual(expected.map((post) => post.slug));
   expect([...root.querySelectorAll(".blog-row-title")].map((title) => title.textContent?.trim())).toEqual(expected.map((post) => post.header));
   expect([...root.querySelector(".blog-list")!.childNodes].filter((node) => node.nodeType === Node.TEXT_NODE).every((node) => !node.textContent?.trim())).toBe(true);
+});
+
+it("features the newest published Blog post even if it is added at the end of the catalog", () => {
+  const catalog = blogPosts as BlogPost[];
+  const [first, second] = getBlogPostsForIndex();
+  const incoming = {...first!, slug: "newest-blog-test", header: "Newest blog test", date: "2099-01-01"};
+  const root = document.createElement("div");
+  const component = new PortfolioEditorialComponent();
+
+  render(root, component.render()).dispose();
+  catalog.push(incoming);
+  try {
+    const view = render(root, component.render());
+    const featured = root.querySelector("#blog .home-blog-featured h3 a");
+    const recent = [...root.querySelectorAll("#blog .blog-reading-list li a")];
+    expect(featured?.getAttribute("href")).toBe(getBlogPath(incoming.slug));
+    expect(recent.map((link) => link.getAttribute("href"))).toEqual([first, second].map((post) => getBlogPath(post!.slug)));
+    view.dispose();
+  } finally {
+    catalog.pop();
+  }
 });
 
 it("renders coffee template arrays as sibling buttons with nested featured flags", () => {

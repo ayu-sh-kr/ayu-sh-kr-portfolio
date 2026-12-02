@@ -30,6 +30,7 @@ export class PortfolioMotionControllerComponent extends BaseElement {
   private revealObserver: IntersectionObserver | null = null;
   private motionPreference: MediaQueryList | null = null;
   private reducedMotion = false;
+  private editorialAnchor: "dispatch" | "blog" | null = null;
 
   constructor() {
     super();
@@ -45,7 +46,7 @@ export class PortfolioMotionControllerComponent extends BaseElement {
     this.reducedMotion = this.motionPreference.matches;
     this.motionPreference.addEventListener("change", this.updateMotionPreference);
     this.setupReveals();
-    this.scheduleRender();
+    this.alignEditorialAnchor();
   }
 
   /**
@@ -75,9 +76,21 @@ export class PortfolioMotionControllerComponent extends BaseElement {
     this.ticking = true;
     this.frameId = requestAnimationFrame(() => {
       this.renderAll();
+      if (this.editorialAnchor && window.location.hash === `#${this.editorialAnchor}`) {
+        document.getElementById(this.editorialAnchor)?.scrollIntoView({ behavior: "instant" });
+      }
+      this.editorialAnchor = null;
       this.ticking = false;
       this.frameId = null;
     });
+  }
+
+  /** Resolves editorial fragments after the client renders and sizes the Dispatch stage. */
+  @WindowListener({ event: "hashchange" })
+  private alignEditorialAnchor(): void {
+    const hash = window.location.hash;
+    this.editorialAnchor = hash === "#dispatch" ? "dispatch" : hash === "#blog" ? "blog" : null;
+    this.scheduleRender();
   }
 
   /** Rebuilds reveal behavior when the user's reduced-motion preference changes. */
@@ -117,6 +130,57 @@ export class PortfolioMotionControllerComponent extends BaseElement {
     window.scrollTo({ top: wrapperTop + travel * progress, behavior: "auto" });
   }
 
+  /** Lets keyboard and pointer users select the same panel positions as scrolling. */
+  @DocumentListener({ event: "click" })
+  private jumpToDispatchStory(event: MouseEvent): void {
+    const button = (event.target as Element | null)?.closest<HTMLButtonElement>("[data-dispatch-step]");
+    const section = button?.closest<HTMLElement>("[data-dispatch-stepped]");
+    const track = section?.querySelector<HTMLElement>(".dispatch-track");
+    const stage = section?.querySelector<HTMLElement>(".dispatch-stage");
+
+    if (!button || !track || !stage) return;
+
+    const count = track.querySelectorAll(".dispatch-panel").length;
+    const index = Number(button.dataset.dispatchStep);
+    const travel = track.offsetHeight - stage.offsetHeight;
+    const stickyTop = Number.parseFloat(getComputedStyle(stage).top) || 0;
+    const midpoint = (index + 0.5) / count;
+    const start = window.scrollY + track.getBoundingClientRect().top - stickyTop;
+
+    window.scrollTo({ top: start + travel * midpoint, behavior: "instant" });
+  }
+
+  /** Enhances the readable list into one scroll-selected panel on viewports that can fit the stage. */
+  private renderDispatch(): void {
+    const section = document.querySelector<HTMLElement>("#dispatch");
+    const track = section?.querySelector<HTMLElement>(".dispatch-track");
+    const stage = section?.querySelector<HTMLElement>(".dispatch-stage");
+    if (!section || !track || !stage) return;
+
+    const panels = Array.from(track.querySelectorAll<HTMLElement>(".dispatch-panel"));
+    const controls = Array.from(track.querySelectorAll<HTMLButtonElement>("[data-dispatch-step]"));
+    const canPin = window.matchMedia("(min-width: 48rem) and (min-height: 38rem), (min-width: 22rem) and (min-height: 43rem)").matches;
+    section.toggleAttribute("data-dispatch-stepped", canPin && !this.reducedMotion);
+
+    if (!section.hasAttribute("data-dispatch-stepped") || panels.length === 0) return;
+
+    const stickyTop = Number.parseFloat(getComputedStyle(stage).top) || 0;
+    const travel = track.offsetHeight - stage.offsetHeight;
+    const progress = travel > 0 ? clamp((stickyTop - track.getBoundingClientRect().top) / travel, 0, 1) : 0;
+    const active = Math.min(panels.length - 1, Math.floor(progress * panels.length));
+    const previous = track.querySelector(".dispatch-panel.is-current");
+
+    if (previous === panels[active]) return;
+
+    const moveFocus = previous?.contains(document.activeElement);
+    panels.forEach((panel, index) => panel.classList.toggle("is-current", index === active));
+    controls.forEach((control, index) => {
+      if (index === active) control.setAttribute("aria-current", "true");
+      else control.removeAttribute("aria-current");
+    });
+    if (moveFocus) controls[active]?.focus({ preventScroll: true });
+  }
+
   /** Converts a wrapper's viewport position into clamped scroll progress. */
   private progressOf(wrapper: HTMLElement): number {
     const rect = wrapper.getBoundingClientRect();
@@ -130,6 +194,7 @@ export class PortfolioMotionControllerComponent extends BaseElement {
    * forcing repeated layout recalculation.
    */
   private renderAll(): void {
+    this.renderDispatch();
     if (this.reducedMotion) {
       return;
     }

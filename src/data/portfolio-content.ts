@@ -128,16 +128,40 @@ export const portfolioContent = {
   ],
   editorial: {
     dispatch: {
-      eyebrow: "The Dispatch",
-      title: "What’s new in tech, and how it works",
-      summary: "I explain what’s changing in developer tools, AI, and infrastructure, and what you can do with it.",
+      eyebrow: "News & analysis",
+      title: "The Dispatch",
+      summary: "I cover developer tools, AI, and infrastructure. Each Dispatch explains what shipped, how it works, and what it changes for the people building with it.",
+      selectedLabel: "Inside The Dispatch",
+      storyPickerLabel: "Explore The Dispatch",
+      stories: [
+        {
+          slug: "browser-compute-tabernetes-llm-os",
+          topic: "Browser infrastructure",
+          title: "When the browser becomes a worker",
+          summary: "Tabernetes turns browser tabs into Kubernetes nodes. LLM.OS uses WebAssembly for a different job: running Qwen inside a tab.",
+        },
+        {
+          slug: "inkling-2-mini",
+          topic: "Local AI",
+          title: "What it takes to run Inkling 2 Mini locally",
+          summary: "From Apple Silicon to NVIDIA GB10, a look at the runtimes and reported measurements that make this open-weight model usable off the cloud.",
+        },
+        {
+          slug: "rune-native-ui-framework",
+          topic: "Developer tools",
+          title: "From Rust UI toolkit to a desktop app you can try",
+          summary: "How Rune got from Anomaly’s shared toolkit to an OpenCode desktop build, and what that build actually ships.",
+        },
+      ],
       countLabel: "published dispatches",
-      archive: { label: "Read The Dispatch", href: "/news/" },
+      archive: { label: "Browse the Dispatch archive", href: "/news/" },
       partnership: {
-        title: "Sponsor The Dispatch",
-        body: "Building a tool for developers? I offer clearly labelled paid coverage that explains what it does and where it fits.",
+        eyebrow: "Paid placements",
+        stepLabel: "Sponsor",
+        title: "Put your developer tool in The Dispatch",
+        body: "Tell me what you’re launching and when. Paid placements are clearly labelled.",
         link: {
-          label: "Discuss a sponsorship",
+          label: "Discuss a paid placement",
           href: MAILTO.helloSubject("Dispatch sponsorship inquiry"),
         },
       },
@@ -145,15 +169,12 @@ export const portfolioContent = {
     blog: {
       eyebrow: "The Blog",
       title: "Notes from building software",
-      summary: "What I’ve learned building for the web and working on backend systems, plus deeper dives into technologies I want to understand.",
+      summary: "What I’ve learned building backend systems and web interfaces, and what I found when I went deeper into the tools behind them.",
       countLabel: "published posts",
       archive: { label: "Browse the blog", href: "/blog/" },
-      readingLabel: "From the blog",
-      featuredSlugs: [
-        "distributed-locks-redis",
-        "java-native-builds-graalvm-vs-leyden",
-        "ui-design-trends-skeuomorphism-isometric-glass",
-      ],
+      featuredLabel: "Latest post",
+      readingLabel: "Other recent posts",
+      readTimeLabel: "min read",
     },
   },
   speaking: {
