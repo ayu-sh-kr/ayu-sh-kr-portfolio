@@ -1,15 +1,15 @@
 # Subscriber.dev runs email workflows through your own provider
 
-A trial reminder makes sense until the customer pays. After that, the app has to know to cancel it. The maker of Kan [introduced Subscriber.dev](https://news.ycombinator.com/item?id=50715512) on December 1 to handle that kind of **lifecycle email**: messages triggered by what someone does in your product.
+An email provider can deliver a welcome message. Your app still has to decide who gets it, when the follow-up goes out, and whether anything has changed since it was scheduled. The maker of Kan [introduced Subscriber.dev](https://news.ycombinator.com/item?id=50715512) after looking for a less expensive way to run onboarding emails and a monthly changelog. He wanted something he could self-host and connect to a sending account he already used.
 
-## A Stripe event can stop the next email
+Subscriber.dev puts those rules in one place. It runs **lifecycle emails**, such as a welcome sequence triggered by a signup, and one-off broadcasts, such as a changelog sent to a selected group. The app supplies the event; Subscriber.dev keeps track of the emails still due.
 
-An app can start a workflow through the API when someone signs up. The workflow sends a welcome email, waits a few days, then queues the next message. If Stripe reports that the trial converted, an **exit condition** cancels the remaining steps. The run history shows what went out and why the rest stopped.
+## What happens when a trial turns into a subscription?
 
-The same tool can send a one-off broadcast to subscribers who match a tag or attribute. Developers can manage workflows from the CLI or API, and use the web editor for email copy.
+A new trial starts a sequence: send a welcome email today and a reminder before the trial ends. If the customer subscribes before the reminder is due, Stripe sends a conversion event. Subscriber.dev matches that event to a **stop rule** and cancels the pending reminder. Instead of writing a scheduled job that checks who has paid before each send, the developer sets that rule in the workflow. The run history shows which emails went out and which were skipped.
 
-## Keep your email provider
+## What stays with your email provider?
 
-Subscriber.dev handles the audience, timing and workflow rules. **Resend, Postmark, Amazon SES, Cloudflare Email or your SMTP server** handles delivery through the account you connect. With the [AGPL-licensed community edition](https://github.com/kanbn/subscriber.dev#self-hosting), you run the workflow service yourself and its emails carry a Subscriber.dev footer. On the paid hosted plans, Subscriber.dev charges for the workflow service and your provider bills separately for delivery.
+Subscriber.dev decides **what to send and when**. Your connected Resend, Postmark, Amazon SES, Cloudflare Email or SMTP account delivers it. The [self-hosted community edition](https://github.com/kanbn/subscriber.dev#self-hosting) is AGPL-licensed and adds a Subscriber.dev footer to emails. Paid hosted plans charge for running the workflows; delivery is billed separately by your provider.
 
-If your app sends a weekly roundup, a scheduled send may be all you need. Subscriber.dev makes more sense when the next email depends on what the customer does between sends, like paying for a trial before the reminder goes out.
+If all you send is a weekly roundup, a scheduled send may be enough. The value shows up when the next message depends on what the customer does between emails.
