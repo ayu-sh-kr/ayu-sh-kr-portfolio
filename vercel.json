@@ -481,6 +481,11 @@
       "permanent": true
     },
     {
+      "source": "/news/google-cellgemma-amazon-ergo",
+      "destination": "/news/google-cellgemma-amazon-ergo/",
+      "permanent": true
+    },
+    {
       "source": "/news/google-fervo-geothermal-396mw",
       "destination": "/news/google-fervo-geothermal-396mw/",
       "permanent": true

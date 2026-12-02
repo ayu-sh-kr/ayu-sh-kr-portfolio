@@ -38,6 +38,7 @@ const showcaseRoutes = [
   "/showcase/dota-rest",
 ];
 const newsRoutes = [
+  "/news/google-cellgemma-amazon-ergo",
   "/news/qwen-inkling-2-hugging-face-open-weight-models",
   "/news/granite-embedding-vision-r2-pdf-search",
   "/news/olmicro-granite-docling-v2",
