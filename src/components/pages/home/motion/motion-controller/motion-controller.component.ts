@@ -150,35 +150,60 @@ export class PortfolioMotionControllerComponent extends BaseElement {
     window.scrollTo({ top: start + travel * midpoint, behavior: "instant" });
   }
 
-  /** Enhances the readable list into one scroll-selected panel on viewports that can fit the stage. */
+  /** Maps vertical scroll to the horizontal story rail, leaving each story time to settle. */
   private renderDispatch(): void {
     const section = document.querySelector<HTMLElement>("#dispatch");
     const track = section?.querySelector<HTMLElement>(".dispatch-track");
     const stage = section?.querySelector<HTMLElement>(".dispatch-stage");
     if (!section || !track || !stage) return;
 
+    const rail = track.querySelector<HTMLOListElement>(".dispatch-stories");
     const panels = Array.from(track.querySelectorAll<HTMLElement>(".dispatch-panel"));
+    if (!rail || panels.length === 0) return;
+
     const controls = Array.from(track.querySelectorAll<HTMLButtonElement>("[data-dispatch-step]"));
     const canPin = window.matchMedia("(min-width: 48rem) and (min-height: 38rem), (min-width: 22rem) and (min-height: 43rem)").matches;
-    section.toggleAttribute("data-dispatch-stepped", canPin && !this.reducedMotion);
+    const stepped = canPin && !this.reducedMotion;
+    section.toggleAttribute("data-dispatch-stepped", stepped);
 
-    if (!section.hasAttribute("data-dispatch-stepped") || panels.length === 0) return;
+    if (!stepped) {
+      if (!track.querySelector(".dispatch-panel.is-current")) return;
+
+      rail.style.removeProperty("--dispatch-slide-x");
+      panels.forEach((panel) => {
+        panel.inert = false;
+        panel.classList.remove("is-current");
+      });
+      controls.forEach((control) => control.removeAttribute("aria-current"));
+      return;
+    }
 
     const stickyTop = Number.parseFloat(getComputedStyle(stage).top) || 0;
     const travel = track.offsetHeight - stage.offsetHeight;
     const progress = travel > 0 ? clamp((stickyTop - track.getBoundingClientRect().top) / travel, 0, 1) : 0;
-    const active = Math.min(panels.length - 1, Math.floor(progress * panels.length));
-    const previous = track.querySelector(".dispatch-panel.is-current");
 
+    // Only the middle of each interval moves the rail; the rest is for reading.
+    const position = progress * panels.length - 0.5;
+    const panelIndex = Math.floor(position);
+    const transition = clamp((position - panelIndex - 0.28) / 0.44, 0, 1);
+    const slide = clamp(panelIndex + transition, 0, panels.length - 1);
+    const active = Math.round(slide);
+    rail.style.setProperty("--dispatch-slide-x", `${slide * -100}%`);
+
+    const previous = track.querySelector(".dispatch-panel.is-current");
     if (previous === panels[active]) return;
 
-    const moveFocus = previous?.contains(document.activeElement);
-    panels.forEach((panel, index) => panel.classList.toggle("is-current", index === active));
+    if (previous?.contains(document.activeElement)) {
+      controls[active]?.focus({ preventScroll: true });
+    }
+    panels.forEach((panel, index) => {
+      panel.inert = index !== active;
+      panel.classList.toggle("is-current", index === active);
+    });
     controls.forEach((control, index) => {
       if (index === active) control.setAttribute("aria-current", "true");
       else control.removeAttribute("aria-current");
     });
-    if (moveFocus) controls[active]?.focus({ preventScroll: true });
   }
 
   /** Converts a wrapper's viewport position into clamped scroll progress. */

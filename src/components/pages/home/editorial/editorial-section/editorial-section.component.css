@@ -247,18 +247,18 @@ portfolio-editorial [data-dispatch-stepped] .dispatch-stage {
   padding-block: var(--layout-space-5);
 }
 
+portfolio-editorial [data-dispatch-stepped] .dispatch-story-window {
+  overflow: clip;
+  margin-block-start: var(--layout-space-3);
+}
+
 portfolio-editorial [data-dispatch-stepped] .dispatch-stories {
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
   align-items: center;
-}
-
-portfolio-editorial [data-dispatch-stepped] .dispatch-panel {
-  grid-area: 1 / 1;
-  visibility: hidden;
-}
-
-portfolio-editorial [data-dispatch-stepped] .dispatch-panel.is-current {
-  visibility: visible;
-  animation: dispatch-story-enter 220ms ease-out both;
+  gap: 0;
+  margin: 0;
+  transform: translate3d(var(--dispatch-slide-x, 0%), 0, 0);
 }
 
 portfolio-editorial [data-dispatch-stepped] .dispatch-picker {
@@ -294,11 +294,6 @@ portfolio-editorial .dispatch-picker button:is(:hover, [aria-current]) {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
   }
-}
-
-@keyframes dispatch-story-enter {
-  from { opacity: 0.65; transform: translateY(0.35rem); }
-  to { opacity: 1; transform: translateY(0); }
 }
 
 /* Each chapter owns its own timeline. Browsers without scroll timelines keep the viewport reveal. */

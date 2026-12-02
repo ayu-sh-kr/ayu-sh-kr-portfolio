@@ -32,29 +32,31 @@ export class PortfolioEditorialComponent extends BaseElement {
 
             <div class="dispatch-ledger">
               <h3 class="motion-eyebrow">${dispatch.selectedLabel}</h3>
-              <ol class="dispatch-stories" role="list">
-                ${dispatch.stories.map((story, index) => html`
-                  <li id="dispatch-story-${index + 1}" class="dispatch-panel dispatch-story">
-                    <article class="dispatch-story-copy">
-                      <p class="dispatch-story-label motion-eyebrow">${story.topic}</p>
-                      <h4>
-                        <a class="app-link app-link--card" href="/news/${story.slug}/">${story.title}</a>
-                      </h4>
-                      <p class="editorial-summary">${story.summary}</p>
-                    </article>
+              <div class="dispatch-story-window">
+                <ol class="dispatch-stories" role="list">
+                  ${dispatch.stories.map((story, index) => html`
+                    <li id="dispatch-story-${index + 1}" class="dispatch-panel dispatch-story">
+                      <article class="dispatch-story-copy">
+                        <p class="dispatch-story-label motion-eyebrow">${story.topic}</p>
+                        <h4>
+                          <a class="app-link app-link--card" href="/news/${story.slug}/">${story.title}</a>
+                        </h4>
+                        <p class="editorial-summary">${story.summary}</p>
+                      </article>
+                    </li>
+                  `)}
+                  <li id="dispatch-sponsor" class="dispatch-panel dispatch-sponsor">
+                    <div class="dispatch-story-copy">
+                      <p class="motion-eyebrow">${dispatch.partnership.eyebrow}</p>
+                      <h4>${dispatch.partnership.title}</h4>
+                      <p class="editorial-summary">${dispatch.partnership.body}</p>
+                      <a class="app-link app-link--button app-link--accent app-link--compact" href="${dispatch.partnership.link.href}">
+                        ${dispatch.partnership.link.label}
+                      </a>
+                    </div>
                   </li>
-                `)}
-                <li id="dispatch-sponsor" class="dispatch-panel dispatch-sponsor">
-                  <div class="dispatch-story-copy">
-                    <p class="motion-eyebrow">${dispatch.partnership.eyebrow}</p>
-                    <h4>${dispatch.partnership.title}</h4>
-                    <p class="editorial-summary">${dispatch.partnership.body}</p>
-                    <a class="app-link app-link--button app-link--accent app-link--compact" href="${dispatch.partnership.link.href}">
-                      ${dispatch.partnership.link.label}
-                    </a>
-                  </div>
-                </li>
-              </ol>
+                </ol>
+              </div>
               <nav class="dispatch-picker" aria-label="${dispatch.storyPickerLabel}">
                 ${dispatch.stories.map((story, index) => html`
                   <button type="button" data-dispatch-step="${index}" aria-label="${story.title}" aria-controls="dispatch-story-${index + 1}">
