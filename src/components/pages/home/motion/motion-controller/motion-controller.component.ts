@@ -169,6 +169,7 @@ export class PortfolioMotionControllerComponent extends BaseElement {
     if (!stepped) {
       if (!track.querySelector(".dispatch-panel.is-current")) return;
 
+      stories.style.removeProperty("--dispatch-reveal-x");
       stories.style.removeProperty("--dispatch-reveal-scale");
       stories.style.removeProperty("--dispatch-reveal-opacity");
       panels.forEach((panel) => {
@@ -187,14 +188,19 @@ export class PortfolioMotionControllerComponent extends BaseElement {
     const active = Math.min(panels.length - 1, Math.floor(position));
     const phase = position - active;
 
-    // Bring the first story in on approach so the deep link opens on readable text.
-    const entry = active === 0 ? 1 + offset / (window.innerHeight * 0.24) : phase / 0.36;
-    const remaining = active === panels.length - 1 ? 1 : (1 - phase) / 0.24;
-    const reveal = clamp(Math.min(entry, remaining), 0, 1);
-    const scale = reveal * reveal * (3 - 2 * reveal);
+    // The first story finishes entering before the stage pins, so deep links start readable.
+    const entry = clamp(active === 0 ? 1 + offset / (window.innerHeight * 0.27) : phase / 0.39, 0, 1);
+    const remaining = clamp(active === panels.length - 1 ? 1 : (1 - phase) / 0.21, 0, 1);
+    const reveal = Math.min(entry, remaining);
+    const opacity = reveal * reveal * (3 - 2 * reveal);
 
+    // Let the fade carry the handoff. Keep both the shift and the scale change local.
+    const shift = (1 - entry) * 16 - (1 - remaining) * 9;
+    const scale = 1 - (1 - entry) * 0.035 - (1 - remaining) * 0.012;
+
+    stories.style.setProperty("--dispatch-reveal-x", `${shift}px`);
     stories.style.setProperty("--dispatch-reveal-scale", String(scale));
-    stories.style.setProperty("--dispatch-reveal-opacity", String(Math.sqrt(scale)));
+    stories.style.setProperty("--dispatch-reveal-opacity", String(opacity));
 
     const previous = track.querySelector(".dispatch-panel.is-current");
     if (previous === panels[active]) return;
