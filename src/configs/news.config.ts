@@ -68,6 +68,17 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "google-cellgemma-amazon-ergo",
+    date: "2026-12-02",
+    title: "Google launches CellGemma for cancer research and Amazon releases Ergo for coding",
+    summary: "CellGemma helped researchers identify drugs to test in thyroid cancer cells. Amazon’s open-weight Ergo led US open-weight models on the Artificial Analysis index at launch.",
+    kind: "shipped",
+    document: "/news/google-cellgemma-amazon-ergo.md",
+    keywords: ["Google DeepMind CellGemma", "Amazon Ergo", "AI for cancer research", "open-weight coding models", "Artificial Analysis Intelligence Index"],
+    minutes: 2,
+    reference: {label: "Amazon’s Ergo launch announcement", href: "https://www.aboutamazon.com/amazon-ergo"}
+  },
+  {
     slug: "subscriber-dev-lifecycle-email",
     date: "2026-12-02",
     title: "Subscriber.dev runs email workflows through your own provider",
