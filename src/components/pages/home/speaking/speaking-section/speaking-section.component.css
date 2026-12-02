@@ -9,7 +9,7 @@ portfolio-speaking {
 
 #sp-head-wrap {
   position: relative;
-  height: 220vh;
+  height: 160vh;
 }
 
 #sp-head-stage {
@@ -43,7 +43,7 @@ portfolio-speaking {
 
 .sp-lead {
   max-width: 16ch;
-  font-size: clamp(2.6rem, 7.5vw, 6rem);
+  font-size: clamp(2.25rem, 5vw, 4.5rem);
   font-weight: 700;
   letter-spacing: -0.035em;
   line-height: 1.04;
@@ -103,14 +103,9 @@ portfolio-speaking {
   transform: none;
 }
 
-.sp-proof b {
-  color: var(--foreground-color);
-  font-variant-numeric: tabular-nums;
-  font-weight: 600;
-}
-
-.sp-proof-separator {
-  color: var(--border-color);
+.sp-proof li {
+  padding-inline-start: 0.7rem;
+  border-inline-start: 1px solid var(--primary-color);
 }
 
 .sp-topics {

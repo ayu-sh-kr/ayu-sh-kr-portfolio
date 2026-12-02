@@ -1,6 +1,7 @@
 import "reflect-metadata";
 import {afterEach, expect, it} from "vitest";
 import {hydrate, isTemplateResult, render, setHydrationEmit, update} from "@ayu-sh-kr/dota-wrap/rendering";
+import {PortfolioEditorialComponent} from "@app/components/pages/home/editorial/editorial-section/editorial-section.component.ts";
 import {HomePage} from "@app/pages/home.page.ts";
 import {AppHeaderComponent} from "@app/components/utils/header/app-header/app-header.component.ts";
 import {BlogListComponent} from "@app/components/pages/blog/index/archive/blog-list/blog-list.component.ts";
@@ -13,7 +14,7 @@ import {PricingProjectSpecFormComponent} from "@app/components/pages/pricing/sta
 import {PricingProjectQuoteFormComponent} from "@app/components/pages/pricing/start-project/project-quote-form/project-quote-form.component.ts";
 import {PricingProjectIdeaFormComponent} from "@app/components/pages/pricing/start-project/project-idea-form/project-idea-form.component.ts";
 
-const components = [HomePage, AppHeaderComponent, BlogListComponent, NewsIndexComponent, ActionButtonComponent, ArticleShareComponent, DesignIndexReferenceComponent, PricingProjectSpecFormComponent, PricingProjectQuoteFormComponent, PricingProjectIdeaFormComponent];
+const components = [HomePage, PortfolioEditorialComponent, AppHeaderComponent, BlogListComponent, NewsIndexComponent, ActionButtonComponent, ArticleShareComponent, DesignIndexReferenceComponent, PricingProjectSpecFormComponent, PricingProjectQuoteFormComponent, PricingProjectIdeaFormComponent];
 
 afterEach(() => {
   setHydrationEmit(false);

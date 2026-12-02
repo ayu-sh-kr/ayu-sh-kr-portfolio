@@ -126,19 +126,51 @@ export const portfolioContent = {
       cta: true,
     },
   ],
+  editorial: {
+    dispatch: {
+      eyebrow: "The Dispatch",
+      title: "What changed in tech, and why it matters",
+      summary: "I cover developer tools, AI models, and infrastructure. I read the source material, explain how things work, and put launch claims in context.",
+      countLabel: "Dispatch articles",
+      archive: { label: "Read The Dispatch", href: "/news/" },
+      partnership: {
+        title: "Sponsor The Dispatch",
+        body: "I’m open to paid placements for developer tools and technical products that fit the publication. Sponsored work is clearly labelled.",
+        link: {
+          label: "Discuss a sponsorship",
+          href: MAILTO.helloSubject("Dispatch sponsorship inquiry"),
+        },
+      },
+    },
+    blog: {
+      eyebrow: "The Blog",
+      title: "Notes from building software",
+      summary: "I write about decisions I’ve made, problems I’ve worked through, and technologies I’ve wanted to understand better. Expect walkthroughs, diagrams, and trade-offs you can apply to your own work.",
+      countLabel: "Blog posts",
+      archive: { label: "Explore the blog", href: "/blog/" },
+      readingLabel: "Selected reading",
+      featuredSlugs: [
+        "distributed-locks-redis",
+        "java-native-builds-graalvm-vs-leyden",
+        "ui-design-trends-skeuomorphism-isometric-glass",
+      ],
+    },
+    reach: {
+      eyebrow: "Portfolio search reach",
+      period: "Google Search Console · Nov 3–30, 2026 · sitewide",
+      metrics: [
+        { value: "9,620", label: "Search impressions" },
+        { value: "118", label: "Search clicks" },
+      ],
+    },
+  },
   speaking: {
     eyebrow: "Speaking & teaching",
-    headline: {
-      before: "Practical engineering, ",
-      accent: "clearly explained.",
-    },
+    headline: "I can teach what I build.",
     summary:
-      "I deliver lectures, workshops, and mentoring on product engineering, the web platform, cloud systems, and applied AI, grounded in hands-on delivery.",
-    proof: [
-      { value: "40+", label: "sessions", prefix: "" },
-      { value: "1,200+", label: "engineers taught", prefix: "" },
-      { value: "9.4", label: "/10", prefix: "rated " },
-    ],
+      "I’m available for occasional talks and small workshops on web development, backend systems, and applied AI. I can adapt the examples to the group.",
+    formats: ["Guest talks", "Small-group workshops", "Live demos"],
+    topicLink: { label: "Ask about this topic", href: "#contact" },
     topics: [
       {
         number: "01",
@@ -166,14 +198,12 @@ export const portfolioContent = {
       },
     ],
     invite: {
-      eyebrow: "Invite me to speak",
-      title: "Talks and workshops for technical audiences",
-      body: "Sessions can be adapted for meetups, learning cohorts, and engineering teams, delivered remotely or in person.",
+      title: "Have a topic in mind?",
+      body: "Tell me what your group wants to learn and how much time you have.",
       primaryCta: {
-        label: "Invite me to speak",
+        label: "Ask about a session",
         href: MAILTO.helloSubject("Speaking invitation"),
       },
-      secondaryCta: { label: "See topics & rates", href: "/pricing/" },
     },
   },
   skills: [
@@ -187,28 +217,33 @@ export const portfolioContent = {
     { name: "AI", items: ["Production agents", "LangChain", "Spring AI"] },
     { name: "Frontend", items: ["Dota", "Nuxt", "Angular", "Vite"] },
   ],
-  services: [
-    {
-      number: "01",
-      title: "Websites & brand experiences",
-      body: "Distinctive, useful websites that give a brand a clear home and turn attention into action.",
-    },
-    {
-      number: "02",
-      title: "Dashboards, forms & web apps",
-      body: "Practical internal tools, customer dashboards, event registration flows, and product interfaces built around how people actually work.",
-    },
-    {
-      number: "03",
-      title: "Meta apps, AI & integrations",
-      body: "Connected experiences that bring Meta platforms, AI capabilities, APIs, and business tools into one usable workflow.",
-    },
-    {
-      number: "04",
-      title: "Platforms behind the product",
-      body: "APIs, data, cloud infrastructure, security, and operations for technology that needs to work reliably after launch.",
-    },
-  ],
+  services: {
+    eyebrow: "How I can help",
+    title: "Websites, tools, and the systems behind them",
+    summary: "I can build a new product, improve one you already use, or connect tools that need to work together.",
+    items: [
+      {
+        number: "01",
+        title: "Websites",
+        body: "Give customers a clear place to learn about your business, find what they need, and get in touch.",
+      },
+      {
+        number: "02",
+        title: "Dashboards, forms & web apps",
+        body: "Build tools for work your team does every day, from tracking orders to taking registrations.",
+      },
+      {
+        number: "03",
+        title: "Integrations & AI features",
+        body: "Connect payments, messaging, and other tools to your product. Add AI where it helps with a specific task.",
+      },
+      {
+        number: "04",
+        title: "APIs & cloud infrastructure",
+        body: "Build or improve the backend, from APIs and databases to access controls and deployment.",
+      },
+    ],
+  },
   contact: {
     eyebrow: "Contact",
     titleBeforeAccent: "Discuss your next",

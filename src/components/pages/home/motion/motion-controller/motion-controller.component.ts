@@ -212,7 +212,7 @@ export class PortfolioMotionControllerComponent extends BaseElement {
     this.revealObserver = null;
     const reveals = Array.from(document.querySelectorAll<HTMLElement>(".motion-reveal"));
 
-    if (this.reducedMotion) {
+    if (this.reducedMotion || typeof IntersectionObserver === "undefined") {
       reveals.forEach((element) => element.classList.add("is-in"));
       return;
     }
@@ -236,7 +236,10 @@ export class PortfolioMotionControllerComponent extends BaseElement {
       { threshold: 0.15 },
     );
 
-    reveals.forEach((element) => this.revealObserver?.observe(element));
+    reveals.forEach((element) => {
+      element.setAttribute("data-reveal-observed", "");
+      this.revealObserver?.observe(element);
+    });
   }
 
   /**

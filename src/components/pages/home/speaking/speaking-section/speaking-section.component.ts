@@ -225,20 +225,12 @@ export class PortfolioSpeakingComponent extends BaseElement {
             <div id="sp-head-inner">
               <p class="motion-eyebrow mb-5">${speaking.eyebrow}</p>
               <h2 id="speaking-title" class="sp-lead">
-                <span class="sp-fill">${speaking.headline.before}${speaking.headline.accent}</span>
+                <span class="sp-fill">${speaking.headline}</span>
               </h2>
               <p class="sp-sub">${speaking.summary}</p>
-              <p class="sp-proof">
-                ${speaking.proof
-                  .map((item) =>
-                    item.prefix
-                      ? html`<span>${item.prefix}<b>${item.value}</b>${item.label}</span>`
-                      : html`<span><b>${item.value}</b> ${item.label}</span>`
-                  )
-                  .flatMap((item, index) =>
-                    index ? [html`<span class="sp-proof-separator">/</span>`, item] : [item]
-                  )}
-              </p>
+              <ul class="sp-proof">
+                ${speaking.formats.map((format) => html`<li>${format}</li>`)}
+              </ul>
             </div>
           </div>
         </div>
@@ -247,21 +239,20 @@ export class PortfolioSpeakingComponent extends BaseElement {
           <div class="sp-topics">
             ${speaking.topics.map(
               (topic) => html`
-                <a class="topic motion-reveal" href="#contact" data-tilt>
+                <a class="topic motion-reveal" href="${speaking.topicLink.href}" data-tilt>
                   <span class="topic-number">${topic.number}</span>
                   <h3>${topic.title}</h3>
                   <p class="text-sm leading-6 text-(--muted-color)">${topic.body}</p>
                   <div class="mt-1 flex flex-wrap gap-2">
                     ${topic.chips.map((chip) => html`<span class="motion-chip">${chip}</span>`)}
                   </div>
-                  <span class="topic-arrow">Book this talk <span aria-hidden="true">→</span></span>
+                  <span class="topic-arrow">${speaking.topicLink.label} <span aria-hidden="true">→</span></span>
                 </a>
               `
             )}
           </div>
 
           <div class="sp-invite motion-reveal">
-            <p class="motion-eyebrow mb-3">${speaking.invite.eyebrow}</p>
             <h3 class="motion-title sp-invite-title">${speaking.invite.title}</h3>
             <p class="mx-auto mt-4 max-w-xl leading-7 text-(--muted-color)">${speaking.invite.body}</p>
             <div class="mt-8 flex flex-wrap justify-center gap-3">
@@ -269,11 +260,6 @@ export class PortfolioSpeakingComponent extends BaseElement {
                 class="app-link app-link--button app-link--accent"
                 href="${speaking.invite.primaryCta.href}"
                 >${speaking.invite.primaryCta.label}</a
-              >
-              <a
-                class="app-link app-link--button app-link--ghost"
-                href="${speaking.invite.secondaryCta.href}"
-                >${speaking.invite.secondaryCta.label}</a
               >
             </div>
           </div>
