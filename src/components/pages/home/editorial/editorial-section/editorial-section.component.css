@@ -247,18 +247,16 @@ portfolio-editorial [data-dispatch-stepped] .dispatch-stage {
   padding-block: var(--layout-space-5);
 }
 
-portfolio-editorial [data-dispatch-stepped] .dispatch-story-window {
-  overflow: clip;
-  margin-block-start: var(--layout-space-3);
+/* Share one slot so the heading and picker do not jump between panel heights. */
+portfolio-editorial [data-dispatch-stepped] .dispatch-panel {
+  grid-area: 1 / 1;
+  visibility: hidden;
 }
 
-portfolio-editorial [data-dispatch-stepped] .dispatch-stories {
-  grid-auto-flow: column;
-  grid-auto-columns: 100%;
-  align-items: center;
-  gap: 0;
-  margin: 0;
-  transform: translate3d(var(--dispatch-slide-x, 0%), 0, 0);
+portfolio-editorial [data-dispatch-stepped] .dispatch-panel.is-current {
+  opacity: var(--dispatch-reveal-opacity, 1);
+  transform: translate3d(var(--dispatch-reveal-x, 0px), 0, 0);
+  visibility: visible;
 }
 
 portfolio-editorial [data-dispatch-stepped] .dispatch-picker {

@@ -150,16 +150,16 @@ export class PortfolioMotionControllerComponent extends BaseElement {
     window.scrollTo({ top: start + travel * midpoint, behavior: "instant" });
   }
 
-  /** Maps vertical scroll to the horizontal story rail, leaving each story time to settle. */
+  /** Reveals the active Dispatch story in its fixed slot as the page scrolls. */
   private renderDispatch(): void {
     const section = document.querySelector<HTMLElement>("#dispatch");
     const track = section?.querySelector<HTMLElement>(".dispatch-track");
     const stage = section?.querySelector<HTMLElement>(".dispatch-stage");
     if (!section || !track || !stage) return;
 
-    const rail = track.querySelector<HTMLOListElement>(".dispatch-stories");
+    const stories = track.querySelector<HTMLOListElement>(".dispatch-stories");
     const panels = Array.from(track.querySelectorAll<HTMLElement>(".dispatch-panel"));
-    if (!rail || panels.length === 0) return;
+    if (!stories || panels.length === 0) return;
 
     const controls = Array.from(track.querySelectorAll<HTMLButtonElement>("[data-dispatch-step]"));
     const canPin = window.matchMedia("(min-width: 48rem) and (min-height: 38rem), (min-width: 22rem) and (min-height: 43rem)").matches;
@@ -169,7 +169,8 @@ export class PortfolioMotionControllerComponent extends BaseElement {
     if (!stepped) {
       if (!track.querySelector(".dispatch-panel.is-current")) return;
 
-      rail.style.removeProperty("--dispatch-slide-x");
+      stories.style.removeProperty("--dispatch-reveal-x");
+      stories.style.removeProperty("--dispatch-reveal-opacity");
       panels.forEach((panel) => {
         panel.inert = false;
         panel.classList.remove("is-current");
@@ -182,13 +183,14 @@ export class PortfolioMotionControllerComponent extends BaseElement {
     const travel = track.offsetHeight - stage.offsetHeight;
     const progress = travel > 0 ? clamp((stickyTop - track.getBoundingClientRect().top) / travel, 0, 1) : 0;
 
-    // Only the middle of each interval moves the rail; the rest is for reading.
-    const position = progress * panels.length - 0.5;
-    const panelIndex = Math.floor(position);
-    const transition = clamp((position - panelIndex - 0.28) / 0.44, 0, 1);
-    const slide = clamp(panelIndex + transition, 0, panels.length - 1);
-    const active = Math.round(slide);
-    rail.style.setProperty("--dispatch-slide-x", `${slide * -100}%`);
+    // The outgoing and incoming stories meet in the same slot, never outside it.
+    const position = progress * panels.length;
+    const active = Math.min(panels.length - 1, Math.floor(position));
+    const phase = position - active;
+    const enter = active > 0 ? 1 - clamp(phase / 0.2, 0, 1) : 0;
+    const exit = active < panels.length - 1 ? clamp((phase - 0.8) / 0.2, 0, 1) : 0;
+    stories.style.setProperty("--dispatch-reveal-x", `${(enter - exit) * 12}px`);
+    stories.style.setProperty("--dispatch-reveal-opacity", String(1 - (enter + exit) * 0.22));
 
     const previous = track.querySelector(".dispatch-panel.is-current");
     if (previous === panels[active]) return;
