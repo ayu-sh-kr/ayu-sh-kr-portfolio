@@ -33,7 +33,8 @@ export class HomePage extends DotaPageElement {
         <portfolio-hero data-analytics-section="home_hero"></portfolio-hero>
         <portfolio-journey data-analytics-section="home_journey"></portfolio-journey>
         <portfolio-work data-analytics-section="home_work"></portfolio-work>
-        <portfolio-editorial></portfolio-editorial>
+        <portfolio-dispatch></portfolio-dispatch>
+        <portfolio-blog></portfolio-blog>
         <portfolio-speaking data-analytics-section="home_speaking"></portfolio-speaking>
         <portfolio-skills data-analytics-section="home_skills"></portfolio-skills>
         <portfolio-services data-analytics-section="home_services"></portfolio-services>

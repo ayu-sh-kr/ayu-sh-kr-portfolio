@@ -162,7 +162,7 @@ export class PortfolioMotionControllerComponent extends BaseElement {
     if (!stories || panels.length === 0) return;
 
     const controls = Array.from(track.querySelectorAll<HTMLButtonElement>("[data-dispatch-step]"));
-    const canPin = window.matchMedia("(min-width: 48rem) and (min-height: 38rem), (min-width: 22rem) and (min-height: 43rem)").matches;
+    const canPin = window.matchMedia("(min-width: 72rem) and (min-height: 42rem) and (hover: hover) and (pointer: fine)").matches;
     const stepped = canPin && !this.reducedMotion;
     section.toggleAttribute("data-dispatch-stepped", stepped);
 

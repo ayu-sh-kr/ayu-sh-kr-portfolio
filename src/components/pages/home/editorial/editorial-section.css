@@ -1,0 +1,81 @@
+:is(portfolio-dispatch, portfolio-blog) {
+  display: block;
+}
+
+:is(portfolio-dispatch, portfolio-blog) .editorial-section {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  min-block-size: calc(100vh - var(--layout-nav-h));
+  min-block-size: calc(100svh - var(--layout-nav-h));
+  align-content: center;
+  padding-block: var(--layout-section-md);
+  scroll-margin-top: var(--layout-nav-h);
+}
+
+:is(portfolio-dispatch, portfolio-blog) .editorial-header {
+  display: grid;
+  justify-items: start;
+  gap: 0.65rem;
+}
+
+:is(portfolio-dispatch, portfolio-blog) .editorial-summary {
+  max-width: 60ch;
+  color: var(--muted-color);
+  line-height: 1.65;
+}
+
+:is(portfolio-dispatch, portfolio-blog) .motion-reveal:not([data-reveal-observed]),
+:is(portfolio-dispatch, portfolio-blog) .motion-reveal:focus-within {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(portfolio-dispatch, portfolio-blog) .motion-reveal {
+    transition: opacity 420ms ease, transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  :is(portfolio-dispatch, portfolio-blog) .motion-reveal[data-reveal-observed]:not(.is-in, :focus-within) {
+    transform: translateY(0.7rem);
+  }
+}
+
+/* Each chapter owns its own timeline. Browsers without scroll timelines keep the viewport reveal. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    :is(portfolio-dispatch, portfolio-blog) .editorial-section {
+      view-timeline-name: --editorial-chapter;
+      view-timeline-axis: block;
+    }
+
+    :is(portfolio-dispatch, portfolio-blog) .editorial-header .motion-title {
+      animation: editorial-title-rise linear both;
+      animation-timeline: --editorial-chapter;
+      animation-range: entry 12% entry 88%;
+    }
+
+    :is(portfolio-dispatch, portfolio-blog) .editorial-header > .motion-eyebrow::after {
+      display: inline-block;
+      inline-size: 2.25rem;
+      block-size: 2px;
+      margin-inline-start: var(--layout-space-3);
+      vertical-align: middle;
+      background: var(--primary-color);
+      transform-origin: left;
+      content: "";
+      animation: editorial-accent-grow linear both;
+      animation-timeline: --editorial-chapter;
+      animation-range: entry 12% entry 88%;
+    }
+  }
+}
+
+@keyframes editorial-title-rise {
+  from { transform: translateY(0.8rem); }
+  to { transform: translateY(0); }
+}
+
+@keyframes editorial-accent-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
