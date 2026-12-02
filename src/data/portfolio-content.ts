@@ -130,15 +130,12 @@ export const portfolioContent = {
     dispatch: {
       eyebrow: "The Dispatch",
       title: "What’s new in tech, and how it works",
-      summary: "I cover developer tools, AI models, and infrastructure, with a focus on what changed and what you can do with it.",
+      summary: "I explain what’s changing in developer tools, AI, and infrastructure, and what you can do with it.",
       countLabel: "published dispatches",
-      readingLabel: "From the Dispatch",
-      featuredSlug: "rune-native-ui-framework",
-      relatedSlugs: ["browser-compute-tabernetes-llm-os", "inkling-2-mini"],
-      archive: { label: "Browse The Dispatch", href: "/news/" },
+      archive: { label: "Read The Dispatch", href: "/news/" },
       partnership: {
         title: "Sponsor The Dispatch",
-        body: "Building a tool for developers? I’m open to paid, clearly labelled coverage that shows readers what your product does and how it fits into their work.",
+        body: "Building a tool for developers? I offer clearly labelled paid coverage that explains what it does and where it fits.",
         link: {
           label: "Discuss a sponsorship",
           href: MAILTO.helloSubject("Dispatch sponsorship inquiry"),

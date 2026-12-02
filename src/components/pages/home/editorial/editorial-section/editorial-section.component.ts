@@ -5,10 +5,6 @@ import { newsNotes } from "@app/configs/news.config.ts";
 import { portfolioContent } from "@app/data/portfolio-content.ts";
 
 const { dispatch, blog } = portfolioContent.editorial;
-const featuredDispatch = newsNotes.find((note) => note.slug === dispatch.featuredSlug);
-const dispatchStories = dispatch.relatedSlugs.flatMap((slug) =>
-  newsNotes.filter((note) => note.slug === slug),
-);
 const selectedPosts = blog.featuredSlugs.flatMap((slug) =>
   blogPosts.filter((post) => post.slug === slug),
 );
@@ -22,52 +18,28 @@ const countFormat = new Intl.NumberFormat("en");
 export class PortfolioEditorialComponent extends BaseElement {
   render(): TemplateResult {
     return html`
-      <section id="dispatch" class="editorial-section layout-page" aria-labelledby="dispatch-title">
-        <header class="editorial-header motion-reveal">
-          <p class="motion-eyebrow">${dispatch.eyebrow}</p>
-          <h2 id="dispatch-title" class="motion-title">${dispatch.title}</h2>
-          <p class="editorial-summary">${dispatch.summary}</p>
-        </header>
+      <section id="dispatch" class="dispatch-band" aria-labelledby="dispatch-title">
+        <div class="dispatch-band-inner layout-page">
+          <header class="dispatch-intro motion-reveal">
+            <p class="motion-eyebrow dispatch-kicker">
+              ${dispatch.eyebrow}<span aria-hidden="true">·</span>
+              <span class="dispatch-count">${countFormat.format(newsNotes.length)} ${dispatch.countLabel}</span>
+            </p>
+            <h2 id="dispatch-title" class="motion-title">${dispatch.title}</h2>
+            <p class="dispatch-summary">${dispatch.summary}</p>
+            <a class="dispatch-read" href="${dispatch.archive.href}">
+              ${dispatch.archive.label}<span aria-hidden="true">→</span>
+            </a>
+          </header>
 
-        <div class="editorial-issue motion-reveal">
-          <div class="editorial-index">
-            <h3 class="motion-eyebrow">${dispatch.readingLabel}</h3>
-            <span>${countFormat.format(newsNotes.length)} ${dispatch.countLabel}</span>
-          </div>
-
-          <div class="editorial-stories">
-            ${featuredDispatch ? html`
-              <a class="editorial-feature" href="/news/${featuredDispatch.slug}/">
-                <span class="editorial-feature-title">${featuredDispatch.title}</span>
-                <span class="editorial-feature-summary">${featuredDispatch.summary}</span>
-                <span class="editorial-arrow" aria-hidden="true">↗</span>
-              </a>
-            ` : ""}
-            <ul class="editorial-list">
-              ${dispatchStories.map((note) => html`
-                <li>
-                  <a class="editorial-row" href="/news/${note.slug}/">
-                    <span>${note.title}</span><span class="editorial-arrow" aria-hidden="true">↗</span>
-                  </a>
-                </li>
-              `)}
-            </ul>
-          </div>
-
-          <a class="app-link editorial-link" href="${dispatch.archive.href}">
-            ${dispatch.archive.label}<span aria-hidden="true">→</span>
-          </a>
-        </div>
-
-        <aside class="editorial-partner motion-reveal" aria-labelledby="dispatch-partner-title">
-          <div>
+          <aside class="dispatch-sponsor motion-reveal" aria-labelledby="dispatch-partner-title">
             <h3 id="dispatch-partner-title">${dispatch.partnership.title}</h3>
             <p>${dispatch.partnership.body}</p>
-          </div>
-          <a class="app-link editorial-link" href="${dispatch.partnership.link.href}">
-            ${dispatch.partnership.link.label}<span aria-hidden="true">↗</span>
-          </a>
-        </aside>
+            <a class="dispatch-inquire" href="${dispatch.partnership.link.href}">
+              ${dispatch.partnership.link.label}<span aria-hidden="true">↗</span>
+            </a>
+          </aside>
+        </div>
       </section>
 
       <section id="blog" class="editorial-section editorial-blog layout-page" aria-labelledby="home-blog-title">
