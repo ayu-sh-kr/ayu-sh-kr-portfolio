@@ -68,6 +68,17 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "aipoch-open-science-research-packages",
+    date: "2026-12-03",
+    title: "AIPOCH Open-Science lets you trace a chart back to its data",
+    summary: "AIPOCH Open-Science is a research app that lets someone share a chart with the data and calculations behind it, down to which version a reviewer checked.",
+    kind: "shipped",
+    document: "/news/aipoch-open-science-research-packages.md",
+    keywords: ["AIPOCH Open-Science", "Open-Science 1.4.1", ".science research package", "research provenance", "reproducible research"],
+    minutes: 2,
+    reference: {label: "AIPOCH Open-Science 1.4.1 release notes", href: "https://github.com/aipoch/open-science/releases/tag/v1.4.1"}
+  },
+  {
     slug: "google-cellgemma-amazon-ergo",
     date: "2026-12-02",
     title: "Google launches CellGemma for cancer research and Amazon releases Ergo for coding",
