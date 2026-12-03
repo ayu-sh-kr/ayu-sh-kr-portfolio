@@ -68,6 +68,17 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "tinygo-xbintsc-kotlin-hare-language-tooling",
+    date: "2026-12-03",
+    title: "TinyGo adds ESP32-P4 support and Kotlin/Wasm goes stable",
+    summary: "TinyGo 0.45 supports three ESP32-P4 boards, Kotlin 2.5 stabilises WebAssembly, xbintsc fixes quoted JSON keys, and Hare 0.26.3 adds module build rules.",
+    kind: "shipped",
+    document: "/news/tinygo-xbintsc-kotlin-hare-language-tooling.md",
+    keywords: ["TinyGo 0.45", "TinyGo ESP32-P4", "xbintsc", "native TypeScript compiler", "Kotlin 2.5", "Kotlin WebAssembly", "Hare 0.26.3"],
+    minutes: 3,
+    reference: {label: "TinyGo 0.45 release notes", href: "https://tinygo.org/blog/2026/tinygo-0.45-reflect-on-this/"}
+  },
+  {
     slug: "gemini-4-live-cloudflare-varlock",
     date: "2026-12-03",
     title: "Gemini 4 Live adds proactive video, and Varlock joins Cloudflare",
