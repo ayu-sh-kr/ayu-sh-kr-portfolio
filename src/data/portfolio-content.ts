@@ -126,19 +126,69 @@ export const portfolioContent = {
       cta: true,
     },
   ],
+  editorial: {
+    dispatch: {
+      eyebrow: "News & analysis",
+      title: "The Dispatch",
+      summary: "I cover developer tools, AI, and infrastructure. Each Dispatch explains what shipped, how it works, and what it changes for the people building with it.",
+      storyPickerLabel: "Explore The Dispatch",
+      compactStoriesLabel: "Selected stories",
+      readTimeLabel: "min read",
+      stories: [
+        {
+          slug: "browser-compute-tabernetes-llm-os",
+          topic: "Browser infrastructure",
+          pickerLabel: "Browser",
+          title: "When the browser becomes a worker",
+          summary: "Tabernetes turns browser tabs into Kubernetes nodes. LLM.OS uses WebAssembly for a different job: running Qwen inside a tab.",
+        },
+        {
+          slug: "inkling-2-mini",
+          topic: "Local AI",
+          pickerLabel: "Local AI",
+          title: "What it takes to run Inkling 2 Mini locally",
+          summary: "From Apple Silicon to NVIDIA GB10, a look at the runtimes and reported measurements that make this open-weight model usable off the cloud.",
+        },
+        {
+          slug: "rune-native-ui-framework",
+          topic: "Developer tools",
+          pickerLabel: "Dev tools",
+          title: "From Rust UI toolkit to a desktop app you can try",
+          summary: "How Rune got from Anomaly’s shared toolkit to an OpenCode desktop build, and what that build actually ships.",
+        },
+      ],
+      countLabel: "published dispatches",
+      archive: { label: "Browse the Dispatch archive", compactLabel: "Browse the archive", href: "/news/" },
+      partnership: {
+        eyebrow: "Paid placements",
+        stepLabel: "Sponsor",
+        compactLabel: "Sponsor The Dispatch",
+        title: "Put your developer tool in The Dispatch",
+        body: "Tell me what you’re launching and when. Paid placements are clearly labelled.",
+        link: {
+          label: "Discuss a paid placement",
+          href: MAILTO.helloSubject("Dispatch sponsorship inquiry"),
+        },
+      },
+    },
+    blog: {
+      eyebrow: "The Blog",
+      title: "Notes from building software",
+      summary: "What I’ve learned building backend systems and web interfaces, and what I found when I went deeper into the tools behind them.",
+      countLabel: "published posts",
+      archive: { label: "Browse the blog", href: "/blog/" },
+      featuredLabel: "Latest post",
+      readingLabel: "Other recent posts",
+      readTimeLabel: "min read",
+    },
+  },
   speaking: {
     eyebrow: "Speaking & teaching",
-    headline: {
-      before: "Practical engineering, ",
-      accent: "clearly explained.",
-    },
+    headline: "I can teach what I build.",
     summary:
-      "I deliver lectures, workshops, and mentoring on product engineering, the web platform, cloud systems, and applied AI, grounded in hands-on delivery.",
-    proof: [
-      { value: "40+", label: "sessions", prefix: "" },
-      { value: "1,200+", label: "engineers taught", prefix: "" },
-      { value: "9.4", label: "/10", prefix: "rated " },
-    ],
+      "I’m available for occasional talks and small workshops on web development, backend systems, and applied AI. I can adapt the examples to the group.",
+    formats: ["Guest talks", "Small-group workshops", "Live demos"],
+    topicLink: { label: "Ask about this topic", href: "#contact" },
     topics: [
       {
         number: "01",
@@ -166,14 +216,12 @@ export const portfolioContent = {
       },
     ],
     invite: {
-      eyebrow: "Invite me to speak",
-      title: "Talks and workshops for technical audiences",
-      body: "Sessions can be adapted for meetups, learning cohorts, and engineering teams, delivered remotely or in person.",
+      title: "Have a topic in mind?",
+      body: "Tell me what your group wants to learn and how much time you have.",
       primaryCta: {
-        label: "Invite me to speak",
+        label: "Ask about a session",
         href: MAILTO.helloSubject("Speaking invitation"),
       },
-      secondaryCta: { label: "See topics & rates", href: "/pricing/" },
     },
   },
   skills: [
@@ -187,28 +235,33 @@ export const portfolioContent = {
     { name: "AI", items: ["Production agents", "LangChain", "Spring AI"] },
     { name: "Frontend", items: ["Dota", "Nuxt", "Angular", "Vite"] },
   ],
-  services: [
-    {
-      number: "01",
-      title: "Websites & brand experiences",
-      body: "Distinctive, useful websites that give a brand a clear home and turn attention into action.",
-    },
-    {
-      number: "02",
-      title: "Dashboards, forms & web apps",
-      body: "Practical internal tools, customer dashboards, event registration flows, and product interfaces built around how people actually work.",
-    },
-    {
-      number: "03",
-      title: "Meta apps, AI & integrations",
-      body: "Connected experiences that bring Meta platforms, AI capabilities, APIs, and business tools into one usable workflow.",
-    },
-    {
-      number: "04",
-      title: "Platforms behind the product",
-      body: "APIs, data, cloud infrastructure, security, and operations for technology that needs to work reliably after launch.",
-    },
-  ],
+  services: {
+    eyebrow: "How I can help",
+    title: "Websites, tools, and the systems behind them",
+    summary: "I can build a new product, improve one you already use, or connect tools that need to work together.",
+    items: [
+      {
+        number: "01",
+        title: "Websites",
+        body: "Give customers a clear place to learn about your business, find what they need, and get in touch.",
+      },
+      {
+        number: "02",
+        title: "Dashboards, forms & web apps",
+        body: "Build tools for work your team does every day, from tracking orders to taking registrations.",
+      },
+      {
+        number: "03",
+        title: "Integrations & AI features",
+        body: "Connect payments, messaging, and other tools to your product. Add AI where it helps with a specific task.",
+      },
+      {
+        number: "04",
+        title: "APIs & cloud infrastructure",
+        body: "Build or improve the backend, from APIs and databases to access controls and deployment.",
+      },
+    ],
+  },
   contact: {
     eyebrow: "Contact",
     titleBeforeAccent: "Discuss your next",

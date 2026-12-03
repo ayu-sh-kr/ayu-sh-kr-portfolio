@@ -32,13 +32,14 @@ export class PortfolioServicesComponent extends BaseElement {
         aria-labelledby="services-title"
       >
         <div class="layout-stack layout-stack-sm">
-          <p class="motion-eyebrow motion-reveal">How I can help</p>
+          <p class="motion-eyebrow motion-reveal">${services.eyebrow}</p>
           <h2 id="services-title" class="motion-title motion-reveal">
-            Bring me the outcome, not a shopping list of frameworks.
+            ${services.title}
           </h2>
+          <p class="motion-reveal max-w-xl leading-7 text-(--muted-color)">${services.summary}</p>
         </div>
         <div class="service-grid layout-grid-3">
-          ${services.map(
+          ${services.items.map(
             (service) => html`
               <article class="service-row motion-reveal">
                 <span class="font-mono text-xs text-(--muted-strong-color)">${service.number}</span>

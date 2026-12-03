@@ -1,6 +1,8 @@
 import "reflect-metadata";
 import {afterEach, expect, it} from "vitest";
 import {hydrate, isTemplateResult, render, setHydrationEmit, update} from "@ayu-sh-kr/dota-wrap/rendering";
+import {PortfolioDispatchComponent} from "@app/components/pages/home/dispatch/dispatch-section/dispatch-section.component.ts";
+import {PortfolioBlogComponent} from "@app/components/pages/home/blog/blog-section/blog-section.component.ts";
 import {HomePage} from "@app/pages/home.page.ts";
 import {AppHeaderComponent} from "@app/components/utils/header/app-header/app-header.component.ts";
 import {BlogListComponent} from "@app/components/pages/blog/index/archive/blog-list/blog-list.component.ts";
@@ -13,7 +15,7 @@ import {PricingProjectSpecFormComponent} from "@app/components/pages/pricing/sta
 import {PricingProjectQuoteFormComponent} from "@app/components/pages/pricing/start-project/project-quote-form/project-quote-form.component.ts";
 import {PricingProjectIdeaFormComponent} from "@app/components/pages/pricing/start-project/project-idea-form/project-idea-form.component.ts";
 
-const components = [HomePage, AppHeaderComponent, BlogListComponent, NewsIndexComponent, ActionButtonComponent, ArticleShareComponent, DesignIndexReferenceComponent, PricingProjectSpecFormComponent, PricingProjectQuoteFormComponent, PricingProjectIdeaFormComponent];
+const components = [HomePage, PortfolioDispatchComponent, PortfolioBlogComponent, AppHeaderComponent, BlogListComponent, NewsIndexComponent, ActionButtonComponent, ArticleShareComponent, DesignIndexReferenceComponent, PricingProjectSpecFormComponent, PricingProjectQuoteFormComponent, PricingProjectIdeaFormComponent];
 
 afterEach(() => {
   setHydrationEmit(false);
@@ -66,4 +68,11 @@ it("patches a text property while retaining the native button", () => {
   expect(root.querySelector("button")).toBe(button);
   expect(root.querySelector(".action-button__label")?.textContent).toBe("<Continue>");
   expect(root.querySelector("continue")).toBeNull();
+});
+
+it("composes independent Dispatch and Blog sections in homepage order", () => {
+  const root = document.createElement("div");
+  const view = render(root, new HomePage().render());
+  expect(root.querySelector("main > portfolio-dispatch + portfolio-blog")).not.toBeNull();
+  view.dispose();
 });

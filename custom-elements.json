@@ -3030,6 +3030,39 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/pages/home/blog/blog-section/blog-section.component.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "PortfolioBlogComponent",
+          "customElement": true,
+          "tagName": "portfolio-blog",
+          "superclass": {
+            "name": "BaseElement"
+          },
+          "members": [],
+          "attributes": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "PortfolioBlogComponent",
+          "declaration": {
+            "name": "PortfolioBlogComponent"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "portfolio-blog",
+          "declaration": {
+            "name": "PortfolioBlogComponent"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/pages/home/contact/about-contact-section/about-contact-section.component.js",
       "declarations": [
         {
@@ -3057,6 +3090,39 @@
           "name": "portfolio-contact",
           "declaration": {
             "name": "PortfolioContactComponent"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/pages/home/dispatch/dispatch-section/dispatch-section.component.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "PortfolioDispatchComponent",
+          "customElement": true,
+          "tagName": "portfolio-dispatch",
+          "superclass": {
+            "name": "BaseElement"
+          },
+          "members": [],
+          "attributes": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "PortfolioDispatchComponent",
+          "declaration": {
+            "name": "PortfolioDispatchComponent"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "portfolio-dispatch",
+          "declaration": {
+            "name": "PortfolioDispatchComponent"
           }
         }
       ]

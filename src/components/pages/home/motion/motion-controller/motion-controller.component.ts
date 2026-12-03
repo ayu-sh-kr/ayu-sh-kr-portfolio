@@ -30,6 +30,7 @@ export class PortfolioMotionControllerComponent extends BaseElement {
   private revealObserver: IntersectionObserver | null = null;
   private motionPreference: MediaQueryList | null = null;
   private reducedMotion = false;
+  private editorialAnchor: "dispatch" | "blog" | null = null;
 
   constructor() {
     super();
@@ -45,7 +46,7 @@ export class PortfolioMotionControllerComponent extends BaseElement {
     this.reducedMotion = this.motionPreference.matches;
     this.motionPreference.addEventListener("change", this.updateMotionPreference);
     this.setupReveals();
-    this.scheduleRender();
+    this.alignEditorialAnchor();
   }
 
   /**
@@ -75,9 +76,21 @@ export class PortfolioMotionControllerComponent extends BaseElement {
     this.ticking = true;
     this.frameId = requestAnimationFrame(() => {
       this.renderAll();
+      if (this.editorialAnchor && window.location.hash === `#${this.editorialAnchor}`) {
+        document.getElementById(this.editorialAnchor)?.scrollIntoView({ behavior: "instant" });
+      }
+      this.editorialAnchor = null;
       this.ticking = false;
       this.frameId = null;
     });
+  }
+
+  /** Resolves editorial fragments after the client renders and sizes the Dispatch stage. */
+  @WindowListener({ event: "hashchange" })
+  private alignEditorialAnchor(): void {
+    const hash = window.location.hash;
+    this.editorialAnchor = hash === "#dispatch" ? "dispatch" : hash === "#blog" ? "blog" : null;
+    this.scheduleRender();
   }
 
   /** Rebuilds reveal behavior when the user's reduced-motion preference changes. */
@@ -117,6 +130,94 @@ export class PortfolioMotionControllerComponent extends BaseElement {
     window.scrollTo({ top: wrapperTop + travel * progress, behavior: "auto" });
   }
 
+  /** Lets keyboard and pointer users select the same panel positions as scrolling. */
+  @DocumentListener({ event: "click" })
+  private jumpToDispatchStory(event: MouseEvent): void {
+    const button = (event.target as Element | null)?.closest<HTMLButtonElement>("[data-dispatch-step]");
+    const section = button?.closest<HTMLElement>("[data-dispatch-stepped]");
+    const track = section?.querySelector<HTMLElement>(".dispatch-track");
+    const stage = section?.querySelector<HTMLElement>(".dispatch-stage");
+
+    if (!button || !track || !stage) return;
+
+    const count = track.querySelectorAll(".dispatch-panel").length;
+    const index = Number(button.dataset.dispatchStep);
+    const travel = track.offsetHeight - stage.offsetHeight;
+    const stickyTop = Number.parseFloat(getComputedStyle(stage).top) || 0;
+    const midpoint = (index + 0.5) / count;
+    const start = window.scrollY + track.getBoundingClientRect().top - stickyTop;
+
+    window.scrollTo({ top: start + travel * midpoint, behavior: "instant" });
+  }
+
+  /** Reveals the active Dispatch story in its fixed slot as the page scrolls. */
+  private renderDispatch(): void {
+    const section = document.querySelector<HTMLElement>("#dispatch");
+    const track = section?.querySelector<HTMLElement>(".dispatch-track");
+    const stage = section?.querySelector<HTMLElement>(".dispatch-stage");
+    if (!section || !track || !stage) return;
+
+    const stories = track.querySelector<HTMLOListElement>(".dispatch-stories");
+    const panels = Array.from(track.querySelectorAll<HTMLElement>(".dispatch-panel"));
+    if (!stories || panels.length === 0) return;
+
+    const controls = Array.from(track.querySelectorAll<HTMLButtonElement>("[data-dispatch-step]"));
+    const canPin = window.matchMedia("(min-width: 72rem) and (min-height: 42rem) and (hover: hover) and (pointer: fine)").matches;
+    const stepped = canPin && !this.reducedMotion;
+    section.toggleAttribute("data-dispatch-stepped", stepped);
+
+    if (!stepped) {
+      if (!track.querySelector(".dispatch-panel.is-current")) return;
+
+      stories.style.removeProperty("--dispatch-reveal-x");
+      stories.style.removeProperty("--dispatch-reveal-scale");
+      stories.style.removeProperty("--dispatch-reveal-opacity");
+      panels.forEach((panel) => {
+        panel.inert = false;
+        panel.classList.remove("is-current");
+      });
+      controls.forEach((control) => control.removeAttribute("aria-current"));
+      return;
+    }
+
+    const stickyTop = Number.parseFloat(getComputedStyle(stage).top) || 0;
+    const travel = track.offsetHeight - stage.offsetHeight;
+    const offset = stickyTop - track.getBoundingClientRect().top;
+    const progress = travel > 0 ? clamp(offset / travel, 0, 1) : 0;
+    const position = progress * panels.length;
+    const active = Math.min(panels.length - 1, Math.floor(position));
+    const phase = position - active;
+
+    // The first story finishes entering before the stage pins, so deep links start readable.
+    const entry = clamp(active === 0 ? 1 + offset / (window.innerHeight * 0.27) : phase / 0.39, 0, 1);
+    const remaining = clamp(active === panels.length - 1 ? 1 : (1 - phase) / 0.21, 0, 1);
+    const reveal = Math.min(entry, remaining);
+    const opacity = reveal * reveal * (3 - 2 * reveal);
+
+    // Let the fade carry the handoff. Keep both the shift and the scale change local.
+    const shift = (1 - entry) * 16 - (1 - remaining) * 9;
+    const scale = 1 - (1 - entry) * 0.035 - (1 - remaining) * 0.012;
+
+    stories.style.setProperty("--dispatch-reveal-x", `${shift}px`);
+    stories.style.setProperty("--dispatch-reveal-scale", String(scale));
+    stories.style.setProperty("--dispatch-reveal-opacity", String(opacity));
+
+    const previous = track.querySelector(".dispatch-panel.is-current");
+    if (previous === panels[active]) return;
+
+    if (previous?.contains(document.activeElement)) {
+      controls[active]?.focus({ preventScroll: true });
+    }
+    panels.forEach((panel, index) => {
+      panel.inert = index !== active;
+      panel.classList.toggle("is-current", index === active);
+    });
+    controls.forEach((control, index) => {
+      if (index === active) control.setAttribute("aria-current", "true");
+      else control.removeAttribute("aria-current");
+    });
+  }
+
   /** Converts a wrapper's viewport position into clamped scroll progress. */
   private progressOf(wrapper: HTMLElement): number {
     const rect = wrapper.getBoundingClientRect();
@@ -130,6 +231,7 @@ export class PortfolioMotionControllerComponent extends BaseElement {
    * forcing repeated layout recalculation.
    */
   private renderAll(): void {
+    this.renderDispatch();
     if (this.reducedMotion) {
       return;
     }
@@ -212,7 +314,7 @@ export class PortfolioMotionControllerComponent extends BaseElement {
     this.revealObserver = null;
     const reveals = Array.from(document.querySelectorAll<HTMLElement>(".motion-reveal"));
 
-    if (this.reducedMotion) {
+    if (this.reducedMotion || typeof IntersectionObserver === "undefined") {
       reveals.forEach((element) => element.classList.add("is-in"));
       return;
     }
@@ -236,7 +338,10 @@ export class PortfolioMotionControllerComponent extends BaseElement {
       { threshold: 0.15 },
     );
 
-    reveals.forEach((element) => this.revealObserver?.observe(element));
+    reveals.forEach((element) => {
+      element.setAttribute("data-reveal-observed", "");
+      this.revealObserver?.observe(element);
+    });
   }
 
   /**
