@@ -4,7 +4,7 @@ A wall thermometer and a browser dashboard can both show 21°C. To get that numb
 
 TinyGo can now run Go on an ESP32-P4 board, and Kotlin 2.5 brings its WebAssembly target to stable status. The TypeScript compiler xbintsc fixes a JSON export bug, while Hare makes it easier to build a system utility for more than one operating system.
 
-![Four independent builds illustrated with a temperature reading. TinyGo reads a sensor on an ESP32-P4, xbintsc produces a native export command, Kotlin checks a temperature range in a browser, and Hare selects source files for a system utility.](/news/assets/tinygo-xbintsc-kotlin-hare-language-tooling/four-builds.svg)
+![](/news/assets/tinygo-xbintsc-kotlin-hare-language-tooling/instrument.svg)
 
 ## TinyGo brings Go firmware to the ESP32-P4
 
