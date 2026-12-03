@@ -1,19 +1,19 @@
 # AIPOCH Open-Science lets you trace a chart back to its data
 
-A chart can show that one neighbourhood warmed faster than another. The image alone won’t tell you which weather stations were included, how missing readings were handled, or whether the latest version is the one someone reviewed. Those details usually live in separate files.
+You’re looking for a flat. A friend sends you a chart of average rents in your neighbourhood, and the figure looks low compared with the listings you’ve seen. Does that average include rooms in shared flats? It’s the first thing you’d want to know, and the screenshot gives you no way to check.
 
-[AIPOCH Open-Science](https://github.com/aipoch/open-science), an open-source research workspace where AI agents can run Python and R notebooks, lets researchers send the record behind a result in a **`.science` package**. Version 1.4.1, released December 2, makes the outputs easier to find with a new Artifacts tab.
+[AIPOCH Open-Science](https://github.com/aipoch/open-science) is an open-source desktop app researchers use to analyse data with an AI assistant. As they work, the app keeps track of which files they used, which calculations they ran and what each calculation produced. A researcher can share that history alongside the finished chart, so someone else can see how they arrived at the number.
 
-## What travels in a .science package
+## What went into the average?
 
-A [research package](https://aipoch.com/blog/aipoch-open-science-research-packages) can include selected conversation branches, file versions, notebook runs, and review records. For the temperature chart, that could mean the station data, the notebook cell that produced the figure, and the discussion explaining why a station was dropped. The recipient imports the package as a **read-only record** and can fork it into a separate session to try another approach.
+Suppose the researcher first averaged all the rental listings, then asked the assistant to count only whole flats. Both charts might be labelled “Average monthly rent.” The difference is in the step that selected which listings to count.
 
-The useful detail is **which version a review applies to**. In the [project’s preprint](https://arxiv.org/abs/2610.17110), the authors exported a session with an incorrect result, a reviewed correction, and a later unreviewed revision. Both the full and partial imports kept those states separate. If the temperature chart changes again after review, the earlier check still belongs to the older figure.
+The researcher can send a single [`.science` package](https://aipoch.com/blog/aipoch-open-science-research-packages) containing the listings, the request to exclude rooms and the calculation that produced the second chart. A colleague can open that record and follow the change. To try a different calculation, they can make a working copy and rerun it if they have the necessary data and software.
 
-> **Inspecting and rerunning are different jobs.** An imported record shows what was captured and shared. Rerunning the analysis still needs the inputs, dependencies, and access it used.
+## Which version did someone check?
 
-## What Open-Science 1.4.1 adds
+In a [test described by the Open-Science team](https://arxiv.org/abs/2610.17110), the authors saved an incorrect result, corrected it, reviewed the correction and then revised it again. When they opened the shared record in another project, the **review still pointed to the correction**. The later revision was visibly unreviewed.
 
-The **Artifacts** tab groups a session’s files, charts, and tables under the conversation turns that produced them. That gives the researcher a place to find the chart and the outputs around it before deciding what to share. The release also adds package import and forking to the command line and MCP, so the handoff can start outside the desktop interface.
+The [December 2 release](https://github.com/aipoch/open-science/releases/tag/v1.4.1) makes that history easier to browse. Its Artifacts tab groups charts and tables under the step that produced them.
 
-A well-documented folder can already answer where a figure came from. Open-Science saves the work of piecing those links together after the fact. Send the chart when someone only needs to see the result. When they need to check why it changed, send the record behind it too.
+For someone deciding what they can afford, a room and a whole flat are two very different things. With the record behind the rent chart, you can see which listings counted toward the average. If someone forwards a revised chart next week, you can also tell whether the review you relied on still applies.

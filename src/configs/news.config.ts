@@ -71,7 +71,7 @@ export const newsNotes: readonly NewsNote[] = [
     slug: "aipoch-open-science-research-packages",
     date: "2026-12-03",
     title: "AIPOCH Open-Science lets you trace a chart back to its data",
-    summary: "AIPOCH Open-Science 1.4.1 adds an Artifacts tab. Its .science packages let collaborators inspect the data, notebook runs, and reviews behind a result.",
+    summary: "AIPOCH Open-Science is a research app that lets someone share a chart with the data and calculations behind it, down to which version a reviewer checked.",
     kind: "shipped",
     document: "/news/aipoch-open-science-research-packages.md",
     keywords: ["AIPOCH Open-Science", "Open-Science 1.4.1", ".science research package", "research provenance", "reproducible research"],
