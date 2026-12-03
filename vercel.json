@@ -476,6 +476,11 @@
       "permanent": true
     },
     {
+      "source": "/news/gemini-4-live-cloudflare-varlock",
+      "destination": "/news/gemini-4-live-cloudflare-varlock/",
+      "permanent": true
+    },
+    {
       "source": "/news/gemini-lean-quantum-circuits",
       "destination": "/news/gemini-lean-quantum-circuits/",
       "permanent": true

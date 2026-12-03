@@ -68,6 +68,17 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "gemini-4-live-cloudflare-varlock",
+    date: "2026-12-03",
+    title: "Gemini 4 Live adds proactive video, and Varlock joins Cloudflare",
+    summary: "Google cuts the wait for live voice and translation, while Cloudflare brings in Varlock, an open-source tool for validating app configuration and loading secrets.",
+    kind: "shipped",
+    document: "/news/gemini-4-live-cloudflare-varlock.md",
+    keywords: ["Gemini 4 Live", "Gemini 4 Live Translate", "proactive video", "Cloudflare Varlock", ".env.schema", "environment variables"],
+    minutes: 2.5,
+    reference: {label: "Google’s Gemini 4 Live and Live Translate announcement", href: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"}
+  },
+  {
     slug: "aipoch-open-science-research-packages",
     date: "2026-12-03",
     title: "AIPOCH Open-Science lets you trace a chart back to its data",
