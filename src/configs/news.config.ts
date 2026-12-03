@@ -92,11 +92,11 @@ export const newsNotes: readonly NewsNote[] = [
   {
     slug: "cursor-grok-build-openai-claude-aws",
     date: "2026-12-03",
-    title: "December 3 tech roundup: Post-quantum cryptography, Claude on AWS and Grok Build",
-    summary: "Eight tech companies back faster post-quantum migration as RSA rumors spread. AWS brings Claude on-premises and rebuilds Amplify for smaller apps, while OpenAI models stay in Grok Build.",
+    title: "December 3 roundup: Eight tech companies urge faster post-quantum migration",
+    summary: "Eight tech companies urge faster post-quantum migration. AWS pitches Amplify to small teams, and OpenAI keeps its models in Grok Build, formerly Cursor.",
     kind: "shipped",
     document: "/news/cursor-grok-build-openai-claude-aws.md",
-    keywords: ["December 3 2026 tech roundup", "post-quantum cryptography", "RSA-2048 rumor", "NIST post-quantum standards", "Claude on AWS", "Cursor Grok Build", "AWS re:Invent 2026", "AWS Amplify Gen 3", "AWS Cloudflare rivalry"],
+    keywords: ["post-quantum cryptography migration", "RSA-2048 factoring rumour", "Anthropic lattice cryptography", "NIST post-quantum standards", "AWS Amplify Gen 3 pricing", "Claude on AWS AI Factories", "Grok Build formerly Cursor", "MiniMax M4 API pricing", "MisalignmentBench"],
     minutes: 5,
     reference: {label: "Joint statement on post-quantum cryptography", href: "https://openai.com/index/joint-statement-post-quantum-cryptography/"}
   },
