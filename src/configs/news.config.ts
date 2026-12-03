@@ -90,6 +90,17 @@ export const newsNotes: readonly NewsNote[] = [
     reference: {label: "Google’s Gemini 4 Live and Live Translate announcement", href: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"}
   },
   {
+    slug: "cursor-grok-build-openai-claude-aws",
+    date: "2026-12-03",
+    title: "December 3 tech roundup: Post-quantum cryptography, Claude on AWS and Grok Build",
+    summary: "Eight tech companies back faster post-quantum migration as RSA rumors spread. AWS brings Claude on-premises, and OpenAI models stay in Grok Build.",
+    kind: "shipped",
+    document: "/news/cursor-grok-build-openai-claude-aws.md",
+    keywords: ["December 3 2026 tech roundup", "post-quantum cryptography", "RSA-2048 rumor", "NIST post-quantum standards", "Claude on AWS", "Cursor Grok Build"],
+    minutes: 4,
+    reference: {label: "Joint statement on post-quantum cryptography", href: "https://openai.com/index/joint-statement-post-quantum-cryptography/"}
+  },
+  {
     slug: "aipoch-open-science-research-packages",
     date: "2026-12-03",
     title: "AIPOCH Open-Science lets you trace a chart back to its data",

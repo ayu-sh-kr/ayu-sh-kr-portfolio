@@ -41,6 +41,7 @@ const showcaseRoutes = [
 const newsRoutes = [
   "/news/tinygo-xbintsc-kotlin-hare-language-tooling",
   "/news/gemini-4-live-cloudflare-varlock",
+  "/news/cursor-grok-build-openai-claude-aws",
   "/news/aipoch-open-science-research-packages",
   "/news/google-cellgemma-amazon-ergo",
   "/news/subscriber-dev-lifecycle-email",
