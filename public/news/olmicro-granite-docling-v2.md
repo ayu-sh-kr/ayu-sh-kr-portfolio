@@ -25,6 +25,19 @@ IBM reported the following in its launch evaluation. The score measures how clos
 | Granite Docling V2 500M | 94.9% | 6.0 |
 | Granite Docling V2 2B | 96.5% | 3.8 |
 
-Both weights are available under **Apache 2.0**, with local inference on Apple silicon through MLX-VLM. The smaller model is the faster starting point in IBM’s test. For a real PDF pipeline, the better test is whether it preserves the rows, headings, and footnotes your application actually uses.
+Both weights are available under **Apache 2.0**, with local inference on Apple silicon through MLX-VLM. IBM’s results show the speed and accuracy trade-off on a GPU. A community port takes the smaller model down a different path: offline parsing on a Linux CPU.
+
+### Granite Docling V2 500M on CPU with ONNX
+
+Anders Fylling’s [quantized ONNX port](https://github.com/andersfylling/docling-v2-500m-qonnx) runs on **Linux x86-64** without a GPU. It uses lower-precision weights in the vision and text parts of the model and returns DocLang from page images, keeping the coordinates and reading order that make the output useful.
+
+Fylling tested both runtimes on **20 ParseBench pages** using the same four CPU cores. The timings cover inference, after model loading, page rendering, and preprocessing.
+
+| CPU inference path | Pages completed | Median time per completed page |
+| --- | ---: | ---: |
+| PyTorch (FP32) | 18/20 | 46.73 s |
+| Quantized ONNX | 17/20 | 12.20 s |
+
+On pages both runtimes completed, the median speedup was **3.48×**. In a separate 4,317-case extraction test against BF16 PyTorch, its overall score was **62.15% versus 62.39%**. Dense tables lost 1.11 percentage points, making them a useful place to start when testing the port on your own documents.
 
 For researchers, Olmicro makes it possible to see what a model could do before it finished training. For tools that read PDFs, Docling gives readers a way to trace an answer back to the document. If you ask what a report says, the model that writes the reply is only part of the story. The tool that reads the page has to get it right first.
