@@ -39,6 +39,7 @@ const showcaseRoutes = [
   "/showcase/dota-rest",
 ];
 const newsRoutes = [
+  "/news/aipoch-open-science-research-packages",
   "/news/google-cellgemma-amazon-ergo",
   "/news/subscriber-dev-lifecycle-email",
   "/news/qwen-inkling-2-hugging-face-open-weight-models",
