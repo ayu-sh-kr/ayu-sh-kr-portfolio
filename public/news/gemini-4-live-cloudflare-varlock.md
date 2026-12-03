@@ -1,5 +1,7 @@
 # Gemini 4 Live adds proactive video, and Varlock joins Cloudflare
 
+A voice assistant usually waits for you to ask what’s on camera. Google’s Gemini 4 Live can now speak first when the scene changes. In a separate announcement on December 2, Cloudflare welcomed Varlock, an open-source tool that checks whether an app has the settings and credentials it needs to start.
+
 ## Gemini 4 Live can speak up when the camera view changes
 
 A cloth falls to the floor. In [a demo of Aira’s prototype](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/#:~:text=Aira%27s%20proactive%20video%20prototype), the assistant spots it and speaks up without anyone asking where it went. Aira, whose app connects blind and low-vision users with human visual interpreters, is testing the feature alongside its interpreters. It uses **proactive video**, a new option in Gemini 4 Live that lets the model respond when something changes on camera. Developers can try it in [Google AI Studio](https://aistudio.google.com/live?model=gemini-4-live) or through the [Gemini Live API](https://ai.google.dev/gemini-api/docs/live-api) preview.
@@ -12,4 +14,8 @@ Gemini also answers sooner when someone does ask a question. In [Google’s laun
 
 A missing API key can slip through a deploy if the only list of required settings is an outdated `.env.example`. [Varlock’s `.env.schema`](https://varlock.dev/guides/schema/) puts those rules in a file the team can commit. For example, the schema can require a valid service URL and declare that an API key must be present and treated as sensitive. A teammate or coding agent can read the rules without opening the vault that holds the key.
 
-The schema also lets the app load secret values from supported vaults when it needs them. [Cloudflare says](https://blog.cloudflare.com/varlock-joins-cloudflare/) Varlock will stay **MIT-licensed and vendor-neutral**, so teams can keep using it with their current providers. The team had planned to build a hosted version of Varlock. Its next project is Cloudflare’s own Secrets Store.
+Varlock can also load secret values from a team’s vault when the app needs them. [Cloudflare says](https://blog.cloudflare.com/varlock-joins-cloudflare/) the project will stay **MIT-licensed and vendor-neutral**.
+
+## What’s available now
+
+For people using Google Translate, the first change they may notice is a shorter pause in conversation. The camera assistance shown in Aira’s demo is still in testing. Teams using Varlock can keep their current vault and deployment setup. The change is in the project’s roadmap. The effort once set aside for a hosted edition of Varlock will now go into Cloudflare’s Secrets Store.
