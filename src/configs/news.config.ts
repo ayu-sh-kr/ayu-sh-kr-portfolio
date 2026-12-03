@@ -79,6 +79,17 @@ export const newsNotes: readonly NewsNote[] = [
     reference: {label: "Google’s Gemini 4 Live and Live Translate announcement", href: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"}
   },
   {
+    slug: "cursor-grok-build-openai-claude-aws",
+    date: "2026-12-03",
+    title: "Cursor becomes Grok Build, keeps OpenAI models; Claude moves on-premises with AWS",
+    summary: "OpenAI reverses its planned Cursor cutoff after the Grok Build rename. AWS brings Claude inference on-premises and previews managed Claude agents in Bedrock.",
+    kind: "shipped",
+    document: "/news/cursor-grok-build-openai-claude-aws.md",
+    keywords: ["Cursor Grok Build", "OpenAI Grok Build agreement", "OpenAI Astra", "Claude on-premises", "AWS AI Factories", "Claude Managed Agents for Amazon Bedrock"],
+    minutes: 3,
+    reference: {label: "OpenAI’s December 2 update on Grok Build", href: "https://openai.com/index/our-decision-on-cursor-following-its-acquisition-by-spacex/"}
+  },
+  {
     slug: "aipoch-open-science-research-packages",
     date: "2026-12-03",
     title: "AIPOCH Open-Science lets you trace a chart back to its data",

@@ -34,6 +34,11 @@
       "permanent": true
     },
     {
+      "source": "/news/cursor-grok-build-openai-claude-aws",
+      "destination": "/news/cursor-grok-build-openai-claude-aws/",
+      "permanent": true
+    },
+    {
       "source": "/news/praveen-kumar-ascii-web-section-design",
       "destination": "/news/ascii-animation-web-design/",
       "permanent": true
