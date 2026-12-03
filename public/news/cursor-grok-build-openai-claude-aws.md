@@ -1,6 +1,6 @@
 # December 3 tech roundup: Post-quantum cryptography, Claude on AWS and Grok Build
 
-The same encryption warning appeared on the sites of companies that usually compete for the same customers. By the morning of December 3, **eight tech companies were urging organisations to upgrade their cryptography faster**, days after a rumour that an AI lab had cracked RSA-2048. The warning was real; the claimed break was still unverified. Meanwhile, AWS is bringing Claude into customer data centres, and OpenAI models are staying in the editor formerly known as Cursor.
+The same encryption warning appeared on the sites of companies that usually compete for the same customers. By the morning of December 3, **eight tech companies were urging organisations to upgrade their cryptography faster**, days after a rumour that an AI lab had cracked RSA-2048. The warning was real; the claimed break was still unverified. Meanwhile, AWS is bringing Claude into customer data centres and putting hosting, Postgres and sign-in together in Amplify. OpenAI models are staying in the editor formerly known as Cursor.
 
 ## Eight companies back a faster post-quantum migration
 
@@ -23,6 +23,16 @@ What Anthropic **did** publish on November 30 was research on lattices, a differ
 [AWS AI Factories](https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/) run Claude inference in the customer’s data centre behind Bedrock APIs. The customer supplies space and power; AWS operates the dedicated hardware. **Pricing is quote-based**: AWS [assesses the site, scale, accelerators and services](https://aws.amazon.com/about-aws/global-infrastructure/ai-factories/faqs/) before quoting. It hasn’t published an on-premises per-token rate. A separate [Claude Managed Agents preview](https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/) has Bedrock run the agent loop and keep session history, with tools and code running in the customer’s AWS account. There’s no separate agent fee in preview; model and AWS resource charges still apply.
 
 Amazon is also a major Anthropic shareholder. Anthropic’s [IPO prospectus](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm) put Amazon at **14.6%** and Google at **13.4%** of total capital stock after the offering and concurrent private placement. CEO Dario Amodei was listed at **3.1% of Class A shares**, a narrower denominator, and held far fewer shares than either company.
+
+## At re:Invent, Amplify makes a pitch for your next side project
+
+If you’re building a booking app for a local business, you need somewhere to host it, a database for appointments, and a way for staff to sign in. At the November 30 re:Invent developer keynote, [AWS reintroduced Amplify](https://aws.amazon.com/about-aws/whats-new/2026/11/reintroducing-aws-amplify-for-web-apps/) with all three in one service. Amplify Gen 3 bundles web hosting, managed PostgreSQL and authentication, plus an API generated from the database schema. App previews can use their own database, so you can test a change without touching live bookings.
+
+The [Basic plan is free](https://docs.aws.amazon.com/amplify/latest/userguide/pricing.html), with up to 25 apps and two backends. Pro and Pro Plus start at $20 and $45 a month, respectively, with no per-seat fees. Paid plans pool database storage and backend compute across the account. Apps can also connect to Amazon S3 for file storage, billed separately.
+
+This follows the direction we covered when [AWS simplified sign-up and launched Lambda Web Functions](/news/aws-cloudflare-reinvent-booth-rivalry/). Amplify puts AWS in the same decision as Vercel and Cloudflare when a hobbyist or a small team is picking where to deploy. AWS wants to be where those projects start, and where small and midsize apps can stay as they grow.
+
+That overlap gives the re:Invent booth dispute more context. In October, Cloudflare CEO Matthew Prince [said AWS cancelled Cloudflare’s booth](https://x.com/eastdakota/status/2111209566499184883). Cloudflare took its developer workshops to [its own Las Vegas event, Region: Earth](https://www.cloudflare.com/events/vegas/), on December 1–3. AWS’s reason for the cancellation remains unconfirmed. Amplify makes the competitive stakes easier to see: both companies want developers to pick their platform for the first deploy.
 
 ## Cursor becomes Grok Build and keeps OpenAI models
 
