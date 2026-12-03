@@ -1,25 +1,37 @@
-# TinyGo 0.45, xbintsc and Kotlin 2.5 widen where code can run
+# From sensor to screen with TinyGo, xbintsc, Kotlin and Hare
 
-The same language can be a good fit for a program and a poor fit for the place where it needs to run. A small board needs firmware, a command-line user wants a binary they can run, and a browser has its own runtime. Recent updates to TinyGo, xbintsc and Kotlin give developers more options in all three places. Hare has a smaller change worth noting: it gives systems programmers more control over how one module builds across targets.
+A wall thermometer and a browser dashboard can both show 21°C. To get that number, the thermometer has to read a sensor. The dashboard can compare that reading with a limit and tell you when to open a window.
 
-## TinyGo 0.45 brings Go to the ESP32-P4
+TinyGo can now run Go on an ESP32-P4 board, and Kotlin 2.5 brings its WebAssembly target to stable status. The TypeScript compiler xbintsc fixes a JSON export bug, while Hare makes it easier to build a system utility for more than one operating system.
 
-TinyGo compiles Go for targets such as microcontrollers. Its [0.45 release](https://tinygo.org/blog/2026/tinygo-0.45-reflect-on-this/) adds initial support for the **ESP32-P4**, including USB serial, I²C and SPI. A developer bringing Go to an ESP32-P4 display board can now try the target and use those interfaces to talk to peripherals. The release also improves multicore support on the RP2040 and RP2350 used in Raspberry Pi Pico boards.
+![Four independent builds illustrated with a temperature reading. TinyGo reads a sensor on an ESP32-P4, xbintsc produces a native export command, Kotlin checks a temperature range in a browser, and Hare selects source files for a system utility.](/news/assets/tinygo-xbintsc-kotlin-hare-language-tooling/four-builds.svg)
 
-The board is only half the decision. TinyGo also implements more of Go’s `reflect` package, which lets a program inspect values and types at runtime. That matters when reusing a dependency that relies on reflection, even if your own code never imports it. The useful upgrade check is to build the actual dependency for the board, then test it on hardware.
+## TinyGo brings Go firmware to the ESP32-P4
 
-## xbintsc turns a subset of TypeScript into native executables
+With [TinyGo 0.45](https://tinygo.org/blog/2026/tinygo-0.45-reflect-on-this/), a developer can write Go firmware for an **ESP32-P4** board. In a digital thermometer, the board could ask a sensor for a reading over I²C, the connection between the two chips, then send the value to a laptop over USB serial. TinyGo’s release notes show the hardware in action. A Waveshare development board running Go draws a Mandelbrot fractal on its display.
 
-A command-line tool has a different constraint: the person downloading it may not have Node.js. xbintsc translates supported TypeScript into LLVM’s intermediate representation. Clang turns that into machine code and links it with the project’s C runtime. The resulting executable **doesn’t need Node.js**; the machine building it does need a compatible Clang toolchain.
+The compiler also supports more of Go’s `reflect` package. A library that looks up a method at runtime can now call it with `reflect.Value.Call`. That change can make an existing Go dependency usable in firmware even when the developer writing the sensor code never uses reflection directly. The release also fixes multicore scheduling issues on the RP2040 and RP2350 chips used in Raspberry Pi Pico boards.
 
-The [project documents a self-hosting build](https://github.com/zy445566/xbintsc/blob/v0.7.14/README.md): the compiler can compile its own TypeScript source. That gives the supported subset a substantial real workload. For an existing tool, the better starting point is one command and its imports. Node APIs such as `fs` rely on an optional extension, so the dependencies matter as much as the TypeScript itself. The December 3 [v0.7.14 release](https://github.com/zy445566/xbintsc/releases/tag/v0.7.14) fixes how `JSON.stringify` escapes object keys, such as a field name that contains a quotation mark.
+## xbintsc fixes quoted field names in JSON exports
 
-## Kotlin 2.5 stabilises WebAssembly
+> **What is xbintsc?** It’s a compiler for a subset of TypeScript. It translates supported code into a form called LLVM IR, then uses Clang to build a native executable with a small C runtime. The person building the tool needs Clang. Someone downloading the binary for their platform can run it without installing Node.js.
 
-[Kotlin 2.5.0](https://kotlinlang.org/docs/whatsnew25.html#kotlin-wasm) gives teams sharing Kotlin logic across platforms a **stable WebAssembly target**. For example, validation rules already shared by mobile apps can also run in the browser. Kotlin’s compatibility commitment now applies to stable Wasm APIs; JavaScript interoperability and the WebAssembly Component Model remain outside that commitment. If the shared code needs to call browser JavaScript, that boundary is the part to check. A [recent Zig-to-WebAssembly project](/news/browser-compute-tabernetes-llm-os/) shows another route to running compiled code in a tab.
+Suppose an export command saves one temperature per room and a room is named `Studio "A"`. JSON requires the quotation marks inside that field name to be escaped. [xbintsc 0.7.14](https://github.com/zy445566/xbintsc/releases/tag/v0.7.14) fixes that case in `JSON.stringify`, so another program can read the entry as `{"Studio \"A\"":21}` and recover the original name.
 
-## Hare 0.26.3 adds explicit module build rules
+The [compiler can build itself](https://github.com/zy445566/xbintsc/blob/v0.7.14/README.md), a working example of how much TypeScript the project supports. For an export command, compatibility also depends on its imports. Reading a log from disk, for example, uses xbintsc’s optional filesystem extension.
 
-[Hare 0.26.3](https://harelang.org/blog/2026-12-01-hare-0.26.3-released/) lets systems developers use `hare.ini` to select source files and native libraries for different build configurations. Its new `crypto::x509` module also parses and validates certificates. That supplies a building block for Hare-native TLS, rather than a full TLS implementation.
+## Kotlin 2.5 stabilises WebAssembly for the browser
 
-The place you want the code to run sets the first test. For firmware, build with the real board and drivers. For a downloadable CLI, run it on a clean system without Node.js. For shared browser logic, try the first call that crosses into JavaScript. Each update moves a different part of the build forward, and those checks tell you how much of your own code can come with it.
+Imagine the thermometer has a companion app that warns you when a reading falls outside a range you set. If its mobile app already expresses that rule in Kotlin, the web dashboard can compile the same function to **WebAssembly**, a format browsers can execute. Changing the upper limit from 25°C to 24°C then means updating one rule shared by both apps.
+
+[Kotlin 2.5.0](https://kotlinlang.org/docs/whatsnew25.html#kotlin-wasm) brings stable Kotlin/Wasm APIs under Kotlin’s compatibility rules. Comparing a reading with the limit can stay entirely in Kotlin. Passing the result to an existing JavaScript chart uses an interoperability API that is still evolving. The same is true of the WebAssembly Component Model, which lets Wasm components work together. A [browser project built with Zig](/news/browser-compute-tabernetes-llm-os/) shows what another language can run through Wasm.
+
+## Hare lets a module choose its files for each system
+
+> **What is Hare?** [Hare](https://harelang.org/) is a systems programming language for software such as command-line utilities, network services and operating systems. Programmers manage memory directly, and compiled programs use a small runtime.
+
+Consider a utility that logs readings on both Linux and FreeBSD. The line that formats a temperature can be shared, while the code that talks to a particular device can differ by operating system. In [Hare 0.26.3](https://harelang.org/blog/2026-12-01-hare-0.26.3-released/), a module can use `hare.ini` to list its shared files, select the appropriate platform files and declare which native libraries to link. The release also adds `crypto::x509` for parsing and validating certificates, a step toward TLS support in Hare.
+
+## Back at the window
+
+If the dashboard says the studio is too warm, three details matter. Did the sensor report 26°C? Did the export keep that reading attached to the studio? Does the phone agree that 26°C is over the limit? The hardware and operating system can each need their own code. The rule that tells you when to open the window is one both apps can share.

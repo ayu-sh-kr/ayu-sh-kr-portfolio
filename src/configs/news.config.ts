@@ -70,8 +70,8 @@ export const newsNotes: readonly NewsNote[] = [
   {
     slug: "tinygo-xbintsc-kotlin-hare-language-tooling",
     date: "2026-12-03",
-    title: "TinyGo 0.45, xbintsc and Kotlin 2.5 widen where code can run",
-    summary: "TinyGo adds ESP32-P4 support, xbintsc builds native executables from a TypeScript subset, Kotlin stabilises Wasm, and Hare adds explicit module build rules.",
+    title: "From sensor to screen with TinyGo, xbintsc, Kotlin and Hare",
+    summary: "TinyGo targets ESP32-P4 boards, xbintsc fixes JSON exports, Kotlin stabilises WebAssembly, and Hare lets modules select files for each platform.",
     kind: "shipped",
     document: "/news/tinygo-xbintsc-kotlin-hare-language-tooling.md",
     keywords: ["TinyGo 0.45", "TinyGo ESP32-P4", "xbintsc", "native TypeScript compiler", "Kotlin 2.5", "Kotlin WebAssembly", "Hare 0.26.3"],
