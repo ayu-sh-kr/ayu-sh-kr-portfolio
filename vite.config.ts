@@ -39,6 +39,7 @@ const showcaseRoutes = [
   "/showcase/dota-rest",
 ];
 const newsRoutes = [
+  "/news/tinygo-xbintsc-kotlin-hare-language-tooling",
   "/news/gemini-4-live-cloudflare-varlock",
   "/news/aipoch-open-science-research-packages",
   "/news/google-cellgemma-amazon-ergo",

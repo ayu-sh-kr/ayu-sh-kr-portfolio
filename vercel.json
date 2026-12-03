@@ -856,6 +856,11 @@
       "permanent": true
     },
     {
+      "source": "/news/tinygo-xbintsc-kotlin-hare-language-tooling",
+      "destination": "/news/tinygo-xbintsc-kotlin-hare-language-tooling/",
+      "permanent": true
+    },
+    {
       "source": "/news/tinytraffic-self-hosted-web-analytics",
       "destination": "/news/tinytraffic-self-hosted-web-analytics/",
       "permanent": true
