@@ -81,13 +81,13 @@ export const newsNotes: readonly NewsNote[] = [
   {
     slug: "cursor-grok-build-openai-claude-aws",
     date: "2026-12-03",
-    title: "Cursor becomes Grok Build, keeps OpenAI models; Claude moves on-premises with AWS",
-    summary: "OpenAI reverses its planned Cursor cutoff after the Grok Build rename. AWS brings Claude inference on-premises and previews managed Claude agents in Bedrock.",
+    title: "December 3 tech roundup: Post-quantum cryptography, Claude on AWS and Grok Build",
+    summary: "Eight tech companies back faster post-quantum migration as RSA rumors spread. AWS brings Claude on-premises, and OpenAI models stay in Grok Build.",
     kind: "shipped",
     document: "/news/cursor-grok-build-openai-claude-aws.md",
-    keywords: ["Cursor Grok Build", "OpenAI Grok Build agreement", "OpenAI Astra", "Claude on-premises", "AWS AI Factories", "Claude Managed Agents for Amazon Bedrock"],
-    minutes: 3,
-    reference: {label: "OpenAI’s December 2 update on Grok Build", href: "https://openai.com/index/our-decision-on-cursor-following-its-acquisition-by-spacex/"}
+    keywords: ["December 3 2026 tech roundup", "post-quantum cryptography", "RSA-2048 rumor", "NIST post-quantum standards", "Claude on AWS", "Cursor Grok Build"],
+    minutes: 4,
+    reference: {label: "Joint statement on post-quantum cryptography", href: "https://openai.com/index/joint-statement-post-quantum-cryptography/"}
   },
   {
     slug: "aipoch-open-science-research-packages",
