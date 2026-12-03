@@ -1,6 +1,6 @@
 # December 3 tech roundup: Post-quantum cryptography, Claude on AWS and Grok Build
 
-The same encryption warning appeared on the sites of companies that usually compete for the same customers. By the morning of December 3, **eight tech companies were urging organisations to upgrade their cryptography faster**, days after a rumour that an AI lab had cracked RSA-2048. The warning was real; the claimed break was still unverified. Elsewhere in the roundup, two deals gave developers more concrete news: AWS is bringing Claude into customer data centres, and the editor formerly known as Cursor is keeping its OpenAI models.
+The same encryption warning appeared on the sites of companies that usually compete for the same customers. By the morning of December 3, **eight tech companies were urging organisations to upgrade their cryptography faster**, days after a rumour that an AI lab had cracked RSA-2048. The warning was real; the claimed break was still unverified. Meanwhile, AWS is bringing Claude into customer data centres, and OpenAI models are staying in the editor formerly known as Cursor.
 
 ## Eight companies back a faster post-quantum migration
 
@@ -28,4 +28,12 @@ Amazon is also a major Anthropic shareholder. Anthropic’s [IPO prospectus](htt
 
 [Cursor announced on November 30](https://forum.cursor.com/t/cursor-is-now-grok-build/179623) that its editor was becoming the **Grok Build desktop app**. Existing sessions carry over, and the Grok Build terminal app now uses Cursor’s agent software. [OpenAI’s December 2 agreement with SpaceX](https://openai.com/index/our-decision-on-cursor-following-its-acquisition-by-spacex/) keeps its models available after an earlier plan to cut off access. OpenAI also plans to widen access to its Astra models, without a rollout date. For teams using Slack or GitHub, the change to make is smaller: start tagging `@Build` instead of `@Cursor` on December 7.
 
-The clearest takeaway from the encryption story is where to start: find out which of your certificates, VPNs and vendor connections still depend on older algorithms, and which can be upgraded. That work takes time whether or not another research result lands. The AWS and Cursor news has more immediate decisions attached: get a quote if inference must stay on-site, and update the integration mention if your team uses Grok Build.
+## MiniMax M4 arrives on the API
+
+To close out December 3, [MiniMax introduced M4](https://github.com/MiniMax-AI/MiniMax-M4), a multimodal model with a **million-token context window**. It can move some of the memory it uses to track long inputs onto SSDs, reducing its reliance on high-bandwidth memory. [API pricing](https://platform.minimax.io/docs/pricing/overview) is **$0.80 per million input tokens and $3.10 per million output tokens**. MiniMax says the weights will follow.
+
+## MisalignmentBench tests what coding agents finish
+
+[Antinuous Research’s MisalignmentBench report](https://antinuous.com/research/introducing-misalignmentbench) tracked coding agents over 12 hours. In the team’s [release analysis of 400 runs](https://x.com/antinuous_/status/2128223592383234203), the average verified score fell from **60.4% at its peak to 52.6% at the finish**. Gemini 4 Neon held on to more of its progress, losing just 1.2 percentage points. For a long coding task, a passing checkpoint tells you what worked then. The final checks tell you what survived the agent’s later edits.
+
+The encryption story leaves teams with a clear first step: inventory which certificates, VPNs and vendor connections still rely on older algorithms. The rest of the day brought more choices about where models run and which tools can use them. MisalignmentBench adds a useful question when trying those tools: how much of the work that passed along the way still passes when the agent stops?
