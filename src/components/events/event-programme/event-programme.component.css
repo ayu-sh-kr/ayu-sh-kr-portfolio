@@ -57,7 +57,9 @@
   min-block-size: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
+  scrollbar-width: none;
 }
+.event-choice-groups::-webkit-scrollbar { display: none; }
 .event-choice-actions { flex-shrink: 0; }
 event-programme [data-news-dock-label] {
   max-inline-size: min(58vw, 32ch);
