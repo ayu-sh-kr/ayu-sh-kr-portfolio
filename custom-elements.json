@@ -7881,6 +7881,72 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/pages/events/event-article.page.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "EventArticlePage",
+          "customElement": true,
+          "tagName": "event-article-page",
+          "superclass": {
+            "name": "DotaPageElement"
+          },
+          "members": [],
+          "attributes": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "EventArticlePage",
+          "declaration": {
+            "name": "EventArticlePage"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "event-article-page",
+          "declaration": {
+            "name": "EventArticlePage"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/pages/events/events.page.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "EventsPage",
+          "customElement": true,
+          "tagName": "events-page",
+          "superclass": {
+            "name": "DotaPageElement"
+          },
+          "members": [],
+          "attributes": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "EventsPage",
+          "declaration": {
+            "name": "EventsPage"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "events-page",
+          "declaration": {
+            "name": "EventsPage"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/pages/home.page.js",
       "declarations": [
         {

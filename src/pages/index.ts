@@ -31,3 +31,6 @@ export { DesignToastPage } from "@app/pages/design/design-toast.page.ts";
 export { DesignInteractionPage } from "@app/pages/design/design-interaction.page.ts";
 
 export { OfflinePage } from "@app/components/pages/offline/shell/offline-page/offline-page.component.ts";
+
+export { EventsPage } from "./events/events.page.ts";
+export { EventArticlePage } from "./events/event-article.page.ts";

@@ -1849,6 +1849,28 @@
           }
         },
         {
+          "name": "event-article-page",
+          "source": {
+            "file": "./src/pages/events/event-article.page.ts",
+            "offset": 390
+          },
+          "attributes": [],
+          "js": {
+            "properties": []
+          }
+        },
+        {
+          "name": "events-page",
+          "source": {
+            "file": "./src/pages/events/events.page.ts",
+            "offset": 385
+          },
+          "attributes": [],
+          "js": {
+            "properties": []
+          }
+        },
+        {
           "name": "footer-baseline",
           "source": {
             "file": "./src/components/utils/footer/footer-baseline/footer-baseline.component.ts",

@@ -41,6 +41,7 @@ export const portfolioContent = {
       { label: "Showcase", href: "/showcase/" },
       { label: "Blog", href: "/blog/" },
       { label: "News", href: "/news/" },
+      { label: "Events", href: "/events/" },
       { label: "Pricing", href: "/pricing/" },
     ],
   },
@@ -324,6 +325,7 @@ export const portfolioContent = {
           links: [
                 { label: "Blog", href: "/blog/" },
                 { label: "News", href: "/news/" },
+                { label: "Events", href: "/events/" },
                 { label: "Showcase", href: "/showcase/" },
           ],
         },

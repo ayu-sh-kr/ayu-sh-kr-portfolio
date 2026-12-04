@@ -34,11 +34,6 @@
       "permanent": true
     },
     {
-      "source": "/news/cursor-grok-build-openai-claude-aws",
-      "destination": "/news/cursor-grok-build-openai-claude-aws/",
-      "permanent": true
-    },
-    {
       "source": "/news/praveen-kumar-ascii-web-section-design",
       "destination": "/news/ascii-animation-web-design/",
       "permanent": true
@@ -246,6 +241,26 @@
       "permanent": true
     },
     {
+      "source": "/events",
+      "destination": "/events/",
+      "permanent": true
+    },
+    {
+      "source": "/events/designing-for-slow-networks",
+      "destination": "/events/designing-for-slow-networks/",
+      "permanent": true
+    },
+    {
+      "source": "/events/inside-a-web-component",
+      "destination": "/events/inside-a-web-component/",
+      "permanent": true
+    },
+    {
+      "source": "/events/reading-a-query-plan",
+      "destination": "/events/reading-a-query-plan/",
+      "permanent": true
+    },
+    {
       "source": "/legal/privacy",
       "destination": "/legal/privacy/",
       "permanent": true
@@ -293,6 +308,11 @@
     {
       "source": "/news/8",
       "destination": "/news/8/",
+      "permanent": true
+    },
+    {
+      "source": "/news/9",
+      "destination": "/news/9/",
       "permanent": true
     },
     {
@@ -443,6 +463,11 @@
     {
       "source": "/news/crowdstrike-zscaler-acquisition",
       "destination": "/news/crowdstrike-zscaler-acquisition/",
+      "permanent": true
+    },
+    {
+      "source": "/news/cursor-grok-build-openai-claude-aws",
+      "destination": "/news/cursor-grok-build-openai-claude-aws/",
       "permanent": true
     },
     {
@@ -796,13 +821,13 @@
       "permanent": true
     },
     {
-      "source": "/news/railway-environment-variables-security-breach",
-      "destination": "/news/railway-environment-variables-security-breach/",
+      "source": "/news/qwen-inkling-2-hugging-face-open-weight-models",
+      "destination": "/news/qwen-inkling-2-hugging-face-open-weight-models/",
       "permanent": true
     },
     {
-      "source": "/news/qwen-inkling-2-hugging-face-open-weight-models",
-      "destination": "/news/qwen-inkling-2-hugging-face-open-weight-models/",
+      "source": "/news/railway-environment-variables-security-breach",
+      "destination": "/news/railway-environment-variables-security-breach/",
       "permanent": true
     },
     {
