@@ -310,58 +310,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "src/components/events/event-poster/event-poster.component.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "name": "EventPosterComponent",
-          "customElement": true,
-          "tagName": "event-poster",
-          "superclass": {
-            "name": "BaseElement"
-          },
-          "members": [
-            {
-              "kind": "field",
-              "name": "slug",
-              "attribute": "slug",
-              "type": {
-                "text": "string"
-              },
-              "default": ""
-            }
-          ],
-          "attributes": [
-            {
-              "name": "slug",
-              "fieldName": "slug",
-              "type": {
-                "text": "string"
-              },
-              "default": ""
-            }
-          ]
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "EventPosterComponent",
-          "declaration": {
-            "name": "EventPosterComponent"
-          }
-        },
-        {
-          "kind": "custom-element-definition",
-          "name": "event-poster",
-          "declaration": {
-            "name": "EventPosterComponent"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "src/components/events/event-programme/event-programme.component.js",
       "declarations": [
         {

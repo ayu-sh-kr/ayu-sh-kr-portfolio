@@ -1860,44 +1860,10 @@
           }
         },
         {
-          "name": "event-poster",
-          "source": {
-            "file": "./src/components/events/event-poster/event-poster.component.ts",
-            "offset": 422
-          },
-          "attributes": [
-            {
-              "name": "slug",
-              "default": "",
-              "required": false,
-              "value": {
-                "type": "string"
-              },
-              "source": {
-                "file": "./src/components/events/event-poster/event-poster.component.ts",
-                "offset": 614
-              }
-            }
-          ],
-          "js": {
-            "properties": [
-              {
-                "name": "slug",
-                "type": "string",
-                "default": "",
-                "source": {
-                  "file": "./src/components/events/event-poster/event-poster.component.ts",
-                  "offset": 614
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "event-programme",
           "source": {
             "file": "./src/components/events/event-programme/event-programme.component.ts",
-            "offset": 404
+            "offset": 439
           },
           "attributes": [],
           "js": {
@@ -1908,7 +1874,7 @@
           "name": "event-story",
           "source": {
             "file": "./src/components/events/event-story/event-story.component.ts",
-            "offset": 421
+            "offset": 449
           },
           "attributes": [
             {
@@ -1920,7 +1886,7 @@
               },
               "source": {
                 "file": "./src/components/events/event-story/event-story.component.ts",
-                "offset": 612
+                "offset": 630
               }
             }
           ],
@@ -1932,7 +1898,7 @@
                 "default": "",
                 "source": {
                   "file": "./src/components/events/event-story/event-story.component.ts",
-                  "offset": 612
+                  "offset": 630
                 }
               }
             ]

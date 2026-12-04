@@ -1,6 +1,6 @@
-/** One authored session supplies the programme, permalink, poster and pre-rendered route. */
+/** One authored session supplies the programme, permalink and pre-rendered route. */
 export interface PortfolioEvent {
-  /** Stable permalink segment, also used to select the poster. */
+  /** Stable permalink segment used to open the session article. */
   slug: string;
   /** Session headline for navigation, article and metadata. */
   title: string;
@@ -22,35 +22,30 @@ export interface PortfolioEvent {
   practice: string;
   /** Session topics in presentation order. */
   agenda: string[];
-  /** Selects the poster geometry for this session. */
-  theme: "layers" | "scan" | "waves";
 }
 
 /** Shared programme labels and route descriptions for event publishing. */
 export const eventCopy = {
   "title": "Events",
-  "moreSession": "more session",
-  "moreSessions": "more sessions",
+  "all": "All",
+  "category": "Category",
+  "month": "Month",
+  "event": "event",
+  "events": "events",
+  "clear": "Clear filters",
+  "noMatches": "No sessions match this category and month. Choose another month or clear the filters.",
   "lede": "Live workshops and conversations about the systems behind the screen.",
   "indexDescription": "Upcoming workshops, walkthroughs and design labs.",
-  "upNext": "Up next",
-  "view": "View event",
   "empty": "No upcoming events are scheduled.",
   "calendar": "On the calendar",
   "sampleProgramme": "Preview programme · Sample events and dates.",
   "back": "All events",
-  "details": "Session details",
-  "date": "Date",
-  "starts": "Starts",
-  "duration": "Duration",
-  "location": "Location",
   "sample": "Sample event for this preview.",
   "about": "About the session",
   "outline": "Session outline",
   "unavailable": "Event unavailable",
   "browse": "Browse the programme to find a session.",
   "fallbackDescription": "Explore the events programme.",
-  "mark": "AK / LIVE"
 } as const;
 
 /** Each preview event owns its schedule and article so both routes agree. */
@@ -67,7 +62,6 @@ export const events: PortfolioEvent[] = [
     introduction: "A custom element starts with a tag name and a class. The interesting decisions arrive when that element has to share a page with everything else. What happens when it moves? Who owns its state? How does a parent find out that something changed?",
     practice: "We’ll build a small disclosure component with a native button. Then we’ll attach it twice on the same page and check that keyboard input, focus and state stay independent. Bring a modern browser and a text editor.",
     agenda: ["Trace the lifecycle of a custom element", "Build and connect the disclosure component", "Test two instances and discuss the trade-offs"],
-    theme: "layers",
   },
   {
     slug: "reading-a-query-plan",
@@ -81,7 +75,6 @@ export const events: PortfolioEvent[] = [
     introduction: "A query plan records the work a database expects to do. Starting with a familiar orders table, we’ll read the plan from its leaves upward and compare its row estimates with the rows that actually pass through each step.",
     practice: "We’ll add an index, run the same query again and look at what changed. Bring a SQL editor if you want to follow along, or read the plans on screen.",
     agenda: ["Read the first scan", "Compare estimated and actual rows", "Measure the effect of an index"],
-    theme: "scan",
   },
   {
     slug: "designing-for-slow-networks",
@@ -95,7 +88,6 @@ export const events: PortfolioEvent[] = [
     introduction: "On a slow connection, a blank screen can mean several things. We’ll watch a page load one request at a time and decide what a visitor needs to see while each request is pending.",
     practice: "Using browser developer tools, we’ll slow a request, interrupt it, and try again. The exercise ends with a form that keeps its draft through a failed submission.",
     agenda: ["Observe a throttled page load", "Design feedback for each state", "Retry a submission without losing its draft"],
-    theme: "waves",
   },
 ];
 
