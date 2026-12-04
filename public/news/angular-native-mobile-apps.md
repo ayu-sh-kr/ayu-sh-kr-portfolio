@@ -2,9 +2,19 @@
 
 **Angular Native** turns Angular templates into native iOS and Android controls using React Native’s Fabric renderer. A text input appears as a platform view. In a WebView app, an embedded browser draws those controls from HTML and CSS.
 
-Its [first public release](https://github.com/ng-native/ng-native/blob/main/CHANGELOG.md), version 0.1.0, arrived on September 29, 2026. By October 5, the project had reached 0.5.0. It remains alpha, but its approach is worth watching: Angular teams can use React Native’s native rendering infrastructure and Expo’s tooling without writing their screens in React.
+When the project appeared in September, teams could try an early Expo template. By December 4 the [native component package](https://www.npmjs.com/package/@ng-native/components) had reached **0.33.0** and still carried its alpha label.
 
-To try it on a phone, follow the [Angular Native starter guide](https://ng-native.com/guide/getting-started) to create an Expo project.
+## Run an Angular Native app with Expo
+
+The [project starter](https://github.com/coralogix/ng-native) brings Angular, Fabric and Expo together. From a development machine with Node.js installed, create the app and start its development server:
+
+```sh
+npx create-expo-app@latest my-app --template @ng-native/template
+cd my-app
+npx expo start
+```
+
+Scan the QR code with Expo Go to open the starter on your phone. The project’s [wallet example](https://github.com/coralogix/ng-native/tree/main/examples) shows what the approach looks like beyond a single screen. For an orders app, an existing Angular service can still fetch the orders. The part to rebuild is the screen that displays them: a native scrolling list takes the place of the browser table.
 
 ## How Angular Native uses React Native Fabric
 
@@ -46,4 +56,4 @@ Adoption will depend on component coverage, library compatibility, maintenance a
 
 For an Angular team considering mobile development, the practical next step is to try a representative screen: navigation, a form, a scrolling list and one required device feature. That will reveal more than a counter demo. Angular Native makes the framework choice more flexible; its ability to support a particular product still has to be demonstrated.
 
-Sources: [Angular Native project](https://github.com/ng-native/ng-native), [release history](https://github.com/ng-native/ng-native/blob/main/CHANGELOG.md), [architecture](https://ng-native.com/guide/architecture), [getting started](https://ng-native.com/guide/getting-started), [Angular overview](https://angular.dev/overview), [NativeScript Angular](https://github.com/NativeScript/nativescript-angular), and [React Native Fabric](https://reactnative.dev/architecture/fabric-renderer).
+Sources: [Angular Native project](https://github.com/coralogix/ng-native), [release history](https://www.npmjs.com/package/@ng-native/components?activeTab=versions), [architecture](https://ng-native.com/guide/architecture), [getting started](https://ng-native.com/guide/getting-started), [Angular overview](https://angular.dev/overview), [NativeScript Angular](https://github.com/NativeScript/nativescript-angular), and [React Native Fabric](https://reactnative.dev/architecture/fabric-renderer).

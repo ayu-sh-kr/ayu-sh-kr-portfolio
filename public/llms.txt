@@ -7,6 +7,7 @@
 - [Home](https://www.ayu-sh-kr.com/): Professional profile, production responsibilities, selected work, and contact information.
 - [Showcase](https://www.ayu-sh-kr.com/showcase/): Case studies covering websites, web products, integrations, platforms, open-source tools, and client delivery.
 - [Blog](https://www.ayu-sh-kr.com/blog/): Technical articles on the web platform, product engineering, cloud infrastructure, databases, and distributed systems.
+- [Angular Native brings native iOS and Android apps to Angular](https://www.ayu-sh-kr.com/news/angular-native-mobile-apps/): Run the Angular Native Expo starter on a phone and see how Fabric renders Angular screens, which code carries over and where Capacitor takes a different approach.
 - [The Dispatch](https://www.ayu-sh-kr.com/news/): Short notes on backend systems, infrastructure, useful reading, and shipped work.
 - [Pricing](https://www.ayu-sh-kr.com/pricing/): Engagement types, indicative pricing, and project-start guidance.
 - [Support](https://www.ayu-sh-kr.com/support/): Support and project-contact routes.
