@@ -68,6 +68,17 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "chrome-p256-certificates-github-sha256",
+    date: "2026-12-04",
+    title: "Chrome sets a P-256 certificate deadline as GitHub previews SHA-256 repositories",
+    summary: "Chrome plans to stop trusting ECDSA P-256 certificate authorities in March 2027. GitHub now lets developers choose SHA-256 for new repositories in public preview.",
+    kind: "infra",
+    document: "/news/chrome-p256-certificates-github-sha256.md",
+    keywords: ["Chrome P-256 certificate deadline", "ECDSA P-256 CA", "GitHub SHA-256 repositories", "SHA-1", "HTTPS certificate chain"],
+    minutes: 2,
+    reference: {label: "Chrome Security: Keeping HTTPS connections safe", href: "https://blog.google/security/keeping-https-connections-safe-in-chrome/"}
+  },
+  {
     slug: "qwen4-35b-a3b-open-weights",
     date: "2026-12-04",
     title: "December 4 AI launches: Qwen 4 opens its weights, and Haru listens while it talks",

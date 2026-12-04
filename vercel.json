@@ -34,6 +34,16 @@
       "permanent": true
     },
     {
+      "source": "/news/9",
+      "destination": "/news/9/",
+      "permanent": true
+    },
+    {
+      "source": "/news/chrome-p256-certificates-github-sha256",
+      "destination": "/news/chrome-p256-certificates-github-sha256/",
+      "permanent": true
+    },
+    {
       "source": "/news/cursor-grok-build-openai-claude-aws",
       "destination": "/news/cursor-grok-build-openai-claude-aws/",
       "permanent": true
