@@ -47,6 +47,11 @@ export const eventCopy = {
   "highlights": "Highlighted events",
   "promotional": "Promotional",
   "all": "All",
+  "year": "Year",
+  "previous": "Previous",
+  "next": "Next",
+  "noOptions": "No options match your search.",
+  "searchOptions": {category: "Search event formats", language: "Search languages", framework: "Search frameworks"},
   "category": "Event format",
   "show": "Show",
   "noAvailable": "No matching events",
@@ -185,7 +190,7 @@ export function upcomingEvents(now = Date.now()) {
 }
 
 /** The programme and its permalinks share these four URL parameters. */
-export const eventFilterKeys = ["category", "month", "language", "framework"] as const;
+export const eventFilterKeys = ["month", "category", "language", "framework"] as const;
 
 /** Builds a trailing-slash event URL and carries the programme filters between views. */
 export function eventHref(search: string, slug?: string): string {
@@ -214,4 +219,21 @@ export function eventCountLabel(count: number): string {
 export function eventScheduleCopy(event: PortfolioEvent) {
   const start = eventDate(event, {weekday: "short", day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit"});
   return {start: `${start} IST`, details: `· ${event.duration} min · ${event.venue}`};
+}
+
+/** Keep summaries short even when a shared link contains many selections. */
+export function eventSelectionSummary(values: string[]): string {
+  if (!values.length) return eventCopy.all;
+  return values.length === 1 ? values[0] : `${values.length} selected`;
+}
+
+/** Identifies applied choices on the closed dock while the adjacent tally counts events. */
+export function eventDockLabel(values: string[]): string {
+  if (!values.length) return eventCopy.filters;
+  return values.length === 1 ? `${eventCopy.filters} · ${values[0]}` : `${values.length} filters`;
+}
+
+/** Announces the visible range of a long, searchable option list. */
+export function eventOptionRange(first: number, last: number, total: number): string {
+  return `${first}–${last} of ${total}`;
 }

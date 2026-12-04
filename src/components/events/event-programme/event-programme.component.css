@@ -13,11 +13,59 @@
   display: flex;
   align-items: center;
   gap: var(--layout-space-3);
-  min-block-size: var(--layout-space-7);
+  min-block-size: 2.75rem;
+  padding-inline: var(--layout-space-3);
+  font-size: var(--type-control-size);
   cursor: pointer;
 }
 .event-choice-row .news-number { margin-inline-start: auto; }
-.event-choice-row { padding-inline: var(--layout-space-3); }
 .event-choice-row input { accent-color: var(--primary-color); }
 .event-choice-actions { margin-block-start: var(--layout-space-4); }
 .event-choice-actions :disabled, .event-choice-row:has(:disabled) { opacity: .55; cursor: default; }
+
+/* Use form-control type for the picker while retaining Dota's focus and motion. */
+.event-choice-groups .dota-faq-accordion-button {
+  font-size: var(--type-control-size);
+  font-weight: var(--type-control-weight);
+  letter-spacing: var(--type-card-title-tracking);
+  padding-block: var(--layout-space-4);
+}
+.event-choice-summary, .event-choice-row .news-number {
+  font-size: var(--type-compact-size);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.event-choice-groups [data-choices] { padding: 0 var(--layout-space-3) var(--layout-space-4); }
+.event-year, .event-choice-groups [data-pagination]:not([hidden]) {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--layout-space-3);
+}
+.event-year { font-size: var(--type-compact-size); color: var(--muted-color); }
+.event-year select { width: auto; }
+.event-choice-groups [data-event-group="month"] [data-list] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+}
+.event-choice-groups [data-range]:not(:empty) { margin-block: var(--layout-space-2); }
+
+/* Scroll the choices independently so the result action stays within reach. */
+#event-filter-panel:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.event-choice-groups {
+  min-block-size: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.event-choice-actions { flex-shrink: 0; }
+.event-year.news-meta { margin: 0 var(--layout-space-3) var(--layout-space-2); }
+event-programme [data-news-dock-label] {
+  max-inline-size: min(58vw, 32ch);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

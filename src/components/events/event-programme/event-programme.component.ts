@@ -1,14 +1,20 @@
 import {DOTA_FAQ_ACCORDION_CLASS, DOTA_FAQ_ACCORDION_CONFIG} from "@app/components/utils/faq/dota-faq-accordion.ts";
 import {filterValues, matchesSelection, type EventFilterKey} from "./event-selection.ts";
 import {renderFilterDock} from "@app/components/navigation/filter-dock/filter-dock.ts";
-import {BaseElement, BindEvent, Component, WindowListener} from "@ayu-sh-kr/dota-wrap/core";
+import {BaseElement, BindEvent, Component, HostListener, WindowListener} from "@ayu-sh-kr/dota-wrap/core";
 import {html, type TemplateResult} from "@ayu-sh-kr/dota-wrap/rendering";
-import {eventCopy, eventCountLabel, eventFilterKeys, eventHref, eventDate, upcomingEvents} from "@app/data/events-content.ts";
+import {eventCopy, eventCountLabel, eventDockLabel, eventOptionRange, eventSelectionSummary, eventFilterKeys, eventHref, eventDate, upcomingEvents} from "@app/data/events-content.ts";
 import {eventSchedule, eventTags} from "../event-schedule.ts";
+
+const OPTIONS_PER_PAGE = 6;
 
 /** The Events feed uses the Dispatch month groups, note rows and filter pills. */
 @Component({selector: "event-programme", shadow: false})
 export class EventProgrammeComponent extends BaseElement {
+  private pending = new URLSearchParams();
+  private readonly options = new Map<EventFilterKey, string[]>();
+  private readonly counts = new Map<EventFilterKey, Map<string, number>>();
+
   /** Opens the panel above its trigger and gives keyboard users direct access to its first group. */
   @BindEvent({event: "click", id: "[data-news-dock-toggle]"})
   toggleDock(): void {
@@ -61,39 +67,104 @@ export class EventProgrammeComponent extends BaseElement {
           summary.hidden = false;
         }
       }
-      const applied = new URLSearchParams(window.location.search);
-      for (const input of panel.querySelectorAll<HTMLInputElement>("input[type=checkbox]")) {
-        input.checked = applied.getAll(input.name).includes(input.value);
+      const query = new URLSearchParams(window.location.search);
+      this.pending = new URLSearchParams();
+      for (const key of eventFilterKeys) {
+        const group = this.querySelector<HTMLElement>(`[data-event-group="${key}"]`)!;
+        const valid = (this.options.get(key) ?? []).filter(value => query.getAll(key).includes(value));
+        valid.forEach(value => this.pending.append(key, value));
+        group.dataset.page = "0";
+        const search = group.querySelector<HTMLInputElement>("[data-search]");
+        if (search) search.value = "";
+        const year = group.querySelector<HTMLSelectElement>("[data-year]");
+        if (year) year.value = valid[0]?.slice(-4) ?? year.options[0]?.value ?? "";
       }
       this.previewSelection();
       panel.querySelector<HTMLButtonElement>("dota-accordion button")?.focus();
     }
   }
 
-  /** Reads the pending choices from native checkboxes. The URL continues to represent the applied feed. */
-  private draft(): URLSearchParams {
-    const params = new URLSearchParams();
-    for (const input of this.querySelectorAll<HTMLInputElement>("input[type=checkbox]:checked")) {
-      params.append(input.name, input.value);
-    }
-    return params;
+  /** Browsing a different year or searching options leaves off-screen selections in the draft. */
+  @HostListener({event: "input"})
+  browseOptions(event: Event): void {
+    const control = event.target as HTMLInputElement;
+    if (!control.matches("[data-search], [data-year]")) return;
+    const group = control.closest<HTMLElement>("[data-event-group]")!;
+    group.dataset.page = "0";
+    this.drawChoices(group);
   }
 
-  /** Refreshes group summaries, contextual option counts and the apply action without replacing focused controls. */
-  @BindEvent({event: "change", id: "[data-event-choice]"})
-  previewSelection(): void {
-    const draft = this.draft();
+  /** Delegation keeps checkbox and paging interactions available when the visible window changes. */
+  @HostListener({event: "change"})
+  changeChoice(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    if (!input.matches("[data-event-choice]")) return;
+    if (input.checked) this.pending.append(input.name, input.value);
+    else this.pending.delete(input.name, input.value);
+    const owner = input.closest("[data-event-group]");
+    this.previewSelection();
+    owner?.querySelector<HTMLInputElement>(
+      `input[data-event-choice][value="${CSS.escape(input.value)}"]`)?.focus();
+  }
+
+  /** Move through matching options without rendering the entire catalogue into the panel. */
+  @HostListener({event: "click"})
+  pageChoices(event: Event): void {
+    const button = (event.target as HTMLElement).closest<HTMLButtonElement>("[data-page-step]");
+    if (!button) return;
+    const group = button.closest<HTMLElement>("[data-event-group]")!;
+    group.dataset.page = String(Number(group.dataset.page || 0) + Number(button.dataset.pageStep));
+    this.drawChoices(group);
+    if (button.disabled) group.querySelector<HTMLButtonElement>("[data-page-step]:not(:disabled)")?.focus();
+  }
+
+  /** Render a single year's months or one page of text matches. Draft values live outside this DOM window. */
+  private drawChoices(group: HTMLElement): void {
+    const key = group.dataset.eventGroup as EventFilterKey;
+    const search = group.querySelector<HTMLInputElement>("[data-search]")?.value.trim().toLocaleLowerCase() ?? "";
+    const year = group.querySelector<HTMLSelectElement>("[data-year]")?.value;
+    const matches = (this.options.get(key) ?? []).filter(value =>
+      (!year || value.endsWith(year)) && value.toLocaleLowerCase().includes(search));
+    const limit = key === "month" ? 12 : OPTIONS_PER_PAGE;
+    const start = Number(group.dataset.page || 0) * limit;
+    const selected = this.pending.getAll(key);
+    const list = group.querySelector<HTMLElement>("[data-list]")!;
+    const template = group.querySelector<HTMLTemplateElement>("template")!;
+    list.replaceChildren(...matches.slice(start, start + limit).map(value => {
+      const row = template.content.firstElementChild!.cloneNode(true) as HTMLLabelElement;
+      const input = row.querySelector("input")!;
+      const count = this.counts.get(key)?.get(value) ?? 0;
+      input.name = key;
+      input.value = value;
+      input.checked = selected.includes(value);
+      input.disabled = !input.checked && !count;
+      row.querySelector("[data-option-label]")!.textContent = key === "month" ? value.slice(0, -5) : value;
+      row.querySelector("[data-option-count]")!.textContent = String(count);
+      return row;
+    }));
+    const pagination = group.querySelector<HTMLElement>("[data-pagination]")!;
+    pagination.hidden = matches.length <= limit;
+    pagination.querySelector<HTMLButtonElement>('[data-page-step="-1"]')!.disabled = !start;
+    pagination.querySelector<HTMLButtonElement>('[data-page-step="1"]')!.disabled = start + limit >= matches.length;
+    group.querySelector<HTMLElement>("[data-range]")!.textContent = matches.length > limit
+      ? eventOptionRange(start + 1, Math.min(start + limit, matches.length), matches.length)
+      : matches.length ? "" : eventCopy.noOptions;
+  }
+
+  /** Count each matching record once per group, then update only the bounded choice lists. */
+  private previewSelection(): void {
+    const draft = this.pending;
     const sessions = upcomingEvents();
     for (const key of eventFilterKeys) {
-      const candidates = sessions.filter(event => matchesSelection(event, draft, key));
-      const group = this.querySelector<HTMLElement>(`[data-event-group="${key}"]`);
-      if (!group) continue;
-      group.querySelector("[data-summary]")!.textContent = draft.getAll(key).join(eventCopy.listSeparator) || eventCopy.all;
-      for (const input of group.querySelectorAll<HTMLInputElement>("input")) {
-        const count = candidates.filter(event => filterValues(event, key).includes(input.value)).length;
-        input.closest("label")!.querySelector("[data-option-count]")!.textContent = String(count);
-        input.disabled = !input.checked && count === 0;
+      const counts = new Map<string, number>();
+      for (const event of sessions) {
+        if (!matchesSelection(event, draft, key)) continue;
+        for (const value of new Set(filterValues(event, key))) counts.set(value, (counts.get(value) ?? 0) + 1);
       }
+      this.counts.set(key, counts);
+      const group = this.querySelector<HTMLElement>(`[data-event-group="${key}"]`)!;
+      group.querySelector("[data-summary]")!.textContent = eventSelectionSummary(draft.getAll(key));
+      this.drawChoices(group);
     }
     const count = sessions.filter(event => matchesSelection(event, draft)).length;
     const apply = this.querySelector<HTMLButtonElement>("[data-event-apply]")!;
@@ -105,14 +176,14 @@ export class EventProgrammeComponent extends BaseElement {
   /** Clearing edits the draft, allowing dismissal to restore the previous choices. */
   @BindEvent({event: "click", id: "[data-event-clear]"})
   clearDraft(): void {
-    for (const input of this.querySelectorAll<HTMLInputElement>("input[type=checkbox]")) input.checked = false;
+    this.pending = new URLSearchParams();
     this.previewSelection();
   }
 
   /** Commits all groups at once, closes the disclosure and returns focus to the result count. */
   @BindEvent({event: "click", id: "[data-event-apply]"})
   applyDraft(): void {
-    const draft = this.draft();
+    const draft = this.pending;
     const url = new URL(window.location.href);
     for (const key of eventFilterKeys) url.searchParams.delete(key);
     draft.forEach((value, key) => url.searchParams.append(key, value));
@@ -123,15 +194,32 @@ export class EventProgrammeComponent extends BaseElement {
 
   /** The shared portfolio accordion owns the trigger, open state, keyboard behavior and motion. */
   private filterGroup(key: EventFilterKey, options: string[]) {
+    const years = key === "month" ? [...new Set(options.map(value => value.slice(-4)))] : [];
     return html`<div data-event-group="${key}">
       <dota-accordion classname="${DOTA_FAQ_ACCORDION_CLASS}" config="${DOTA_FAQ_ACCORDION_CONFIG}"
         header="${eventCopy[key]}" description=""></dota-accordion>
       <span hidden class="news-meta event-choice-summary" data-summary>${eventCopy.all}</span>
       <div hidden data-choices role="group" aria-label="${eventCopy[key]}">
-        ${options.map(option => html`<label class="event-choice-row">
-          <input type="checkbox" data-event-choice name="${key}" value="${option}">
-          <span>${option}</span><span class="news-meta news-number" data-option-count></span>
-        </label>`)}
+        ${years.length === 1 ? html`<p class="event-year news-meta">${years[0]}</p>` : ""}
+        ${years.length > 1 ? html`<label class="event-year">
+          ${eventCopy.year}
+          <select class="form-control" data-year>
+            ${years.map(year => html`<option value="${year}">${year}</option>`)}
+          </select>
+        </label>` : ""}
+        ${key !== "month" && options.length > OPTIONS_PER_PAGE ? html`
+          <input type="search" class="form-control" data-search placeholder="${eventCopy.searchOptions[key]}"
+            aria-label="${eventCopy.searchOptions[key]}">` : ""}
+        <div data-list></div>
+        <template><label class="event-choice-row">
+          <input type="checkbox" data-event-choice>
+          <span data-option-label></span><span class="news-meta news-number" data-option-count></span>
+        </label></template>
+        <p class="news-meta" data-range role="status"></p>
+        <div data-pagination hidden>
+          <button type="button" class="app-link app-link--text" data-page-step="-1">${eventCopy.previous}</button>
+          <button type="button" class="app-link app-link--text" data-page-step="1">${eventCopy.next}</button>
+        </div>
       </div>
     </div>`;
   }
@@ -143,6 +231,10 @@ export class EventProgrammeComponent extends BaseElement {
     const groups = eventFilterKeys.map(key => ({
       key, options: [...new Set(sessions.flatMap(event => filterValues(event, key)))]
     }));
+    for (const {key, options} of groups) {
+      if (key !== "month") options.sort((left, right) => left.localeCompare(right));
+      this.options.set(key, options);
+    }
     const query = new URLSearchParams(window.location.search);
     const applied = new URLSearchParams();
     for (const {key, options} of groups) {
@@ -150,10 +242,15 @@ export class EventProgrammeComponent extends BaseElement {
     }
     const active = [...applied.values()];
     const results = sessions.filter(event => matchesSelection(event, applied));
-    const description = [eventCopy.filters, eventCountLabel(results.length), ...active].join(eventCopy.listSeparator);
+    const description = [eventDockLabel(active), eventCountLabel(results.length), ...(active.length > 1 ? active : [])].join(eventCopy.listSeparator);
     const highlights = results.filter(event => event.highlighted);
     const calendar = results.filter(event => !event.highlighted);
-    const visibleMonths = [...new Set(calendar.map(monthOf))];
+    const byMonth = new Map<string, typeof sessions>();
+    for (const event of calendar) {
+      const month = monthOf(event);
+      if (!byMonth.has(month)) byMonth.set(month, []);
+      byMonth.get(month)!.push(event);
+    }
 
     return html`<main class="news-index-main">
       <header class="news-hero layout-content layout-section-hero">
@@ -173,9 +270,9 @@ export class EventProgrammeComponent extends BaseElement {
       </section>` : ""}
       <section class="layout-content layout-section layout-section-flush" aria-label="${eventCopy.calendar}">
         <div class="layout-section-sm">
-          ${visibleMonths.map(label => html`<section class="news-month">
+          ${[...byMonth].map(([label, events]) => html`<section class="news-month">
             <div class="news-month-heading"><h2 class="news-label">${label}</h2></div>
-            ${calendar.filter(event => monthOf(event) === label).map(event => html`
+            ${events.map(event => html`
               <article class="news-note is-visible">
                 <div class="news-note-head layout-row layout-row-tight">${eventSchedule(event)}</div>
                 <h3 class="news-note-title"><a href="${eventHref(window.location.search, event.slug)}">${event.title}</a></h3>
@@ -187,7 +284,7 @@ export class EventProgrammeComponent extends BaseElement {
         </div>
         ${results.some(event => event.preview) ? html`<p class="news-meta">${eventCopy.sampleProgramme}</p>` : ""}
       </section>
-      ${renderFilterDock("event-filter-panel", eventCopy.filters, results.length, active.length > 0,
+      ${renderFilterDock("event-filter-panel", eventDockLabel(active), results.length, active.length > 0,
         description, html`
         <div class="event-choice-groups">
           ${groups.map(({key, options}) => this.filterGroup(key, options))}
