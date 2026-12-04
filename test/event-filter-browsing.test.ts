@@ -28,8 +28,9 @@ it("keeps draft selections when their year or page is out of view", () => {
     picker.changeChoice(interaction(january));
     year2031.checked = true;
     picker.browseOptions(interaction(year2031));
-    expect(year2030.parentElement!.textContent).toContain("2030 · 1 selected");
+    expect(year2030.parentElement!.textContent).toContain("1 selected");
     expect(choices(months).every(input => input.value.endsWith("2031"))).toBe(true);
+    expect(months.querySelector("[data-month-caption]")?.textContent).toBe("2031");
     year2030.checked = true;
     picker.browseOptions(interaction(year2030));
     expect(choices(months)[0].checked).toBe(true);
@@ -48,6 +49,14 @@ it("keeps draft selections when their year or page is out of view", () => {
     search.value = "06";
     picker.browseOptions(interaction(search));
     expect(choices(languages)[0].checked).toBe(true);
+
+    catalogue.mockReturnValue(sessions.slice(0, 3));
+    const singleYear = new EventProgrammeComponent();
+    render(singleYear, singleYear.render());
+    singleYear.toggleDock();
+    expect(singleYear.querySelector("[data-year-choice]")).toBeNull();
+    expect(singleYear.querySelector("[data-month-caption]")?.textContent).toBe("2030");
+    expect(singleYear.querySelectorAll(".event-month-column [data-list] input")).toHaveLength(3);
   } finally {
     catalogue.mockRestore();
   }

@@ -76,9 +76,7 @@ export class EventProgrammeComponent extends BaseElement {
         group.dataset.page = "0";
         const search = group.querySelector<HTMLInputElement>("[data-search]");
         if (search) search.value = "";
-        const year = group.querySelector<HTMLSelectElement>("[data-year]");
         const currentYear = valid[0]?.slice(-4) ?? this.options.get("month")?.[0]?.slice(-4);
-        if (year && currentYear) year.value = currentYear;
         for (const radio of group.querySelectorAll<HTMLInputElement>("[data-year-choice]")) {
           radio.checked = radio.value === currentYear;
         }
@@ -92,10 +90,11 @@ export class EventProgrammeComponent extends BaseElement {
   @HostListener({event: "input"})
   browseOptions(event: Event): void {
     const control = event.target as HTMLInputElement;
-    if (!control.matches("[data-search], [data-year], [data-year-choice]")) return;
+    if (!control.matches("[data-search], [data-year-choice]")) return;
     const group = control.closest<HTMLElement>("[data-event-group]")!;
     group.dataset.page = "0";
     this.drawChoices(group);
+    group.querySelector<HTMLElement>("[data-list]")!.scrollTop = 0;
   }
 
   /** Delegation keeps checkbox and paging interactions available when the visible window changes. */
@@ -126,7 +125,9 @@ export class EventProgrammeComponent extends BaseElement {
   private drawChoices(group: HTMLElement): void {
     const key = group.dataset.eventGroup as EventFilterKey;
     const search = group.querySelector<HTMLInputElement>("[data-search]")?.value.trim().toLocaleLowerCase() ?? "";
-    const year = group.querySelector<HTMLInputElement | HTMLSelectElement>("[data-year], [data-year-choice]:checked")?.value;
+    const year = group.querySelector<HTMLInputElement>("[data-year-choice]:checked")?.value;
+    const caption = group.querySelector<HTMLElement>("[data-month-caption]");
+    if (caption && year) caption.textContent = year;
     const matches = (this.options.get(key) ?? []).filter(value =>
       (!year || value.endsWith(year)) && value.toLocaleLowerCase().includes(search));
     const limit = key === "month" ? 12 : OPTIONS_PER_PAGE;
@@ -135,7 +136,7 @@ export class EventProgrammeComponent extends BaseElement {
     for (const option of group.querySelectorAll<HTMLElement>("[data-year-label]")) {
       const label = option.dataset.yearLabel!;
       const total = selected.filter(value => value.endsWith(label)).length;
-      option.textContent = total ? `${label} · ${eventYearSelection(total)}` : label;
+      option.textContent = total ? eventYearSelection(total) : "";
     }
     const list = group.querySelector<HTMLElement>("[data-list]")!;
     const template = group.querySelector<HTMLTemplateElement>("template")!;
@@ -148,7 +149,7 @@ export class EventProgrammeComponent extends BaseElement {
       input.checked = selected.includes(value);
       input.disabled = !input.checked && !count;
       input.setAttribute("aria-label", [value, eventCountLabel(count)].join(eventCopy.listSeparator));
-      row.querySelector("[data-option-label]")!.textContent = key === "month" ? value.slice(0, 3) : value;
+      row.querySelector("[data-option-label]")!.textContent = key === "month" ? value.slice(0, -5) : value;
       row.querySelector("[data-option-count]")!.textContent = String(count);
       return row;
     }));
@@ -210,23 +211,25 @@ export class EventProgrammeComponent extends BaseElement {
         header="${eventCopy[key]}" description=""></dota-accordion>
       <span hidden class="news-meta event-choice-summary" data-summary>${eventCopy.all}</span>
       <div hidden data-choices role="group" aria-label="${eventCopy[key]}">
-        ${years.length === 1 ? html`<p class="event-year news-meta">${years[0]}</p>` : ""}
-        ${years.length > 1 && years.length <= 3 ? html`<div class="event-years" role="radiogroup" aria-label="${eventCopy.year}">
-          ${years.map(year => html`<label class="event-year-choice form-choice">
-            <input type="radio" name="event-browse-year" data-year-choice value="${year}">
-            <span data-year-label="${year}">${year}</span>
-          </label>`)}
-        </div>` : ""}
-        ${years.length > 3 ? html`<label class="event-year">
-          ${eventCopy.year}
-          <select class="form-control" data-year>
-            ${years.map(year => html`<option value="${year}" data-year-label="${year}">${year}</option>`)}
-          </select>
-        </label>` : ""}
         ${key !== "month" && options.length > OPTIONS_PER_PAGE ? html`
           <input type="search" class="form-control" data-search placeholder="${eventCopy.searchOptions[key]}"
             aria-label="${eventCopy.searchOptions[key]}">` : ""}
-        <div data-list></div>
+        ${key === "month" ? html`<div class="event-date-picker">
+          ${years.length > 1 ? html`<div>
+            <p class="news-meta event-picker-caption">${eventCopy.year}</p>
+            <div class="event-years" role="radiogroup" aria-label="${eventCopy.year}">
+              ${years.map(year => html`<label class="event-year-choice">
+                <input type="radio" name="event-browse-year" data-year-choice value="${year}">
+                <span>${year}</span>
+                <small data-year-label="${year}"></small>
+              </label>`)}
+            </div>
+          </div>` : ""}
+          <div class="event-month-column">
+            <p class="news-meta event-picker-caption" data-month-caption>${years[0] ?? ""}</p>
+            <div data-list></div>
+          </div>
+        </div>` : html`<div data-list></div>`}
         <template><label class="event-choice-row">
           <input type="checkbox" data-event-choice>
           <span data-option-label></span><span class="news-meta news-number" data-option-count></span>

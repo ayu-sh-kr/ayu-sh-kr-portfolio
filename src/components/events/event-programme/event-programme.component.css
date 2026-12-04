@@ -36,18 +36,11 @@
   font-variant-numeric: tabular-nums;
 }
 .event-choice-groups [data-choices] { padding: 0 var(--layout-space-3) var(--layout-space-4); }
-.event-year, .event-choice-groups [data-pagination]:not([hidden]) {
+.event-choice-groups [data-pagination]:not([hidden]) {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: var(--layout-space-3);
-}
-.event-year { font-size: var(--type-compact-size); color: var(--muted-color); }
-.event-year select { width: auto; }
-.event-choice-groups [data-event-group="month"] [data-list] {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--layout-space-1);
 }
 .event-choice-groups [data-range]:not(:empty) { margin-block: var(--layout-space-2); }
 
@@ -63,7 +56,6 @@
   overscroll-behavior: contain;
 }
 .event-choice-actions { flex-shrink: 0; }
-.event-year.news-meta { margin: 0 var(--layout-space-3) var(--layout-space-2); }
 event-programme [data-news-dock-label] {
   max-inline-size: min(58vw, 32ch);
   overflow: hidden;
@@ -71,13 +63,39 @@ event-programme [data-news-dock-label] {
   white-space: nowrap;
 }
 
-.event-years {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--layout-space-2);
-  margin-block-end: var(--layout-space-3);
+/* Grow only as far as four rows. Sparse years use their natural height. */
+.event-date-picker {
+  display: grid;
+  gap: var(--layout-space-3);
 }
-.event-year-choice { position: relative; min-block-size: 2.75rem; }
+.event-date-picker:has(.event-years) {
+  grid-template-columns: minmax(4.75rem, 1fr) minmax(0, 2.4fr);
+}
+.event-date-picker > div { min-inline-size: 0; }
+.event-picker-caption { margin: 0 0 var(--layout-space-2); }
+.event-date-picker:has(.event-years) .event-month-column {
+  border-inline-start: 1px solid var(--border-color);
+  padding-inline-start: var(--layout-space-3);
+}
+.event-years, .event-month-column [data-list] {
+  max-block-size: 11rem;
+  overflow-y: auto;
+}
+.event-year-choice {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-block-size: 2.75rem;
+  padding-inline: var(--layout-space-2);
+  border-radius: var(--layout-radius-sm);
+  font-size: var(--type-control-size);
+  cursor: pointer;
+}
+.event-year-choice small {
+  font-size: var(--type-compact-size);
+  color: var(--muted-color);
+}
 .event-year-choice input {
   position: absolute;
   inline-size: 1px;
@@ -105,20 +123,12 @@ event-programme [data-news-dock-label] {
   outline: 2px solid var(--primary-color);
   outline-offset: -2px;
 }
-[data-event-group="month"] .event-choice-row {
-  gap: var(--layout-space-1);
-  padding-inline: var(--layout-space-1);
+.event-month-column .event-choice-row {
+  gap: var(--layout-space-2);
+  padding-inline: var(--layout-space-2);
 }
-@media (max-width: 24rem) {
-  .event-choice-groups [data-event-group="month"] [data-list] {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-/* Keep each tally beside its own month, even in a wide picker. */
-[data-event-group="month"] .event-choice-row .news-number {
-  margin-inline-start: var(--layout-space-1);
-}
-.event-year-choice:has(:checked) span {
+.event-year-choice:has(:checked) > span {
+  font-weight: var(--type-control-weight);
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
