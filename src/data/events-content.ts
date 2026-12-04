@@ -18,6 +18,10 @@ export interface PortfolioEvent {
   venue: string;
   /** Marks illustrative sessions and enables the sample notice. */
   preview: boolean;
+  /** Editorial selection for the highlighted section while this session is upcoming. */
+  highlighted?: boolean;
+  /** Discloses promotion on cards and the article independently of editorial placement. */
+  promotional?: boolean;
   /** Short invitation shared by the programme and article. */
   summary: string;
   /** Opening paragraph of the session article. */
@@ -31,6 +35,8 @@ export interface PortfolioEvent {
 /** Shared programme labels and route descriptions for event publishing. */
 export const eventCopy = {
   "title": "Events",
+  "highlights": "Highlighted events",
+  "promotional": "Promotional",
   "all": "All",
   "category": "Event format",
   "show": "Show",
@@ -61,6 +67,8 @@ export const eventCopy = {
 export const events: PortfolioEvent[] = [
   {
     slug: "inside-a-web-component",
+    highlighted: true,
+    promotional: true,
     title: "Inside a web component",
     format: "Live workshop",
     languages: ["JavaScript"],

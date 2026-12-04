@@ -3,7 +3,7 @@ import {renderFilterDock} from "@app/components/navigation/filter-dock/filter-do
 import {BaseElement, BindEvent, Component, WindowListener} from "@ayu-sh-kr/dota-wrap/core";
 import {html, type TemplateResult} from "@ayu-sh-kr/dota-wrap/rendering";
 import {eventCopy, eventFilterKeys, eventHref, eventDate, upcomingEvents} from "@app/data/events-content.ts";
-import {eventSchedule} from "../event-schedule.ts";
+import {eventSchedule, eventTags} from "../event-schedule.ts";
 
 /** The Events feed uses the Dispatch month groups, note rows and filter pills. */
 @Component({selector: "event-programme", shadow: false})
@@ -137,7 +137,9 @@ export class EventProgrammeComponent extends BaseElement {
     const results = sessions.filter(event => matchesSelection(event, applied));
     const resultLabel = results.length === 1 ? eventCopy.event : eventCopy.events;
     const description = [eventCopy.filters, `${results.length} ${resultLabel}`, ...active].join(", ");
-    const visibleMonths = [...new Set(results.map(monthOf))];
+    const highlights = results.filter(event => event.highlighted);
+    const calendar = results.filter(event => !event.highlighted);
+    const visibleMonths = [...new Set(calendar.map(monthOf))];
 
     return html`<main class="news-index-main">
       <header class="news-hero layout-content layout-section-hero">
@@ -146,16 +148,25 @@ export class EventProgrammeComponent extends BaseElement {
           <p class="news-lede type-lede">${eventCopy.lede}</p>
         </div>
       </header>
+      ${highlights.length ? html`<section class="layout-content layout-section-sm layout-section-flush layout-stack layout-stack-lg" aria-labelledby="event-highlights">
+        <h2 id="event-highlights" class="type-subsection">${eventCopy.highlights}</h2>
+        ${highlights.map(event => html`<a class="blog-featured layout-stack" href="${eventHref(window.location.search, event.slug)}">
+          <div class="layout-row layout-row-tight">${eventTags(event)}</div>
+          <h3 class="type-subsection">${event.title}</h3>
+          <p>${event.summary}</p>
+          <div class="layout-row layout-row-tight">${eventSchedule(event)}</div>
+        </a>`)}
+      </section>` : ""}
       <section class="layout-content layout-section layout-section-flush" aria-label="${eventCopy.calendar}">
         <div class="layout-section-sm">
           ${visibleMonths.map(label => html`<section class="news-month">
             <div class="news-month-heading"><h2 class="news-label">${label}</h2></div>
-            ${results.filter(event => monthOf(event) === label).map(event => html`
+            ${calendar.filter(event => monthOf(event) === label).map(event => html`
               <article class="news-note is-visible">
                 <div class="news-note-head layout-row layout-row-tight">${eventSchedule(event)}</div>
                 <h3 class="news-note-title"><a href="${eventHref(window.location.search, event.slug)}">${event.title}</a></h3>
                 <p class="news-note-body">${event.summary}</p>
-                <div class="news-note-foot layout-row"><span class="news-tag">${event.format}</span></div>
+                <div class="news-note-foot layout-row">${eventTags(event)}</div>
               </article>`)}
           </section>`)}
           ${results.length ? "" : html`<p class="news-lede">${sessions.length ? eventCopy.noMatches : eventCopy.empty}</p>`}
