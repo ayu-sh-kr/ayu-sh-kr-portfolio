@@ -51,9 +51,9 @@
 
 ## Events
 
-- [AWS re:Invent 2026](https://www.ayu-sh-kr.com/events/aws-reinvent-2026/): AWS brings its cloud engineering conference to Las Vegas for five days of keynotes, technical sessions and hands-on labs. [Markdown](https://www.ayu-sh-kr.com/events/aws-reinvent-2026.md)
-- [NeurIPS 2026 in Sydney](https://www.ayu-sh-kr.com/events/neurips-sydney-2026/): The Sydney programme spans an expo, tutorials, the main machine learning conference, and two days of workshops and competitions. [Markdown](https://www.ayu-sh-kr.com/events/neurips-sydney-2026.md)
-- [FOSDEM 2027](https://www.ayu-sh-kr.com/events/fosdem-2027/): The FOSDEM community returns to the ULB Solbosch campus for a weekend of free and open-source software in Brussels. [Markdown](https://www.ayu-sh-kr.com/events/fosdem-2027.md)
+- [AWS re:Invent 2026](https://www.ayu-sh-kr.com/events/aws-reinvent-2026/): Five AWS keynotes trace the path from writing an AI application to running it in production. The Las Vegas guide covers speakers, venues and the final morning of technical sessions. [Markdown](https://www.ayu-sh-kr.com/events/aws-reinvent-2026.md)
+- [NeurIPS 2026 in Sydney](https://www.ayu-sh-kr.com/events/neurips-sydney-2026/): Six invited talks and 48 accepted workshops anchor the Sydney programme. Follow the speakers, local times and daily choices from the opening expo to the final workshops. [Markdown](https://www.ayu-sh-kr.com/events/neurips-sydney-2026.md)
+- [FOSDEM 2027](https://www.ayu-sh-kr.com/events/fosdem-2027/): FOSDEM accepted 77 developer-room proposals for its Brussels weekend. Explore the technical subjects, day-specific project stands and timetable details confirmed so far. [Markdown](https://www.ayu-sh-kr.com/events/fosdem-2027.md)
 
 ## Recent Dispatch notes
 
