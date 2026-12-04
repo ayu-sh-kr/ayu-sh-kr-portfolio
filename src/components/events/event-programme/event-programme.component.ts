@@ -2,7 +2,7 @@ import {filterValues, matchesSelection, type EventFilterKey} from "./event-selec
 import {renderFilterDock} from "@app/components/navigation/filter-dock/filter-dock.ts";
 import {BaseElement, BindEvent, Component, WindowListener} from "@ayu-sh-kr/dota-wrap/core";
 import {html, type TemplateResult} from "@ayu-sh-kr/dota-wrap/rendering";
-import {eventCopy, eventFilterKeys, eventHref, eventDate, upcomingEvents} from "@app/data/events-content.ts";
+import {eventCopy, eventCountLabel, eventFilterKeys, eventHref, eventDate, upcomingEvents} from "@app/data/events-content.ts";
 import {eventSchedule, eventTags} from "../event-schedule.ts";
 
 /** The Events feed uses the Dispatch month groups, note rows and filter pills. */
@@ -73,7 +73,7 @@ export class EventProgrammeComponent extends BaseElement {
       const candidates = sessions.filter(event => matchesSelection(event, draft, key));
       const group = this.querySelector<HTMLElement>(`[data-event-group="${key}"]`);
       if (!group) continue;
-      group.querySelector("[data-summary]")!.textContent = draft.getAll(key).join(", ") || eventCopy.all;
+      group.querySelector("[data-summary]")!.textContent = draft.getAll(key).join(eventCopy.listSeparator) || eventCopy.all;
       for (const input of group.querySelectorAll<HTMLInputElement>("input")) {
         const count = candidates.filter(event => filterValues(event, key).includes(input.value)).length;
         input.closest("label")!.querySelector("[data-option-count]")!.textContent = String(count);
@@ -82,7 +82,7 @@ export class EventProgrammeComponent extends BaseElement {
     }
     const count = sessions.filter(event => matchesSelection(event, draft)).length;
     const apply = this.querySelector<HTMLButtonElement>("[data-event-apply]")!;
-    apply.textContent = count ? `${eventCopy.show} ${count} ${count === 1 ? eventCopy.event : eventCopy.events}` : eventCopy.noAvailable;
+    apply.textContent = count ? `${eventCopy.show} ${eventCountLabel(count)}` : eventCopy.noAvailable;
     apply.disabled = !count;
     this.querySelector<HTMLButtonElement>("[data-event-clear]")!.disabled = !draft.size;
   }
@@ -135,8 +135,7 @@ export class EventProgrammeComponent extends BaseElement {
     }
     const active = [...applied.values()];
     const results = sessions.filter(event => matchesSelection(event, applied));
-    const resultLabel = results.length === 1 ? eventCopy.event : eventCopy.events;
-    const description = [eventCopy.filters, `${results.length} ${resultLabel}`, ...active].join(", ");
+    const description = [eventCopy.filters, eventCountLabel(results.length), ...active].join(eventCopy.listSeparator);
     const highlights = results.filter(event => event.highlighted);
     const calendar = results.filter(event => !event.highlighted);
     const visibleMonths = [...new Set(calendar.map(monthOf))];
@@ -144,8 +143,9 @@ export class EventProgrammeComponent extends BaseElement {
     return html`<main class="news-index-main">
       <header class="news-hero layout-content layout-section-hero">
         <div class="news-hero-content">
-          <h1 class="news-hero-title type-section">${eventCopy.title}</h1>
-          <p class="news-lede type-lede">${eventCopy.lede}</p>
+          <p class="news-eyebrow">${eventCopy.hero.eyebrow}</p>
+          <h1 class="news-hero-title type-section">${eventCopy.hero.titleBeforeAccent} <span>${eventCopy.hero.titleAccent}</span></h1>
+          <p class="news-lede type-lede">${eventCopy.hero.summary}</p>
         </div>
       </header>
       ${highlights.length ? html`<section class="layout-content layout-section-sm layout-section-flush layout-stack layout-stack-lg" aria-label="${eventCopy.highlights}">

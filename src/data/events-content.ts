@@ -1,3 +1,5 @@
+import {siteIdentity} from "./portfolio-content.ts";
+
 /** One authored session supplies the programme, permalink and pre-rendered route. */
 export interface PortfolioEvent {
   /** Stable permalink segment used to open the session article. */
@@ -34,7 +36,14 @@ export interface PortfolioEvent {
 
 /** Shared programme labels and route descriptions for event publishing. */
 export const eventCopy = {
-  "title": "Events",
+  hero: {
+    eyebrow: "Upcoming events",
+    titleBeforeAccent: "Live sessions on",
+    titleAccent: "how software works.",
+    summary: "Build a web component, trace a slow database query, or test a form on a weak connection. Browse the sessions to see what we’ll work on and what to bring.",
+  },
+  indexTitle: "Live software workshops and walkthroughs",
+  listSeparator: ", ",
   "highlights": "Highlighted events",
   "promotional": "Promotional",
   "all": "All",
@@ -49,8 +58,7 @@ export const eventCopy = {
   "events": "events",
   "clear": "Clear filters",
   "noMatches": "No sessions match your filters. Adjust or clear them to see more events.",
-  "lede": "Live workshops and conversations about the systems behind the screen.",
-  "indexDescription": "Upcoming workshops, walkthroughs and design labs.",
+  "indexDescription": "Explore upcoming software workshops, code walkthroughs and design labs. Find session dates, topics and preparation notes.",
   "empty": "No upcoming events are scheduled.",
   "calendar": "On the calendar",
   "sampleProgramme": "Preview programme · Sample events and dates.",
@@ -144,4 +152,20 @@ export function eventHref(search: string, slug?: string): string {
   }
   const path = slug ? `/events/${encodeURIComponent(slug)}/` : "/events/";
   return filters.size ? `${path}?${filters}` : path;
+}
+
+/** Keeps both route titles consistent with the portfolio byline. */
+export function eventPageTitle(title: string): string {
+  return `${title} | ${siteIdentity.name}`;
+}
+
+/** Supplies the count phrase shared by the picker action and its accessible description. */
+export function eventCountLabel(count: number): string {
+  return `${count} ${count === 1 ? eventCopy.event : eventCopy.events}`;
+}
+
+/** The feed and article share a localized schedule, including the displayed time zone and units. */
+export function eventScheduleCopy(event: PortfolioEvent) {
+  const start = eventDate(event, {weekday: "short", day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit"});
+  return {start: `${start} IST`, details: `· ${event.duration} min · ${event.venue}`};
 }
