@@ -1863,7 +1863,7 @@
           "name": "event-programme",
           "source": {
             "file": "./src/components/events/event-programme/event-programme.component.ts",
-            "offset": 450
+            "offset": 571
           },
           "attributes": [],
           "js": {
@@ -1974,7 +1974,7 @@
           "name": "news-index",
           "source": {
             "file": "./src/components/pages/news/index/news-index/news-index.component.ts",
-            "offset": 3457
+            "offset": 3545
           },
           "attributes": [],
           "js": {

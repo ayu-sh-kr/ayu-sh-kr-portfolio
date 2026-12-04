@@ -6,6 +6,10 @@ export interface PortfolioEvent {
   title: string;
   /** Programme category displayed alongside the session. */
   format: string;
+  /** Programming languages used in the exercises. Omit when a session is language-independent. */
+  languages?: string[];
+  /** Framework choices for browsing, including Framework-free for native platform sessions. */
+  frameworks?: string[];
   /** ISO timestamp including the scheduled UTC offset. */
   start: string;
   /** Running time in minutes, used to calculate the end of the session. */
@@ -30,10 +34,13 @@ export const eventCopy = {
   "all": "All",
   "category": "Category",
   "month": "Month",
+  "language": "Programming language",
+  "framework": "Framework",
+  "filters": "Filters",
   "event": "event",
   "events": "events",
   "clear": "Clear filters",
-  "noMatches": "No sessions match this category and month. Choose another month or clear the filters.",
+  "noMatches": "No sessions match your filters. Adjust or clear them to see more events.",
   "lede": "Live workshops and conversations about the systems behind the screen.",
   "indexDescription": "Upcoming workshops, walkthroughs and design labs.",
   "empty": "No upcoming events are scheduled.",
@@ -54,6 +61,8 @@ export const events: PortfolioEvent[] = [
     slug: "inside-a-web-component",
     title: "Inside a web component",
     format: "Live workshop",
+    languages: ["JavaScript"],
+    frameworks: ["Framework-free"],
     start: "2027-01-16T18:00:00+05:30",
     duration: 90,
     venue: "Online",
@@ -67,6 +76,8 @@ export const events: PortfolioEvent[] = [
     slug: "reading-a-query-plan",
     title: "Reading a query plan",
     format: "Code walkthrough",
+    languages: ["SQL"],
+    frameworks: ["Framework-free"],
     start: "2027-01-23T17:00:00+05:30",
     duration: 60,
     venue: "Online",
@@ -80,13 +91,15 @@ export const events: PortfolioEvent[] = [
     slug: "designing-for-slow-networks",
     title: "Designing for slow networks",
     format: "Design lab",
+    languages: ["JavaScript"],
+    frameworks: ["React"],
     start: "2027-02-06T18:00:00+05:30",
     duration: 75,
     venue: "Online",
     preview: true,
     summary: "Use a throttled connection to design loading, retry and recovery states for a small web app.",
     introduction: "On a slow connection, a blank screen can mean several things. We’ll watch a page load one request at a time and decide what a visitor needs to see while each request is pending.",
-    practice: "Using browser developer tools, we’ll slow a request, interrupt it, and try again. The exercise ends with a form that keeps its draft through a failed submission.",
+    practice: "Starting with a small React form and browser developer tools, we’ll slow a request, interrupt it, and try again. The exercise ends with a form that keeps its draft through a failed submission.",
     agenda: ["Observe a throttled page load", "Design feedback for each state", "Retry a submission without losing its draft"],
   },
 ];
@@ -107,11 +120,14 @@ export function upcomingEvents(now = Date.now()) {
     .sort((first, second) => Date.parse(first.start) - Date.parse(second.start));
 }
 
-/** Builds a trailing-slash event URL and carries only the two programme filters between views. */
+/** The programme and its permalinks share these four URL parameters. */
+export const eventFilterKeys = ["category", "month", "language", "framework"] as const;
+
+/** Builds a trailing-slash event URL and carries the programme filters between views. */
 export function eventHref(search: string, slug?: string): string {
   const selected = new URLSearchParams(search);
   const filters = new URLSearchParams();
-  for (const key of ["category", "month"]) {
+  for (const key of eventFilterKeys) {
     const value = selected.get(key);
     if (value) filters.set(key, value);
   }
