@@ -2,7 +2,7 @@
 
 MiniMax put its flagship behind an API on December 3. Alibaba followed with a Qwen 4 checkpoint you can download. If you were waiting for a Chinese lab to ship something you could actually run, that was the more useful headline. The launch calendar makes it tempting to read Qwen as a reply to MiniMax M4. Alibaba, inconveniently for that theory, had already promised the download in November.
 
-The December 4 picture also includes **Haru**, a voice model from Higurashi that can listen while it speaks. These releases are worth reading together for what they let developers do: Qwen gives you a model you can run without sending every request to a vendor; Haru changes how a conversation with a model can work.
+The roundup also includes **Haru**, a voice model that listens while it speaks, and a re:Invent update that brings OpenAI inference into customers’ data centres. Being able to run a model on-site turns out to mean two very different things.
 
 ## Qwen 4 gets a downloadable checkpoint
 
@@ -24,10 +24,16 @@ Most voice assistants work in turns: you speak, they answer, and an interruption
 
 It’s also too broad to call this the end of a drought across Chinese AI. Alibaba had already shipped Qwen4-Max in November, and MiniMax released H3-Image that month. The narrower shift is real: this is the first downloadable model in the Qwen 4 family, arriving weeks after its hosted flagship.
 
+## OpenAI models run on-site through AWS
+
+At re:Invent, [AWS announced that both OpenAI models and Claude can run in customers’ data centres through Bedrock](https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/). It’s the same AWS AI Factories setup we covered for [Anthropic’s on-premises Claude deployment](/news/cursor-grok-build-openai-claude-aws/). AWS installs and operates the dedicated hardware; the model processes prompts and responses at the customer’s site.
+
+That puts the model in your building, not the weights in your hands. Unlike Qwen’s download, it’s an AWS-managed deployment. [AWS quotes pricing after assessing the configuration](https://aws.amazon.com/about-aws/global-infrastructure/ai-factories/faqs/), and model availability varies by geography.
+
 ## What Congress asked Jensen Huang about distillation
 
-The other December 3 headline was a [Senate Banking Committee hearing on chip export controls](https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls), not an impeachment. Senator Andy Kim [asked Huang about large-scale distillation of US models](https://hearinghighlights.com/hearings/119/senate/senate-banking-housing-and-urban-affairs/2026-12-03/oversight-hearings-to-examine-united-states-export-controls). Huang said distillation is common and that he wasn’t familiar with the specific conduct Kim raised.
+On December 3, Jensen Huang appeared at a [Senate Banking Committee hearing on chip export controls](https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls), not an impeachment. Senator Andy Kim [asked Huang about large-scale distillation of US models](https://hearinghighlights.com/hearings/119/senate/senate-banking-housing-and-urban-affairs/2026-12-03/oversight-hearings-to-examine-united-states-export-controls). Huang said distillation is common and that he wasn’t familiar with the specific conduct Kim raised.
 
 **Distillation** means training a model on another model’s answers. Labs routinely do it with models they control. The dispute is over collecting another company’s outputs at scale without permission. In February, [Anthropic alleged campaigns involving DeepSeek, Moonshot and MiniMax](https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks), citing more than 16 million exchanges across roughly 24,000 accounts. [Google reported attempts against Gemini](https://cloud.google.com/blog/topics/threat-intelligence/distillation-experimentation-integration-ai-adversarial-use), and [OpenAI described stronger safeguards in November](https://openai.com/index/combatting-adversarial-distillation/). Those disclosures show tighter controls. They don’t establish how M4 or Qwen 4 was trained, or that those controls delayed either release.
 
-For developers, the launch calendar is less interesting than what’s available after the announcement. You can download Qwen, interrupt Haru in its demo, or call M4 through a hosted API. For the manual on your desk, those are three different choices: run the model yourself, try a voice interaction without a long setup, or let a provider run the flagship. The launch dates are close. The terms of access are what separate them.
+The launch dates make for a good rivalry story. What you can do after launch is more useful: download Qwen to run it yourself, interrupt Haru mid-answer, call M4 through an API, or have AWS bring OpenAI inference on-site. In that last case, the hardware comes to you. The model weights don’t.
