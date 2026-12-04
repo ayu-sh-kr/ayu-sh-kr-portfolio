@@ -1,12 +1,20 @@
-# AI inference race: Meta’s $100K challenge and DeepSeek’s speed push
+# Fireworks Ultra-fast and DeepSeek: what faster inference buys a coding agent
 
-Meta and Paradigm have launched a **$100,000 challenge** to accelerate Muse Spark Open, as Fireworks claims **1,521+ tokens per second** with DeepSeek and DeepSeek releases its DeepInfer engine. The announcements shift attention to inference software: how much speed developers can extract from models already trained.
+In October, Fireworks showed DeepSeek building a game of Tetris in 11 seconds. With Ultra-fast now generally available for **DeepSeek V4.1 Flash 1017**, developers can ask a more practical question. How much sooner does an answer arrive when the same model runs on a faster endpoint?
 
-> **Inference** is what happens when a trained AI model processes a request and produces a response. Its speed affects how long users wait and how many requests a service can handle.
+## Fireworks Ultra-fast moves from demo to deployment
+
+In its [October Tetris demo](https://x.com/FireworksAI_HQ/status/2112973992097468795), Fireworks reported a generation rate above 1,521 tokens per second. For the [general release](https://fireworks.ai/blog/ultra-fast-now-generally-available), it ran the same DeepSeek weights on its standard and Ultra-fast endpoints across 40 competitive programming attempts. A typical answer took **56 seconds on standard and 12 seconds on Ultra-fast**. Across all attempts, generation took 65 minutes on standard and 17 on Ultra-fast.
+
+The new endpoint streams at over 1,200 tokens per second, according to Fireworks. For a coding agent, that rate tells you how quickly the answer appears once generation is under way. The wait for a finished patch also depends on how much code the model writes and what happens when the agent runs it.
+
+The model ID is `accounts/fireworks/routers/deepseek-v4p1-flash-1017-ultrafast`. Per million tokens, Fireworks charges **$1.20 for input, $0.024 for cached input and $4.80 for output**. Cached input matters on a long coding session because each turn can reuse instructions and conversation history.
+
+Fireworks sells that speed through an endpoint. Meta’s kernel challenge and DeepSeek’s own inference engine offer two views of the work underneath it.
 
 ## Meta’s $100,000 Muse Spark Open Kernel Challenge
 
-Announced on **October 22**, the [Muse Spark Open Kernel Challenge](https://openkernelchallenge.dev/) offers **$100,000 in total prizes**. [Paradigm's Matt Huang describes it as a joint Meta and Paradigm challenge](https://x.com/matthuang/status/2113354212642066518); Daniel Gross also [announced it](https://x.com/danielgross/status/2113351902402613558). Contestants start by optimizing GPU kernels, then improve how SGLang runs the model and handles requests.
+Announced on **October 22**, the [Muse Spark Open Kernel Challenge](https://openkernelchallenge.dev/) offered **$100,000 in total prizes**. [Paradigm's Matt Huang describes it as a joint Meta and Paradigm challenge](https://x.com/matthuang/status/2113354212642066518); Daniel Gross also [announced it](https://x.com/danielgross/status/2113351902402613558). Contestants started by optimizing GPU kernels, then improved how SGLang runs the model and handles requests.
 
 > A **GPU kernel** is a small program that carries out part of the model’s calculations on a graphics processor. Kernels handle operations such as multiplying the large arrays of numbers used by the model.
 >
@@ -14,22 +22,7 @@ Announced on **October 22**, the [Muse Spark Open Kernel Challenge](https://open
 
 Meta has already shipped improvements. Its [October 15 release](https://research.meta.ai/blog/muse-spark-open) includes auto-tunable **Helion kernels**, reporting **1.03–3.95× speedups for individual operations** and a **3% increase in overall throughput on AMD MI350**.
 
-The [PyTorch engineering post](https://pytorch.org/blog/muse-spark-open/) also describes **megakernels** that combine operations, reducing repeated launches and idle gaps on the GPU. The challenge gives developers a financial incentive to find further gains across the serving system.
-
-## Fireworks claims 1,521+ tokens/s with DeepSeek V4.1 Flash
-
-Fireworks says **DeepSeek V4.1 Flash 1017** runs at more than **1,521 tokens/s** on its Ultrafast platform. In the [company's Tetris demonstration](https://x.com/FireworksAI_HQ/status/2112973992097468795), the game was ready in **11 seconds**, with a claimed **sevenfold task-time advantage over Claude Opus 5.5**.
-
-The [DeepSeek update](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) also reports shorter outputs and reduced task execution time. Both output length and generation speed affect completion time.
-
-| Development | Reported result | Measurement |
-| --- | --- | --- |
-| Fireworks Ultrafast | 1,521+ tokens/s with DeepSeek | Generation rate in its demonstration. |
-| Tetris versus Opus 5.5 | 11 seconds; claimed 7× faster | Time to complete the demonstrated task. |
-| Meta's Helion kernels | 1.03–3.95× operation speedups; 3% overall gain on MI350 | Individual kernels and total serving throughput. |
-| DeepInfer's draft verification | 4–7% throughput gain | Against checking a fixed five-token draft at its production operating point. |
-
-> These are company-reported results. Fireworks’ 7× claim compares task completion, not token rates: output length and reasoning time can differ. The 1,521+ tokens/s figure applies to its DeepSeek deployment, not every service running the model.
+The [PyTorch engineering post](https://pytorch.org/blog/muse-spark-open/) also describes **megakernels** that combine operations, reducing repeated launches and idle gaps on the GPU. The serving track closed on November 19. On November 28, the organisers [published submissions from both tracks](https://openkernelchallenge.dev/updates#2026-11-28-1430), so developers can now examine the changes teams made to SGLang.
 
 ## DeepInfer targets decoding, caching and GPU scheduling
 
@@ -45,10 +38,6 @@ For coding agents that repeatedly edit files and call tools, these savings can a
 
 ## Inference security comes under pressure
 
-The speed push arrives during a week of serious security disclosures. Recent Dispatch coverage followed [PHP2Shell's remote-code-execution flaws](/news/php-critical-rce-october-2026/), [Railway's possible exposure of customer secrets](/news/railway-environment-variables-security-breach/) and the [OpenCode Console breach involving saved provider keys](/news/opencode-console-breach-api-keys/).
+In October, [Railway reported a possible exposure of customer secrets](/news/railway-environment-variables-security-breach/). Its [disclosure](https://blog.railway.com/p/security-disclosure-wednesday-october-21st) linked the incident to a suspected campaign targeting inference providers. For a team giving a coding agent access to a repository, the scope of its credentials matters alongside the time it takes to finish a change.
 
-Railway's [October 21 disclosure](https://blog.railway.com/p/security-disclosure-wednesday-october-21st) connects the concern directly to this industry: it believes the incident forms part of attacks aimed at compromising AI inference providers. The entry point and full impact remain under investigation.
-
-The disclosures put access controls alongside performance as an operational concern. Faster automation could also accelerate misuse of stolen credentials or mistakes by agents with broad permissions. The incidents do not establish that inference speed played a role.
-
-Meta is paying for further gains; Fireworks and DeepSeek are already reporting them. For teams deploying agents, the useful measure is how quickly they complete correct work within defined permissions. Tokens per second captures only part of that result.
+When trying the faster endpoint, give both deployments the same patch and test suite. The elapsed time to a passing build is the number most developers will feel in their day.

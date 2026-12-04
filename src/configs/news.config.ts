@@ -927,13 +927,13 @@ export const newsNotes: readonly NewsNote[] = [
   {
     slug: "deepseek-fireworks-deepinfer-faster-inference",
     date: "2026-10-23",
-    title: "The race to faster AI inference: Meta, Fireworks and DeepSeek",
-    summary: "Meta offers inference-speed prizes as Fireworks claims 1,521+ tokens/s. The gains behind faster AI, and the security concerns raised by this week’s breaches.",
+    title: "Fireworks Ultra-fast and DeepSeek: what faster inference buys a coding agent",
+    summary: "Fireworks now serves DeepSeek V4.1 Flash on Ultra-fast. Its coding benchmark and token prices put the gains from faster inference in context alongside Meta and DeepInfer.",
     kind: "infra",
     document: "/news/deepseek-fireworks-deepinfer-faster-inference.md",
     keywords: ["faster AI inference", "Muse Spark Open Kernel Challenge", "Meta Paradigm 100000 prize", "Helion GPU kernels", "Fireworks Ultrafast", "DeepSeek V4.1 Flash 1017", "Claude Opus 5.5 speed", "DeepInfer speculative decoding"],
     minutes: 4,
-    reference: {label: "Muse Spark Open Kernel Challenge", href: "https://openkernelchallenge.dev/"},
+    reference: {label: "Fireworks — Ultra-fast availability and pricing", href: "https://fireworks.ai/blog/ultra-fast-now-generally-available"},
   },
 
   {
