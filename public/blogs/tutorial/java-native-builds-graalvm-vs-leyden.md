@@ -213,7 +213,9 @@ That is why Leyden is not simply "Native Image but weaker." By carrying profiles
 
 More recently the cache stopped being tied to one particular garbage collector, which unblocked it for the low-latency collector many teams run in production, and the JDK now ships a small baseline cache of its own classes, so you get a modest improvement with no training run at all.
 
-> **Note — an active project, not a finished feature.** Leyden is still shipping. The prototype has things that have not landed yet — storing pre-compiled machine code in the cache so methods run natively from the very first call, and pre-generating the dynamic proxies frameworks lean on. If today's numbers are close but not quite enough, they will keep improving without you doing anything.
+What goes into the cache depends on the JDK. JDK 24 brought class loading and linking, JDK 25 added method profiles and a simpler command line, and JDK 26 extended object caching across garbage collectors. The [Leyden project page](https://openjdk.org/projects/leyden/) lists each step.
+
+For JDK 28, OpenJDK has completed [JEP 544, Ahead-of-Time Code Compilation](https://openjdk.org/jeps/544). A training run can now put optimized machine code in the cache. Picture a request handler that gets hot during training: on a later launch, HotSpot can use that compiled handler straight away. If live traffic starts taking a different branch, the JIT can compile it again. You still deploy your application with a JVM and a matching cache. With Native Image, you ship the executable built ahead of time.
 
 ### What it asks in return
 
