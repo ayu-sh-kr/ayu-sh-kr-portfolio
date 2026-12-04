@@ -1,6 +1,6 @@
 import {BaseElement, Component, Property, String} from "@ayu-sh-kr/dota-wrap/core";
 import {html, type TemplateResult} from "@ayu-sh-kr/dota-wrap/rendering";
-import {eventCopy, findEvent} from "@app/data/events-content.ts";
+import {eventCopy, eventHref, findEvent} from "@app/data/events-content.ts";
 import {eventSchedule} from "../event-schedule.ts";
 
 /** Presents a session in the Dispatch reading column and returns readers to their filtered programme. */
@@ -16,7 +16,7 @@ export class EventStoryComponent extends BaseElement {
     return html`<main>
       <article>
         <header class="layout-section-hero">
-          <div class="layout-page"><a class="news-back-link" href="/events/${window.location.search}">${eventCopy.back}</a></div>
+          <div class="layout-page"><a class="news-back-link" href="${eventHref(window.location.search)}">${eventCopy.back}</a></div>
           <div class="news-article-block layout-grid layout-section-sm text-center">
             ${event ? html`<div class="news-article-byline layout-row layout-row-tight justify-center">
               <span class="news-tag">${event.format}</span>${eventSchedule(event)}

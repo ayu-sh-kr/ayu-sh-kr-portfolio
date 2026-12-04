@@ -1,6 +1,6 @@
 import {BaseElement, BindEvent, Component} from "@ayu-sh-kr/dota-wrap/core";
 import {html, type TemplateResult} from "@ayu-sh-kr/dota-wrap/rendering";
-import {eventCopy, eventDate, upcomingEvents} from "@app/data/events-content.ts";
+import {eventCopy, eventHref, eventDate, upcomingEvents} from "@app/data/events-content.ts";
 import {eventSchedule} from "../event-schedule.ts";
 
 /** The Events feed uses the Dispatch month groups, note rows and filter pills. */
@@ -76,7 +76,7 @@ export class EventProgrammeComponent extends BaseElement {
             ${results.filter(event => monthOf(event) === label).map(event => html`
               <article class="news-note is-visible">
                 <div class="news-note-head layout-row layout-row-tight">${eventSchedule(event)}</div>
-                <h3 class="news-note-title"><a href="/events/${event.slug}/${window.location.search}">${event.title}</a></h3>
+                <h3 class="news-note-title"><a href="${eventHref(window.location.search, event.slug)}">${event.title}</a></h3>
                 <p class="news-note-body">${event.summary}</p>
                 <div class="news-note-foot layout-row"><span class="news-tag">${event.format}</span></div>
               </article>`)}

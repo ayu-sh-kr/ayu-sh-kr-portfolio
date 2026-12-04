@@ -106,3 +106,15 @@ export function upcomingEvents(now = Date.now()) {
   return events.filter(event => Date.parse(event.start) + event.duration * 60000 > now)
     .sort((first, second) => Date.parse(first.start) - Date.parse(second.start));
 }
+
+/** Builds a trailing-slash event URL and carries only the two programme filters between views. */
+export function eventHref(search: string, slug?: string): string {
+  const selected = new URLSearchParams(search);
+  const filters = new URLSearchParams();
+  for (const key of ["category", "month"]) {
+    const value = selected.get(key);
+    if (value) filters.set(key, value);
+  }
+  const path = slug ? `/events/${encodeURIComponent(slug)}/` : "/events/";
+  return filters.size ? `${path}?${filters}` : path;
+}
