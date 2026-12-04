@@ -148,11 +148,10 @@ export class EventProgrammeComponent extends BaseElement {
           <p class="news-lede type-lede">${eventCopy.lede}</p>
         </div>
       </header>
-      ${highlights.length ? html`<section class="layout-content layout-section-sm layout-section-flush layout-stack layout-stack-lg" aria-labelledby="event-highlights">
-        <h2 id="event-highlights" class="type-subsection">${eventCopy.highlights}</h2>
+      ${highlights.length ? html`<section class="layout-content layout-section-sm layout-section-flush layout-stack layout-stack-lg" aria-label="${eventCopy.highlights}">
         ${highlights.map(event => html`<a class="blog-featured layout-stack" href="${eventHref(window.location.search, event.slug)}">
           <div class="layout-row layout-row-tight">${eventTags(event)}</div>
-          <h3 class="type-subsection">${event.title}</h3>
+          <h2 class="type-subsection">${event.title}</h2>
           <p>${event.summary}</p>
           <div class="layout-row layout-row-tight">${eventSchedule(event)}</div>
         </a>`)}

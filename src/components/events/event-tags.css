@@ -1,0 +1,6 @@
+/* Keep the Dispatch pill shape. Lavender distinguishes paid or promotional placement in both themes. */
+.event-tag-promotional {
+  color: light-dark(var(--color-google-lavender-800), var(--color-google-lavender-200));
+  background-color: light-dark(var(--color-google-lavender-100), var(--color-google-lavender-950));
+  border-color: light-dark(var(--color-google-lavender-300), var(--color-google-lavender-800));
+}

@@ -14,5 +14,5 @@ export function eventSchedule(event: PortfolioEvent) {
 /** The listing and permalink disclose promotion in the same tag group as the event format. */
 export function eventTags(event: PortfolioEvent) {
   return html`<span class="news-tag">${event.format}</span>
-    ${event.promotional ? html`<span class="news-tag">${eventCopy.promotional}</span>` : ""}`;
+    ${event.promotional ? html`<span class="news-tag event-tag-promotional">${eventCopy.promotional}</span>` : ""}`;
 }
