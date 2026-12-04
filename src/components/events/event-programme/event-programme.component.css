@@ -1,0 +1,34 @@
+/* The shared dock owns positioning. Native disclosure rows keep the four choices compact on phones. */
+.event-choice-groups details {
+  border-block-end: 1px solid var(--border-color);
+}
+.event-choice-heading,
+.event-choice-row {
+  display: flex;
+  align-items: center;
+  gap: var(--layout-space-3);
+  min-block-size: var(--layout-space-7);
+  cursor: pointer;
+}
+.event-choice-heading {
+  font-weight: var(--type-control-weight);
+  list-style: none;
+}
+.event-choice-heading::-webkit-details-marker { display: none; }
+.event-choice-heading .news-meta,
+.event-choice-row .news-number { margin-inline-start: auto; }
+.event-choice-heading .news-meta { text-align: end; }
+.event-choice-heading::after {
+  content: "";
+  inline-size: .5em;
+  block-size: .5em;
+  flex-shrink: 0;
+  border-inline-end: 2px solid var(--muted-color);
+  border-block-end: 2px solid var(--muted-color);
+  transform: rotate(45deg);
+}
+details[open] > .event-choice-heading::after { transform: rotate(225deg); }
+.event-choice-row { padding-inline: var(--layout-space-3); }
+.event-choice-row input { accent-color: var(--primary-color); }
+.event-choice-actions { margin-block-start: var(--layout-space-4); }
+.event-choice-actions :disabled, .event-choice-row:has(:disabled) { opacity: .55; cursor: default; }

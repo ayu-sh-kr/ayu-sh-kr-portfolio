@@ -1,3 +1,4 @@
+import {filterValues, matchesSelection, type EventFilterKey} from "./event-selection.ts";
 import {renderFilterDock} from "@app/components/navigation/filter-dock/filter-dock.ts";
 import {BaseElement, BindEvent, Component, WindowListener} from "@ayu-sh-kr/dota-wrap/core";
 import {html, type TemplateResult} from "@ayu-sh-kr/dota-wrap/rendering";
@@ -39,66 +40,101 @@ export class EventProgrammeComponent extends BaseElement {
   /** Synchronizes the button and panel after the feed replaces its HTML. */
   private setDockOpen(open: boolean): void {
     const panel = this.querySelector<HTMLElement>("[data-news-dock-panel]");
-    if (!panel) return;
+    if (!panel || panel.hidden === !open) return;
     panel.hidden = !open;
     this.querySelector("[data-news-dock-toggle]")?.setAttribute("aria-expanded", String(open));
-    if (open) panel.querySelector<HTMLButtonElement>("button")?.focus();
+    if (open) {
+      const applied = new URLSearchParams(window.location.search);
+      for (const input of panel.querySelectorAll<HTMLInputElement>("input[type=checkbox]")) {
+        input.checked = applied.getAll(input.name).includes(input.value);
+      }
+      const sections = panel.querySelectorAll<HTMLDetailsElement>("details");
+      sections.forEach(section => { section.open = false; });
+      this.previewSelection();
+      sections[0]?.querySelector("summary")?.focus();
+    }
   }
 
-  /** Each control changes one dimension while preserving the other in the listing URL. */
-  @BindEvent({event: "click", id: "[data-event-filter]"})
-  changeFilter(event: Event): void {
-    const button = (event.target as HTMLElement).closest<HTMLButtonElement>("[data-event-filter]");
-    if (!button) return;
-
-    const url = new URL(window.location.href);
-    const key = button.dataset.eventFilter!;
-    const value = button.value;
-    if (key === "clear") {
-      for (const filter of eventFilterKeys) url.searchParams.delete(filter);
-    } else if (value) {
-      url.searchParams.set(key, value);
-    } else {
-      url.searchParams.delete(key);
+  /** Reads the pending choices from native checkboxes. The URL continues to represent the applied feed. */
+  private draft(): URLSearchParams {
+    const params = new URLSearchParams();
+    for (const input of this.querySelectorAll<HTMLInputElement>("input[type=checkbox]:checked")) {
+      params.append(input.name, input.value);
     }
+    return params;
+  }
+
+  /** Refreshes group summaries, contextual option counts and the apply action without replacing focused controls. */
+  @BindEvent({event: "change", id: "[data-event-choice]"})
+  previewSelection(): void {
+    const draft = this.draft();
+    const sessions = upcomingEvents();
+    for (const key of eventFilterKeys) {
+      const candidates = sessions.filter(event => matchesSelection(event, draft, key));
+      const group = this.querySelector<HTMLElement>(`[data-event-group="${key}"]`);
+      if (!group) continue;
+      group.querySelector("[data-summary]")!.textContent = draft.getAll(key).join(", ") || eventCopy.all;
+      for (const input of group.querySelectorAll<HTMLInputElement>("input")) {
+        const count = candidates.filter(event => filterValues(event, key).includes(input.value)).length;
+        input.closest("label")!.querySelector("[data-option-count]")!.textContent = String(count);
+        input.disabled = !input.checked && count === 0;
+      }
+    }
+    const count = sessions.filter(event => matchesSelection(event, draft)).length;
+    const apply = this.querySelector<HTMLButtonElement>("[data-event-apply]")!;
+    apply.textContent = count ? `${eventCopy.show} ${count} ${count === 1 ? eventCopy.event : eventCopy.events}` : eventCopy.noAvailable;
+    apply.disabled = !count;
+    this.querySelector<HTMLButtonElement>("[data-event-clear]")!.disabled = !draft.size;
+  }
+
+  /** Clearing edits the draft, allowing dismissal to restore the previous choices. */
+  @BindEvent({event: "click", id: "[data-event-clear]"})
+  clearDraft(): void {
+    for (const input of this.querySelectorAll<HTMLInputElement>("input[type=checkbox]")) input.checked = false;
+    this.previewSelection();
+  }
+
+  /** Commits all groups at once, closes the disclosure and returns focus to the result count. */
+  @BindEvent({event: "click", id: "[data-event-apply]"})
+  applyDraft(): void {
+    const draft = this.draft();
+    const url = new URL(window.location.href);
+    for (const key of eventFilterKeys) url.searchParams.delete(key);
+    draft.forEach((value, key) => url.searchParams.append(key, value));
     window.history.replaceState(window.history.state, "", url);
     this.updateHTML();
-    this.setDockOpen(true);
-    const focusKey = key === "clear" ? "category" : key;
-    this.querySelector<HTMLButtonElement>(`[data-event-filter="${focusKey}"][aria-pressed="true"]`)?.focus();
+    this.querySelector<HTMLButtonElement>("[data-news-dock-toggle]")?.focus();
   }
 
-  /** Builds a labelled, single-choice filter using the same pressed states as Dispatch. */
-  private filterGroup(key: string, label: string, options: string[], selected: string) {
-    return html`<fieldset class="layout-stack layout-stack-xs">
-      <legend class="news-label">${label}</legend>
-      <div class="layout-row layout-row-tight">
-        ${["", ...options].map(option => html`<button type="button" class="news-filter"
-          data-event-filter="${key}" value="${option}" aria-pressed="${selected === option}">
-          ${option || eventCopy.all}
-        </button>`)}
+  /** Native disclosures expose one group at a time, with full-row checkbox targets. */
+  private filterGroup(key: EventFilterKey, options: string[]) {
+    return html`<details name="event-filter-section" data-event-group="${key}">
+      <summary class="event-choice-heading">
+        <span>${eventCopy[key]}</span><span class="news-meta" data-summary>${eventCopy.all}</span>
+      </summary>
+      <div role="group" aria-label="${eventCopy[key]}">
+        ${options.map(option => html`<label class="event-choice-row">
+          <input type="checkbox" data-event-choice name="${key}" value="${option}">
+          <span>${option}</span><span class="news-meta news-number" data-option-count></span>
+        </label>`)}
       </div>
-    </fieldset>`;
+    </details>`;
   }
 
-  /** Derives options from all upcoming sessions so either filter remains independently adjustable. */
+  /** Renders only applied choices in the chronological feed; unsupported deep-link values are ignored. */
   render(): TemplateResult {
     const sessions = upcomingEvents();
     const monthOf = (event: typeof sessions[number]) => eventDate(event, {month: "long", year: "numeric"});
-    const categories = [...new Set(sessions.map(event => event.format))];
-    const months = [...new Set(sessions.map(monthOf))];
+    const groups = eventFilterKeys.map(key => ({
+      key, options: [...new Set(sessions.flatMap(event => filterValues(event, key)))]
+    }));
     const query = new URLSearchParams(window.location.search);
-    const category = categories.find(value => value === query.get("category")) ?? "";
-    const month = months.find(value => value === query.get("month")) ?? "";
-    const languages = [...new Set(sessions.flatMap(event => event.languages ?? []))].sort();
-    const frameworks = [...new Set(sessions.flatMap(event => event.frameworks ?? []))].sort();
-    const language = languages.find(value => value === query.get("language")) ?? "";
-    const framework = frameworks.find(value => value === query.get("framework")) ?? "";
-    const active = [category, month, language, framework].filter(Boolean);
-    const results = sessions.filter(event =>
-      (!category || event.format === category) && (!month || monthOf(event) === month) &&
-      (!language || event.languages?.includes(language)) && (!framework || event.frameworks?.includes(framework))
-    );
+    const applied = new URLSearchParams();
+    for (const {key, options} of groups) {
+      for (const value of options) if (query.getAll(key).includes(value)) applied.append(key, value);
+    }
+    const active = [...applied.values()];
+    const results = sessions.filter(event => matchesSelection(event, applied));
     const resultLabel = results.length === 1 ? eventCopy.event : eventCopy.events;
     const description = [eventCopy.filters, `${results.length} ${resultLabel}`, ...active].join(", ");
     const visibleMonths = [...new Set(results.map(monthOf))];
@@ -128,15 +164,12 @@ export class EventProgrammeComponent extends BaseElement {
       </section>
       ${renderFilterDock("event-filter-panel", eventCopy.filters, results.length, active.length > 0,
         description, html`
-        <div class="layout-stack layout-stack-lg">
-          ${this.filterGroup("category", eventCopy.category, categories, category)}
-          ${this.filterGroup("month", eventCopy.month, months, month)}
-          ${this.filterGroup("language", eventCopy.language, languages, language)}
-          ${this.filterGroup("framework", eventCopy.framework, frameworks, framework)}
-          <div class="layout-row">
-            <p class="news-meta" role="status">${results.length} ${resultLabel}</p>
-            ${active.length ? html`<button type="button" class="app-link app-link--text" data-event-filter="clear">${eventCopy.clear}</button>` : ""}
-          </div>
+        <div class="event-choice-groups">
+          ${groups.map(({key, options}) => this.filterGroup(key, options))}
+        </div>
+        <div class="event-choice-actions layout-row layout-row-split">
+          <button class="app-link app-link--text" type="button" data-event-clear>${eventCopy.clear}</button>
+          <button class="app-link app-link--button app-link--ink" type="button" data-event-apply aria-live="polite">${eventCopy.show}</button>
         </div>
       `)}
     </main>`;

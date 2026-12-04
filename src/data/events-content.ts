@@ -32,7 +32,9 @@ export interface PortfolioEvent {
 export const eventCopy = {
   "title": "Events",
   "all": "All",
-  "category": "Category",
+  "category": "Event format",
+  "show": "Show",
+  "noAvailable": "No matching events",
   "month": "Month",
   "language": "Programming language",
   "framework": "Framework",
@@ -128,8 +130,9 @@ export function eventHref(search: string, slug?: string): string {
   const selected = new URLSearchParams(search);
   const filters = new URLSearchParams();
   for (const key of eventFilterKeys) {
-    const value = selected.get(key);
-    if (value) filters.set(key, value);
+    for (const value of selected.getAll(key)) {
+      if (value) filters.append(key, value);
+    }
   }
   const path = slug ? `/events/${encodeURIComponent(slug)}/` : "/events/";
   return filters.size ? `${path}?${filters}` : path;
