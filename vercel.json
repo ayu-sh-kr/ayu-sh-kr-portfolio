@@ -246,93 +246,18 @@
       "permanent": true
     },
     {
-      "source": "/events/a-receipt-across-midnight",
-      "destination": "/events/a-receipt-across-midnight/",
+      "source": "/events/aws-reinvent-2026",
+      "destination": "/events/aws-reinvent-2026/",
       "permanent": true
     },
     {
-      "source": "/events/a-table-at-phone-width",
-      "destination": "/events/a-table-at-phone-width/",
+      "source": "/events/fosdem-2027",
+      "destination": "/events/fosdem-2027/",
       "permanent": true
     },
     {
-      "source": "/events/a-trace-through-the-worker",
-      "destination": "/events/a-trace-through-the-worker/",
-      "permanent": true
-    },
-    {
-      "source": "/events/an-image-for-every-screen",
-      "destination": "/events/an-image-for-every-screen/",
-      "permanent": true
-    },
-    {
-      "source": "/events/designing-for-slow-networks",
-      "destination": "/events/designing-for-slow-networks/",
-      "permanent": true
-    },
-    {
-      "source": "/events/finding-the-missing-row",
-      "destination": "/events/finding-the-missing-row/",
-      "permanent": true
-    },
-    {
-      "source": "/events/giving-a-chart-a-voice",
-      "destination": "/events/giving-a-chart-a-voice/",
-      "permanent": true
-    },
-    {
-      "source": "/events/inside-a-web-component",
-      "destination": "/events/inside-a-web-component/",
-      "permanent": true
-    },
-    {
-      "source": "/events/keeping-a-draft-offline",
-      "destination": "/events/keeping-a-draft-offline/",
-      "permanent": true
-    },
-    {
-      "source": "/events/one-price-two-rounding-rules",
-      "destination": "/events/one-price-two-rounding-rules/",
-      "permanent": true
-    },
-    {
-      "source": "/events/reading-a-query-plan",
-      "destination": "/events/reading-a-query-plan/",
-      "permanent": true
-    },
-    {
-      "source": "/events/resuming-a-long-import",
-      "destination": "/events/resuming-a-long-import/",
-      "permanent": true
-    },
-    {
-      "source": "/events/the-last-page-of-results",
-      "destination": "/events/the-last-page-of-results/",
-      "permanent": true
-    },
-    {
-      "source": "/events/what-moved-the-headline",
-      "destination": "/events/what-moved-the-headline/",
-      "permanent": true
-    },
-    {
-      "source": "/events/when-a-request-arrives-twice",
-      "destination": "/events/when-a-request-arrives-twice/",
-      "permanent": true
-    },
-    {
-      "source": "/events/when-a-timer-runs-late",
-      "destination": "/events/when-a-timer-runs-late/",
-      "permanent": true
-    },
-    {
-      "source": "/events/where-did-keyboard-focus-go",
-      "destination": "/events/where-did-keyboard-focus-go/",
-      "permanent": true
-    },
-    {
-      "source": "/events/who-cancelled-the-export",
-      "destination": "/events/who-cancelled-the-export/",
+      "source": "/events/neurips-sydney-2026",
+      "destination": "/events/neurips-sydney-2026/",
       "permanent": true
     },
     {

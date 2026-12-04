@@ -7,6 +7,7 @@
 - [Home](https://www.ayu-sh-kr.com/): Professional profile, production responsibilities, selected work, and contact information.
 - [Showcase](https://www.ayu-sh-kr.com/showcase/): Case studies covering websites, web products, integrations, platforms, open-source tools, and client delivery.
 - [Blog](https://www.ayu-sh-kr.com/blog/): Technical articles on the web platform, product engineering, cloud infrastructure, databases, and distributed systems.
+- [Events](https://www.ayu-sh-kr.com/events/): Ongoing and upcoming technology conferences with dates and organiser resources.
 - [The Dispatch](https://www.ayu-sh-kr.com/news/): Short notes on backend systems, infrastructure, useful reading, and shipped work.
 - [Pricing](https://www.ayu-sh-kr.com/pricing/): Engagement types, indicative pricing, and project-start guidance.
 - [Support](https://www.ayu-sh-kr.com/support/): Support and project-contact routes.
@@ -47,6 +48,12 @@
 - [Operating EventBridge Scheduler](https://www.ayu-sh-kr.com/blog/eventbridge-scheduler-quirks/)
 - [Business logic and authentication middleware](https://www.ayu-sh-kr.com/blog/business-logic-auth-middleware/)
 - [Why use Redis channels?](https://www.ayu-sh-kr.com/blog/why-use-redis-channels/)
+
+## Events
+
+- [AWS re:Invent 2026](https://www.ayu-sh-kr.com/events/aws-reinvent-2026/): AWS brings its cloud engineering conference to Las Vegas for five days of keynotes, technical sessions and hands-on labs. [Markdown](https://www.ayu-sh-kr.com/events/aws-reinvent-2026.md)
+- [NeurIPS 2026 in Sydney](https://www.ayu-sh-kr.com/events/neurips-sydney-2026/): The Sydney programme spans an expo, tutorials, the main machine learning conference, and two days of workshops and competitions. [Markdown](https://www.ayu-sh-kr.com/events/neurips-sydney-2026.md)
+- [FOSDEM 2027](https://www.ayu-sh-kr.com/events/fosdem-2027/): The FOSDEM community returns to the ULB Solbosch campus for a weekend of free and open-source software in Brussels. [Markdown](https://www.ayu-sh-kr.com/events/fosdem-2027.md)
 
 ## Recent Dispatch notes
 
