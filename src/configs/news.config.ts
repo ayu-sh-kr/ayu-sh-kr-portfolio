@@ -1223,7 +1223,7 @@ export const newsNotes: readonly NewsNote[] = [
     slug: "yarrtube-self-hosted-youtube-no-recommendations",
     date: "2026-10-06",
     title: "Yarrtube replaces YouTube recommendations with a feed you choose",
-    summary: "Yarrtube tracks selected YouTube channels and playlists, then downloads new videos to a home server. How this subscription-driven feed changes the algorithmic default—and what self-hosting requires.",
+    summary: "Yarrtube mirrors selected YouTube channels to a home server. Retention settings, favorites and Plex watch-state sync give a household control over what stays in its library.",
     kind: "reading",
     document: "/news/yarrtube-self-hosted-youtube-no-recommendations.md",
     keywords: ["Yarrtube", "self-hosted YouTube", "YouTube recommendation algorithm", "YouTube playlist downloader", "Rust media server", "YouTube NAS"],
