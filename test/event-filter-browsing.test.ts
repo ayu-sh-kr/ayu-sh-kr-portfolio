@@ -33,6 +33,10 @@ it("keeps draft selections when their year or page is out of view", () => {
     expect(year2030.parentElement!.textContent).toContain("1 selected");
     expect(monthPills().every(pill => pill.dataset.filterValue!.endsWith("2031"))).toBe(true);
     expect(months.querySelector("[data-month-caption]")?.textContent).toBe("2031");
+    picker.toggleMonth(interaction(monthPills()[0]));
+    picker.removeMonth(interaction(months.querySelector('[data-remove-month][value="January 2031"]')!));
+    expect(monthPills()[0].getAttribute("aria-pressed")).toBe("false");
+    expect(months.querySelectorAll("[data-remove-month]")).toHaveLength(1);
     year2030.checked = true;
     picker.browseOptions(interaction(year2030));
     expect(monthPills()[0].getAttribute("aria-pressed")).toBe("true");

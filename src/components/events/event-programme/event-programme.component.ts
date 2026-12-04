@@ -136,6 +136,21 @@ export class EventProgrammeComponent extends BaseElement {
     }
   }
 
+  /** Removes a selected month across years and keeps keyboard focus within the picker. */
+  @HostListener({event: "click"})
+  removeMonth(event: Event): void {
+    const chip = (event.target as HTMLElement).closest<HTMLButtonElement>("[data-remove-month]");
+    if (!chip) return;
+    const month = chip.value;
+    const strip = chip.parentElement!;
+    const index = Array.from(strip.children).indexOf(chip);
+    this.pending.delete("month", month);
+    this.previewSelection();
+    const adjacent = strip.children[Math.min(index, strip.children.length - 1)] as HTMLElement | null;
+    const fallback = this.querySelector<HTMLElement>('[data-event-group="month"] .dota-faq-accordion-button');
+    (adjacent ?? fallback)?.focus();
+  }
+
   /** Move through matching options without rendering the entire catalogue into the panel. */
   @HostListener({event: "click"})
   pageChoices(event: Event): void {
@@ -187,7 +202,11 @@ export class EventProgrammeComponent extends BaseElement {
       strip.closest<HTMLElement>(".event-date-summary")!.dataset.filled = String(selected.length > 0);
       if (strip.dataset.selection !== JSON.stringify(selected)) {
         strip.dataset.selection = JSON.stringify(selected);
-        render(strip, html`${selected.map(value => html`<span class="news-meta">${value}</span>`)}`);
+        render(strip, html`${selected.map(value => html`<button type="button"
+          class="form-choice input-sm input-round event-month-chip" data-remove-month value="${value}"
+          aria-label="${eventCopy.removeMonth} ${value}">
+          ${value}<span aria-hidden="true">×</span>
+        </button>`)}`);
       }
       return;
     }
