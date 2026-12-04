@@ -1863,7 +1863,7 @@
           "name": "event-programme",
           "source": {
             "file": "./src/components/events/event-programme/event-programme.component.ts",
-            "offset": 689
+            "offset": 806
           },
           "attributes": [],
           "js": {

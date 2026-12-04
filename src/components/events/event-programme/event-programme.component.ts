@@ -1,3 +1,4 @@
+import {DOTA_FAQ_ACCORDION_CLASS, DOTA_FAQ_ACCORDION_CONFIG} from "@app/components/utils/faq/dota-faq-accordion.ts";
 import {filterValues, matchesSelection, type EventFilterKey} from "./event-selection.ts";
 import {renderFilterDock} from "@app/components/navigation/filter-dock/filter-dock.ts";
 import {BaseElement, BindEvent, Component, WindowListener} from "@ayu-sh-kr/dota-wrap/core";
@@ -44,14 +45,28 @@ export class EventProgrammeComponent extends BaseElement {
     panel.hidden = !open;
     this.querySelector("[data-news-dock-toggle]")?.setAttribute("aria-expanded", String(open));
     if (open) {
+      // Dota's description property accepts text. Move the actual form controls into
+      // its rendered content so their checked state and event bindings are preserved.
+      for (const group of panel.querySelectorAll<HTMLElement>("[data-event-group]")) {
+        const content = group.querySelector(".accordion-content");
+        const choices = group.querySelector<HTMLElement>("[data-choices]");
+        if (content && choices && choices.parentElement !== content) {
+          content.replaceChildren(choices);
+          choices.hidden = false;
+        }
+        const header = group.querySelector<HTMLButtonElement>("button[aria-expanded]");
+        const summary = group.querySelector<HTMLElement>("[data-summary]");
+        if (header && summary && summary.parentElement !== header) {
+          header.insertBefore(summary, header.lastElementChild);
+          summary.hidden = false;
+        }
+      }
       const applied = new URLSearchParams(window.location.search);
       for (const input of panel.querySelectorAll<HTMLInputElement>("input[type=checkbox]")) {
         input.checked = applied.getAll(input.name).includes(input.value);
       }
-      const sections = panel.querySelectorAll<HTMLDetailsElement>("details");
-      sections.forEach(section => { section.open = false; });
       this.previewSelection();
-      sections[0]?.querySelector("summary")?.focus();
+      panel.querySelector<HTMLButtonElement>("dota-accordion button")?.focus();
     }
   }
 
@@ -106,19 +121,19 @@ export class EventProgrammeComponent extends BaseElement {
     this.querySelector<HTMLButtonElement>("[data-news-dock-toggle]")?.focus();
   }
 
-  /** Native disclosures expose one group at a time, with full-row checkbox targets. */
+  /** The shared portfolio accordion owns the trigger, open state, keyboard behavior and motion. */
   private filterGroup(key: EventFilterKey, options: string[]) {
-    return html`<details name="event-filter-section" data-event-group="${key}">
-      <summary class="event-choice-heading">
-        <span>${eventCopy[key]}</span><span class="news-meta" data-summary>${eventCopy.all}</span>
-      </summary>
-      <div role="group" aria-label="${eventCopy[key]}">
+    return html`<div data-event-group="${key}">
+      <dota-accordion classname="${DOTA_FAQ_ACCORDION_CLASS}" config="${DOTA_FAQ_ACCORDION_CONFIG}"
+        header="${eventCopy[key]}" description=""></dota-accordion>
+      <span hidden class="news-meta event-choice-summary" data-summary>${eventCopy.all}</span>
+      <div hidden data-choices role="group" aria-label="${eventCopy[key]}">
         ${options.map(option => html`<label class="event-choice-row">
           <input type="checkbox" data-event-choice name="${key}" value="${option}">
           <span>${option}</span><span class="news-meta news-number" data-option-count></span>
         </label>`)}
       </div>
-    </details>`;
+    </div>`;
   }
 
   /** Renders only applied choices in the chronological feed; unsupported deep-link values are ignored. */
