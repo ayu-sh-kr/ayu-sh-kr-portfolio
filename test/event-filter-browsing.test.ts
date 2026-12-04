@@ -2,12 +2,13 @@ import "reflect-metadata";
 import {expect, it, vi} from "vitest";
 import {render} from "@ayu-sh-kr/dota-wrap/rendering";
 import {EventProgrammeComponent} from "@app/components/events/event-programme/event-programme.component.ts";
-import * as content from "@app/data/events-content.ts";
+import * as content from "@app/configs/events.config.ts";
 
 it("keeps draft selections when their year or page is out of view", () => {
   const sample = content.upcomingEvents(Date.parse("2026-12-01"))[0];
   const sessions = Array.from({length: 24}, (_, index) => ({
     ...sample, start: new Date(Date.UTC(2030, index, 10)).toISOString(),
+    end: new Date(Date.UTC(2030, index, 11)).toISOString(),
     languages: [`Language ${String(index).padStart(2, "0")}`]
   }));
   const catalogue = vi.spyOn(content, "upcomingEvents").mockReturnValue(sessions);

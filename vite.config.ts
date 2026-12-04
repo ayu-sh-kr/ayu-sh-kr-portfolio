@@ -1,4 +1,4 @@
-import {events} from "./src/data/events-content.ts";
+import {events} from "./src/configs/events.config.ts";
 import {archivePageCount, archivePagePath} from "./src/utils/archive-page.utils.ts";
 import { defineConfig, loadEnv, type Plugin } from "vite";
 import { existsSync } from "node:fs";

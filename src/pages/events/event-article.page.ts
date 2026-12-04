@@ -1,7 +1,8 @@
 import {Component, DotaPageElement, type SEO} from "@ayu-sh-kr/dota-wrap/core";
 import {html, type TemplateResult} from "@ayu-sh-kr/dota-wrap/rendering";
 import {Route} from "@ayu-sh-kr/dota-wrap/router";
-import {eventCopy, eventPageTitle, findEvent} from "@app/data/events-content.ts";
+import {eventSeo, findEvent} from "@app/configs/events.config.ts";
+import {toSEO} from "@app/utils/seo.utils.ts";
 
 /** Owns the /events/:slug permalink, its session metadata and shared app chrome. */
 @Route({path: "/events/:slug"})
@@ -19,7 +20,7 @@ export class EventArticlePage extends DotaPageElement {
   /** Supplies the document title and search description for this route. */
   get seo(): SEO {
     const event = findEvent(this.slug);
-    return {title: eventPageTitle(event?.title ?? eventCopy.unavailable), description: event?.summary ?? eventCopy.fallbackDescription};
+    return toSEO(eventSeo(event ?? "missing"));
   }
 
   /** The route owns navigation while its child owns the event presentation. */

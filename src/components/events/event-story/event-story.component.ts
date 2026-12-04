@@ -1,6 +1,11 @@
-import {BaseElement, Component, Property, String} from "@ayu-sh-kr/dota-wrap/core";
-import {html, type TemplateResult} from "@ayu-sh-kr/dota-wrap/rendering";
-import {eventCopy, eventHref, findEvent} from "@app/data/events-content.ts";
+import {MD_RENDERED_EVENT, type MdRenderedDetail} from "@ayu-sh-kr/dota-md";
+import {OnEvent} from "@ayu-sh-kr/dota-wrap/event";
+import {ArticleDocumentLoaderService} from "@app/service/article-document-loader.service.ts";
+import {MarkdownLifecycleUtils} from "@app/utils/markdown-lifecycle.utils.ts";
+import {findEvent} from "@app/configs/events.config.ts";
+import {BaseElement, BeforeInit, BindEvent, Component, Property, String} from "@ayu-sh-kr/dota-wrap/core";
+import {html, trustedHTML, type TemplateResult} from "@ayu-sh-kr/dota-wrap/rendering";
+import {eventCopy, eventHref} from "@app/data/events-content.ts";
 import {eventSchedule, eventTags} from "../event-schedule.ts";
 
 /** Presents a session in the Dispatch reading column and returns readers to their filtered programme. */
@@ -9,6 +14,52 @@ export class EventStoryComponent extends BaseElement {
   /** Attribute `slug` selects the catalogue record. Unknown values show the recovery link. */
   @Property({name: "slug", type: String})
   slug = "";
+
+  private readonly markdown = new MarkdownLifecycleUtils(this);
+  private readonly loader = new ArticleDocumentLoaderService();
+  private request?: AbortController;
+  private hydrated = false;
+  private failed = false;
+
+  /** Adopt the pre-rendered article on first load. A skeleton alone is not a completed document. */
+  @BeforeInit()
+  captureDocument(): void {
+    this.hydrated = Boolean(this.querySelector('[data-event-document][aria-busy="false"] md-view'));
+  }
+
+  /** Load only this route's source, cancelling pending work when the reader navigates away. */
+  @OnEvent("connected", true)
+  async loadDocument(): Promise<void> {
+    const event = findEvent(this.slug);
+    if (!event || this.hydrated) return;
+    this.request?.abort();
+    const request = new AbortController();
+    this.request = request;
+    try {
+      const source = await this.loader.load(event, request.signal);
+      await customElements.whenDefined("md-view");
+      if (!request.signal.aborted) this.markdown.renderSource(source);
+    } catch {
+      if (request.signal.aborted) return;
+      this.failed = true;
+      this.updateHTML();
+    }
+  }
+
+  /** The route header owns the H1. Reveal the same themed prose and heading anchors as Dispatch. */
+  @BindEvent({event: MD_RENDERED_EVENT, id: "md-view"})
+  revealDocument(event: CustomEvent<MdRenderedDetail>): void {
+    event.detail.container.querySelector("h1")?.remove();
+    this.markdown.revealSkeleton();
+    this.querySelector("[data-event-document]")?.setAttribute("aria-busy", "false");
+    this.markdown.scheduleHashScroll();
+  }
+
+  @OnEvent("disconnected", true)
+  releaseDocument(): void {
+    this.request?.abort();
+    this.markdown.disconnect();
+  }
 
   /** Uses the editorial byline for schedule information and the body for preparation and agenda. */
   render(): TemplateResult {
@@ -25,15 +76,10 @@ export class EventStoryComponent extends BaseElement {
             <p class="news-lede type-lede layout-center">${event?.summary ?? eventCopy.browse}</p>
           </div>
         </header>
-        ${event ? html`<div class="news-article-block layout-stack layout-stack-lg layout-section-end">
-          <h2 class="type-subsection">${eventCopy.about}</h2>
-          <p>${event.introduction}</p>
-          <p>${event.practice}</p>
-          <h2 class="type-subsection">${eventCopy.outline}</h2>
-          <ol class="list-decimal list-inside layout-stack layout-stack-xs">
-            ${event.agenda.map(item => html`<li>${item}</li>`)}
-          </ol>
-          ${event.preview ? html`<p class="news-meta">${eventCopy.sample}</p>` : ""}
+        ${event ? html`<div class="news-note-prose layout-section layout-section-flush layout-section-end">
+          ${this.failed ? html`<p role="status">${eventCopy.loadError}</p>` : html`<div data-event-document aria-busy="true">
+            ${trustedHTML(this.markdown.renderArticleSkeleton("news-markdown-content"))}
+          </div>`}
         </div>` : ""}
       </article>
     </main>`;

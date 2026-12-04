@@ -1,10 +1,11 @@
+import {upcomingEvents} from "@app/configs/events.config.ts";
 import {renderFilterPill} from "@app/components/navigation/filter-pill/filter-pill.ts";
 import {DOTA_FAQ_ACCORDION_CLASS, DOTA_FAQ_ACCORDION_CONFIG} from "@app/components/utils/faq/dota-faq-accordion.ts";
 import {filterValues, matchesSelection, type EventFilterKey} from "./event-selection.ts";
 import {renderFilterDock} from "@app/components/navigation/filter-dock/filter-dock.ts";
 import {BaseElement, BindEvent, Component, HostListener, WindowListener} from "@ayu-sh-kr/dota-wrap/core";
 import {html, render, type TemplateResult} from "@ayu-sh-kr/dota-wrap/rendering";
-import {eventCopy, eventCountLabel, eventYearSelection, eventDockLabel, eventOptionRange, eventSelectionSummary, eventFilterKeys, eventHref, eventDate, upcomingEvents} from "@app/data/events-content.ts";
+import {eventCopy, eventCountLabel, eventYearSelection, eventDockLabel, eventOptionRange, eventSelectionSummary, eventFilterKeys, eventHref, eventDate} from "@app/data/events-content.ts";
 import {eventSchedule, eventTags} from "../event-schedule.ts";
 
 const OPTIONS_PER_PAGE = 6;
@@ -72,6 +73,7 @@ export class EventProgrammeComponent extends BaseElement {
       this.pending = new URLSearchParams();
       for (const key of eventFilterKeys) {
         const group = this.querySelector<HTMLElement>(`[data-event-group="${key}"]`)!;
+        if (!group) continue;
         const valid = (this.options.get(key) ?? []).filter(value => query.getAll(key).includes(value));
         valid.forEach(value => this.pending.append(key, value));
         group.dataset.page = "0";
@@ -249,6 +251,7 @@ export class EventProgrammeComponent extends BaseElement {
       }
       this.counts.set(key, counts);
       const group = this.querySelector<HTMLElement>(`[data-event-group="${key}"]`)!;
+      if (!group) continue;
       group.querySelector("[data-summary]")!.textContent = eventSelectionSummary(draft.getAll(key));
       this.drawChoices(group);
     }
@@ -379,12 +382,11 @@ export class EventProgrammeComponent extends BaseElement {
           </section>`)}
           ${results.length ? "" : html`<p class="news-lede">${sessions.length ? eventCopy.noMatches : eventCopy.empty}</p>`}
         </div>
-        ${results.some(event => event.preview) ? html`<p class="news-meta">${eventCopy.sampleProgramme}</p>` : ""}
       </section>
       ${renderFilterDock("event-filter-panel", eventDockLabel(active), results.length, active.length > 0,
         description, html`
         <div class="event-choice-groups">
-          ${groups.map(({key, options}) => this.filterGroup(key, options))}
+          ${groups.filter(group => group.options.length).map(({key, options}) => this.filterGroup(key, options))}
         </div>
         <div class="event-choice-actions layout-row layout-row-split">
           <button class="app-link app-link--text" type="button" data-event-clear>${eventCopy.clear}</button>
