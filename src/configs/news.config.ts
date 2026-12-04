@@ -39,7 +39,7 @@ export type NewsNote = {
   summary: string;
   /** Editorial role used by the filter dock and related-note selection. */
   kind: NewsKind;
-  /** Root-relative Markdown document fetched by `NewsLoaderService`. */
+  /** Root-relative Markdown document fetched by `ArticleDocumentLoaderService`. */
   document: string;
   /** Search vocabulary specific to this note. */
   keywords: readonly string[];

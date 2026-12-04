@@ -1,19 +1,19 @@
 import assert from "node:assert/strict";
 import {afterEach, describe, it, vi} from "vitest";
 import {getNewsNotes} from "@app/configs/news.config.ts";
-import {NewsLoaderService} from "./news-loader.service.ts";
+import {ArticleDocumentLoaderService} from "./article-document-loader.service.ts";
 
 afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe("NewsLoaderService.load", () => {
+describe("ArticleDocumentLoaderService.load", () => {
   it("requests the configured Markdown document with the caller's abort signal", async () => {
     const note = getNewsNotes()[0]!;
     const request = new AbortController();
     const fetchMock = vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response("# Loaded note"));
 
-    const markdown = await new NewsLoaderService().load(note, request.signal);
+    const markdown = await new ArticleDocumentLoaderService().load(note, request.signal);
 
     assert.equal(markdown, "# Loaded note");
     assert.equal(fetchMock.mock.calls[0]?.[0], encodeURI(note.document));
@@ -25,7 +25,7 @@ describe("NewsLoaderService.load", () => {
     vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response("missing", {status: 404}));
 
     await assert.rejects(
-      new NewsLoaderService().load(note, new AbortController().signal),
+      new ArticleDocumentLoaderService().load(note, new AbortController().signal),
       new RegExp(`Unable to load ${note.document.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")} \\(404\\\)`),
     );
   });

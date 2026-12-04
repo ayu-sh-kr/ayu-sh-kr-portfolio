@@ -12,7 +12,7 @@ import {
 import {siteIdentity} from "@app/data/portfolio-content.ts";
 import {newsContent} from "@app/data/news-content.ts";
 import {NEWS_MARKDOWN_SOURCE_EVENT, type NewsMarkdownSource} from "@app/events/news.events.ts";
-import {NewsLoaderService} from "@app/service/news-loader.service.ts";
+import {ArticleDocumentLoaderService} from "@app/service/article-document-loader.service.ts";
 import {blogViewCountService, toBlogViewTrackingFailureReason} from "@app/service/blog-view-count.service.ts";
 import {publishAnalyticsEvent} from "@app/utils/analytics.utils.ts";
 import {escapeHtml} from "@app/utils/html.utils.ts";
@@ -75,7 +75,7 @@ const renderAdjacentNote = (note: NewsNote | undefined, direction: "previous" | 
 @Component({selector: "news-article", shadow: false})
 export class NewsArticleComponent extends BaseElement {
   readonly publisher = ApplicationEventService.getInstance().getPublisher();
-  readonly loader = new NewsLoaderService();
+  readonly loader = new ArticleDocumentLoaderService();
   note: NewsNote | null = null;
   request: AbortController | null = null;
   loadError = "";
