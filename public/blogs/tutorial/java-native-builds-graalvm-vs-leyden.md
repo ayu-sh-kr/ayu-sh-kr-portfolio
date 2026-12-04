@@ -209,11 +209,11 @@ Now look at what you did **not** do:
 
 It has arrived one piece at a time across recent Java releases. Class loading and linking first. Then a simpler workflow. Then the piece that matters most: **the training run also records profiles**, so the optimising compiler can start work immediately instead of gathering evidence from scratch.
 
-That is why Leyden is not simply "Native Image but weaker." By carrying profiles forward it shortens **warm-up** as well as startup — the second of our two problems, attacked while keeping the JIT rather than by removing it.
+Leyden can shorten **startup** by carrying earlier preparation forward, and **warm-up** by bringing profiles to the next launch. The JIT stays available to adapt to live traffic.
 
-More recently the cache stopped being tied to one particular garbage collector, which unblocked it for the low-latency collector many teams run in production, and the JDK now ships a small baseline cache of its own classes, so you get a modest improvement with no training run at all.
+The [Leyden project page](https://openjdk.org/projects/leyden/) traces what each JDK adds. JDK 24 cached class loading and linking, JDK 25 added method profiles and a simpler command line, and JDK 26 extended object caching across garbage collectors.
 
-> **Note — an active project, not a finished feature.** Leyden is still shipping. The prototype has things that have not landed yet — storing pre-compiled machine code in the cache so methods run natively from the very first call, and pre-generating the dynamic proxies frameworks lean on. If today's numbers are close but not quite enough, they will keep improving without you doing anything.
+OpenJDK’s [JEP 544 for JDK 28](https://openjdk.org/jeps/544) takes this a step further: the cache can also hold compiled machine code. If a request handler runs often during training, HotSpot can reuse its compiled code on a later launch and recompile it if live traffic changes. You still deploy a JAR, a JVM and a matching cache. With Native Image, the build produces the executable you deploy.
 
 ### What it asks in return
 
@@ -229,7 +229,7 @@ One practical gotcha: the single-command workflow runs two JVMs under the hood, 
 
 ![A line chart comparing three lines: the native binary lifts off at around fifty milliseconds and stays just below full speed, the JVM with a cache lifts off at about one second and climbs quickly, and the plain JVM does not start answering until around three seconds then climbs slowly to the highest final speed](/blogs/tutorial/assets/java-native-builds-graalvm-vs-leyden/05-startup-speed-compared.svg)
 
-That chart is the whole argument in one picture. Native is first off the line and never improves. Plain JVM is last off the line and ends up highest. The cache is a compromise that costs you almost nothing to take.
+The chart illustrates how the three startup curves can differ. A native executable moves more work into the build, while Leyden lets a JVM start with work it did earlier. Where your own curves land depends on the application and workload.
 
 Filled out:
 
@@ -250,7 +250,7 @@ One line each:
 
 **Native Image gives you the lowest possible floor, and charges you in ongoing effort and peak performance.**
 
-**Leyden gives you most of the startup win for almost no effort, and charges you nothing you will notice.**
+**Leyden can trim startup and warm-up while keeping the JVM.** The trade is a training run and a cache that needs to stay compatible with what you deploy.
 
 ---
 

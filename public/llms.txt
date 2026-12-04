@@ -8,6 +8,8 @@
 - [Showcase](https://www.ayu-sh-kr.com/showcase/): Case studies covering websites, web products, integrations, platforms, open-source tools, and client delivery.
 - [Blog](https://www.ayu-sh-kr.com/blog/): Technical articles on the web platform, product engineering, cloud infrastructure, databases, and distributed systems.
 - [Events](https://www.ayu-sh-kr.com/events/): Ongoing and upcoming technology conferences with dates and organiser resources.
+- [Yarrtube replaces YouTube recommendations with a feed you choose](https://www.ayu-sh-kr.com/news/yarrtube-self-hosted-youtube-no-recommendations/): Yarrtube mirrors selected YouTube channels to a home server. Retention settings, favorites and Plex watch-state sync give a household control over what stays in its library.
+- [Angular Native brings native iOS and Android apps to Angular](https://www.ayu-sh-kr.com/news/angular-native-mobile-apps/): Angular Native uses React Native Fabric to render iOS and Android controls from Angular templates. See what carries over from the web and how to try it with Expo.
 - [The Dispatch](https://www.ayu-sh-kr.com/news/): Short notes on backend systems, infrastructure, useful reading, and shipped work.
 - [Pricing](https://www.ayu-sh-kr.com/pricing/): Engagement types, indicative pricing, and project-start guidance.
 - [Support](https://www.ayu-sh-kr.com/support/): Support and project-contact routes.
@@ -29,12 +31,12 @@
 
 - [Why eight copies suffice in Hadwiger’s 3D covering conjecture](https://www.ayu-sh-kr.com/blog/hadwiger-covering-conjecture-3d/): See why eight smaller copies can cover any convex solid in 3D. Follow the proof from a cube’s eight corners to the shadow curve left by two opposite lights. [Article Markdown](https://www.ayu-sh-kr.com/blogs/tutorial/hadwiger-covering-conjecture-3d.md).
 
-- [REA, Rust App Clones and AI Reverse Engineering: Where the Line Sits](https://www.ayu-sh-kr.com/news/rea-rust-app-clones-ai-reverse-engineering/): REA connects coding agents to reverse-engineering tools, while ArtCraft builds Rust alternatives to Adobe and Microsoft Office apps. See how evidence, clean-room claims and user benefits fit together.
+- [Reverse Engineer Anything (REA) and Rust app clones: where the line sits](https://www.ayu-sh-kr.com/news/rea-rust-app-clones-ai-reverse-engineering/): REA helps coding agents study software behavior. ArtCraft’s Rust alternatives to Adobe and Office bring the questions of file compatibility and independent implementation into focus.
 
 - [UI Design Trends: Skeuomorphism, Isometric Art and Motion](https://www.ayu-sh-kr.com/blog/ui-design-trends-skeuomorphism-isometric-glass/): A visual guide to skeuomorphism, isometric illustration and motion UI. Fifteen automatic examples connect real reader tasks to practical uses, with professional references for further study.
 
 - [Reinforcement Learning for LLMs: From RLHF and RLVR to RLSC](https://www.ayu-sh-kr.com/blog/reinforcement-learning-from-rlhf-to-rlsc/): A practical guide to reinforcement learning and LLM post-training, comparing RLHF, RLAIF, DPO, RLVR, PPO/GRPO, process supervision and RLSC, with diagrams, primary sources and reward limitations.
-- [Java Native Builds Explained: GraalVM vs Project Leyden](https://www.ayu-sh-kr.com/blog/java-native-builds-graalvm-vs-leyden/): A comparison of GraalVM Native Image and Project Leyden's AOT cache, including startup, warm-up, and deployment trade-offs.
+- [GraalVM vs Project Leyden: Java Native Builds and AOT Caching](https://www.ayu-sh-kr.com/blog/java-native-builds-graalvm-vs-leyden/): How GraalVM Native Image and Project Leyden handle startup and warm-up, including the JDK 28 AOT code cache and what each approach deploys.
 - [What Is a Native Build?](https://www.ayu-sh-kr.com/blog/what-is-a-native-build/): Compilation, linking, AOT versus JIT compilation, and the trade-offs between native binaries and managed runtimes.
 - [Open Knowledge Format (OKF): linked context for AI agents](https://www.ayu-sh-kr.com/blog/open-knowledge-format-okf-vs-rag/)
 - [AI Telepathy: How BCIs Turn Thought into Text](https://www.ayu-sh-kr.com/blog/telepathy-with-ai/)
@@ -134,7 +136,7 @@
 - [Kimi K3.1 Pro launches: specs and comparison with frontier AI models](https://www.ayu-sh-kr.com/news/kimi-k3-1-pro-frontier-model-comparison/): Kimi K3.1 Pro brings 2.8T total and 104B active parameters. Compare its launch benchmarks with Opus 5.5, GPT-6 Astra and other peers, plus pricing and weight availability. [Article Markdown](https://www.ayu-sh-kr.com/news/kimi-k3-1-pro-frontier-model-comparison.md).
 - [Abliterated models: what they change, origins and use cases](https://www.ayu-sh-kr.com/news/abliterated-models-origin-refusals-use-cases/): Abliterated models edit existing AI weights to reduce refusals. Where the technique began, what the original may decline, practical uses and the capability trade-offs.
 - [ClickBench removes pgrust over benchmark cheating allegations](https://www.ayu-sh-kr.com/news/clickbench-removes-pgrust-benchmark-dispute/): ClickBench removed pgrust over query-specific code and caching. Its creator disputes the findings and has submitted a public v0.4-beta with documented cache controls.
-- [AI inference race: Meta’s $100K challenge and DeepSeek’s speed push](https://www.ayu-sh-kr.com/news/deepseek-fireworks-deepinfer-faster-inference/): Meta launches a $100K Muse Spark challenge as Fireworks claims 1,521+ tokens/s with D…16667 tokens truncated… Autopilot to turn work requests into finished tasks",
+- [Fireworks Ultra-fast and DeepSeek: what faster inference buys a coding agent](https://www.ayu-sh-kr.com/news/deepseek-fireworks-deepinfer-faster-inference/): Fireworks now serves DeepSeek V4.1 Flash on Ultra-fast. Its coding benchmark and token prices put the gains from faster inference in context alongside Meta and DeepInfer.
     summary: "Microsoft is bringing Chat, Cowork, app building, and a persistent agent into one Copilot experience. Home and Code are headed to Frontier, while Autopilot enters private preview.",
     kind: "reading",
     document: "/news/microsoft-copilot-home-code-autopilot.md",

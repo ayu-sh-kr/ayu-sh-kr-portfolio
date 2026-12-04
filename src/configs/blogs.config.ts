@@ -92,6 +92,7 @@ export const blogPosts: readonly BlogPost[] = [
   {
     slug: "java-native-builds-graalvm-vs-leyden",
     date: "2026-09-12",
+    updated: "2026-12-04",
     writer: siteIdentity.name,
     header: "GraalVM vs Project Leyden: Java Native Builds and AOT Caching",
     description:
