@@ -1084,8 +1084,8 @@ export const newsNotes: readonly NewsNote[] = [
   {
     slug: "rea-rust-app-clones-ai-reverse-engineering",
     date: "2026-10-12",
-    title: "REA, Rust App Clones and AI Reverse Engineering: Where the Line Sits",
-    summary: "REA connects coding agents to reverse-engineering tools, while ArtCraft builds Rust alternatives to Adobe and Microsoft Office apps. See how evidence, clean-room claims and user benefits fit together.",
+    title: "Reverse Engineer Anything (REA) and Rust app clones: where the line sits",
+    summary: "REA helps coding agents study software behavior. ArtCraft’s Rust alternatives to Adobe and Office bring the questions of file compatibility and independent implementation into focus.",
     kind: "reading",
     document: "/news/rea-rust-app-clones-ai-reverse-engineering.md",
     keywords: ["REA reverse engineering", "AI reverse engineering tools", "Rust Adobe alternatives", "PhotoCraft Photoshop alternative", "ArtCraft WordCraft GridCraft DeckCraft", "clean-room software reimplementation", "Ghidra Hopper IDA"],

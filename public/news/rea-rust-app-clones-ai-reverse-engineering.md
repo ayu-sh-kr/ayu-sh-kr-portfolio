@@ -1,8 +1,8 @@
-# REA, Rust App Clones and AI Reverse Engineering: Where the Line Sits
+# Reverse Engineer Anything (REA) and Rust app clones: where the line sits
 
 A familiar app appears again, this time with a new name, open-source code and a Rust engine. ArtCraft’s alternatives to Adobe tools—and now Microsoft Office—have made that prospect more concrete. For users, it promises more choice and fewer subscription costs. For software creators, it raises concern about how easily years of work could be imitated.
 
-**REA (Reverse Engineer Anything)** brings another part of that story into view: giving AI coding agents tools to investigate how existing software works, even when its source code is unavailable. The NSA tool mentioned alongside REA is Ghidra, an established reverse-engineering framework.
+**REA (Reverse Engineer Anything)** brings another part of that story into view: giving AI coding agents tools to investigate how existing software works, even when its source code is unavailable. REA documents how an agent can study a feature. ArtCraft documents its own work building familiar apps in Rust. Neither project identifies REA as the tool behind those implementations.
 
 Understanding those tools helps put the recent replicas in context. What can an agent actually learn from an application, and how much work remains before that knowledge becomes a dependable alternative?
 
@@ -20,7 +20,7 @@ The result is evidence for the next question: which function handles the shortcu
 
 ## Ghidra, Hopper and IDA supply the binary analysis
 
-For native programs, REA can work with **Ghidra, Hopper or IDA**. These tools inspect machine instructions, find strings and functions, and show relationships between parts of a program. A decompiler can also produce pseudocode—a readable approximation of what the compiled instructions do.
+The [REA 7.0.0 package](https://www.npmjs.com/package/rea-agents/v/7.0.0) lists **Ghidra, Hopper, IDA and Kuna** as options for examining native programs. These tools inspect machine instructions, find strings and functions, and show relationships between parts of a program. A decompiler can also produce pseudocode—a readable approximation of what the compiled instructions do.
 
 [Ghidra](https://github.com/NationalSecurityAgency/ghidra) is the open-source framework developed by the NSA, which explains the NSA reference accompanying REA. Hopper and IDA are other established analysis tools. REA connects these capabilities to an agent’s investigation; supported formats, installation requirements and available features vary by provider.
 
@@ -40,7 +40,7 @@ That search-shortcut example shows both possibilities. A maintainer might invest
 
 The next step—turning a familiar workflow into a new application—is what ArtCraft is attempting. Its [PhotoCraft project](https://github.com/storytold/photocraft) is presented as an open-source, clean-room reimplementation of Adobe Photoshop, written in Rust. Its project page describes layers, masks, adjustment layers, vector shapes, brushes, PSD support and a command system that can be driven from the interface, command line or an MCP server. The repository labels the application **early alpha** and names gaps including generative features, missing tools, typography depth and plugin compatibility.
 
-The documented features give users something concrete to evaluate. Professional readiness requires more than a familiar set of menus. A creative professional also depends on predictable file round-tripping, specialized workflows, plugins, color management, performance and years of learned muscle memory. PhotoCraft’s own status is a reason to test it on copies of real work before relying on it.
+PhotoCraft reports that **307 of 309 PSD files** in the psd-tools test collection kept the same rendered appearance after a save. For a designer handing a file back to a colleague, the next question is whether the colleague can still edit the type, masks and adjustments that produced that image. A creative professional also depends on predictable file round-tripping, specialized workflows, plugins, color management, performance and years of learned muscle memory. PhotoCraft’s own status is a reason to test it on copies of real work before relying on it.
 
 The wider ArtCraft collection targets several Adobe workflows, including vector design, video editing, effects, desktop publishing, photo cataloguing and PDF work. The practical appeal is easy to understand: open-source software can be inspected, modified and used without the same subscription commitment. Rust can also support native desktop delivery and shared code across platforms. Those advantages still need to be judged against feature completeness, compatibility and support.
 
@@ -61,8 +61,6 @@ The trend has moved beyond creative tools. In October, ArtCraft added WordCraft,
 That makes the question more concrete for everyday users. Opening a DOCX, XLSX or PPTX file is only the start: layout fidelity, formulas, macros, collaboration, accessibility and complex documents determine whether a substitute can be trusted. For now, these projects are better understood as experiments in how quickly a small team, aided by coding agents, can assemble a familiar software surface.
 
 The recent releases make both reactions understandable. Users see a chance to pay less, work locally and keep more control over their files. Creators see familiar products being rebuilt with tools that make investigation and implementation easier.
-
-REA helps explain how an agent can study software; ArtCraft shows the ambition to build alternatives. The sources reviewed here do not establish that ArtCraft used REA. These are related developments in a wider trend, with different roles.
 
 For the familiar app in the opening, the meaningful test is whether the new version preserves the work people depend on and has a defensible development history. Cheaper access is valuable. Becoming a better solution still takes reliable behavior, compatibility and sustained maintenance.
 
