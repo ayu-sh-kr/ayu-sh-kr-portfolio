@@ -70,12 +70,12 @@ export const newsNotes: readonly NewsNote[] = [
   {
     slug: "qwen4-35b-a3b-open-weights",
     date: "2026-12-04",
-    title: "Alibaba releases Qwen4-35B-A3B with open weights and a million-token context",
-    summary: "Qwen 4 can read manuals, photos and video together. The 4-bit model is a 32.9 GB download, and Alibaba also offers it through the QwenCloud API.",
+    title: "December 4 AI launches: Qwen 4 opens its weights, and Haru listens while it talks",
+    summary: "Alibaba releases downloadable Qwen 4 weights, and Haru previews live two-way speech. MiniMax M4 and Jensen Huang’s Senate hearing put both launches in context.",
     kind: "shipped",
     document: "/news/qwen4-35b-a3b-open-weights.md",
-    keywords: ["Qwen 4", "Qwen4-35B-A3B", "Alibaba open-weight model", "Qwen 4 GGUF", "QwenCloud API pricing"],
-    minutes: 2,
+    keywords: ["December 4 AI launches", "Qwen 4", "Qwen4-35B-A3B", "Haru 122B", "full-duplex voice model", "MiniMax M4", "AI model distillation", "Jensen Huang Senate hearing"],
+    minutes: 4,
     reference: {label: "Qwen 4 releases and model downloads", href: "https://github.com/QwenLM/Qwen4"}
   },
   {
