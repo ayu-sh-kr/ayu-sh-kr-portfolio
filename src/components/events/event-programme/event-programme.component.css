@@ -25,6 +25,7 @@
 
 /* Use form-control type for the picker while retaining Dota's focus and motion. */
 .event-choice-groups .dota-faq-accordion-button {
+  border-radius: 0;
   font-size: var(--type-control-size);
   font-weight: var(--type-control-weight);
   letter-spacing: var(--type-card-title-tracking);
@@ -102,7 +103,7 @@ event-programme [data-news-dock-label] {
   block-size: 1px;
   opacity: 0;
 }
-.event-choice-row, .event-choice-groups .dota-faq-accordion-button {
+.event-choice-row {
   border-radius: var(--layout-radius-sm);
 }
 .event-choice-row:has(:checked), .event-year-choice:has(:checked) {
