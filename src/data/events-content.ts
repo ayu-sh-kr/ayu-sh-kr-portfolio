@@ -48,6 +48,7 @@ export const eventCopy = {
   "promotional": "Promotional",
   "all": "All",
   "year": "Year",
+  selectedMonths: "Selected months",
   "previous": "Previous",
   "next": "Next",
   "noOptions": "No options match your search.",

@@ -1,8 +1,9 @@
+import {renderFilterPill} from "@app/components/navigation/filter-pill/filter-pill.ts";
 import {DOTA_FAQ_ACCORDION_CLASS, DOTA_FAQ_ACCORDION_CONFIG} from "@app/components/utils/faq/dota-faq-accordion.ts";
 import {filterValues, matchesSelection, type EventFilterKey} from "./event-selection.ts";
 import {renderFilterDock} from "@app/components/navigation/filter-dock/filter-dock.ts";
 import {BaseElement, BindEvent, Component, HostListener, WindowListener} from "@ayu-sh-kr/dota-wrap/core";
-import {html, type TemplateResult} from "@ayu-sh-kr/dota-wrap/rendering";
+import {html, render, type TemplateResult} from "@ayu-sh-kr/dota-wrap/rendering";
 import {eventCopy, eventCountLabel, eventYearSelection, eventDockLabel, eventOptionRange, eventSelectionSummary, eventFilterKeys, eventHref, eventDate, upcomingEvents} from "@app/data/events-content.ts";
 import {eventSchedule, eventTags} from "../event-schedule.ts";
 
@@ -93,8 +94,17 @@ export class EventProgrammeComponent extends BaseElement {
     if (!control.matches("[data-search], [data-year-choice]")) return;
     const group = control.closest<HTMLElement>("[data-event-group]")!;
     group.dataset.page = "0";
+    const list = group.querySelector<HTMLElement>("[data-list]")!;
+    const previousHeight = list.clientHeight;
     this.drawChoices(group);
-    group.querySelector<HTMLElement>("[data-list]")!.scrollTop = 0;
+    list.scrollTop = 0;
+    if (control.matches("[data-year-choice]") && previousHeight && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      list.getAnimations().forEach(animation => animation.cancel());
+      list.animate([
+        {height: `${previousHeight}px`, opacity: 0.72},
+        {height: `${list.clientHeight}px`, opacity: 1}
+      ], {duration: 220, easing: "ease-out"});
+    }
   }
 
   /** Delegation keeps checkbox and paging interactions available when the visible window changes. */
@@ -108,6 +118,22 @@ export class EventProgrammeComponent extends BaseElement {
     this.previewSelection();
     owner?.querySelector<HTMLInputElement>(
       `input[data-event-choice][value="${CSS.escape(input.value)}"]`)?.focus();
+  }
+
+  /** Month pills share the Blog button and toggle independently in the draft. */
+  @HostListener({event: "click"})
+  toggleMonth(event: Event): void {
+    const pill = (event.target as HTMLElement).closest<HTMLButtonElement>("[data-filter-value]");
+    if (!pill || pill.disabled) return;
+    const month = pill.dataset.filterValue!;
+    if (this.pending.getAll("month").includes(month)) this.pending.delete("month", month);
+    else this.pending.append("month", month);
+    this.previewSelection();
+    pill.focus({preventScroll: true});
+    const strip = this.querySelector<HTMLElement>("[data-selected-months]");
+    if (strip && this.pending.getAll("month").includes(month)) {
+      strip.scrollTo({left: strip.scrollWidth, behavior: "auto"});
+    }
   }
 
   /** Move through matching options without rendering the entire catalogue into the panel. */
@@ -139,6 +165,32 @@ export class EventProgrammeComponent extends BaseElement {
       option.textContent = total ? eventYearSelection(total) : "";
     }
     const list = group.querySelector<HTMLElement>("[data-list]")!;
+    if (key === "month") {
+      // Preserve button identity during selection so focus, transitions and scroll position survive.
+      const displayedYear = year ?? matches[0]?.slice(-4) ?? "";
+      if (list.dataset.displayedYear !== displayedYear) {
+        list.dataset.displayedYear = displayedYear;
+        render(list, html`${matches.map(value => renderFilterPill(value,
+          html`<span>${value.slice(0, 3)}</span><span class="news-meta news-number" data-month-count></span>`,
+          false, value))}`);
+      }
+      for (const pill of list.querySelectorAll<HTMLButtonElement>("[data-filter-value]")) {
+        const value = pill.dataset.filterValue!;
+        const count = this.counts.get(key)?.get(value) ?? 0;
+        const pressed = selected.includes(value);
+        pill.setAttribute("aria-pressed", String(pressed));
+        pill.setAttribute("aria-label", [value, eventCountLabel(count)].join(eventCopy.listSeparator));
+        pill.querySelector("[data-month-count]")!.textContent = String(count);
+        pill.disabled = !pressed && !count;
+      }
+      const strip = group.querySelector<HTMLElement>("[data-selected-months]")!;
+      strip.closest<HTMLElement>(".event-date-summary")!.dataset.filled = String(selected.length > 0);
+      if (strip.dataset.selection !== JSON.stringify(selected)) {
+        strip.dataset.selection = JSON.stringify(selected);
+        render(strip, html`${selected.map(value => html`<span class="news-meta">${value}</span>`)}`);
+      }
+      return;
+    }
     const template = group.querySelector<HTMLTemplateElement>("template")!;
     list.replaceChildren(...matches.slice(start, start + limit).map(value => {
       const row = template.content.firstElementChild!.cloneNode(true) as HTMLLabelElement;
@@ -149,7 +201,7 @@ export class EventProgrammeComponent extends BaseElement {
       input.checked = selected.includes(value);
       input.disabled = !input.checked && !count;
       input.setAttribute("aria-label", [value, eventCountLabel(count)].join(eventCopy.listSeparator));
-      row.querySelector("[data-option-label]")!.textContent = key === "month" ? value.slice(0, -5) : value;
+      row.querySelector("[data-option-label]")!.textContent = value;
       row.querySelector("[data-option-count]")!.textContent = String(count);
       return row;
     }));
@@ -228,6 +280,9 @@ export class EventProgrammeComponent extends BaseElement {
           <div class="event-month-column">
             <p class="news-meta event-picker-caption" data-month-caption>${years[0] ?? ""}</p>
             <div data-list></div>
+          </div>
+          <div class="event-date-summary" data-filled="false">
+            <div class="event-selected-line"><span class="news-meta">${eventCopy.selectedMonths}</span><div class="event-selected-months" data-selected-months aria-label="${eventCopy.selectedMonths}" role="group"></div></div>
           </div>
         </div>` : html`<div data-list></div>`}
         <template><label class="event-choice-row">

@@ -22,18 +22,20 @@ it("keeps draft selections when their year or page is out of view", () => {
     const languages = picker.querySelector<HTMLElement>('[data-event-group="language"]')!;
     const choices = (group: HTMLElement) => [...group.querySelectorAll<HTMLInputElement>("[data-list] input")];
     const interaction = (target: HTMLElement) => ({target}) as unknown as Event;
-    expect(choices(months)).toHaveLength(12);
-    const january = choices(months)[0];
-    january.checked = true;
-    picker.changeChoice(interaction(january));
+    const monthPills = () => [...months.querySelectorAll<HTMLButtonElement>("[data-filter-value]")];
+    expect(monthPills()).toHaveLength(12);
+    const january = monthPills()[0];
+    picker.toggleMonth(interaction(january));
+    expect(monthPills()[0]).toBe(january);
+    expect(months.querySelector("[data-selected-months]")?.textContent).toContain("January 2030");
     year2031.checked = true;
     picker.browseOptions(interaction(year2031));
     expect(year2030.parentElement!.textContent).toContain("1 selected");
-    expect(choices(months).every(input => input.value.endsWith("2031"))).toBe(true);
+    expect(monthPills().every(pill => pill.dataset.filterValue!.endsWith("2031"))).toBe(true);
     expect(months.querySelector("[data-month-caption]")?.textContent).toBe("2031");
     year2030.checked = true;
     picker.browseOptions(interaction(year2030));
-    expect(choices(months)[0].checked).toBe(true);
+    expect(monthPills()[0].getAttribute("aria-pressed")).toBe("true");
     picker.clearDraft();
     expect(choices(languages)).toHaveLength(6);
     picker.pageChoices(interaction(languages.querySelector('[data-page-step="1"]')!));
@@ -56,7 +58,7 @@ it("keeps draft selections when their year or page is out of view", () => {
     singleYear.toggleDock();
     expect(singleYear.querySelector("[data-year-choice]")).toBeNull();
     expect(singleYear.querySelector("[data-month-caption]")?.textContent).toBe("2030");
-    expect(singleYear.querySelectorAll(".event-month-column [data-list] input")).toHaveLength(3);
+    expect(singleYear.querySelectorAll(".event-month-column [data-filter-value]")).toHaveLength(3);
   } finally {
     catalogue.mockRestore();
   }

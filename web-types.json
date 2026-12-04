@@ -687,7 +687,7 @@
           "name": "blog-filter",
           "source": {
             "file": "./src/components/pages/blog/index/archive/blog-filter/blog-filter.component.ts",
-            "offset": 1214
+            "offset": 1302
           },
           "attributes": [],
           "js": {
@@ -1863,7 +1863,7 @@
           "name": "event-programme",
           "source": {
             "file": "./src/components/events/event-programme/event-programme.component.ts",
-            "offset": 926
+            "offset": 1022
           },
           "attributes": [],
           "js": {
