@@ -25,6 +25,7 @@ export const eventCopy = {
   selectedMonths: "Selected months",
   "previous": "Previous",
   "next": "Next",
+  noCategoryOptions: "No options are listed for upcoming events yet.",
   "noOptions": "No options match your search.",
   "searchOptions": {category: "Search event formats", language: "Search languages", framework: "Search frameworks"},
   "category": "Event format",

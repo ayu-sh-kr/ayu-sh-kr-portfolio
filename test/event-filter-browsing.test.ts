@@ -93,6 +93,11 @@ it("opens on this month and preserves broad selections across sorted result page
   };
   try {
     const month = visit("/events/");
+    month.toggleDock();
+    expect([...month.querySelectorAll<HTMLElement>("[data-event-group]")].map(group => group.dataset.eventGroup))
+      .toEqual(["month", "category", "language", "framework"]);
+    expect(month.querySelector("[data-filter-value][aria-pressed=true]")?.getAttribute("data-filter-value")).toBe("January 2030");
+    expect(month.querySelectorAll("[data-event-choice]:checked")).toHaveLength(0);
     expect(month.querySelectorAll(".news-note-title")).toHaveLength(1);
     expect(month.querySelector("[data-event-sort]")).toBeNull();
     const all = visit(month.querySelector<HTMLAnchorElement>('a[href*="dates=all"]')!.href);

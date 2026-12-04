@@ -245,7 +245,6 @@ export class EventProgrammeComponent extends BaseElement {
       input.name = key;
       input.value = value;
       input.checked = selected.includes(value);
-      input.disabled = !input.checked && !count;
       input.setAttribute("aria-label", [value, eventCountLabel(count)].join(eventCopy.listSeparator));
       row.querySelector("[data-option-label]")!.textContent = value;
       row.querySelector("[data-option-count]")!.textContent = String(count);
@@ -257,7 +256,7 @@ export class EventProgrammeComponent extends BaseElement {
     pagination.querySelector<HTMLButtonElement>('[data-page-step="1"]')!.disabled = start + limit >= matches.length;
     group.querySelector<HTMLElement>("[data-range]")!.textContent = matches.length > limit
       ? eventOptionRange(start + 1, Math.min(start + limit, matches.length), matches.length)
-      : matches.length ? "" : eventCopy.noOptions;
+      : matches.length ? "" : search ? eventCopy.noOptions : eventCopy.noCategoryOptions;
   }
 
   /** Count each matching record once per group, then update only the bounded choice lists. */
@@ -441,7 +440,7 @@ export class EventProgrammeComponent extends BaseElement {
       ${renderFilterDock("event-filter-panel", eventDockLabel(active), results.length, active.length > 0,
         description, html`
         <div class="event-choice-groups">
-          ${groups.filter(group => group.options.length).map(({key, options}) => this.filterGroup(key, options))}
+          ${groups.map(({key, options}) => this.filterGroup(key, options))}
         </div>
         <div class="event-choice-actions layout-row layout-row-split">
           <button class="app-link app-link--text" type="button" data-event-clear>${eventCopy.clear}</button>
