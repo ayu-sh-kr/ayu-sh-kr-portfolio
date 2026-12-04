@@ -422,5 +422,5 @@ export function eventOptionRange(first: number, last: number, total: number): st
 
 /** Summarizes checked months beside their year, including years outside the current view. */
 export function eventYearSelection(count: number): string {
-  return `${count} selected`;
+  return `${count} ${count === 1 ? "month" : "months"} selected`;
 }

@@ -177,7 +177,11 @@ export class EventProgrammeComponent extends BaseElement {
     for (const option of group.querySelectorAll<HTMLElement>("[data-year-label]")) {
       const label = option.dataset.yearLabel!;
       const total = selected.filter(value => value.endsWith(label)).length;
-      option.textContent = total ? eventYearSelection(total) : "";
+      const description = total ? eventYearSelection(total) : "";
+      option.textContent = total ? String(total) : "";
+      option.title = description;
+      option.closest("label")?.control?.setAttribute("aria-label",
+        description ? [label, description].join(eventCopy.listSeparator) : label);
     }
     const list = group.querySelector<HTMLElement>("[data-list]")!;
     if (key === "month") {
@@ -292,7 +296,7 @@ export class EventProgrammeComponent extends BaseElement {
               ${years.map(year => html`<label class="event-year-choice">
                 <input type="radio" name="event-browse-year" data-year-choice value="${year}">
                 <span>${year}</span>
-                <small class="news-tag" data-year-label="${year}"></small>
+                <small aria-hidden="true" class="news-tag news-number" data-year-label="${year}"></small>
               </label>`)}
             </div>
           </div>` : ""}

@@ -30,7 +30,10 @@ it("keeps draft selections when their year or page is out of view", () => {
     expect(months.querySelector("[data-selected-months]")?.textContent).toContain("January 2030");
     year2031.checked = true;
     picker.browseOptions(interaction(year2031));
-    expect(year2030.parentElement!.textContent).toContain("1 selected");
+    const yearCount = months.querySelector<HTMLElement>('[data-year-label="2030"]')!;
+    expect(yearCount.textContent).toBe("1");
+    expect(yearCount.title).toBe("1 month selected");
+    expect(year2030.getAttribute("aria-label")).toBe("2030, 1 month selected");
     expect(monthPills().every(pill => pill.dataset.filterValue!.endsWith("2031"))).toBe(true);
     expect(months.querySelector("[data-month-caption]")?.textContent).toBe("2031");
     picker.toggleMonth(interaction(monthPills()[0]));

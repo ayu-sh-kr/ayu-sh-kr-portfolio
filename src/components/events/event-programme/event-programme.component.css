@@ -93,9 +93,8 @@ event-programme [data-news-dock-label] {
 .event-year-choice {
   position: relative;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
+  justify-content: space-between;
+  align-items: center;
   gap: var(--layout-space-1);
   min-block-size: 2.75rem;
   padding: var(--layout-space-2);
