@@ -1852,7 +1852,7 @@
           "name": "event-article-page",
           "source": {
             "file": "./src/pages/events/event-article.page.ts",
-            "offset": 390
+            "offset": 462
           },
           "attributes": [],
           "js": {
@@ -1860,10 +1860,89 @@
           }
         },
         {
+          "name": "event-poster",
+          "source": {
+            "file": "./src/components/events/event-poster/event-poster.component.ts",
+            "offset": 422
+          },
+          "attributes": [
+            {
+              "name": "slug",
+              "default": "",
+              "required": false,
+              "value": {
+                "type": "string"
+              },
+              "source": {
+                "file": "./src/components/events/event-poster/event-poster.component.ts",
+                "offset": 614
+              }
+            }
+          ],
+          "js": {
+            "properties": [
+              {
+                "name": "slug",
+                "type": "string",
+                "default": "",
+                "source": {
+                  "file": "./src/components/events/event-poster/event-poster.component.ts",
+                  "offset": 614
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "event-programme",
+          "source": {
+            "file": "./src/components/events/event-programme/event-programme.component.ts",
+            "offset": 404
+          },
+          "attributes": [],
+          "js": {
+            "properties": []
+          }
+        },
+        {
+          "name": "event-story",
+          "source": {
+            "file": "./src/components/events/event-story/event-story.component.ts",
+            "offset": 421
+          },
+          "attributes": [
+            {
+              "name": "slug",
+              "default": "",
+              "required": false,
+              "value": {
+                "type": "string"
+              },
+              "source": {
+                "file": "./src/components/events/event-story/event-story.component.ts",
+                "offset": 612
+              }
+            }
+          ],
+          "js": {
+            "properties": [
+              {
+                "name": "slug",
+                "type": "string",
+                "default": "",
+                "source": {
+                  "file": "./src/components/events/event-story/event-story.component.ts",
+                  "offset": 612
+                }
+              }
+            ]
+          }
+        },
+        {
           "name": "events-page",
           "source": {
             "file": "./src/pages/events/events.page.ts",
-            "offset": 385
+            "offset": 457
           },
           "attributes": [],
           "js": {

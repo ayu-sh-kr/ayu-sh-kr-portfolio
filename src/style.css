@@ -7,7 +7,10 @@
 @import "./color.css";
 @import "./typography.css";
 @import "./layout.css";
-@import "./pages/events/events.css";
+@import "./components/events/event-poster/event-poster.component.css";
+@import "./components/events/event-programme/event-programme.component.css";
+@import "./components/events/event-story/event-story.component.css";
+@import "./components/events/events-shared.css";
 @import "./form-element.css";
 @import "./components/design-showcases/ui-isometric-showcase/ui-isometric-showcase.component.css";
 @import "./components/design-showcases/ui-gauge-usecase/ui-gauge-usecase.component.css";

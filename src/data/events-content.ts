@@ -1,5 +1,60 @@
+/** One authored session supplies the programme, permalink, poster and pre-rendered route. */
+export interface PortfolioEvent {
+  /** Stable permalink segment, also used to select the poster. */
+  slug: string;
+  /** Session headline for navigation, article and metadata. */
+  title: string;
+  /** Programme category displayed alongside the session. */
+  format: string;
+  /** ISO timestamp including the scheduled UTC offset. */
+  start: string;
+  /** Running time in minutes, used to calculate the end of the session. */
+  duration: number;
+  /** Attendance location shown in the listing and ticket. */
+  venue: string;
+  /** Marks illustrative sessions and enables the sample notice. */
+  preview: boolean;
+  /** Short invitation shared by the programme and article. */
+  summary: string;
+  /** Opening paragraph of the session article. */
+  introduction: string;
+  /** Describes the exercise and what attendees should bring. */
+  practice: string;
+  /** Session topics in presentation order. */
+  agenda: string[];
+  /** Selects the poster geometry for this session. */
+  theme: "layers" | "scan" | "waves";
+}
+
+/** Shared programme labels and route descriptions for event publishing. */
+export const eventCopy = {
+  "title": "Events",
+  "moreSession": "more session",
+  "moreSessions": "more sessions",
+  "lede": "Live workshops and conversations about the systems behind the screen.",
+  "indexDescription": "Upcoming workshops, walkthroughs and design labs.",
+  "upNext": "Up next",
+  "view": "View event",
+  "empty": "No upcoming events are scheduled.",
+  "calendar": "On the calendar",
+  "sampleProgramme": "Preview programme · Sample events and dates.",
+  "back": "All events",
+  "details": "Session details",
+  "date": "Date",
+  "starts": "Starts",
+  "duration": "Duration",
+  "location": "Location",
+  "sample": "Sample event for this preview.",
+  "about": "About the session",
+  "outline": "Session outline",
+  "unavailable": "Event unavailable",
+  "browse": "Browse the programme to find a session.",
+  "fallbackDescription": "Explore the events programme.",
+  "mark": "AK / LIVE"
+} as const;
+
 /** Each preview event owns its schedule and article so both routes agree. */
-export const events = [
+export const events: PortfolioEvent[] = [
   {
     slug: "inside-a-web-component",
     title: "Inside a web component",
@@ -44,13 +99,17 @@ export const events = [
   },
 ];
 
-export type PortfolioEvent = typeof events[number];
+/** Unknown or empty slugs have no session, allowing routes to render their fallback. */
+export function findEvent(slug: string) {
+  return events.find(event => event.slug === slug);
+}
 
+/** Formats a schedule in India time for both browser and static rendering, regardless of host locale. */
 export function eventDate(event: PortfolioEvent, options: Intl.DateTimeFormatOptions) {
   return new Intl.DateTimeFormat("en-GB", { ...options, timeZone: "Asia/Kolkata" }).format(new Date(event.start));
 }
 
-/** A session stays in the programme until its scheduled end. */
+/** Returns sessions in start order, including an ongoing session until its end. Pass epoch milliseconds to evaluate a specific instant. */
 export function upcomingEvents(now = Date.now()) {
   return events.filter(event => Date.parse(event.start) + event.duration * 60000 > now)
     .sort((first, second) => Date.parse(first.start) - Date.parse(second.start));

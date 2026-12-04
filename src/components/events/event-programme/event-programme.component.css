@@ -1,0 +1,128 @@
+/* The featured poster leads the programme, followed by chronological date rows. */
+
+.ev-mast,
+.ev-program header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--layout-space-4);
+}
+
+.ev-mast {
+  align-items: end;
+  margin-bottom: var(--layout-space-6);
+}
+
+.ev-mast h1 span {
+  color: var(--primary-color);
+}
+
+.ev-mast p,
+.ev-feature-copy p {
+  line-height: var(--type-body-leading);
+  color: var(--muted-color);
+}
+
+.ev-feature {
+  display: grid;
+  grid-template-columns: 1.03fr 1fr;
+  border: 1px solid var(--border-color);
+  border-radius: var(--layout-radius-lg);
+  overflow: hidden;
+}
+
+.ev-feature-copy {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  padding: var(--layout-pad-panel);
+}
+
+.ev-row time,
+.ev-facts,
+.ev-row-meta,
+.ev-program header span {
+  font-family: var(--font-mono);
+  font-size: var(--type-compact-size);
+}
+
+.ev-feature-copy h2 {
+  margin: var(--layout-space-4) 0;
+}
+
+.ev-facts {
+  margin: var(--layout-space-5) 0;
+}
+
+.ev-program {
+  margin-top: var(--layout-section-sm);
+}
+
+.ev-program header {
+  padding-bottom: var(--layout-space-4);
+  border-bottom: 2px solid var(--foreground-color);
+}
+
+.ev-row {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr auto;
+  gap: var(--layout-space-5);
+  align-items: center;
+  padding: var(--layout-space-5) var(--layout-space-2);
+  border-bottom: 1px solid var(--border-color);
+  color: inherit;
+  text-decoration: none;
+}
+
+.ev-row:hover h3 {
+  color: var(--primary-color-strong);
+}
+
+.ev-row time {
+  display: grid;
+  border-right: 1px solid var(--border-color);
+  text-transform: uppercase;
+}
+
+.ev-row time b {
+  font-size: var(--type-subsection-size);
+  line-height: var(--type-section-leading);
+}
+
+.ev-row h3 {
+  font-size: var(--type-card-title-size);
+  font-weight: var(--type-card-title-weight);
+  letter-spacing: var(--type-card-title-tracking);
+}
+
+@media (max-width: 720px) {
+  .ev-mast {
+    display: grid;
+  }
+
+  .ev-feature {
+    grid-template-columns: 1fr;
+  }
+
+  .ev-feature .ev-poster {
+    min-height: 0;
+    aspect-ratio: 1.65;
+  }
+
+  .ev-feature-copy {
+    padding: var(--layout-space-5);
+  }
+
+  .ev-row {
+    grid-template-columns: 4.5rem 1fr;
+    gap: var(--layout-space-1) var(--layout-space-4);
+  }
+
+  .ev-row time {
+    grid-row: span 2;
+  }
+
+  .ev-row-meta {
+    grid-column: 2;
+  }
+}
