@@ -1863,7 +1863,7 @@
           "name": "event-programme",
           "source": {
             "file": "./src/components/events/event-programme/event-programme.component.ts",
-            "offset": 439
+            "offset": 450
           },
           "attributes": [],
           "js": {
@@ -1874,7 +1874,7 @@
           "name": "event-story",
           "source": {
             "file": "./src/components/events/event-story/event-story.component.ts",
-            "offset": 449
+            "offset": 460
           },
           "attributes": [
             {
@@ -1886,7 +1886,7 @@
               },
               "source": {
                 "file": "./src/components/events/event-story/event-story.component.ts",
-                "offset": 630
+                "offset": 641
               }
             }
           ],
@@ -1898,7 +1898,7 @@
                 "default": "",
                 "source": {
                   "file": "./src/components/events/event-story/event-story.component.ts",
-                  "offset": 630
+                  "offset": 641
                 }
               }
             ]
