@@ -68,6 +68,17 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "qwen4-35b-a3b-open-weights",
+    date: "2026-12-04",
+    title: "December 4 AI launches: Qwen 4 opens its weights, and Haru listens while it talks",
+    summary: "Qwen 4 releases downloadable weights, Haru previews two-way speech, and AWS brings OpenAI inference on-site. Plus MiniMax M4 and the Senate distillation debate.",
+    kind: "shipped",
+    document: "/news/qwen4-35b-a3b-open-weights.md",
+    keywords: ["December 4 AI launches", "Qwen 4", "Qwen4-35B-A3B", "Haru 122B", "full-duplex voice model", "MiniMax M4", "AI model distillation", "Jensen Huang Senate hearing", "OpenAI on-premises AWS AI Factories"],
+    minutes: 4,
+    reference: {label: "Qwen 4 releases and model downloads", href: "https://github.com/QwenLM/Qwen4"}
+  },
+  {
     slug: "tinygo-xbintsc-kotlin-hare-language-tooling",
     date: "2026-12-03",
     title: "TinyGo adds ESP32-P4 support and Kotlin/Wasm goes stable",
