@@ -21,7 +21,7 @@
 }
 .ev-mast h1 span, .ev-story-head h1 span { color: var(--primary-color); }
 .ev-mast p, .ev-feature-copy p, .ev-story-head p, .ev-prose p {
-  line-height: 1.58;
+  line-height: var(--type-body-leading);
   color: var(--muted-color);
 }
 .ev-feature {
@@ -34,10 +34,10 @@
 .ev-feature-copy { display: grid; align-content: center; justify-items: start; padding: clamp(2rem, 4vw, 4rem); }
 .ev-kicker, .ev-poster-top, .ev-poster-bottom, .ev-row time, .ev-facts, .ev-row-meta, .ev-program header span, .ev-note {
   font-family: var(--font-mono);
-  font-size: .8125rem;
+  font-size: var(--type-compact-size);
 }
-.ev-kicker, .ev-poster-top, .ev-poster-bottom { text-transform: uppercase; letter-spacing: .08em; font-weight: 650; }
-.ev-kicker { color: var(--primary-color-strong); }
+.ev-kicker, .ev-poster-top, .ev-poster-bottom { text-transform: uppercase; letter-spacing: var(--type-label-tracking); font-weight: var(--type-label-weight); }
+.ev-kicker { font-size: var(--type-label-size); color: var(--primary-color-strong); }
 .ev-kicker span { margin-inline: .35em; }
 .ev-feature-copy h2 { margin: .9rem 0; font-size: var(--type-subsection-size); letter-spacing: var(--type-section-tracking); line-height: var(--type-section-leading); font-weight: var(--type-section-weight); }
 .ev-facts { margin: 1.4rem 0; }
@@ -96,7 +96,7 @@
 .ev-waves i { border-radius: 50% 7%; background-color: #f58d72; }
 .ev-program { margin-top: clamp(2.5rem, 5vw, 4.5rem); }
 .ev-program header { padding-bottom: 1rem; border-bottom: 2px solid var(--foreground-color); }
-.ev-program h2, .ev-prose h2 { font-size: clamp(1.55rem, 3vw, 2.25rem); letter-spacing: -.055em; font-weight: 600; }
+.ev-program h2, .ev-prose h2 { font-size: var(--type-subsection-size); letter-spacing: var(--type-section-tracking); font-weight: var(--type-section-weight); line-height: var(--type-section-leading); }
 .ev-row {
   display: grid;
   grid-template-columns: 6.5rem 1fr auto;
@@ -109,7 +109,7 @@
 }
 .ev-row:hover h3, .ev-back:hover { color: var(--primary-color-strong); }
 .ev-row time { display: grid; border-right: 1px solid var(--border-color); text-transform: uppercase; }
-.ev-row time b { font-size: 2.1rem; line-height: 1.1; }
+.ev-row time b { font-size: var(--type-subsection-size); line-height: var(--type-section-leading); }
 .ev-row h3 { font-size: var(--type-card-title-size); font-weight: var(--type-card-title-weight); letter-spacing: var(--type-card-title-tracking); }
 .ev-note { margin-top: 1.5rem; color: var(--muted-color); }
 .ev-back { display: inline-block; margin-bottom: 2rem; text-underline-offset: .3rem; text-decoration: underline; }
