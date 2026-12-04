@@ -1,16 +1,16 @@
 # Fireworks Ultra-fast and DeepSeek: what faster inference buys a coding agent
 
-In October, Fireworks showed DeepSeek building a game of Tetris in 11 seconds. With Ultra-fast now generally available for **DeepSeek V4.1 Flash 1017**, developers can ask a more practical question. How much sooner does an answer arrive when the same model runs on a faster endpoint?
+Fireworks first showed DeepSeek building a game of Tetris in 11 seconds. Now that **DeepSeek V4.1 Flash 1017** is generally available on its Ultra-fast endpoint, there’s a more useful comparison: the same model, solving the same set of coding problems on two endpoints.
 
 ## Fireworks Ultra-fast moves from demo to deployment
 
 In its [October Tetris demo](https://x.com/FireworksAI_HQ/status/2112973992097468795), Fireworks reported a generation rate above 1,521 tokens per second. For the [general release](https://fireworks.ai/blog/ultra-fast-now-generally-available), it ran the same DeepSeek weights on its standard and Ultra-fast endpoints across 40 competitive programming attempts. A typical answer took **56 seconds on standard and 12 seconds on Ultra-fast**. Across all attempts, generation took 65 minutes on standard and 17 on Ultra-fast.
 
-The new endpoint streams at over 1,200 tokens per second, according to Fireworks. For a coding agent, that rate tells you how quickly the answer appears once generation is under way. The wait for a finished patch also depends on how much code the model writes and what happens when the agent runs it.
+Fireworks reports generation above 1,200 tokens per second on the new endpoint. That gets the code onto the screen sooner. In an agent session, the next stretch of waiting comes from applying the patch, calling tools and running tests.
 
 The model ID is `accounts/fireworks/routers/deepseek-v4p1-flash-1017-ultrafast`. Per million tokens, Fireworks charges **$1.20 for input, $0.024 for cached input and $4.80 for output**. Cached input matters on a long coding session because each turn can reuse instructions and conversation history.
 
-Fireworks sells that speed through an endpoint. Meta’s kernel challenge and DeepSeek’s own inference engine offer two views of the work underneath it.
+The speedup shows up at the API, but much of the work happens earlier: in the GPU operations and in how the serving system schedules requests. Meta’s kernel challenge and DeepSeek’s inference engine show what developers can change at each level.
 
 ## Meta’s $100,000 Muse Spark Open Kernel Challenge
 
@@ -34,10 +34,10 @@ The [PyTorch engineering post](https://pytorch.org/blog/muse-spark-open/) also d
 
 DeepSeek's [DeepInfer documentation](https://github.com/deepseek-ai/DeepInfer/blob/main/doc/inference_deployment_qa.md) reports that its DSpark mechanism selects drafts using confidence estimates, delivering **4–7% more throughput** than checking all five draft tokens each time. It also overlaps CPU scheduling with GPU execution and describes retaining reusable context caches for days.
 
-For coding agents that repeatedly edit files and call tools, these savings can accumulate across many turns. The [DeepInfer release](https://github.com/deepseek-ai/DeepInfer) exposes core engine features, although parts of its production cache and service infrastructure remain outside it.
+An agent that alternates between writing code and running tools repeats this cycle on every turn. Faster decoding can save time each time it calls the model. The public [DeepInfer release](https://github.com/deepseek-ai/DeepInfer) includes core engine features; parts of DeepSeek’s production cache and serving infrastructure remain outside it.
 
 ## Inference security comes under pressure
 
 In October, [Railway reported a possible exposure of customer secrets](/news/railway-environment-variables-security-breach/). Its [disclosure](https://blog.railway.com/p/security-disclosure-wednesday-october-21st) linked the incident to a suspected campaign targeting inference providers. For a team giving a coding agent access to a repository, the scope of its credentials matters alongside the time it takes to finish a change.
 
-When trying the faster endpoint, give both deployments the same patch and test suite. The elapsed time to a passing build is the number most developers will feel in their day.
+To see what the faster endpoint buys a team, give both endpoints the same coding task and test suite. Fireworks’ demo showed how quickly code could appear. For an agent that makes changes on your behalf, the more useful clock stops when the tests pass.

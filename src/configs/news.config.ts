@@ -1234,11 +1234,11 @@ export const newsNotes: readonly NewsNote[] = [
     slug: "angular-native-mobile-apps",
     date: "2026-10-06",
     title: "Angular Native brings native iOS and Android apps to Angular",
-    summary: "Run the Angular Native Expo starter on a phone and see how Fabric renders Angular screens, which code carries over and where Capacitor takes a different approach.",
+    summary: "Angular Native uses React Native Fabric to render iOS and Android controls from Angular templates. See what carries over from the web and how to try it with Expo.",
     kind: "reading",
     document: "/news/angular-native-mobile-apps.md",
     keywords: ["Angular Native", "Angular mobile app development", "Angular iOS Android apps", "React Native Fabric", "Angular Expo", "Angular Native vs Capacitor", "Angular NativeScript"],
-    minutes: 5,
+    minutes: 3,
     reference: {label: "Angular Native — source and documentation", href: "https://github.com/coralogix/ng-native"},
   },
   {
