@@ -292,7 +292,7 @@ export class EventProgrammeComponent extends BaseElement {
               ${years.map(year => html`<label class="event-year-choice">
                 <input type="radio" name="event-browse-year" data-year-choice value="${year}">
                 <span>${year}</span>
-                <small data-year-label="${year}"></small>
+                <small class="news-tag" data-year-label="${year}"></small>
               </label>`)}
             </div>
           </div>` : ""}

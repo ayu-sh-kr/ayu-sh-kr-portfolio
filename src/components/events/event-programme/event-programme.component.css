@@ -74,7 +74,7 @@ event-programme [data-news-dock-label] {
   gap: var(--layout-space-3);
 }
 .event-date-picker:has(.event-years) {
-  grid-template-columns: clamp(4.75rem, 24%, 7rem) minmax(0, 1fr);
+  grid-template-columns: clamp(6.25rem, 24%, 7rem) minmax(0, 1fr);
 }
 .event-date-picker > div { min-inline-size: 0; }
 .event-picker-caption { margin: 0 0 var(--layout-space-2); }
@@ -86,21 +86,29 @@ event-programme [data-news-dock-label] {
   max-block-size: 11rem;
   overflow-y: auto;
 }
+.event-years {
+  display: grid;
+  gap: var(--layout-space-2);
+}
 .event-year-choice {
   position: relative;
   display: flex;
   flex-direction: column;
   justify-content: center;
+  align-items: flex-start;
+  gap: var(--layout-space-1);
   min-block-size: 2.75rem;
-  padding-inline: var(--layout-space-2);
+  padding: var(--layout-space-2);
   border-radius: var(--layout-radius-sm);
   font-size: var(--type-control-size);
   cursor: pointer;
 }
-.event-year-choice small {
-  font-size: var(--type-compact-size);
-  color: var(--muted-color);
+.event-year-choice .news-tag {
+  padding-inline: var(--layout-space-2);
+  background: var(--primary-color-wash);
+  color: var(--primary-color-strong);
 }
+.event-year-choice .news-tag:empty { display: none; }
 .event-year-choice input {
   position: absolute;
   inline-size: 1px;
