@@ -1,6 +1,6 @@
-/* Keep the Dispatch pill shape. Lavender distinguishes paid or promotional placement in both themes. */
+/* The filled matcha seal distinguishes promotions from the outlined format tag. */
 .event-tag-promotional {
-  color: light-dark(var(--color-google-lavender-800), var(--color-google-lavender-200));
-  background-color: light-dark(var(--color-google-lavender-100), var(--color-google-lavender-950));
-  border-color: light-dark(var(--color-google-lavender-300), var(--color-google-lavender-800));
+  color: light-dark(var(--primary-50), var(--primary-950));
+  background-color: light-dark(var(--primary-800), var(--primary-300));
+  border-color: light-dark(var(--primary-700), var(--primary-400));
 }

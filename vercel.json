@@ -246,6 +246,11 @@
       "permanent": true
     },
     {
+      "source": "/events/a-trace-through-the-worker",
+      "destination": "/events/a-trace-through-the-worker/",
+      "permanent": true
+    },
+    {
       "source": "/events/designing-for-slow-networks",
       "destination": "/events/designing-for-slow-networks/",
       "permanent": true
@@ -258,6 +263,16 @@
     {
       "source": "/events/reading-a-query-plan",
       "destination": "/events/reading-a-query-plan/",
+      "permanent": true
+    },
+    {
+      "source": "/events/when-a-request-arrives-twice",
+      "destination": "/events/when-a-request-arrives-twice/",
+      "permanent": true
+    },
+    {
+      "source": "/events/where-did-keyboard-focus-go",
+      "destination": "/events/where-did-keyboard-focus-go/",
       "permanent": true
     },
     {
