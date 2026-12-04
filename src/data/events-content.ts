@@ -9,6 +9,13 @@ export const eventCopy = {
     summary: "Find technology conferences in progress and coming up. Explore the programme, check the dates and head to the organiser for attendance details.",
   },
   indexTitle: "Technology conferences and events",
+  allDates: "All dates",
+  thisMonth: "This month",
+  soonest: "Soonest first",
+  latest: "Latest first",
+  sort: "Sort events",
+  pages: "Event pages",
+  quietMonth: "There are no ongoing or upcoming events this month.",
   listSeparator: ", ",
   "highlights": "Highlighted events",
   "promotional": "Promotional",
@@ -54,7 +61,7 @@ export const eventFilterKeys = ["month", "category", "language", "framework"] as
 export function eventHref(search: string, slug?: string): string {
   const selected = new URLSearchParams(search);
   const filters = new URLSearchParams();
-  for (const key of eventFilterKeys) {
+  for (const key of [...eventFilterKeys, "dates", "sort", "page"]) {
     for (const value of selected.getAll(key)) {
       if (value) filters.append(key, value);
     }
@@ -104,3 +111,6 @@ export function eventOptionRange(first: number, last: number, total: number): st
 export function eventYearSelection(count: number): string {
   return `${count} ${count === 1 ? "month" : "months"} selected`;
 }
+
+/** Describes the visible result page to readers and assistive technology. */
+export const eventPageLabel = (page: number, total: number) => `Page ${page} of ${total}`;

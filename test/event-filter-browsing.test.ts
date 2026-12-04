@@ -12,6 +12,8 @@ it("keeps draft selections when their year or page is out of view", () => {
     languages: [`Language ${String(index).padStart(2, "0")}`]
   }));
   const catalogue = vi.spyOn(content, "upcomingEvents").mockReturnValue(sessions);
+  const previousUrl = window.location.href;
+  window.history.replaceState(null, "", "?dates=all");
   try {
     customElements.define("test-events-filter-browsing", EventProgrammeComponent);
     const picker = new EventProgrammeComponent();
@@ -68,6 +70,42 @@ it("keeps draft selections when their year or page is out of view", () => {
     expect(singleYear.querySelector("[data-month-caption]")?.textContent).toBe("2030");
     expect(singleYear.querySelectorAll(".event-month-column [data-filter-value]")).toHaveLength(3);
   } finally {
+    window.history.replaceState(null, "", previousUrl);
     catalogue.mockRestore();
+  }
+});
+
+it("opens on this month and preserves broad selections across sorted result pages and article links", () => {
+  const previousUrl = window.location.href;
+  const sample = content.upcomingEvents(Date.parse("2026-12-01"))[0];
+  const sessions = Array.from({length: 18}, (_, i) => ({
+    ...sample, highlighted: false, slug: `event-${i}`, title: `Conference ${i}`,
+    start: new Date(Date.UTC(2030, i, 10)).toISOString(),
+    end: new Date(Date.UTC(2030, i, 11)).toISOString(),
+  }));
+  const catalogue = vi.spyOn(content, "upcomingEvents").mockReturnValue(sessions);
+  const clock = vi.spyOn(Date, "now").mockReturnValue(Date.UTC(2030, 0, 1, 12));
+  const visit = (url: string) => {
+    window.history.replaceState(null, "", url);
+    const programme = new EventProgrammeComponent();
+    render(programme, programme.render());
+    return programme;
+  };
+  try {
+    const month = visit("/events/");
+    expect(month.querySelectorAll(".news-note-title")).toHaveLength(1);
+    expect(month.querySelector("[data-event-sort]")).toBeNull();
+    const all = visit(month.querySelector<HTMLAnchorElement>('a[href*="dates=all"]')!.href);
+    expect(all.querySelectorAll(".news-note-title")).toHaveLength(15);
+    const latest = visit(all.querySelector<HTMLAnchorElement>("[data-event-sort]")!.href);
+    expect(latest.querySelector(".news-note-title")?.textContent).toBe("Conference 17");
+    const last = visit(latest.querySelector<HTMLAnchorElement>('[rel="next"]')!.href);
+    expect(last.querySelectorAll(".news-note-title")).toHaveLength(3);
+    expect(last.querySelector(".news-note-title a")?.getAttribute("href")).toBe("/events/event-2/?dates=all&sort=latest&page=2");
+    expect(last.querySelector('[rel="prev"]')?.getAttribute("href")).toBe("/events/?dates=all&sort=latest");
+  } finally {
+    window.history.replaceState(null, "", previousUrl);
+    catalogue.mockRestore();
+    clock.mockRestore();
   }
 });

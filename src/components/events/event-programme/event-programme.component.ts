@@ -5,14 +5,35 @@ import {filterValues, matchesSelection, type EventFilterKey} from "./event-selec
 import {renderFilterDock} from "@app/components/navigation/filter-dock/filter-dock.ts";
 import {BaseElement, BindEvent, Component, HostListener, WindowListener} from "@ayu-sh-kr/dota-wrap/core";
 import {html, render, type TemplateResult} from "@ayu-sh-kr/dota-wrap/rendering";
-import {eventCopy, eventCountLabel, eventYearSelection, eventDockLabel, eventOptionRange, eventSelectionSummary, eventFilterKeys, eventHref, eventDate} from "@app/data/events-content.ts";
+import {eventCopy, eventCountLabel, eventYearSelection, eventDockLabel, eventOptionRange, eventSelectionSummary, eventFilterKeys, eventHref, eventPageLabel} from "@app/data/events-content.ts";
 import {eventSchedule, eventTags} from "../event-schedule.ts";
+
+import {archivePageCount, archiveSlice} from "@app/utils/archive-page.utils.ts";
+
+/** No date parameter follows the reader's current month. An empty picker explicitly selects all dates. */
+function programmeQuery(currentMonth: string) {
+  const query = new URLSearchParams(window.location.search);
+  if (!query.has("month") && query.get("dates") !== "all") query.set("month", currentMonth);
+  return query;
+}
+
+/** Navigation changes one dimension while retaining filters and returning to page one. */
+function viewLink(query: URLSearchParams, changes: Record<string, string | null>) {
+  const next = new URLSearchParams(query);
+  next.delete("page");
+  for (const [key, value] of Object.entries(changes)) {
+    if (value === null) next.delete(key);
+    else next.set(key, value);
+  }
+  return eventHref(next.toString());
+}
 
 const OPTIONS_PER_PAGE = 6;
 
 /** The Events feed uses the Dispatch month groups, note rows and filter pills. */
 @Component({selector: "event-programme", shadow: false})
 export class EventProgrammeComponent extends BaseElement {
+  private currentMonth = "";
   private pending = new URLSearchParams();
   private readonly options = new Map<EventFilterKey, string[]>();
   private readonly counts = new Map<EventFilterKey, Map<string, number>>();
@@ -69,7 +90,7 @@ export class EventProgrammeComponent extends BaseElement {
           summary.hidden = false;
         }
       }
-      const query = new URLSearchParams(window.location.search);
+      const query = programmeQuery(this.currentMonth);
       this.pending = new URLSearchParams();
       for (const key of eventFilterKeys) {
         const group = this.querySelector<HTMLElement>(`[data-event-group="${key}"]`)!;
@@ -275,6 +296,9 @@ export class EventProgrammeComponent extends BaseElement {
     const draft = this.pending;
     const url = new URL(window.location.href);
     for (const key of eventFilterKeys) url.searchParams.delete(key);
+    url.searchParams.delete("page");
+    url.searchParams.delete("dates");
+    if (!draft.has("month")) url.searchParams.set("dates", "all");
     draft.forEach((value, key) => url.searchParams.append(key, value));
     window.history.replaceState(window.history.state, "", url);
     this.updateHTML();
@@ -324,18 +348,29 @@ export class EventProgrammeComponent extends BaseElement {
     </div>`;
   }
 
+  private featuredCard(event: ReturnType<typeof upcomingEvents>[number]) {
+    return html`<a class="blog-featured layout-stack" href="${eventHref(window.location.search, event.slug)}">
+          <div class="layout-row layout-row-tight">${eventTags(event)}</div>
+          <h2 class="type-subsection">${event.title}</h2>
+          <p>${event.summary}</p>
+          <div class="layout-row layout-row-tight">${eventSchedule(event)}</div>
+        </a>`;
+  }
+
   /** Renders only applied choices in the chronological feed; unsupported deep-link values are ignored. */
   render(): TemplateResult {
     const sessions = upcomingEvents();
-    const monthOf = (event: typeof sessions[number]) => eventDate(event, {month: "long", year: "numeric"});
+    this.currentMonth = new Intl.DateTimeFormat("en-GB", {month: "long", year: "numeric"}).format(Date.now());
+    const raw = new URLSearchParams(window.location.search);
+    const query = programmeQuery(this.currentMonth);
     const groups = eventFilterKeys.map(key => ({
       key, options: [...new Set(sessions.flatMap(event => filterValues(event, key)))]
     }));
     for (const {key, options} of groups) {
+      if (key === "month" && query.getAll(key).includes(this.currentMonth) && !options.includes(this.currentMonth)) options.unshift(this.currentMonth);
       if (key !== "month") options.sort((left, right) => left.localeCompare(right));
       this.options.set(key, options);
     }
-    const query = new URLSearchParams(window.location.search);
     const applied = new URLSearchParams();
     for (const {key, options} of groups) {
       for (const value of options) if (query.getAll(key).includes(value)) applied.append(key, value);
@@ -343,11 +378,20 @@ export class EventProgrammeComponent extends BaseElement {
     const active = [...applied.values()];
     const results = sessions.filter(event => matchesSelection(event, applied));
     const description = [eventDockLabel(active), eventCountLabel(results.length), ...(active.length > 1 ? active : [])].join(eventCopy.listSeparator);
-    const highlights = results.filter(event => event.highlighted);
-    const calendar = results.filter(event => !event.highlighted);
+    const pages = archivePageCount(results.length);
+    const page = Math.max(1, Math.min(pages, /^\d+$/.test(raw.get("page") ?? "") ? Number(raw.get("page")) : 1));
+    const latest = pages > 1 && raw.get("sort") === "latest";
+    if (latest) results.reverse();
+    const visible = archiveSlice(results, page);
+    const months = applied.getAll("month");
+    const thisMonth = months.length === 1 && months[0] === this.currentMonth;
+    const scopeLabel = months.length ? months.join(eventCopy.listSeparator) : eventCopy.allDates;
+    const highlights = visible.filter(event => event.highlighted && pages <= 1);
+    const calendar = visible.filter(event => !highlights.includes(event));
     const byMonth = new Map<string, typeof sessions>();
     for (const event of calendar) {
-      const month = monthOf(event);
+      const spans = filterValues(event, "month");
+      const month = spans.find(value => months.includes(value)) ?? spans[0];
       if (!byMonth.has(month)) byMonth.set(month, []);
       byMonth.get(month)!.push(event);
     }
@@ -360,19 +404,25 @@ export class EventProgrammeComponent extends BaseElement {
           <p class="news-lede type-lede">${eventCopy.hero.summary}</p>
         </div>
       </header>
+      <div class="layout-content layout-section-sm layout-row layout-row-split">
+        <div class="layout-row layout-row-tight">
+          <strong>${scopeLabel}</strong>
+          ${months.length ? html`<a class="app-link app-link--text" href="${viewLink(raw, {month: null, dates: "all"})}">${eventCopy.allDates}</a>` : ""}
+          ${thisMonth ? "" : html`<a class="app-link app-link--text" href="${viewLink(raw, {month: null, dates: null})}">${eventCopy.thisMonth}</a>`}
+        </div>
+        ${pages > 1 ? html`<div class="layout-row layout-row-tight">
+          <span class="news-meta">${eventCopy.sort}</span>
+          <span aria-current="true">${latest ? eventCopy.latest : eventCopy.soonest}</span>
+          <a class="app-link app-link--text" data-event-sort href="${viewLink(raw, {sort: latest ? null : "latest"})}">${latest ? eventCopy.soonest : eventCopy.latest}</a></div>` : ""}
+      </div>
       ${highlights.length ? html`<section class="layout-content layout-section-sm layout-section-flush layout-stack layout-stack-lg" aria-label="${eventCopy.highlights}">
-        ${highlights.map(event => html`<a class="blog-featured layout-stack" href="${eventHref(window.location.search, event.slug)}">
-          <div class="layout-row layout-row-tight">${eventTags(event)}</div>
-          <h2 class="type-subsection">${event.title}</h2>
-          <p>${event.summary}</p>
-          <div class="layout-row layout-row-tight">${eventSchedule(event)}</div>
-        </a>`)}
+        ${highlights.map(event => this.featuredCard(event))}
       </section>` : ""}
       <section class="layout-content layout-section layout-section-flush" aria-label="${eventCopy.calendar}">
         <div class="layout-section-sm">
           ${[...byMonth].map(([label, events]) => html`<section class="news-month">
             <div class="news-month-heading"><h2 class="news-label">${label}</h2></div>
-            ${events.map(event => html`
+            ${events.map(event => event.highlighted ? this.featuredCard(event) : html`
               <article class="news-note is-visible">
                 <div class="news-note-head layout-row layout-row-tight">${eventSchedule(event)}</div>
                 <h3 class="news-note-title"><a href="${eventHref(window.location.search, event.slug)}">${event.title}</a></h3>
@@ -380,9 +430,14 @@ export class EventProgrammeComponent extends BaseElement {
                 <div class="news-note-foot layout-row">${eventTags(event)}</div>
               </article>`)}
           </section>`)}
-          ${results.length ? "" : html`<p class="news-lede">${sessions.length ? eventCopy.noMatches : eventCopy.empty}</p>`}
+          ${results.length ? "" : html`<p class="news-lede">${sessions.length ? (thisMonth && active.length === 1 ? eventCopy.quietMonth : eventCopy.noMatches) : eventCopy.empty}</p>`}
         </div>
       </section>
+      ${pages > 1 ? html`<nav class="layout-content layout-section-sm layout-row" aria-label="${eventCopy.pages}">
+        ${page > 1 ? html`<a class="app-link app-link--text" rel="prev" href="${viewLink(raw, {page: page === 2 ? null : String(page - 1)})}">${eventCopy.previous}</a>` : ""}
+        <span class="news-meta" aria-current="page">${eventPageLabel(page, pages)}</span>
+        ${page < pages ? html`<a class="app-link app-link--text" rel="next" href="${viewLink(raw, {page: String(page + 1)})}">${eventCopy.next}</a>` : ""}
+      </nav>` : ""}
       ${renderFilterDock("event-filter-panel", eventDockLabel(active), results.length, active.length > 0,
         description, html`
         <div class="event-choice-groups">
