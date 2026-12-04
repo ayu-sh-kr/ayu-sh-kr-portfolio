@@ -806,6 +806,11 @@
       "permanent": true
     },
     {
+      "source": "/news/qwen4-35b-a3b-open-weights",
+      "destination": "/news/qwen4-35b-a3b-open-weights/",
+      "permanent": true
+    },
+    {
       "source": "/news/rayclay-1-c-app-framework",
       "destination": "/news/rayclay-1-c-app-framework/",
       "permanent": true

@@ -68,6 +68,17 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "qwen4-35b-a3b-open-weights",
+    date: "2026-12-04",
+    title: "Alibaba releases Qwen4-35B-A3B with open weights and a million-token context",
+    summary: "Qwen 4 can read manuals, photos and video together. The 4-bit model is a 32.9 GB download, and Alibaba also offers it through the QwenCloud API.",
+    kind: "shipped",
+    document: "/news/qwen4-35b-a3b-open-weights.md",
+    keywords: ["Qwen 4", "Qwen4-35B-A3B", "Alibaba open-weight model", "Qwen 4 GGUF", "QwenCloud API pricing"],
+    minutes: 2,
+    reference: {label: "Qwen 4 releases and model downloads", href: "https://github.com/QwenLM/Qwen4"}
+  },
+  {
     slug: "tinygo-xbintsc-kotlin-hare-language-tooling",
     date: "2026-12-03",
     title: "TinyGo adds ESP32-P4 support and Kotlin/Wasm goes stable",
