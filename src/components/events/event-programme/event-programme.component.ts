@@ -283,7 +283,7 @@ export class EventProgrammeComponent extends BaseElement {
       <span hidden class="news-meta event-choice-summary" data-summary>${eventCopy.all}</span>
       <div hidden data-choices role="group" aria-label="${eventCopy[key]}">
         ${key !== "month" && options.length > OPTIONS_PER_PAGE ? html`
-          <input type="search" class="form-control" data-search placeholder="${eventCopy.searchOptions[key]}"
+          <input type="search" class="form-control input-sm input-rounded-sm" data-search placeholder="${eventCopy.searchOptions[key]}"
             aria-label="${eventCopy.searchOptions[key]}">` : ""}
         ${key === "month" ? html`<div class="event-date-picker">
           ${years.length > 1 ? html`<div>

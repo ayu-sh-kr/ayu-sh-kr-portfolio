@@ -37,6 +37,8 @@
   font-variant-numeric: tabular-nums;
 }
 .event-choice-groups [data-choices] { padding: 0 var(--layout-space-3) var(--layout-space-4); }
+.event-choice-groups [data-choices]:has(> [data-search]) { padding-block-start: var(--layout-space-3); }
+.event-choice-groups [data-search] { margin-block-end: var(--layout-space-2); }
 .event-choice-groups [data-pagination]:not([hidden]) {
   display: flex;
   justify-content: space-between;
