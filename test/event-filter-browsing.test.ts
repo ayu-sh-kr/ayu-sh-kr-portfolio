@@ -17,7 +17,8 @@ it("keeps draft selections when their year or page is out of view", () => {
     render(picker, picker.render());
     picker.toggleDock();
     const months = picker.querySelector<HTMLElement>('[data-event-group="month"]')!;
-    const year = months.querySelector("select")!;
+    const year2030 = months.querySelector<HTMLInputElement>('input[value="2030"]')!;
+    const year2031 = months.querySelector<HTMLInputElement>('input[value="2031"]')!;
     const languages = picker.querySelector<HTMLElement>('[data-event-group="language"]')!;
     const choices = (group: HTMLElement) => [...group.querySelectorAll<HTMLInputElement>("[data-list] input")];
     const interaction = (target: HTMLElement) => ({target}) as unknown as Event;
@@ -25,11 +26,12 @@ it("keeps draft selections when their year or page is out of view", () => {
     const january = choices(months)[0];
     january.checked = true;
     picker.changeChoice(interaction(january));
-    year.value = "2031";
-    picker.browseOptions(interaction(year));
+    year2031.checked = true;
+    picker.browseOptions(interaction(year2031));
+    expect(year2030.parentElement!.textContent).toContain("2030 · 1 selected");
     expect(choices(months).every(input => input.value.endsWith("2031"))).toBe(true);
-    year.value = "2030";
-    picker.browseOptions(interaction(year));
+    year2030.checked = true;
+    picker.browseOptions(interaction(year2030));
     expect(choices(months)[0].checked).toBe(true);
     picker.clearDraft();
     expect(choices(languages)).toHaveLength(6);

@@ -46,7 +46,8 @@
 .event-year select { width: auto; }
 .event-choice-groups [data-event-group="month"] [data-list] {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--layout-space-1);
 }
 .event-choice-groups [data-range]:not(:empty) { margin-block: var(--layout-space-2); }
 
@@ -68,4 +69,56 @@ event-programme [data-news-dock-label] {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.event-years {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--layout-space-2);
+  margin-block-end: var(--layout-space-3);
+}
+.event-year-choice { position: relative; min-block-size: 2.75rem; }
+.event-year-choice input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  opacity: 0;
+}
+.event-choice-row, .event-choice-groups .dota-faq-accordion-button {
+  border-radius: var(--layout-radius-sm);
+}
+.event-choice-row:has(:checked), .event-year-choice:has(:checked) {
+  background: var(--primary-color-subtle);
+  color: var(--primary-color-strong);
+  box-shadow: inset 0 0 0 1px var(--primary-color);
+}
+@media (hover: hover) {
+  .event-choice-row:has(:enabled):hover,
+  .event-choice-groups .dota-faq-accordion-button:hover,
+  .event-year-choice:hover {
+    background: var(--surface-hover-color);
+    box-shadow: inset 0 0 0 1px var(--border-strong-color);
+  }
+}
+.event-choice-row:has(:focus-visible), .event-year-choice:has(:focus-visible),
+.event-choice-groups .dota-faq-accordion-button:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: -2px;
+}
+[data-event-group="month"] .event-choice-row {
+  gap: var(--layout-space-1);
+  padding-inline: var(--layout-space-1);
+}
+@media (max-width: 24rem) {
+  .event-choice-groups [data-event-group="month"] [data-list] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* Keep each tally beside its own month, even in a wide picker. */
+[data-event-group="month"] .event-choice-row .news-number {
+  margin-inline-start: var(--layout-space-1);
+}
+.event-year-choice:has(:checked) span {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
