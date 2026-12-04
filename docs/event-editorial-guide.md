@@ -18,9 +18,17 @@ Start with the current edition and city. Save the official overview, detailed pr
 
 Write the card summary in one or two sentences. Use the event name as the Markdown H1 so the article matches its catalogue entry. In the opening paragraph, connect the subject, audience and scale. Follow with practical attendance details and the day-by-day programme. Use full dates or day-and-date labels and a single explicit time zone for the schedule.
 
-Draft from your reporting notes after closing the source text. Preserve proper names, numbers and times. Reorganise the material around the reader’s decisions and describe the substance of each talk in your own words. A speaker’s job title can explain their perspective, but it cannot supply a missing abstract. Link the specific source beside the paragraph or schedule it supports.
+Draft from your reporting notes after closing the source text. Preserve proper names, numbers and times. Reorganise the material around the reader’s decisions and describe the substance of each talk in your own words. A speaker’s job title can explain their perspective, but it cannot supply a missing abstract.
 
 For example, a workshop announcement may give a city-wide total while an individual workshop page gives the day and subject. Put the total in the opening and the named example on its verified day. Avoid dividing the total by two to invent a daily count.
+
+## Write attribution and place links
+
+Use the voice you would use to help someone plan their visit. Give the practical detail first. Routine facts such as talk times can carry a link on the words a reader would naturally follow. Skip sentences written just to announce where you found those facts. Name the organiser or speaker when it matters who made a claim, gave an estimate or flagged a possible change.
+
+For example, write “Several workshops run at the same time. Browse the Friday programme to see what else is on during your session.” Make “Friday programme” a hyperlink to that day’s official schedule. The sentence still helps someone reading it aloud.
+
+When a source fits naturally into a paragraph, hyperlink the relevant words there. Collect remaining references under a **Sources** heading at the end of the article, one descriptive link per bullet. Avoid strings of links after a paragraph and repeating an inline link in Sources. Omit the heading when every reference is already linked in context.
 
 ## Handle an incomplete or changing programme
 
