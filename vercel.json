@@ -891,6 +891,11 @@
       "permanent": true
     },
     {
+      "source": "/news/typescript-71-import-syntax",
+      "destination": "/news/typescript-71-import-syntax/",
+      "permanent": true
+    },
+    {
       "source": "/news/urban-vpn-ai-chat-harvesting",
       "destination": "/news/urban-vpn-ai-chat-harvesting/",
       "permanent": true

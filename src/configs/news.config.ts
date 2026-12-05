@@ -68,6 +68,17 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "typescript-71-import-syntax",
+    date: "2026-12-05",
+    title: "TypeScript 7.1 RC: New import syntax for Wasm and assets",
+    summary: "TypeScript 7.1 RC supports source-phase Wasm imports and lets declaration files type asset imports by their attributes, including CSS stylesheets.",
+    kind: "shipped",
+    document: "/news/typescript-71-import-syntax.md",
+    keywords: ["TypeScript 7.1 RC", "TypeScript import syntax", "source-phase imports", "Wasm import source", "TypeScript import attributes"],
+    minutes: 2,
+    reference: {label: "Microsoft’s TypeScript 7.1 RC release notes", href: "https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-rc/"}
+  },
+  {
     slug: "openeurollm-prelude-9b",
     date: "2026-12-05",
     title: "OpenEuroLLM releases Prelude 9B with training data, code and logs",
