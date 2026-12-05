@@ -1,0 +1,116 @@
+import "reflect-metadata";
+import {expect, it, vi} from "vitest";
+import {render} from "@ayu-sh-kr/dota-wrap/rendering";
+import {EventProgrammeComponent} from "@app/components/events/event-programme/event-programme.component.ts";
+import * as content from "@app/configs/events.config.ts";
+
+it("keeps draft selections when their year or page is out of view", () => {
+  const sample = content.upcomingEvents(Date.parse("2026-12-01"))[0];
+  const sessions = Array.from({length: 24}, (_, index) => ({
+    ...sample, start: new Date(Date.UTC(2030, index, 10)).toISOString(),
+    end: new Date(Date.UTC(2030, index, 11)).toISOString(),
+    languages: [`Language ${String(index).padStart(2, "0")}`]
+  }));
+  const catalogue = vi.spyOn(content, "upcomingEvents").mockReturnValue(sessions);
+  const previousUrl = window.location.href;
+  window.history.replaceState(null, "", "?dates=all");
+  try {
+    customElements.define("test-events-filter-browsing", EventProgrammeComponent);
+    const picker = new EventProgrammeComponent();
+    render(picker, picker.render());
+    picker.toggleDock();
+    const months = picker.querySelector<HTMLElement>('[data-event-group="month"]')!;
+    const year2030 = months.querySelector<HTMLInputElement>('input[value="2030"]')!;
+    const year2031 = months.querySelector<HTMLInputElement>('input[value="2031"]')!;
+    const languages = picker.querySelector<HTMLElement>('[data-event-group="language"]')!;
+    const choices = (group: HTMLElement) => [...group.querySelectorAll<HTMLInputElement>("[data-list] input")];
+    const interaction = (target: HTMLElement) => ({target}) as unknown as Event;
+    const monthPills = () => [...months.querySelectorAll<HTMLButtonElement>("[data-filter-value]")];
+    expect(monthPills()).toHaveLength(12);
+    const january = monthPills()[0];
+    picker.toggleMonth(interaction(january));
+    expect(monthPills()[0]).toBe(january);
+    expect(months.querySelector("[data-selected-months]")?.textContent).toContain("January 2030");
+    year2031.checked = true;
+    picker.browseOptions(interaction(year2031));
+    const yearCount = months.querySelector<HTMLElement>('[data-year-label="2030"]')!;
+    expect(yearCount.textContent).toBe("1");
+    expect(yearCount.title).toBe("1 month selected");
+    expect(year2030.getAttribute("aria-label")).toBe("2030, 1 month selected");
+    expect(monthPills().every(pill => pill.dataset.filterValue!.endsWith("2031"))).toBe(true);
+    expect(months.querySelector("[data-month-caption]")?.textContent).toBe("2031");
+    picker.toggleMonth(interaction(monthPills()[0]));
+    picker.removeMonth(interaction(months.querySelector('[data-remove-month][value="January 2031"]')!));
+    expect(monthPills()[0].getAttribute("aria-pressed")).toBe("false");
+    expect(months.querySelectorAll("[data-remove-month]")).toHaveLength(1);
+    year2030.checked = true;
+    picker.browseOptions(interaction(year2030));
+    expect(monthPills()[0].getAttribute("aria-pressed")).toBe("true");
+    picker.clearDraft();
+    expect(choices(languages)).toHaveLength(6);
+    picker.pageChoices(interaction(languages.querySelector('[data-page-step="1"]')!));
+    const selected = choices(languages)[0];
+    expect(selected.value).toBe("Language 06");
+    selected.checked = true;
+    picker.changeChoice(interaction(selected));
+    const search = languages.querySelector<HTMLInputElement>("[data-search]")!;
+    search.value = "23";
+    picker.browseOptions(interaction(search));
+    expect(choices(languages).map(input => input.value)).toEqual(["Language 23"]);
+    expect(picker.querySelector("[data-event-apply]")!.textContent).toContain("1 event");
+    search.value = "06";
+    picker.browseOptions(interaction(search));
+    expect(choices(languages)[0].checked).toBe(true);
+
+    catalogue.mockReturnValue(sessions.slice(0, 3));
+    const singleYear = new EventProgrammeComponent();
+    render(singleYear, singleYear.render());
+    singleYear.toggleDock();
+    expect(singleYear.querySelector("[data-year-choice]")).toBeNull();
+    expect(singleYear.querySelector("[data-month-caption]")?.textContent).toBe("2030");
+    expect(singleYear.querySelectorAll(".event-month-column [data-filter-value]")).toHaveLength(3);
+  } finally {
+    window.history.replaceState(null, "", previousUrl);
+    catalogue.mockRestore();
+  }
+});
+
+it("opens on this month and preserves broad selections across sorted result pages and article links", () => {
+  const previousUrl = window.location.href;
+  const sample = content.upcomingEvents(Date.parse("2026-12-01"))[0];
+  const sessions = Array.from({length: 18}, (_, i) => ({
+    ...sample, highlighted: false, slug: `event-${i}`, title: `Conference ${i}`,
+    start: new Date(Date.UTC(2030, i, 10)).toISOString(),
+    end: new Date(Date.UTC(2030, i, 11)).toISOString(),
+  }));
+  const catalogue = vi.spyOn(content, "upcomingEvents").mockReturnValue(sessions);
+  const clock = vi.spyOn(Date, "now").mockReturnValue(Date.UTC(2030, 0, 1, 12));
+  const visit = (url: string) => {
+    window.history.replaceState(null, "", url);
+    const programme = new EventProgrammeComponent();
+    render(programme, programme.render());
+    return programme;
+  };
+  try {
+    const month = visit("/events/");
+    month.toggleDock();
+    expect([...month.querySelectorAll<HTMLElement>("[data-event-group]")].map(group => group.dataset.eventGroup))
+      .toEqual(["month", "category", "language", "framework"]);
+    expect(month.querySelector("[data-filter-value][aria-pressed=true]")?.getAttribute("data-filter-value")).toBe("January 2030");
+    expect(month.querySelectorAll("[data-event-choice]:checked")).toHaveLength(0);
+    expect(month.querySelectorAll(".news-note-title")).toHaveLength(1);
+    expect(month.querySelector("[data-event-sort]")).toBeNull();
+    const all = visit(month.querySelector<HTMLAnchorElement>('a[href*="dates=all"]')!.href);
+    expect(all.querySelectorAll(".news-note-title")).toHaveLength(15);
+    const latest = visit(all.querySelector<HTMLAnchorElement>("[data-event-sort]")!.href);
+    expect(latest.querySelector(".news-note-title")?.textContent).toBe("Conference 17");
+    const last = visit(latest.querySelector<HTMLAnchorElement>('[rel="next"]')!.href);
+    expect(last.querySelectorAll(".news-note-title")).toHaveLength(3);
+    expect(last.querySelector(".news-note-title a")?.getAttribute("href")).toBe("/events/event-2/?dates=all&sort=latest&page=2");
+    expect(last.querySelector('[rel="prev"]')?.getAttribute("href")).toBe("/events/?dates=all&sort=latest");
+  } finally {
+    window.history.replaceState(null, "", previousUrl);
+    catalogue.mockRestore();
+    clock.mockRestore();
+  }
+});

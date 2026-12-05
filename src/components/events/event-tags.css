@@ -1,0 +1,6 @@
+/* The filled matcha seal distinguishes promotions from the outlined format tag. */
+.event-tag-promotional {
+  color: light-dark(var(--primary-50), var(--primary-950));
+  background-color: light-dark(var(--primary-800), var(--primary-300));
+  border-color: light-dark(var(--primary-700), var(--primary-400));
+}

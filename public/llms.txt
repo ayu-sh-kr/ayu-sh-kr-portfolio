@@ -7,6 +7,7 @@
 - [Home](https://www.ayu-sh-kr.com/): Professional profile, production responsibilities, selected work, and contact information.
 - [Showcase](https://www.ayu-sh-kr.com/showcase/): Case studies covering websites, web products, integrations, platforms, open-source tools, and client delivery.
 - [Blog](https://www.ayu-sh-kr.com/blog/): Technical articles on the web platform, product engineering, cloud infrastructure, databases, and distributed systems.
+- [Events](https://www.ayu-sh-kr.com/events/): Ongoing and upcoming technology conferences with dates and organiser resources.
 - [Yarrtube replaces YouTube recommendations with a feed you choose](https://www.ayu-sh-kr.com/news/yarrtube-self-hosted-youtube-no-recommendations/): Yarrtube mirrors selected YouTube channels to a home server. Retention settings, favorites and Plex watch-state sync give a household control over what stays in its library.
 - [Angular Native brings native iOS and Android apps to Angular](https://www.ayu-sh-kr.com/news/angular-native-mobile-apps/): Angular Native uses React Native Fabric to render iOS and Android controls from Angular templates. See what carries over from the web and how to try it with Expo.
 - [The Dispatch](https://www.ayu-sh-kr.com/news/): Short notes on backend systems, infrastructure, useful reading, and shipped work.
@@ -49,6 +50,16 @@
 - [Operating EventBridge Scheduler](https://www.ayu-sh-kr.com/blog/eventbridge-scheduler-quirks/)
 - [Business logic and authentication middleware](https://www.ayu-sh-kr.com/blog/business-logic-auth-middleware/)
 - [Why use Redis channels?](https://www.ayu-sh-kr.com/blog/why-use-redis-channels/)
+
+## Events
+
+- [AWS re:Invent 2026](https://www.ayu-sh-kr.com/events/aws-reinvent-2026/): Five AWS keynotes trace the path from writing an AI application to running it in production. The Las Vegas guide covers speakers, venues and the final morning of technical sessions. [Markdown](https://www.ayu-sh-kr.com/events/aws-reinvent-2026.md)
+- [NeurIPS 2026 in Sydney](https://www.ayu-sh-kr.com/events/neurips-sydney-2026/): Six invited talks and 48 accepted workshops anchor the Sydney programme. Follow the speakers, local times and daily choices from the opening expo to the final workshops. [Markdown](https://www.ayu-sh-kr.com/events/neurips-sydney-2026.md)
+- [FOSDEM 2027](https://www.ayu-sh-kr.com/events/fosdem-2027/): FOSDEM accepted 77 developer-room proposals for its Brussels weekend. Explore the technical subjects, day-specific project stands and timetable details confirmed so far. [Markdown](https://www.ayu-sh-kr.com/events/fosdem-2027.md)
+- [CNCF On-Demand: Multi-tenant bare-metal Kubernetes with Magnum Cluster API](https://www.ayu-sh-kr.com/events/cncf-bare-metal-kubernetes-2026/): A CNCF on-demand webinar looks at provisioning Kubernetes clusters on virtual machines and dedicated hardware through Magnum Cluster API. [Markdown](https://www.ayu-sh-kr.com/events/cncf-bare-metal-kubernetes-2026.md)
+- [Codex Bootcamp 201: Team Workflows](https://www.ayu-sh-kr.com/events/codex-bootcamp-team-workflows-2026/): A one-hour OpenAI Academy livestream on making Codex workflows repeatable across a team, from repository guidance to worktrees and approvals. [Markdown](https://www.ayu-sh-kr.com/events/codex-bootcamp-team-workflows-2026.md)
+- [Merry Shipmas 2026](https://www.ayu-sh-kr.com/events/merry-shipmas-2026/): A week-long AI app hackathon focused on shipping something people can try, with online participation and optional in-person kickoffs, including Bengaluru. [Markdown](https://www.ayu-sh-kr.com/events/merry-shipmas-2026.md)
+- [DevFest Nagpur 2026](https://www.ayu-sh-kr.com/events/devfest-nagpur-2026/): GDG Nagpur’s developer conference pairs talks on AI, cloud and app development with codelabs, startup demos and an optional pre-day mixer. [Markdown](https://www.ayu-sh-kr.com/events/devfest-nagpur-2026.md)
 
 ## Recent Dispatch notes
 

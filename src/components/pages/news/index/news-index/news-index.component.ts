@@ -1,3 +1,4 @@
+import {renderFilterDock} from "@app/components/navigation/filter-dock/filter-dock.ts";
 import {archivePageNumber, archiveSlice} from "@app/utils/archive-page.utils.ts";
 import {renderArchivePagination} from "@app/components/navigation/archive-pagination/archive-pagination.ts";
 import {html, trustedHTML, TemplateResult} from "@ayu-sh-kr/dota-wrap/rendering";
@@ -296,8 +297,8 @@ export class NewsIndexComponent extends BaseElement {
           </div>
         </section>
 
-        <div class="news-dock layout-pinned-bottom" data-news-dock>
-          <div class="news-dock-panel" id="news-filter-panel" data-news-dock-panel hidden>
+        ${renderFilterDock("news-filter-panel", label, visible.length, this.currentFilter !== "all",
+          `${visible.length} notes shown. ${label} filter. Open filters.`, html`
             <div>
               <p class="news-label">${newsContent.index.filterLabel}</p>
               <div class="layout-row layout-row-tight">
@@ -329,22 +330,7 @@ export class NewsIndexComponent extends BaseElement {
                 )}
               </nav>
             </div>
-          </div>
-          <button
-            type="button"
-            class="news-dock-toggle"
-            data-news-dock-toggle
-            data-filtered="${this.currentFilter !== "all"}"
-            aria-label="${visible.length} notes shown. ${label} filter. Open filters."
-            aria-expanded="false"
-            aria-controls="news-filter-panel"
-          >
-            <span class="news-dock-dot" aria-hidden="true"></span>
-            <span data-news-dock-label>${label}</span>
-            <span class="news-dock-count news-number" data-news-tally>${visible.length}</span>
-            <span class="news-dock-chevron" aria-hidden="true"></span>
-          </button>
-        </div>
+        `)}
       </main>
     `;
   }

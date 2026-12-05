@@ -1,0 +1,211 @@
+/* Dota owns the disclosure layout, focus ring, chevron and animation. */
+.event-choice-summary {
+  margin-inline-start: auto;
+  text-align: end;
+}
+
+/* Closed choices must also leave keyboard navigation while Dota animates its panel. */
+.event-choice-groups [aria-hidden="true"] [data-choices] {
+  visibility: hidden;
+}
+
+.event-choice-row {
+  display: flex;
+  align-items: center;
+  gap: var(--layout-space-3);
+  min-block-size: 2.75rem;
+  padding-inline: var(--layout-space-3);
+  font-size: var(--type-control-size);
+  cursor: pointer;
+}
+.event-choice-row .news-number { margin-inline-start: auto; }
+.event-choice-row input { accent-color: var(--primary-color); }
+.event-choice-actions { margin-block-start: var(--layout-space-4); }
+.event-choice-actions :disabled, .event-choice-row:has(:disabled) { opacity: .55; cursor: default; }
+
+/* Use form-control type for the picker while retaining Dota's focus and motion. */
+.event-choice-groups .dota-faq-accordion-button {
+  border-radius: 0;
+  font-size: var(--type-control-size);
+  font-weight: var(--type-control-weight);
+  letter-spacing: var(--type-card-title-tracking);
+  padding-block: var(--layout-space-4);
+}
+.event-choice-summary, .event-choice-row .news-number {
+  font-size: var(--type-compact-size);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.event-choice-groups [data-choices] { padding: 0 var(--layout-space-3) var(--layout-space-4); }
+.event-choice-groups [data-choices]:has(> [data-search]) { padding-block-start: var(--layout-space-3); }
+.event-choice-groups [data-search] { margin-block-end: var(--layout-space-2); }
+.event-choice-groups [data-pagination]:not([hidden]) {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--layout-space-3);
+}
+.event-choice-groups [data-range]:not(:empty) { margin-block: var(--layout-space-2); }
+
+/* Scroll the choices independently so the result action stays within reach. */
+#event-filter-panel:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.event-choice-groups {
+  min-block-size: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.event-choice-groups::-webkit-scrollbar { display: none; }
+.event-choice-actions { flex-shrink: 0; }
+event-programme [data-news-dock-label] {
+  max-inline-size: min(58vw, 32ch);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Grow only as far as four rows. Sparse years use their natural height. */
+.event-date-picker {
+  display: grid;
+  gap: var(--layout-space-3);
+}
+.event-date-picker:has(.event-years) {
+  grid-template-columns: clamp(6.25rem, 24%, 7rem) minmax(0, 1fr);
+}
+.event-date-picker > div { min-inline-size: 0; }
+.event-picker-caption { margin: 0 0 var(--layout-space-2); }
+.event-date-picker:has(.event-years) .event-month-column {
+  border-inline-start: 1px solid var(--border-color);
+  padding-inline-start: var(--layout-space-3);
+}
+.event-years, .event-month-column [data-list] {
+  max-block-size: 11rem;
+  overflow-y: auto;
+}
+.event-years {
+  display: grid;
+  gap: var(--layout-space-2);
+}
+.event-year-choice {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--layout-space-1);
+  min-block-size: 2.75rem;
+  padding: var(--layout-space-2);
+  border-radius: var(--layout-radius-sm);
+  font-size: var(--type-control-size);
+  cursor: pointer;
+}
+.event-year-choice .news-tag {
+  padding-inline: var(--layout-space-2);
+  background: var(--primary-color-wash);
+  color: var(--primary-color-strong);
+}
+.event-year-choice .news-tag:empty { display: none; }
+.event-year-choice input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  opacity: 0;
+}
+.event-choice-row {
+  border-radius: var(--layout-radius-sm);
+}
+.event-choice-row:has(:checked), .event-year-choice:has(:checked) {
+  background: var(--primary-color-subtle);
+  color: var(--primary-color-strong);
+  box-shadow: inset 0 0 0 1px var(--primary-color);
+}
+@media (hover: hover) {
+  .event-choice-row:has(:enabled):hover,
+  .event-choice-groups .dota-faq-accordion-button:hover,
+  .event-year-choice:hover {
+    background: var(--primary-color-wash);
+  }
+}
+.event-choice-row:has(:focus-visible), .event-year-choice:has(:focus-visible),
+.event-choice-groups .dota-faq-accordion-button:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: -2px;
+}
+.event-year-choice:has(:checked) > span {
+  font-weight: var(--type-control-weight);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* A year reads across three months per row; narrow containers fit fewer pills. */
+.event-month-column [data-list] {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--layout-space-2);
+  max-block-size: 13rem;
+  padding: var(--layout-space-1);
+}
+.event-month-column .blog-pill {
+  gap: var(--layout-space-2);
+  min-block-size: 2.75rem;
+  padding-inline: var(--layout-space-2);
+}
+.event-month-column .blog-pill:hover:enabled {
+  background: var(--surface-hover-color);
+}
+.event-month-column .blog-pill[aria-pressed="true"] {
+  background: var(--primary-color-subtle);
+  font-weight: var(--type-control-weight);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+@media (max-width: 32rem) {
+  .event-month-column [data-list] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* A single scrolling line keeps cross-year selections visible without growing the dock. */
+.event-date-summary {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 200ms ease-out;
+}
+.event-date-summary[data-filled="true"] { grid-template-rows: 1fr; }
+.event-date-summary > div { overflow: hidden; }
+.event-selected-months {
+  display: flex;
+  gap: var(--layout-space-3);
+  overflow-x: auto;
+  scroll-behavior: smooth;
+}
+.event-selected-months .event-month-chip {
+  flex: none;
+  min-block-size: 2.75rem;
+  gap: var(--layout-space-2);
+  color: var(--primary-color-strong);
+  background: var(--primary-color-wash);
+  border-color: transparent;
+  font-size: var(--type-compact-size);
+}
+.event-month-chip > span { font-size: var(--type-control-size); }
+.event-selected-months .event-month-chip:focus-visible { outline: 2px solid var(--primary-color); outline-offset: -2px; }
+.event-month-column [data-list] { scroll-behavior: smooth; }
+.event-month-column .blog-pill {
+  transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+.event-month-column .blog-pill:hover { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .event-selected-months, .event-month-column [data-list] { scroll-behavior: auto; }
+  .event-date-summary, .event-month-column .blog-pill { transition: none; }
+}
+
+.event-selected-line {
+  display: flex;
+  flex-direction: column;
+  gap: var(--layout-space-1);
+}
+.event-selected-line > span { flex: none; }
+.event-selected-months { gap: var(--layout-space-2); }

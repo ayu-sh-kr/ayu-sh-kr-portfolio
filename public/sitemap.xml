@@ -675,4 +675,36 @@
     <url>
         <loc>https://www.ayu-sh-kr.com/legal/terms/</loc>
     </url>
+    <url>
+        <loc>https://www.ayu-sh-kr.com/events/aws-reinvent-2026/</loc>
+        <lastmod>2026-12-04</lastmod>
+    </url>
+    <url>
+        <loc>https://www.ayu-sh-kr.com/events/neurips-sydney-2026/</loc>
+        <lastmod>2026-12-04</lastmod>
+    </url>
+    <url>
+        <loc>https://www.ayu-sh-kr.com/events/fosdem-2027/</loc>
+        <lastmod>2026-12-04</lastmod>
+    </url>
+    <url>
+        <loc>https://www.ayu-sh-kr.com/events/cncf-bare-metal-kubernetes-2026/</loc>
+        <lastmod>2026-12-05</lastmod>
+    </url>
+    <url>
+        <loc>https://www.ayu-sh-kr.com/events/codex-bootcamp-team-workflows-2026/</loc>
+        <lastmod>2026-12-05</lastmod>
+    </url>
+    <url>
+        <loc>https://www.ayu-sh-kr.com/events/merry-shipmas-2026/</loc>
+        <lastmod>2026-12-05</lastmod>
+    </url>
+    <url>
+        <loc>https://www.ayu-sh-kr.com/events/devfest-nagpur-2026/</loc>
+        <lastmod>2026-12-05</lastmod>
+    </url>
+    <url>
+        <loc>https://www.ayu-sh-kr.com/events/</loc>
+        <lastmod>2026-12-05</lastmod>
+    </url>
 </urlset>
