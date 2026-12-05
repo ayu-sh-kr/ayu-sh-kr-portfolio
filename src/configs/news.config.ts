@@ -75,7 +75,7 @@ export const newsNotes: readonly NewsNote[] = [
     kind: "infra",
     document: "/news/glamscribe-browser-ocr-library-scans.md",
     keywords: ["GlamScribe", "browser OCR", "WebGPU OCR", "IIIF library scans", "volunteer computing"],
-    minutes: 2,
+    minutes: 3,
     reference: {label: "GlamScribe public library", href: "https://glamscribe.com/"}
   },
   {
