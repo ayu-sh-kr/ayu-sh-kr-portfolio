@@ -28,3 +28,12 @@ it("keeps a cross-month conference visible until the end of its final local day"
   expect(eventStatus(event, Date.parse(event.end))).toBe("Ended");
   expect(upcomingEvents(Date.parse(event.end))).not.toContain(event);
 });
+
+it("keeps the CNCF on-demand window open through the organiser’s last published minute", () => {
+  const event = events.find(item => item.slug === "cncf-bare-metal-kubernetes-2026")!;
+  const lastMinute = Date.parse("2026-12-10T23:59:00-08:00");
+
+  expect(Date.parse(event.start)).toBe(Date.parse("2026-12-10T00:01:00-08:00"));
+  expect(eventStatus(event, lastMinute + 59_999)).toBe("Ongoing");
+  expect(eventStatus(event, lastMinute + 60_000)).toBe("Ended");
+});

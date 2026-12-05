@@ -81,7 +81,7 @@ export const events: PortfolioEvent[] = [
     title: "CNCF On-Demand: Multi-tenant bare-metal Kubernetes with Magnum Cluster API",
     format: "Webinar",
     start: "2026-12-10T08:01:00+00:00",
-    end: "2026-12-11T08:30:00+00:00",
+    end: "2026-12-11T08:00:00+00:00",
     timeZone: "UTC",
     venue: "Online",
     summary: "A CNCF on-demand webinar looks at provisioning Kubernetes clusters on virtual machines and dedicated hardware through Magnum Cluster API.",
