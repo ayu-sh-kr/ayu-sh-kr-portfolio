@@ -101,6 +101,17 @@ export const newsNotes: readonly NewsNote[] = [
     reference: {label: "OpenEuroLLM’s Prelude 9B announcement", href: "https://openeurollm.eu/blog/prelude-announcement"}
   },
   {
+    slug: "ferrow-mead-pushq-duckcat-developer-tools",
+    date: "2026-12-05",
+    title: "Four developer tools for Markdown, Homebrew, HTTP jobs and DuckDB",
+    summary: "Ferrow tracks AI edits to Markdown, Mead manages Homebrew updates on macOS, Pushq schedules HTTP requests, and Duckcat runs SQL queries on local DuckDB data.",
+    kind: "shipped",
+    document: "/news/ferrow-mead-pushq-duckcat-developer-tools.md",
+    keywords: ["Ferrow Markdown edit history", "Mead Homebrew GUI for macOS", "Pushq HTTP task queue", "Duckcat SQL editor for DuckDB"],
+    minutes: 3,
+    reference: {label: "Duckcat 0.1.0 release", href: "https://github.com/mengdu/duckcat/releases/tag/v0.1.0"}
+  },
+  {
     slug: "chrome-p256-certificates-github-sha256",
     date: "2026-12-04",
     title: "Chrome sets a P-256 certificate deadline as GitHub previews SHA-256 repositories",

@@ -39,6 +39,11 @@
       "permanent": true
     },
     {
+      "source": "/news/ferrow-mead-pushq-duckcat-developer-tools",
+      "destination": "/news/ferrow-mead-pushq-duckcat-developer-tools/",
+      "permanent": true
+    },
+    {
       "source": "/news/chrome-p256-certificates-github-sha256",
       "destination": "/news/chrome-p256-certificates-github-sha256/",
       "permanent": true
