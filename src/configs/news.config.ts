@@ -92,12 +92,12 @@ export const newsNotes: readonly NewsNote[] = [
   {
     slug: "ferrow-mead-pushq-duckcat-developer-tools",
     date: "2026-12-05",
-    title: "Four developer tools worth a look: Ferrow, Mead, Pushq and Duckcat",
-    summary: "Four tools for undoable AI edits to Markdown, visual Homebrew management, scheduled HTTP jobs and local SQL with DuckDB.",
+    title: "Four developer tools for Markdown, Homebrew, HTTP jobs and DuckDB",
+    summary: "Ferrow tracks AI edits to Markdown, Mead manages Homebrew updates on macOS, Pushq schedules HTTP requests, and Duckcat runs SQL queries on local DuckDB data.",
     kind: "shipped",
     document: "/news/ferrow-mead-pushq-duckcat-developer-tools.md",
-    keywords: ["Ferrow Markdown agent", "Mead Homebrew GUI", "Pushq HTTP task queue", "Duckcat DuckDB desktop client", "developer tools"],
-    minutes: 2,
+    keywords: ["Ferrow Markdown edit history", "Mead Homebrew GUI for macOS", "Pushq HTTP task queue", "Duckcat SQL editor for DuckDB"],
+    minutes: 3,
     reference: {label: "Duckcat 0.1.0 release", href: "https://github.com/mengdu/duckcat/releases/tag/v0.1.0"}
   },
   {

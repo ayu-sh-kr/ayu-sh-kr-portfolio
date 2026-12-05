@@ -1,27 +1,27 @@
-# Four developer tools worth a look: Ferrow, Mead, Pushq and Duckcat
+# Four developer tools for Markdown, Homebrew, HTTP jobs and DuckDB
 
-An agent tidies your project notes, but you want to undo just one change. Your app needs to send a reminder tomorrow, but it already knows how to send one when an HTTP request comes in. Ferrow and Pushq take on those two chores. Alongside them, Mead gives Homebrew a Mac interface and Duckcat brings a desktop SQL workspace to DuckDB.
+An AI assistant tidying a project brief can change a delivery date as easily as it fixes a typo. Ferrow keeps a record of those edits so the author can take one back. Three other releases cover different parts of a developer’s day. Mead puts Homebrew updates in a Mac app, Pushq delivers scheduled jobs to a web application, and Duckcat 0.1.0 brings a desktop query editor to DuckDB.
 
-## Ferrow records changes an agent makes to Markdown
+## Ferrow keeps an undo history for AI edits to Markdown
 
-[Ferrow](https://ferrow.ai/) uses an ordinary folder of Markdown files as its workspace. When the agent rewrites a brief or adds a note, Ferrow records the edit. The CLI can reverse a recorded change by ID, and the reversal gets its own log entry. The files remain readable in another editor if you stop using Ferrow.
+[Ferrow](https://ferrow.ai/) works in a folder of ordinary Markdown files. Before an automated task can change a file, it has to declare which paths it may write to. A task set up to organise meeting notes can have access to that folder alone.
 
-That is useful when the agent touched three files and only got one change wrong. The vault lives on disk; model processing depends on what you connect. Use a hosted model and Ferrow still calls that provider.
+If a revised brief contains the wrong date, the author can use `ferrow log` to find the edit and `ferrow log revert <id>` to reverse it. The reversal gets its own entry, so the history shows both the change and the correction. The files stay on disk and open in any text editor. The model can run on the same computer or through a provider chosen by the author.
 
-## Mead shows the Homebrew commands behind its Mac interface
+## Mead shows which Homebrew packages need an update
 
-[Mead](https://getmead.app/) gives Homebrew users a native Mac app for searching packages, seeing what is outdated, and running maintenance commands such as `brew doctor`. It runs the existing `brew` commands and streams their output, so you can see why an update stalled rather than getting only a progress indicator.
+Homebrew installs and updates software on a Mac. [Mead](https://getmead.app/) gives it a graphical interface, with command-line tools and desktop apps in one list. A user can filter for outdated packages, select the ones to upgrade and watch Homebrew’s output as it runs. If an upgrade stops, the error is visible in the same window.
 
-The project is **pre-alpha**, with unsigned builds for Intel and Apple Silicon. Its useful addition is the view it gives you of the package manager you already use.
+Mead can also export a **Brewfile**, a list of packages that Homebrew can use to recreate the setup on another Mac. The app requires an existing Homebrew installation. Its pre-alpha builds for Intel and Apple Silicon Macs are unsigned.
 
-## Pushq schedules work your app already handles over HTTP
+## Pushq schedules HTTP requests and retries failed jobs
 
-[Pushq](https://github.com/blissfulrays/pushq) is a self-hostable task queue that sends work to an HTTP endpoint. An app can enqueue a reminder for tomorrow and let Pushq call the existing handler when it is due. The queue manages scheduling, retries and rate limits. It uses SQLite for a single instance and supports PostgreSQL for multiple replicas.
+A booking app might need to send a reminder the day before an appointment. With [Pushq](https://github.com/blissfulrays/pushq), the app adds the reminder to a queue when the booking is made. At the scheduled time, Pushq sends an HTTP request to the part of the app that sends the message. Each queue has its own delivery rate, so a morning’s worth of reminders can go out at a pace the email service accepts.
 
-Delivery is **at least once**, so a handler can see the same task again. For a reminder endpoint, keep a record of which task IDs have already sent a message. That keeps the queue’s retries from becoming duplicate reminders.
+A retry matters if the app sends the email but its reply never reaches Pushq. The queue may deliver the task again with the same ID. The app can use that ID with an email provider that supports duplicate protection, so a second attempt doesn’t mean a second reminder. Pushq offers a hosted service and a self-hosted version that uses SQLite on one server or PostgreSQL across several.
 
-## Duckcat gives DuckDB a desktop SQL workspace
+## Duckcat 0.1.0 brings a desktop SQL editor to DuckDB
 
-[Duckcat](https://github.com/mengdu/duckcat) is a desktop client for DuckDB. It puts SQL tabs, a table browser and result export in one place. If you have a local dataset and want to inspect the tables, run a query and hand someone a CSV, you can do that from the same window. The **0.1.0** release has builds for macOS, Windows and Linux; the Mac build is unsigned.
+DuckDB can analyse data on a laptop without a separate database server. [Duckcat](https://github.com/mengdu/duckcat) adds a window for browsing tables and columns, writing SQL queries and exporting the results. [Version 0.1.0](https://github.com/mengdu/duckcat/releases/tag/v0.1.0) ships for macOS, Windows and Linux. The Mac build is unsigned.
 
-The practical test is where each tool saves a step without making the next one harder. Ferrow leaves you with Markdown, Mead shows the actual Brew command, Pushq calls a handler your app already owns, and Duckcat gives you SQL results you can take elsewhere.
+Consider a local database of website visits, like the one [Tiny Traffic uses for analytics](/news/tinytraffic-self-hosted-web-analytics/). To find the busiest pages, an analyst can inspect the table, write a query that counts visits by page and export the result as a CSV for a colleague. Duckcat keeps the saved query handy when it’s time to run next month’s report.
