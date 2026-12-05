@@ -39,6 +39,7 @@ const showcaseRoutes = [
   "/showcase/dota-rest",
 ];
 const newsRoutes = [
+  "/news/openeurollm-prelude-9b",
   "/news/chrome-p256-certificates-github-sha256",
   "/news/qwen4-35b-a3b-open-weights",
   "/news/tinygo-xbintsc-kotlin-hare-language-tooling",

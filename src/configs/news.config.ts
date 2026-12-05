@@ -68,6 +68,17 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "openeurollm-prelude-9b",
+    date: "2026-12-05",
+    title: "OpenEuroLLM releases Prelude 9B with training data, code and logs",
+    summary: "OpenEuroLLM’s first model comes with checkpoints, training code, logs and a multilingual data mix. Here’s what researchers can learn from the release.",
+    kind: "shipped",
+    document: "/news/openeurollm-prelude-9b.md",
+    keywords: ["OpenEuroLLM Prelude 9B", "Prelude 9B model", "multilingual base model", "open LLM training data", "model checkpoints"],
+    minutes: 2,
+    reference: {label: "OpenEuroLLM’s Prelude 9B announcement", href: "https://openeurollm.eu/blog/prelude-announcement"}
+  },
+  {
     slug: "chrome-p256-certificates-github-sha256",
     date: "2026-12-04",
     title: "Chrome sets a P-256 certificate deadline as GitHub previews SHA-256 repositories",
