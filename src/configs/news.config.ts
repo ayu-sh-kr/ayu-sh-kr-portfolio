@@ -68,6 +68,50 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "typescript-71-import-syntax",
+    date: "2026-12-05",
+    title: "TypeScript 7.1 RC: New import syntax for Wasm and assets",
+    summary: "TypeScript 7.1 RC supports source-phase Wasm imports and lets declaration files type asset imports by their attributes, including CSS stylesheets.",
+    kind: "shipped",
+    document: "/news/typescript-71-import-syntax.md",
+    keywords: ["TypeScript 7.1 RC", "TypeScript import syntax", "source-phase imports", "Wasm import source", "TypeScript import attributes"],
+    minutes: 2,
+    reference: {label: "Microsoft’s TypeScript 7.1 RC release notes", href: "https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-rc/"}
+  },
+  {
+    slug: "openeurollm-prelude-9b",
+    date: "2026-12-05",
+    title: "OpenEuroLLM releases Prelude 9B with training data, code and logs",
+    summary: "OpenEuroLLM’s first model comes with checkpoints, training code, logs and a multilingual data mix. Here’s what researchers can learn from the release.",
+    kind: "shipped",
+    document: "/news/openeurollm-prelude-9b.md",
+    keywords: ["OpenEuroLLM Prelude 9B", "Prelude 9B model", "multilingual base model", "open LLM training data", "model checkpoints"],
+    minutes: 2,
+    reference: {label: "OpenEuroLLM’s Prelude 9B announcement", href: "https://openeurollm.eu/blog/prelude-announcement"}
+  },
+  {
+    slug: "chrome-p256-certificates-github-sha256",
+    date: "2026-12-04",
+    title: "Chrome sets a P-256 certificate deadline as GitHub previews SHA-256 repositories",
+    summary: "Chrome plans to stop trusting ECDSA P-256 certificate authorities in March 2027. GitHub now lets developers choose SHA-256 for new repositories in public preview.",
+    kind: "infra",
+    document: "/news/chrome-p256-certificates-github-sha256.md",
+    keywords: ["Chrome P-256 certificate deadline", "ECDSA P-256 CA", "GitHub SHA-256 repositories", "SHA-1", "HTTPS certificate chain"],
+    minutes: 2,
+    reference: {label: "Chrome Security: Keeping HTTPS connections safe", href: "https://blog.google/security/keeping-https-connections-safe-in-chrome/"}
+  },
+  {
+    slug: "qwen4-35b-a3b-open-weights",
+    date: "2026-12-04",
+    title: "December 4 AI launches: Qwen 4 opens its weights, and Haru listens while it talks",
+    summary: "Qwen 4 releases downloadable weights, Haru previews two-way speech, and AWS brings OpenAI inference on-site. Plus MiniMax M4 and the Senate distillation debate.",
+    kind: "shipped",
+    document: "/news/qwen4-35b-a3b-open-weights.md",
+    keywords: ["December 4 AI launches", "Qwen 4", "Qwen4-35B-A3B", "Haru 122B", "full-duplex voice model", "MiniMax M4", "AI model distillation", "Jensen Huang Senate hearing", "OpenAI on-premises AWS AI Factories"],
+    minutes: 4,
+    reference: {label: "Qwen 4 releases and model downloads", href: "https://github.com/QwenLM/Qwen4"}
+  },
+  {
     slug: "tinygo-xbintsc-kotlin-hare-language-tooling",
     date: "2026-12-03",
     title: "TinyGo adds ESP32-P4 support and Kotlin/Wasm goes stable",

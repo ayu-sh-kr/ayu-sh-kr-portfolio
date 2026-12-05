@@ -34,6 +34,21 @@
       "permanent": true
     },
     {
+      "source": "/news/9",
+      "destination": "/news/9/",
+      "permanent": true
+    },
+    {
+      "source": "/news/chrome-p256-certificates-github-sha256",
+      "destination": "/news/chrome-p256-certificates-github-sha256/",
+      "permanent": true
+    },
+    {
+      "source": "/news/cursor-grok-build-openai-claude-aws",
+      "destination": "/news/cursor-grok-build-openai-claude-aws/",
+      "permanent": true
+    },
+    {
       "source": "/news/praveen-kumar-ascii-web-section-design",
       "destination": "/news/ascii-animation-web-design/",
       "permanent": true
@@ -331,11 +346,6 @@
       "permanent": true
     },
     {
-      "source": "/news/9",
-      "destination": "/news/9/",
-      "permanent": true
-    },
-    {
       "source": "/news/abliterated-models-origin-refusals-use-cases",
       "destination": "/news/abliterated-models-origin-refusals-use-cases/",
       "permanent": true
@@ -483,11 +493,6 @@
     {
       "source": "/news/crowdstrike-zscaler-acquisition",
       "destination": "/news/crowdstrike-zscaler-acquisition/",
-      "permanent": true
-    },
-    {
-      "source": "/news/cursor-grok-build-openai-claude-aws",
-      "destination": "/news/cursor-grok-build-openai-claude-aws/",
       "permanent": true
     },
     {
@@ -761,6 +766,11 @@
       "permanent": true
     },
     {
+      "source": "/news/openeurollm-prelude-9b",
+      "destination": "/news/openeurollm-prelude-9b/",
+      "permanent": true
+    },
+    {
       "source": "/news/openscience-ai-research-workbench-stable",
       "destination": "/news/openscience-ai-research-workbench-stable/",
       "permanent": true
@@ -841,13 +851,18 @@
       "permanent": true
     },
     {
+      "source": "/news/railway-environment-variables-security-breach",
+      "destination": "/news/railway-environment-variables-security-breach/",
+      "permanent": true
+    },
+    {
       "source": "/news/qwen-inkling-2-hugging-face-open-weight-models",
       "destination": "/news/qwen-inkling-2-hugging-face-open-weight-models/",
       "permanent": true
     },
     {
-      "source": "/news/railway-environment-variables-security-breach",
-      "destination": "/news/railway-environment-variables-security-breach/",
+      "source": "/news/qwen4-35b-a3b-open-weights",
+      "destination": "/news/qwen4-35b-a3b-open-weights/",
       "permanent": true
     },
     {
@@ -913,6 +928,11 @@
     {
       "source": "/news/tinytraffic-self-hosted-web-analytics",
       "destination": "/news/tinytraffic-self-hosted-web-analytics/",
+      "permanent": true
+    },
+    {
+      "source": "/news/typescript-71-import-syntax",
+      "destination": "/news/typescript-71-import-syntax/",
       "permanent": true
     },
     {
