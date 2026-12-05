@@ -41,6 +41,7 @@ const showcaseRoutes = [
 const newsRoutes = [
   "/news/typescript-71-import-syntax",
   "/news/openeurollm-prelude-9b",
+  "/news/ferrow-mead-pushq-duckcat-developer-tools",
   "/news/chrome-p256-certificates-github-sha256",
   "/news/qwen4-35b-a3b-open-weights",
   "/news/tinygo-xbintsc-kotlin-hare-language-tooling",
