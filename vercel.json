@@ -726,6 +726,11 @@
       "permanent": true
     },
     {
+      "source": "/news/openeurollm-prelude-9b",
+      "destination": "/news/openeurollm-prelude-9b/",
+      "permanent": true
+    },
+    {
       "source": "/news/openscience-ai-research-workbench-stable",
       "destination": "/news/openscience-ai-research-workbench-stable/",
       "permanent": true
