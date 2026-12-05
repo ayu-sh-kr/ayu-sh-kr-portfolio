@@ -68,6 +68,17 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "glamscribe-browser-ocr-library-scans",
+    date: "2026-12-05",
+    title: "GlamScribe lets volunteers turn library scans into searchable text",
+    summary: "GlamScribe sends historical page images to volunteer browser tabs for OCR, then publishes reusable transcriptions alongside the original scans.",
+    kind: "infra",
+    document: "/news/glamscribe-browser-ocr-library-scans.md",
+    keywords: ["GlamScribe", "browser OCR", "WebGPU OCR", "IIIF library scans", "volunteer computing"],
+    minutes: 3,
+    reference: {label: "GlamScribe public library", href: "https://glamscribe.com/"}
+  },
+  {
     slug: "typescript-71-import-syntax",
     date: "2026-12-05",
     title: "TypeScript 7.1 RC: New import syntax for Wasm and assets",

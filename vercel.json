@@ -526,6 +526,11 @@
       "permanent": true
     },
     {
+      "source": "/news/glamscribe-browser-ocr-library-scans",
+      "destination": "/news/glamscribe-browser-ocr-library-scans/",
+      "permanent": true
+    },
+    {
       "source": "/news/glm-5-4-loop-transformer",
       "destination": "/news/glm-5-4-loop-transformer/",
       "permanent": true
