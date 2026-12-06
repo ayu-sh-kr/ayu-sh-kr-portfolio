@@ -286,6 +286,19 @@ dota-toast {
   background: color-mix(in srgb, var(--contrast-foreground-color) 24%, transparent);
 }
 
+.dota-toast__dismiss {
+  flex: 0 0 auto;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
 .dota-toast__instructions,
 .dota-toast__alerts {
   position: absolute;

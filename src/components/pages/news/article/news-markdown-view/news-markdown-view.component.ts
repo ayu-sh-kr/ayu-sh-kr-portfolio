@@ -24,7 +24,7 @@ export class NewsMarkdownViewComponent extends BaseElement {
 
   private migrationObserver?: IntersectionObserver;
   private migrationToastId?: string;
-  private hasOfferedMigrationHelp = false;
+  private migrationHandled = false;
   private hasViewedMigrationLink = false;
 
   constructor() {
@@ -44,74 +44,64 @@ export class NewsMarkdownViewComponent extends BaseElement {
   /** Counts a link activation without including the address or draft in analytics. */
   @BindEvent({event: "click", id: "[data-migration-email]"})
   onMigrationEmailClick(): void {
-    this.rememberMigrationOffer();
+    this.rememberMigrationAction();
     if (this.migrationToastId) Toast.dismiss(this.migrationToastId);
     publishAnalyticsEvent({eventName: "contact_click", params: {method: "email", surface: "migration_help_inline"}});
   }
 
-  /** Keep the automatic offer quiet on return visits in this tab, including after a reload. */
-  private rememberMigrationOffer(): void {
-    this.hasOfferedMigrationHelp = true;
+  /** Remembers a reader’s explicit choice for return visits in this tab. */
+  private rememberMigrationAction(): void {
+    this.migrationHandled = true;
     try {
-      sessionStorage.setItem("dispatch-migration-help-seen", "1");
+      sessionStorage.setItem("dispatch-migration-help-handled", "1");
     } catch {
       // The per-visit flag still works when browser storage is unavailable.
     }
   }
 
-  /** Shows the offer at the first export heading or when a reader jumps straight to the builder comparison. */
+  /** Offers migration help when the article is ready, including on a direct or hydrated visit. */
   @OnEvent("connected", true)
-  watchMigrationSection(): void {
-    this.migrationObserver?.disconnect();
-    if (import.meta.env.SSR || typeof IntersectionObserver === "undefined") {
-      return;
-    }
-
-    const triggers = this.querySelectorAll("h2 [data-migration-help]");
+  async activateMigrationHelp(): Promise<void> {
+    if (import.meta.env.SSR) return;
     const email = this.querySelector<HTMLAnchorElement>("a[data-migration-email]");
-    if (!triggers.length || !email) {
-      return;
+    if (!email) return;
+
+    this.migrationObserver?.disconnect();
+    if (!this.hasViewedMigrationLink && typeof IntersectionObserver !== "undefined") {
+      this.migrationObserver = new IntersectionObserver((entries, observer) => {
+        if (!entries.some(entry => entry.isIntersecting && entry.intersectionRatio >= 0.5)) return;
+        if (observer !== this.migrationObserver || !this.isConnected) return;
+        observer.disconnect();
+        this.hasViewedMigrationLink = true;
+        publishAnalyticsEvent({
+          eventName: "section_view",
+          params: {section: "migration_help_inline", page_path: window.location.pathname},
+        });
+      }, {threshold: 0.5});
+      this.migrationObserver.observe(email);
     }
 
+    await Toast.ready;
+    if (!this.isConnected || !this.contains(email) || this.migrationToastId || this.migrationHandled) return;
     try {
-      this.hasOfferedMigrationHelp ||= sessionStorage.getItem("dispatch-migration-help-seen") === "1";
+      if (sessionStorage.getItem("dispatch-migration-help-handled") === "1") return;
     } catch {
-      // Browsers that block storage still get the once-per-visit prompt.
+      // The in-memory flag covers this visit when browser storage is unavailable.
     }
 
-    this.migrationObserver = new IntersectionObserver((entries, observer) => {
-      if (observer !== this.migrationObserver || !this.isConnected) return;
-
-      for (const entry of entries) {
-        if (!entry.isIntersecting || entry.intersectionRatio < 0.5) continue;
-        observer.unobserve(entry.target);
-
-        if (entry.target === email) {
-          this.hasViewedMigrationLink = true;
-          publishAnalyticsEvent({
-            eventName: "section_view",
-            params: {section: "migration_help_inline", page_path: window.location.pathname},
-          });
-        } else if (!this.hasOfferedMigrationHelp) {
-          this.rememberMigrationOffer();
-          const help = newsContent.article.migrationHelp;
-          this.migrationToastId = Toast.note(help.message, {
-            duration: 10_000,
-            action: {
-              label: help.action,
-              onClick: () => {
-                publishAnalyticsEvent({eventName: "contact_click", params: {method: "email", surface: "migration_help_toast"}});
-                window.location.assign(email.href);
-              },
-            },
-          });
-        }
-      }
-    }, {threshold: 0.5});
-    if (!this.hasViewedMigrationLink) this.migrationObserver.observe(email);
-    if (!this.hasOfferedMigrationHelp) {
-      for (const trigger of triggers) this.migrationObserver.observe(trigger);
-    }
+    const help = newsContent.article.migrationHelp;
+    this.migrationToastId = Toast.note(help.message, {
+      sticky: true,
+      onDismiss: () => this.rememberMigrationAction(),
+      action: {
+        label: help.action,
+        onClick: () => {
+          this.rememberMigrationAction();
+          publishAnalyticsEvent({eventName: "contact_click", params: {method: "email", surface: "migration_help_toast"}});
+          window.location.assign(email.href);
+        },
+      },
+    });
   }
 
   /** Accepts the active route's document without coupling Markdown rendering to fetch. */
@@ -127,7 +117,7 @@ export class NewsMarkdownViewComponent extends BaseElement {
     this.markdownLifecycle.revealSkeleton();
     container.querySelector("h1")?.remove();
     this.closest("[data-news-document]")?.setAttribute("aria-busy", "false");
-    this.watchMigrationSection();
+    void this.activateMigrationHelp();
     this.markdownLifecycle.scheduleHashScroll();
   }
 

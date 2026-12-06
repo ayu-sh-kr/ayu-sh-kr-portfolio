@@ -175,7 +175,8 @@ export class DotaToastComponent extends BaseElement implements ToastHost {
     }
 
     while (this.live.size >= MAX_VISIBLE_TOASTS) {
-      const oldest = this.live.values().next().value as ToastRecord | undefined;
+      const oldest = Array.from(this.live.values()).find(record => !record.sticky)
+        ?? this.live.values().next().value;
       if (!oldest) {
         break;
       }
@@ -209,9 +210,9 @@ export class DotaToastComponent extends BaseElement implements ToastHost {
     this.live.set(id, record);
     this.rail.append(element);
     element.style.setProperty("--dota-toast-width", `${this.measureWidth(element)}px`);
-    this.wireToast(record);
+    this.wireToast(record, options.onDismiss);
     this.startEntrance(record);
-    this.runClock();
+    if (!record.sticky) this.runClock();
 
     if (tone === "fail") {
       this.alerts.textContent = message;
@@ -309,6 +310,14 @@ export class DotaToastComponent extends BaseElement implements ToastHost {
       element.querySelector<HTMLElement>(".dota-toast__body")!.append(action);
     }
 
+    if (options.onDismiss) {
+      const close = document.createElement("button");
+      close.type = "button";
+      close.className = "dota-toast__dismiss";
+      close.setAttribute("aria-label", "Dismiss notification");
+      close.textContent = "×";
+      element.querySelector(".dota-toast__body")!.append(close);
+    }
     return element;
   }
 
@@ -349,7 +358,13 @@ export class DotaToastComponent extends BaseElement implements ToastHost {
   }
 
   /** Wires the few interactions that are created dynamically with each toast. */
-  private wireToast(record: ToastRecord): void {
+  private wireToast(record: ToastRecord, onDismiss?: () => void): void {
+    const dismiss = (deltaX: number): void => {
+      if (record.closing) return;
+      onDismiss?.();
+      this.fly(record, deltaX);
+    };
+    record.element.querySelector(".dota-toast__dismiss")?.addEventListener("click", () => dismiss(0));
     const action = record.element.querySelector<HTMLButtonElement>(".dota-toast__action");
     action?.addEventListener("click", () => {
       action.blur();
@@ -364,11 +379,11 @@ export class DotaToastComponent extends BaseElement implements ToastHost {
     });
 
     record.element.addEventListener("keydown", (event) => {
-      if (event.target !== record.element || !["Delete", "Backspace", "Escape"].includes(event.key)) {
+      if ((event.target !== record.element && event.key !== "Escape") || !["Delete", "Backspace", "Escape"].includes(event.key)) {
         return;
       }
       event.preventDefault();
-      this.fly(record, 0);
+      dismiss(0);
     });
 
     let startX: number | null = null;
@@ -400,7 +415,7 @@ export class DotaToastComponent extends BaseElement implements ToastHost {
       record.held = false;
       record.element.style.transition = "";
       if (shouldDismiss) {
-        this.fly(record, deltaX);
+        dismiss(deltaX);
       } else {
         record.element.style.transform = "";
         record.element.style.opacity = "";
@@ -450,8 +465,11 @@ export class DotaToastComponent extends BaseElement implements ToastHost {
     const elapsed = time - (this.lastFrame || time);
     this.lastFrame = time;
     const isPaused = this.isHovering || this.isFocused || document.hidden;
+    let hasCountdown = false;
     this.live.forEach((record) => {
-      if (isPaused || record.sticky || record.pending || record.held || !record.armed) {
+      if (record.sticky) return;
+      hasCountdown = true;
+      if (isPaused || record.pending || record.held || !record.armed) {
         return;
       }
       record.remaining -= elapsed;
@@ -460,7 +478,7 @@ export class DotaToastComponent extends BaseElement implements ToastHost {
         this.expire(record);
       }
     });
-    this.animationFrame = this.live.size ? window.requestAnimationFrame((nextTime) => this.tick(nextTime)) : null;
+    this.animationFrame = hasCountdown ? window.requestAnimationFrame((nextTime) => this.tick(nextTime)) : null;
     if (this.animationFrame === null) {
       this.lastFrame = 0;
     }
