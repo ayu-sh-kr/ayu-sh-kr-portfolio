@@ -27,3 +27,8 @@ Junie Local keeps the full cache in system RAM and a compressed copy on the GPU.
 JetBrains reports a **500,000-token context window** on a machine with 16 GB of GPU memory and 16 GB of system RAM. It measured generation speed in a separate test on an RTX 4090, where Inkling 2 Mini produced 76 tokens per second with a 384,000-token context.
 
 Loading the model is only the start of a local debugging session. AirMind’s 10.6 GiB tells you how much memory Qwen’s weights occupy before the first question. Junie Local shows why the space left over matters when a suggested fix depends on a test failure from ten turns ago and the code the assistant has read since.
+
+## Sources
+
+- [AirMind’s weight formats and M4 benchmarks](https://github.com/fxsjy/AirMind#benchmarks-apple-m4-16-gib-qwen4-35b-a3b)
+- [JetBrains’ Junie Local cache design and Inkling 2 Mini benchmarks](https://blog.jetbrains.com/junie/2026/12/inkling-2-mini-junie-local/)
