@@ -60,6 +60,10 @@
 - [Codex Bootcamp 201: Team Workflows](https://www.ayu-sh-kr.com/events/codex-bootcamp-team-workflows-2026/): A one-hour OpenAI Academy livestream on making Codex workflows repeatable across a team, from repository guidance to worktrees and approvals. [Markdown](https://www.ayu-sh-kr.com/events/codex-bootcamp-team-workflows-2026.md)
 - [Merry Shipmas 2026](https://www.ayu-sh-kr.com/events/merry-shipmas-2026/): A week-long AI app hackathon focused on shipping something people can try, with online participation and optional in-person kickoffs, including Bengaluru. [Markdown](https://www.ayu-sh-kr.com/events/merry-shipmas-2026.md)
 - [DevFest Nagpur 2026](https://www.ayu-sh-kr.com/events/devfest-nagpur-2026/): GDG Nagpur’s developer conference pairs talks on AI, cloud and app development with codelabs, startup demos and an optional pre-day mixer. [Markdown](https://www.ayu-sh-kr.com/events/devfest-nagpur-2026.md)
+- [HackOdisha 6.0](https://www.ayu-sh-kr.com/events/hackodisha-6-2026/): A free, 36-hour online hackathon from NIT Rourkela’s tech club, open to solo builders and teams of up to five. [Markdown](https://www.ayu-sh-kr.com/events/hackodisha-6-2026.md)
+- [DevFest Gurugram 2026](https://www.ayu-sh-kr.com/events/devfest-gurugram-2026/): GDG Gurugram brings local developers together at the Google office for a day of technical talks and community networking. [Markdown](https://www.ayu-sh-kr.com/events/devfest-gurugram-2026.md)
+- [DevFest Prayagraj 2026](https://www.ayu-sh-kr.com/events/devfest-prayagraj-2026/): A full day of AI, Google Cloud, Android and web sessions at the North Central Zone Cultural Centre in Prayagraj. [Markdown](https://www.ayu-sh-kr.com/events/devfest-prayagraj-2026.md)
+- [Salesforce Developer Group Lucknow: Year-End Recap](https://www.ayu-sh-kr.com/events/salesforce-lucknow-year-end-2026/): Lucknow’s Salesforce Developer Group closes the year with an in-person meetup to revisit what members learned and set goals for 2027. [Markdown](https://www.ayu-sh-kr.com/events/salesforce-lucknow-year-end-2026.md)
 
 ## Recent Dispatch notes
 
