@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="369" viewBox="0 0 660 369" id="still" role="img" aria-labelledby="title desc">
+<title id="title">Where AirMind keeps Qwen’s weights</title>
+<desc id="desc">Two modes on a 16 GiB M4 Mac. The default keeps the complete 10.6 GiB weight set in unified memory. With four-bit weights a cache holds frequently used experts, and a missing expert is read from the SSD. Each diagram follows one illustrative access. The rates are the maintainer’s measured generation speeds.</desc>
+<style>
+text {font-family:"Lexend Deca",system-ui,sans-serif;font-weight:400}
+.heading {font-size:22px;fill:#efefeb;letter-spacing:-.4px}
+.label {font-size:17px;fill:#c0cba9}
+.mode {font-size:19px;fill:#dedfd8}
+.stat {font-size:18px;fill:#d0d8c0}
+.small {font-size:15px;fill:#acb0aa}
+path,g {stroke-linejoin:round;stroke-linecap:round}
+.leader {fill:none;stroke:#7e837b;stroke-width:1.15}
+svg:target .motion {display:none}
+@media (prefers-reduced-motion:reduce) {.motion {display:none}}
+@media (max-width:440px) {.label,.stat {font-size:20px} .small {font-size:18px} }
+</style>
+<rect x="1" y="1" width="658" height="367" rx="18" fill="#161618" stroke="#404044"/>
+<text x="330" y="38" class="heading" text-anchor="middle">Where AirMind keeps Qwen’s weights</text>
+<path d="M330 64 V339" stroke="#383a3c"/>
+<g id="resident-weights">
+<text x="171" y="79" class="mode" text-anchor="middle">Resident weights</text>
+<path d="M36.9 181.0 L187.6 268.0 L187.6 274.0 L36.9 187.0 Z" fill="#222327" stroke="#616469" stroke-width="1" />
+<path d="M296.7 205.0 L187.6 268.0 L187.6 274.0 L296.7 211.0 Z" fill="#2c2e31" stroke="#616469" stroke-width="1" />
+<path d="M146.0 118.0 L296.7 205.0 L187.6 268.0 L36.9 181.0 Z" fill="#222427" stroke="#616469" stroke-width="1" />
+<ellipse cx="145.1" cy="124.5" rx="1.8" ry="1.0" fill="#8b8d85"/>
+<ellipse cx="285.4" cy="205.5" rx="1.8" ry="1.0" fill="#8b8d85"/>
+<ellipse cx="48.1" cy="180.5" rx="1.8" ry="1.0" fill="#8b8d85"/>
+<ellipse cx="188.4" cy="261.5" rx="1.8" ry="1.0" fill="#8b8d85"/>
+<path d="M140.8 201.0 L167.7 216.5" fill="none" stroke="#18191a" stroke-width="4.8" />
+<path d="M140.8 201.0 L167.7 216.5" fill="none" stroke="#a3b08b" stroke-width="1.5" />
+<path d="M151.2 210.0 L156.0 209.8 L153.8 205.5" fill="none" stroke="#b2be9f" stroke-width="1.25"/>
+<path d="M195.4 182.5 L172.0 169.0 L150.3 181.5" fill="none" stroke="#18191a" stroke-width="4.8" />
+<path d="M195.4 182.5 L172.0 169.0 L150.3 181.5" fill="none" stroke="#55575a" stroke-width="1.5" />
+<circle r="3.4" fill="#d2e4a7" stroke="#2b3322" stroke-width="1.4" opacity="0" class="motion"><animateMotion dur="10s" repeatCount="indefinite" calcMode="linear" path="M140.8 201.0 L167.7 216.5" keyPoints="0;0;1;1" keyTimes="0;0.14;0.34;1"/><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.14;0.148;0.332;0.34;1"/></circle>
+<circle r="3.4" fill="#d2e4a7" stroke="#2b3322" stroke-width="1.4" opacity="0" class="motion"><animateMotion dur="10s" repeatCount="indefinite" calcMode="linear" path="M140.8 201.0 L167.7 216.5" keyPoints="0;0;1;1" keyTimes="0;0.185;0.385;1"/><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.185;0.193;0.377;0.385;1"/></circle>
+<path d="M188.4 183.5 L237.8 212.0 L237.8 216.0 L188.4 187.5 Z" fill="#303134" stroke="#7c817b" stroke-width="1" />
+<path d="M265.5 196.0 L237.8 212.0 L237.8 216.0 L265.5 200.0 Z" fill="#37393b" stroke="#7c817b" stroke-width="1" />
+<path d="M216.1 167.5 L265.5 196.0 L237.8 212.0 L188.4 183.5 Z" fill="#45484a" stroke="#7c817b" stroke-width="1" />
+<path d="M193.6 175.5 L237.8 201.0 L237.8 209.0 L193.6 183.5 Z" fill="#303632" stroke="#797e78" stroke-width="1" />
+<path d="M260.3 188.0 L237.8 201.0 L237.8 209.0 L260.3 196.0 Z" fill="#3b403d" stroke="#797e78" stroke-width="1" />
+<path d="M216.1 162.5 L260.3 188.0 L237.8 201.0 L193.6 175.5 Z" fill="#4c514e" stroke="#797e78" stroke-width="1" />
+<path d="M204.0 171.5 L220.5 181.0 L220.5 185.0 L204.0 175.5 Z" fill="#383b3c" stroke="#787c7d" stroke-width="0.8" />
+<path d="M235.2 172.5 L220.5 181.0 L220.5 185.0 L235.2 176.5 Z" fill="#404346" stroke="#787c7d" stroke-width="0.8" />
+<path d="M218.7 163.0 L235.2 172.5 L220.5 181.0 L204.0 171.5 Z" fill="#525558" stroke="#787c7d" stroke-width="0.8" />
+<path d="M226.5 183.5 L236.9 189.5 L236.9 193.5 L226.5 187.5 Z" fill="#383b3c" stroke="#787c7d" stroke-width="0.8" />
+<path d="M249.9 182.0 L236.9 189.5 L236.9 193.5 L249.9 186.0 Z" fill="#404346" stroke="#787c7d" stroke-width="0.8" />
+<path d="M239.5 176.0 L249.9 182.0 L236.9 189.5 L226.5 183.5 Z" fill="#525558" stroke="#787c7d" stroke-width="0.8" />
+<path d="M62.0 177.5 L119.2 210.5 L119.2 214.5 L62.0 181.5 Z" fill="#303134" stroke="#7c817b" stroke-width="1" />
+<path d="M162.5 185.5 L119.2 210.5 L119.2 214.5 L162.5 189.5 Z" fill="#37393b" stroke="#7c817b" stroke-width="1" />
+<path d="M105.3 152.5 L162.5 185.5 L119.2 210.5 L62.0 177.5 Z" fill="#45484a" stroke="#7c817b" stroke-width="1" />
+<path d="M67.2 169.5 L119.2 199.5 L119.2 207.5 L67.2 177.5 Z" fill="#303632" stroke="#99a58d" stroke-width="1" />
+<path d="M157.3 177.5 L119.2 199.5 L119.2 207.5 L157.3 185.5 Z" fill="#3b403d" stroke="#99a58d" stroke-width="1" />
+<path d="M105.3 147.5 L157.3 177.5 L119.2 199.5 L67.2 169.5 Z" fill="#4c514e" stroke="#99a58d" stroke-width="1" />
+<path d="M93.2 153.5 L105.3 160.5 L105.3 164.5 L93.2 157.5 Z" fill="#4e5845" stroke="#9ba78e" stroke-width="0.8" />
+<path d="M116.6 154.0 L105.3 160.5 L105.3 164.5 L116.6 158.0 Z" fill="#5b6652" stroke="#9ba78e" stroke-width="0.8" />
+<path d="M104.4 147.0 L116.6 154.0 L105.3 160.5 L93.2 153.5 Z" fill="#7e8a6f" stroke="#9ba78e" stroke-width="0.8" />
+<g class="motion" opacity="0"><path d="M101.8 151.5 L108.8 155.5" fill="none" stroke="#d6e5af" stroke-width="2.4"/><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.06;0.078;0.222;0.24;1"/></g>
+<path d="M108.8 162.5 L120.9 169.5 L120.9 173.5 L108.8 166.5 Z" fill="#4e5845" stroke="#9ba78e" stroke-width="0.8" />
+<path d="M132.1 163.0 L120.9 169.5 L120.9 173.5 L132.1 167.0 Z" fill="#5b6652" stroke="#9ba78e" stroke-width="0.8" />
+<path d="M120.0 156.0 L132.1 163.0 L120.9 169.5 L108.8 162.5 Z" fill="#7e8a6f" stroke="#9ba78e" stroke-width="0.8" />
+<g class="motion" opacity="0"><path d="M117.4 160.5 L124.3 164.5" fill="none" stroke="#d6e5af" stroke-width="2.4"/><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.072;0.090;0.222;0.24;1"/></g>
+<path d="M124.3 171.5 L136.5 178.5 L136.5 182.5 L124.3 175.5 Z" fill="#4e5845" stroke="#9ba78e" stroke-width="0.8" />
+<path d="M147.7 172.0 L136.5 178.5 L136.5 182.5 L147.7 176.0 Z" fill="#5b6652" stroke="#9ba78e" stroke-width="0.8" />
+<path d="M135.6 165.0 L147.7 172.0 L136.5 178.5 L124.3 171.5 Z" fill="#7e8a6f" stroke="#9ba78e" stroke-width="0.8" />
+<g class="motion" opacity="0"><path d="M133.0 169.5 L139.9 173.5" fill="none" stroke="#d6e5af" stroke-width="2.4"/><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.08399999999999999;0.102;0.222;0.24;1"/></g>
+<path d="M76.7 163.0 L88.8 170.0 L88.8 174.0 L76.7 167.0 Z" fill="#4e5845" stroke="#9ba78e" stroke-width="0.8" />
+<path d="M100.1 163.5 L88.8 170.0 L88.8 174.0 L100.1 167.5 Z" fill="#5b6652" stroke="#9ba78e" stroke-width="0.8" />
+<path d="M88.0 156.5 L100.1 163.5 L88.8 170.0 L76.7 163.0 Z" fill="#7e8a6f" stroke="#9ba78e" stroke-width="0.8" />
+<g class="motion" opacity="0"><path d="M85.4 161.0 L92.3 165.0" fill="none" stroke="#d6e5af" stroke-width="2.4"/><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.06;0.078;0.234;0.252;1"/></g>
+<path d="M92.3 172.0 L104.4 179.0 L104.4 183.0 L92.3 176.0 Z" fill="#4e5845" stroke="#9ba78e" stroke-width="0.8" />
+<path d="M115.7 172.5 L104.4 179.0 L104.4 183.0 L115.7 176.5 Z" fill="#5b6652" stroke="#9ba78e" stroke-width="0.8" />
+<path d="M103.6 165.5 L115.7 172.5 L104.4 179.0 L92.3 172.0 Z" fill="#7e8a6f" stroke="#9ba78e" stroke-width="0.8" />
+<g class="motion" opacity="0"><path d="M101.0 170.0 L107.9 174.0" fill="none" stroke="#d6e5af" stroke-width="2.4"/><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.072;0.090;0.234;0.252;1"/></g>
+<path d="M107.9 181.0 L120.0 188.0 L120.0 192.0 L107.9 185.0 Z" fill="#4e5845" stroke="#9ba78e" stroke-width="0.8" />
+<path d="M131.3 181.5 L120.0 188.0 L120.0 192.0 L131.3 185.5 Z" fill="#5b6652" stroke="#9ba78e" stroke-width="0.8" />
+<path d="M119.2 174.5 L131.3 181.5 L120.0 188.0 L107.9 181.0 Z" fill="#7e8a6f" stroke="#9ba78e" stroke-width="0.8" />
+<g class="motion" opacity="0"><path d="M116.6 179.0 L123.5 183.0" fill="none" stroke="#d6e5af" stroke-width="2.4"/><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.08399999999999999;0.102;0.234;0.252;1"/></g>
+<path d="M152.1 222.5 L186.7 242.5 L186.7 246.5 L152.1 226.5 Z" fill="#303134" stroke="#7c817b" stroke-width="1" />
+<path d="M217.9 224.5 L186.7 242.5 L186.7 246.5 L217.9 228.5 Z" fill="#37393b" stroke="#7c817b" stroke-width="1" />
+<path d="M183.2 204.5 L217.9 224.5 L186.7 242.5 L152.1 222.5 Z" fill="#45484a" stroke="#7c817b" stroke-width="1" />
+<path d="M157.3 214.5 L186.7 231.5 L186.7 239.5 L157.3 222.5 Z" fill="#303632" stroke="#797e78" stroke-width="1" />
+<path d="M212.7 216.5 L186.7 231.5 L186.7 239.5 L212.7 224.5 Z" fill="#3b403d" stroke="#797e78" stroke-width="1" />
+<path d="M183.2 199.5 L212.7 216.5 L186.7 231.5 L157.3 214.5 Z" fill="#4c514e" stroke="#797e78" stroke-width="1" />
+<path d="M183.2 203.3 L205.8 216.3 L186.7 227.3 L164.2 214.3 Z" fill="#353a37" stroke="#929a8c" stroke-width="0.85" />
+<path d="M183.2 206.2 L169.4 214.2" fill="none" stroke="#717971" stroke-width="1.2" />
+<path d="M186.7 208.2 L172.8 216.2" fill="none" stroke="#717971" stroke-width="1.2" />
+<path d="M190.2 210.2 L176.3 218.2" fill="none" stroke="#717971" stroke-width="1.2" />
+<path d="M193.6 212.2 L179.8 220.2" fill="none" stroke="#717971" stroke-width="1.2" />
+<g class="motion" opacity="0"><path d="M183.2 206.0 L169.4 214.0 L185.0 223.0" fill="none" stroke="#d6e5af" stroke-width="2.4"/><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.32;0.338;0.502;0.52;1"/></g>
+<text x="37" y="113" text-anchor="start" class="label">Unified memory</text><path d="M95.0 120.0 L89.0 139.0 L102.7 167.0" class="leader"/>
+<circle cx="102.7" cy="167.0" r="2.2" fill="#b6c59a"/>
+<text x="263" y="253" text-anchor="middle" class="label">GPU</text><path d="M250.0 239.0 L227.0 230.0 L188.4 221.5" class="leader"/>
+<circle cx="188.4" cy="221.5" r="2.2" fill="#b6c59a"/>
+<text x="171" y="310" class="stat" text-anchor="middle">28–36 tokens/s</text>
+</g>
+<g id="streamed-weights">
+<text x="489" y="79" class="mode" text-anchor="middle">4-bit streaming</text>
+<path d="M362.9 181.0 L513.6 268.0 L513.6 274.0 L362.9 187.0 Z" fill="#222327" stroke="#616469" stroke-width="1" />
+<path d="M622.7 205.0 L513.6 268.0 L513.6 274.0 L622.7 211.0 Z" fill="#2c2e31" stroke="#616469" stroke-width="1" />
+<path d="M472.0 118.0 L622.7 205.0 L513.6 268.0 L362.9 181.0 Z" fill="#222427" stroke="#616469" stroke-width="1" />
+<ellipse cx="471.1" cy="124.5" rx="1.8" ry="1.0" fill="#8b8d85"/>
+<ellipse cx="611.4" cy="205.5" rx="1.8" ry="1.0" fill="#8b8d85"/>
+<ellipse cx="374.1" cy="180.5" rx="1.8" ry="1.0" fill="#8b8d85"/>
+<ellipse cx="514.4" cy="261.5" rx="1.8" ry="1.0" fill="#8b8d85"/>
+<path d="M466.8 201.0 L493.7 216.5" fill="none" stroke="#18191a" stroke-width="4.8" />
+<path d="M466.8 201.0 L493.7 216.5" fill="none" stroke="#a3b08b" stroke-width="1.5" />
+<path d="M477.2 210.0 L482.0 209.8 L479.8 205.5" fill="none" stroke="#b2be9f" stroke-width="1.25"/>
+<path d="M521.4 182.5 L498.0 169.0 L476.3 181.5" fill="none" stroke="#18191a" stroke-width="4.8" />
+<path d="M521.4 182.5 L498.0 169.0 L476.3 181.5" fill="none" stroke="#a3b08b" stroke-width="1.5" />
+<path d="M512.7 174.5 L507.9 174.8 L510.1 179.0" fill="none" stroke="#b2be9f" stroke-width="1.25"/>
+<circle r="3.4" fill="#d2e4a7" stroke="#2b3322" stroke-width="1.4" opacity="0" class="motion"><animateMotion dur="10s" repeatCount="indefinite" calcMode="linear" path="M521.4 182.5 L498.0 169.0 L476.3 181.5" keyPoints="0;0;1;1" keyTimes="0;0.11;0.38;1"/><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.11;0.118;0.372;0.38;1"/></circle>
+<circle r="3.4" fill="#d2e4a7" stroke="#2b3322" stroke-width="1.4" opacity="0" class="motion"><animateMotion dur="10s" repeatCount="indefinite" calcMode="linear" path="M521.4 182.5 L498.0 169.0 L476.3 181.5" keyPoints="0;0;1;1" keyTimes="0;0.155;0.425;1"/><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.155;0.163;0.417;0.425;1"/></circle>
+<circle r="3.4" fill="#d2e4a7" stroke="#2b3322" stroke-width="1.4" opacity="0" class="motion"><animateMotion dur="10s" repeatCount="indefinite" calcMode="linear" path="M466.8 201.0 L493.7 216.5" keyPoints="0;0;1;1" keyTimes="0;0.51;0.71;1"/><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.51;0.518;0.702;0.71;1"/></circle>
+<circle r="3.4" fill="#d2e4a7" stroke="#2b3322" stroke-width="1.4" opacity="0" class="motion"><animateMotion dur="10s" repeatCount="indefinite" calcMode="linear" path="M466.8 201.0 L493.7 216.5" keyPoints="0;0;1;1" keyTimes="0;0.555;0.755;1"/><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.555;0.563;0.747;0.755;1"/></circle>
+<path d="M514.4 183.5 L563.8 212.0 L563.8 216.0 L514.4 187.5 Z" fill="#303134" stroke="#7c817b" stroke-width="1" />
+<path d="M591.5 196.0 L563.8 212.0 L563.8 216.0 L591.5 200.0 Z" fill="#37393b" stroke="#7c817b" stroke-width="1" />
+<path d="M542.1 167.5 L591.5 196.0 L563.8 212.0 L514.4 183.5 Z" fill="#45484a" stroke="#7c817b" stroke-width="1" />
+<path d="M519.6 175.5 L563.8 201.0 L563.8 209.0 L519.6 183.5 Z" fill="#303632" stroke="#99a58d" stroke-width="1" />
+<path d="M586.3 188.0 L563.8 201.0 L563.8 209.0 L586.3 196.0 Z" fill="#3b403d" stroke="#99a58d" stroke-width="1" />
+<path d="M542.1 162.5 L586.3 188.0 L563.8 201.0 L519.6 175.5 Z" fill="#4c514e" stroke="#99a58d" stroke-width="1" />
+<path d="M530.0 171.5 L546.5 181.0 L546.5 185.0 L530.0 175.5 Z" fill="#4e5845" stroke="#9ba78e" stroke-width="0.8" />
+<path d="M561.2 172.5 L546.5 181.0 L546.5 185.0 L561.2 176.5 Z" fill="#5b6652" stroke="#9ba78e" stroke-width="0.8" />
+<path d="M544.7 163.0 L561.2 172.5 L546.5 181.0 L530.0 171.5 Z" fill="#7e8a6f" stroke="#9ba78e" stroke-width="0.8" />
+<path d="M552.5 183.5 L562.9 189.5 L562.9 193.5 L552.5 187.5 Z" fill="#383b3c" stroke="#787c7d" stroke-width="0.8" />
+<path d="M575.9 182.0 L562.9 189.5 L562.9 193.5 L575.9 186.0 Z" fill="#404346" stroke="#787c7d" stroke-width="0.8" />
+<path d="M565.5 176.0 L575.9 182.0 L562.9 189.5 L552.5 183.5 Z" fill="#525558" stroke="#787c7d" stroke-width="0.8" />
+<g class="motion" opacity="0"><path d="M540.4 167.5 L551.7 174.0" fill="none" stroke="#d6e5af" stroke-width="2.4"/><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.06;0.078;0.202;0.22;1"/></g>
+<path d="M388.0 177.5 L445.2 210.5 L445.2 214.5 L388.0 181.5 Z" fill="#303134" stroke="#7c817b" stroke-width="1" />
+<path d="M488.5 185.5 L445.2 210.5 L445.2 214.5 L488.5 189.5 Z" fill="#37393b" stroke="#7c817b" stroke-width="1" />
+<path d="M431.3 152.5 L488.5 185.5 L445.2 210.5 L388.0 177.5 Z" fill="#45484a" stroke="#7c817b" stroke-width="1" />
+<path d="M393.2 169.5 L445.2 199.5 L445.2 207.5 L393.2 177.5 Z" fill="#303632" stroke="#99a58d" stroke-width="1" />
+<path d="M483.3 177.5 L445.2 199.5 L445.2 207.5 L483.3 185.5 Z" fill="#3b403d" stroke="#99a58d" stroke-width="1" />
+<path d="M431.3 147.5 L483.3 177.5 L445.2 199.5 L393.2 169.5 Z" fill="#4c514e" stroke="#99a58d" stroke-width="1" />
+<path d="M419.2 153.5 L431.3 160.5 L431.3 164.5 L419.2 157.5 Z" fill="#4e5845" stroke="#9ba78e" stroke-width="0.8" />
+<path d="M442.6 154.0 L431.3 160.5 L431.3 164.5 L442.6 158.0 Z" fill="#5b6652" stroke="#9ba78e" stroke-width="0.8" />
+<path d="M430.4 147.0 L442.6 154.0 L431.3 160.5 L419.2 153.5 Z" fill="#7e8a6f" stroke="#9ba78e" stroke-width="0.8" />
+<path d="M434.8 162.5 L446.9 169.5 L446.9 173.5 L434.8 166.5 Z" fill="#4e5845" stroke="#9ba78e" stroke-width="0.8" />
+<path d="M458.1 163.0 L446.9 169.5 L446.9 173.5 L458.1 167.0 Z" fill="#5b6652" stroke="#9ba78e" stroke-width="0.8" />
+<path d="M446.0 156.0 L458.1 163.0 L446.9 169.5 L434.8 162.5 Z" fill="#7e8a6f" stroke="#9ba78e" stroke-width="0.8" />
+<path d="M461.6 169.0 L473.7 176.0 L462.5 182.5 L450.3 175.5 Z" fill="#252925" stroke="#97a48a" stroke-width="1.0" />
+<g id="incoming-expert">
+<g opacity="0" class="motion"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.36;.4;.88;.95;1" dur="10s" repeatCount="indefinite"/>
+<path d="M450.3 171.5 L462.5 178.5 L462.5 182.5 L450.3 175.5 Z" fill="#4e5845" stroke="#9ba78e" stroke-width="0.8" />
+<path d="M473.7 172.0 L462.5 178.5 L462.5 182.5 L473.7 176.0 Z" fill="#5b6652" stroke="#9ba78e" stroke-width="0.8" />
+<path d="M461.6 165.0 L473.7 172.0 L462.5 178.5 L450.3 171.5 Z" fill="#7e8a6f" stroke="#9ba78e" stroke-width="0.8" />
+</g>
+</g>
+<path d="M402.7 163.0 L414.8 170.0 L414.8 174.0 L402.7 167.0 Z" fill="#4e5845" stroke="#9ba78e" stroke-width="0.8" />
+<path d="M426.1 163.5 L414.8 170.0 L414.8 174.0 L426.1 167.5 Z" fill="#5b6652" stroke="#9ba78e" stroke-width="0.8" />
+<path d="M414.0 156.5 L426.1 163.5 L414.8 170.0 L402.7 163.0 Z" fill="#7e8a6f" stroke="#9ba78e" stroke-width="0.8" />
+<path d="M418.3 172.0 L430.4 179.0 L430.4 183.0 L418.3 176.0 Z" fill="#4e5845" stroke="#9ba78e" stroke-width="0.8" />
+<path d="M441.7 172.5 L430.4 179.0 L430.4 183.0 L441.7 176.5 Z" fill="#5b6652" stroke="#9ba78e" stroke-width="0.8" />
+<path d="M429.6 165.5 L441.7 172.5 L430.4 179.0 L418.3 172.0 Z" fill="#7e8a6f" stroke="#9ba78e" stroke-width="0.8" />
+<path d="M433.9 181.0 L446.0 188.0 L446.0 192.0 L433.9 185.0 Z" fill="#4e5845" stroke="#9ba78e" stroke-width="0.8" />
+<path d="M457.3 181.5 L446.0 188.0 L446.0 192.0 L457.3 185.5 Z" fill="#5b6652" stroke="#9ba78e" stroke-width="0.8" />
+<path d="M445.2 174.5 L457.3 181.5 L446.0 188.0 L433.9 181.0 Z" fill="#7e8a6f" stroke="#9ba78e" stroke-width="0.8" />
+<path d="M478.1 222.5 L512.7 242.5 L512.7 246.5 L478.1 226.5 Z" fill="#303134" stroke="#7c817b" stroke-width="1" />
+<path d="M543.9 224.5 L512.7 242.5 L512.7 246.5 L543.9 228.5 Z" fill="#37393b" stroke="#7c817b" stroke-width="1" />
+<path d="M509.2 204.5 L543.9 224.5 L512.7 242.5 L478.1 222.5 Z" fill="#45484a" stroke="#7c817b" stroke-width="1" />
+<path d="M483.3 214.5 L512.7 231.5 L512.7 239.5 L483.3 222.5 Z" fill="#303632" stroke="#797e78" stroke-width="1" />
+<path d="M538.7 216.5 L512.7 231.5 L512.7 239.5 L538.7 224.5 Z" fill="#3b403d" stroke="#797e78" stroke-width="1" />
+<path d="M509.2 199.5 L538.7 216.5 L512.7 231.5 L483.3 214.5 Z" fill="#4c514e" stroke="#797e78" stroke-width="1" />
+<path d="M509.2 203.3 L531.8 216.3 L512.7 227.3 L490.2 214.3 Z" fill="#353a37" stroke="#929a8c" stroke-width="0.85" />
+<path d="M509.2 206.2 L495.4 214.2" fill="none" stroke="#717971" stroke-width="1.2" />
+<path d="M512.7 208.2 L498.8 216.2" fill="none" stroke="#717971" stroke-width="1.2" />
+<path d="M516.2 210.2 L502.3 218.2" fill="none" stroke="#717971" stroke-width="1.2" />
+<path d="M519.6 212.2 L505.8 220.2" fill="none" stroke="#717971" stroke-width="1.2" />
+<g class="motion" opacity="0"><path d="M509.2 206.0 L495.4 214.0 L511.0 223.0" fill="none" stroke="#d6e5af" stroke-width="2.4"/><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.68;0.698;0.862;0.88;1"/></g>
+<text x="577" y="120" text-anchor="middle" class="label">SSD</text><path d="M575.0 128.0 L563.0 143.0 L566.4 181.5" class="leader"/>
+<circle cx="566.4" cy="181.5" r="2.2" fill="#b6c59a"/>
+<text x="489" y="310" class="stat" text-anchor="middle">15–18 tokens/s</text>
+</g>
+<text x="330" y="347" class="small" text-anchor="middle">Output generation on an M4 Mac with 16 GiB of memory</text>
+</svg>

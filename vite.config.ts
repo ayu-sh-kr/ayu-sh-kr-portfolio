@@ -40,6 +40,7 @@ const showcaseRoutes = [
 ];
 const newsRoutes = [
   "/news/glamscribe-browser-ocr-library-scans",
+  "/news/airmind-junie-local-ai-memory",
   "/news/typescript-71-import-syntax",
   "/news/openeurollm-prelude-9b",
   "/news/ferrow-mead-pushq-duckcat-developer-tools",
