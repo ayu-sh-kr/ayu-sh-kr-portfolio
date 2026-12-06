@@ -9,7 +9,7 @@ const ANALYTICS_CONTACT_METHODS: readonly AnalyticsContactMethod[] = ["email", "
 /** Stable UI surfaces used to group conversion and navigation events. */
 export type AnalyticsSurface =
   | "migration_help_inline"
-  | "migration_help_dialog"
+  | "migration_help_toast"
   | "home_contact"
   | "pricing_contact"
   | "showcase_cta"

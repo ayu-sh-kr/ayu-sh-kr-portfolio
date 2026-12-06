@@ -34,10 +34,8 @@ export const newsContent = {
     next: "Next",
     more: "More from the Dispatch",
     migrationHelp: {
-      title: "Want a hand planning your app’s move?",
-      body: "Tell me what your app runs on and what matters most to keep working. I can help you choose where to host it and what to move first.",
-      confirm: "Email Ayush about my migration",
-      cancel: "Keep reading",
+      message: "Need help moving your app?",
+      action: "Email Ayush",
     },
     subscription: {
       ariaLabel: "Subscribe to the Dispatch",

@@ -4,7 +4,7 @@ import {html, trustedHTML} from "@ayu-sh-kr/dota-wrap/rendering";
 import {MD_RENDERED_EVENT, type MdRenderedDetail} from "@ayu-sh-kr/dota-md";
 import {newsContent} from "@app/data/news-content.ts";
 import {publishAnalyticsEvent} from "@app/utils/analytics.utils.ts";
-import {Alert} from "@app/service/alert.service.ts";
+import {Toast} from "@app/service/toast.service.ts";
 import {NEWS_MARKDOWN_SOURCE_EVENT} from "@app/events/news.events.ts";
 import {MarkdownLifecycleUtils} from "@app/utils/markdown-lifecycle.utils.ts";
 
@@ -23,6 +23,7 @@ export class NewsMarkdownViewComponent extends BaseElement {
   readonly markdownLifecycle = new MarkdownLifecycleUtils(this);
 
   private migrationObserver?: IntersectionObserver;
+  private migrationToastId?: string;
   private hasOfferedMigrationHelp = false;
   private hasViewedMigrationLink = false;
 
@@ -44,6 +45,7 @@ export class NewsMarkdownViewComponent extends BaseElement {
   @BindEvent({event: "click", id: "[data-migration-email]"})
   onMigrationEmailClick(): void {
     this.rememberMigrationOffer();
+    if (this.migrationToastId) Toast.dismiss(this.migrationToastId);
     publishAnalyticsEvent({eventName: "contact_click", params: {method: "email", surface: "migration_help_inline"}});
   }
 
@@ -57,7 +59,7 @@ export class NewsMarkdownViewComponent extends BaseElement {
     }
   }
 
-  /** Offers help after the comparison on hydrated and client-rendered articles. */
+  /** Shows the offer at the first export heading or when a reader jumps straight to the builder comparison. */
   @OnEvent("connected", true)
   watchMigrationSection(): void {
     this.migrationObserver?.disconnect();
@@ -65,9 +67,9 @@ export class NewsMarkdownViewComponent extends BaseElement {
       return;
     }
 
-    const heading = this.querySelector("[data-migration-help]")?.closest("h2");
+    const triggers = this.querySelectorAll("h2 [data-migration-help]");
     const email = this.querySelector<HTMLAnchorElement>("a[data-migration-email]");
-    if (!heading || !email) {
+    if (!triggers.length || !email) {
       return;
     }
 
@@ -92,18 +94,24 @@ export class NewsMarkdownViewComponent extends BaseElement {
           });
         } else if (!this.hasOfferedMigrationHelp) {
           this.rememberMigrationOffer();
-          void Alert.ask({
-            ...newsContent.article.migrationHelp,
-            onConfirm: () => {
-              publishAnalyticsEvent({eventName: "contact_click", params: {method: "email", surface: "migration_help_dialog"}});
-              window.location.assign(email.href);
+          const help = newsContent.article.migrationHelp;
+          this.migrationToastId = Toast.note(help.message, {
+            duration: 10_000,
+            action: {
+              label: help.action,
+              onClick: () => {
+                publishAnalyticsEvent({eventName: "contact_click", params: {method: "email", surface: "migration_help_toast"}});
+                window.location.assign(email.href);
+              },
             },
           });
         }
       }
     }, {threshold: 0.5});
     if (!this.hasViewedMigrationLink) this.migrationObserver.observe(email);
-    if (!this.hasOfferedMigrationHelp) this.migrationObserver.observe(heading);
+    if (!this.hasOfferedMigrationHelp) {
+      for (const trigger of triggers) this.migrationObserver.observe(trigger);
+    }
   }
 
   /** Accepts the active route's document without coupling Markdown rendering to fetch. */
@@ -124,11 +132,15 @@ export class NewsMarkdownViewComponent extends BaseElement {
   }
 
   /** Cancels pending Markdown work when navigation removes the note. */
-  @OnEvent("disconnected", true)
-  cleanupMarkdown(): void {
+  override disconnectedCallback(): void {
     this.migrationObserver?.disconnect();
     this.migrationObserver = undefined;
+    if (this.migrationToastId) {
+      Toast.dismiss(this.migrationToastId);
+      this.migrationToastId = undefined;
+    }
     this.markdownLifecycle.disconnect();
+    super.disconnectedCallback();
   }
 
   /** Renders the article skeleton around the themed `<md-view>`. */
