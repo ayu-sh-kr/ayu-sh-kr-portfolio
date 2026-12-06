@@ -3,6 +3,7 @@ import {type ApplicationEvent, OnEvent} from "@ayu-sh-kr/dota-wrap/event";
 import {html, trustedHTML} from "@ayu-sh-kr/dota-wrap/rendering";
 import {MD_RENDERED_EVENT, type MdRenderedDetail} from "@ayu-sh-kr/dota-md";
 import {newsContent} from "@app/data/news-content.ts";
+import {publishAnalyticsEvent} from "@app/utils/analytics.utils.ts";
 import {Alert} from "@app/service/alert.service.ts";
 import {NEWS_MARKDOWN_SOURCE_EVENT} from "@app/events/news.events.ts";
 import {MarkdownLifecycleUtils} from "@app/utils/markdown-lifecycle.utils.ts";
@@ -23,6 +24,7 @@ export class NewsMarkdownViewComponent extends BaseElement {
 
   private migrationObserver?: IntersectionObserver;
   private hasOfferedMigrationHelp = false;
+  private hasViewedMigrationLink = false;
 
   constructor() {
     super();
@@ -38,34 +40,70 @@ export class NewsMarkdownViewComponent extends BaseElement {
     }
   }
 
-  /** Watches an already-rendered migration heading when the static article hydrates. */
+  /** Counts a link activation without including the address or draft in analytics. */
+  @BindEvent({event: "click", id: "[data-migration-email]"})
+  onMigrationEmailClick(): void {
+    this.rememberMigrationOffer();
+    publishAnalyticsEvent({eventName: "contact_click", params: {method: "email", surface: "migration_help_inline"}});
+  }
+
+  /** Keep the automatic offer quiet on return visits in this tab, including after a reload. */
+  private rememberMigrationOffer(): void {
+    this.hasOfferedMigrationHelp = true;
+    try {
+      sessionStorage.setItem("dispatch-migration-help-seen", "1");
+    } catch {
+      // The per-visit flag still works when browser storage is unavailable.
+    }
+  }
+
+  /** Offers help after the comparison on hydrated and client-rendered articles. */
   @OnEvent("connected", true)
   watchMigrationSection(): void {
     this.migrationObserver?.disconnect();
-    if (import.meta.env.SSR || this.hasOfferedMigrationHelp || typeof IntersectionObserver === "undefined") {
+    if (import.meta.env.SSR || typeof IntersectionObserver === "undefined") {
       return;
     }
 
     const heading = this.querySelector("[data-migration-help]")?.closest("h2");
-    if (!heading) {
+    const email = this.querySelector<HTMLAnchorElement>("a[data-migration-email]");
+    if (!heading || !email) {
       return;
     }
 
-    this.migrationObserver = new IntersectionObserver((entries, observer) => {
-      if (observer !== this.migrationObserver || !this.isConnected || !entries.some(entry => entry.isIntersecting)) {
-        return;
-      }
+    try {
+      this.hasOfferedMigrationHelp ||= sessionStorage.getItem("dispatch-migration-help-seen") === "1";
+    } catch {
+      // Browsers that block storage still get the once-per-visit prompt.
+    }
 
-      observer.disconnect();
-      this.migrationObserver = undefined;
-      this.hasOfferedMigrationHelp = true;
-      const {emailHref, ...options} = newsContent.article.migrationHelp;
-      void Alert.ask({
-        ...options,
-        onConfirm: () => { window.location.assign(emailHref); },
-      });
+    this.migrationObserver = new IntersectionObserver((entries, observer) => {
+      if (observer !== this.migrationObserver || !this.isConnected) return;
+
+      for (const entry of entries) {
+        if (!entry.isIntersecting || entry.intersectionRatio < 0.5) continue;
+        observer.unobserve(entry.target);
+
+        if (entry.target === email) {
+          this.hasViewedMigrationLink = true;
+          publishAnalyticsEvent({
+            eventName: "section_view",
+            params: {section: "migration_help_inline", page_path: window.location.pathname},
+          });
+        } else if (!this.hasOfferedMigrationHelp) {
+          this.rememberMigrationOffer();
+          void Alert.ask({
+            ...newsContent.article.migrationHelp,
+            onConfirm: () => {
+              publishAnalyticsEvent({eventName: "contact_click", params: {method: "email", surface: "migration_help_dialog"}});
+              window.location.assign(email.href);
+            },
+          });
+        }
+      }
     }, {threshold: 0.5});
-    this.migrationObserver.observe(heading);
+    if (!this.hasViewedMigrationLink) this.migrationObserver.observe(email);
+    if (!this.hasOfferedMigrationHelp) this.migrationObserver.observe(heading);
   }
 
   /** Accepts the active route's document without coupling Markdown rendering to fetch. */

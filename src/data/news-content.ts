@@ -1,5 +1,3 @@
-import {MAILTO} from "./email-config.ts";
-
 /** Authored interface copy shared by the Dispatch feed and note permalink. */
 export const newsContent = {
   seo: {
@@ -36,11 +34,10 @@ export const newsContent = {
     next: "Next",
     more: "More from the Dispatch",
     migrationHelp: {
-      title: "Need help moving your app?",
-      body: "If the Rocket.new or Anything shutdown affects your app, tell me what you built and where you’re stuck. I can help you plan the move.",
-      confirm: "Email Ayush",
+      title: "Want a hand planning your app’s move?",
+      body: "Tell me what your app runs on and what matters most to keep working. I can help you choose where to host it and what to move first.",
+      confirm: "Email Ayush about my migration",
       cancel: "Keep reading",
-      emailHref: MAILTO.helloSubject("Help migrating my app from Rocket.new or Anything"),
     },
     subscription: {
       ariaLabel: "Subscribe to the Dispatch",

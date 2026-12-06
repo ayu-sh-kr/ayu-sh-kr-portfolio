@@ -70,11 +70,11 @@ export const newsNotes: readonly NewsNote[] = [
   {
     slug: "rocket-new-anything-ai-app-builder-shutdowns",
     date: "2026-12-06",
-    title: "Rocket.new and Anything are shutting down their AI app builders",
-    summary: "Rocket.new closes on December 31. Anything ends hosting on January 4. Here’s why the builders are closing and how users can move their apps and data.",
+    title: "How to migrate your app before Rocket.new and Anything end hosting",
+    summary: "Rocket.new hosting ends December 31, 2026. Anything hosting ends January 4, 2027. See what to export and which AI app builders can import your existing code.",
     kind: "infra",
     document: "/news/rocket-new-anything-ai-app-builder-shutdowns.md",
-    keywords: ["Rocket.new shutdown", "Anything AI app builder", "app hosting deadlines", "AI app builder code import"],
+    keywords: ["Rocket.new shutdown", "Anything app builder shutdown", "AI app builder migration", "import an existing app", "Replit alternatives"],
     minutes: 4,
     reference: {label: "Anything’s project migration guide", href: "https://www.create.xyz/docs/closure"}
   },

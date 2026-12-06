@@ -1,8 +1,8 @@
-# Rocket.new and Anything are shutting down their AI app builders
+# How to migrate your app before Rocket.new and Anything end hosting
 
-A booking page can outgrow the tool that made it. Once customers have the link and next week’s appointments are in the database, its owner has a live service to look after. That’s the position facing people who published apps with Rocket.new or Anything. Both let users describe an app in plain language and publish it from the same place. Both are now asking those users to move.
+A customer who booked an appointment last week expects the same link to work next week. For businesses that built their booking page with Rocket.new or Anything, keeping that promise now means moving the app, its records and its web address. The two builders are ending hosting days apart. If you already have your export, [jump to the builders that can open it](#ai-app-builders-that-can-import-your-existing-code).
 
-## Why Rocket.new is closing
+## Why Rocket.new is closing and how to export your app
 
 Rocket began in Surat as DhiWise, a developer-tools company. It launched its AI app builder in June 2025 and raised $15 million that September in a round led by Salesforce Ventures. Across its funding rounds, the company raised **$25.2 million** in equity, according to Tracxn figures reported by TechCrunch.
 
@@ -12,7 +12,7 @@ Rocket told customers on November 28 that it would wind down. December 5 was the
 
 Owners can download a ZIP to keep the source code or sync it to a GitHub repository they control. To keep a web app running, Rocket’s migration guide shows how to deploy that repository to the owner’s Vercel account. If the app already uses a Supabase project the owner controls, the new deployment can connect to the same database, sign-in service and uploaded files. An owner who only wants to archive the project should save those records separately from the code.
 
-## Anything is leaving app building
+## Anything’s shutdown dates and export options
 
 Anything grew out of Create, a tool for generating app components. Its users wanted to do more than design a screen, so the team built in databases, sign-in, payments and hosting. An $11 million round led by Footwork in September 2025 brought its reported funding to **$19.5 million**.
 
@@ -22,9 +22,11 @@ Anything’s editor closes on **December 11, 2026**. Published apps stay online 
 
 Two details matter for a live business. Owners who bought a domain through Anything can request a free move to their own Name.com account by December 11, or start an eligible transfer to another registrar by December 28. If the app takes payments, Anything says to release the Stripe account only after the replacement app is live.
 
-## <span data-migration-help>Which AI builders can keep working on the exported code?</span>
+## AI app builders that can import your existing code
 
 The choice depends on what the original builder generated. Rocket uses Next.js for web apps and Flutter for mobile. Anything’s mobile exports use Expo and React Native. If you downloaded Anything’s full archive, set aside the database, uploads and credentials first. Give the new builder the source code, then reconnect the services that code needs.
+
+> **Unsure where your app will run?** Tell me which builder you used and what needs to keep working. I can help you choose a host and work out what to export. <a data-migration-email href="mailto:hello@ayu-sh-kr.com?subject=Moving%20my%20app%20from%20Rocket.new%20or%20Anything&amp;body=Hi%20Ayush%2C%0D%0A%0D%0AI%20built%20my%20app%20with%20%5BRocket.new%20or%20Anything%5D.%20It%20handles%20%5Bwhat%20the%20app%20does%5D.%0D%0AThe%20part%20I%20need%20help%20moving%20is%20%5Bcode%2C%20customer%20data%2C%20sign-in%20or%20payments%5D.">Email Ayush about my migration</a>.
 
 | Builder | Which export fits | How to keep building |
 | --- | --- | --- |
@@ -34,7 +36,7 @@ The choice depends on what the original builder generated. Rocket uses Next.js f
 
 **Lovable offers a different route for a web app.** Its *Upload code* option accepts a source ZIP up to 250 MB. Lovable reads the project and rebuilds its pages and behavior on TanStack Start. You can keep developing that version in Lovable. If you move customer accounts to its backend, upload the records separately and tell users they’ll need to verify their email and choose a new password.
 
-## Keeping the booking link working
+## <span data-migration-help>How to check the app before switching your domain</span>
 
 Before switching the booking page’s address, the owner can open the new deployment, find an existing appointment and make a fresh booking. Once both work, they can point their domain to the new host or send customers a replacement link.
 
