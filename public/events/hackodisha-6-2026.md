@@ -1,9 +1,5 @@
 # HackOdisha 6.0
 
-HackOdisha is a **36-hour online hackathon** organised by NIT Rourkela’s tech club. You can enter on your own or work in a team of up to five. It’s a practical choice if you want a deadline for turning one idea into a working demo, without travelling to a venue.
+NIT Rourkela’s tech club is giving participants **36 hours** to turn an idea into a working demo. The hackathon runs online over the weekend of **11–13 December 2026**.
 
-## When to take part
-
-The event runs **11–13 December 2026** and is free to enter. The date range covers the event window; the build itself lasts 36 hours. Check the [Devfolio event page](https://hackodisha-6a.devfolio.co/overview) for the start time, application status and submission rules.
-
-If you’re entering with a team, agree on what you want someone to be able to try by the end. One complete workflow gives you a clearer demo than several unfinished features.
+Entry is free. You can apply on your own or with a team of up to five. The [HackOdisha page on Devfolio](https://hackodisha-6a.devfolio.co/overview) is where to apply and find the submission rules.

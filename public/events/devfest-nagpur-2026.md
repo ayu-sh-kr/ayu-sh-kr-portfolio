@@ -1,14 +1,12 @@
 # DevFest Nagpur 2026
 
-DevFest Nagpur gives developers several ways to spend a day: learn a tool in a codelab, compare approaches in technical talks, or see what local teams are building at the startup showcases. The advertised topics include Gemini and AI agents, Google Cloud, Firebase, Android, Kotlin, Flutter and the web.
+Sunday is the main conference day in Nagpur. You can try a tool in a codelab, meet a mentor or see a local startup demo its work. Talks cover Gemini and AI agents, Google Cloud, Firebase, Android, Kotlin, Flutter and web development. For anyone who wants more workshop time, the programme starts a day earlier.
 
-## Choose the right day and pass
+## Which pass covers which day?
 
-| Date | Programme | Access |
+| Date | What’s on | Pass |
 | --- | --- | --- |
-| Sat 12 Dec | Pre-day community mixer and two workshops, one on AI in the cloud and another on getting projects ready. | Business Class only. |
-| Sun 13 Dec | Main day, **10:30–20:00 IST**. Keynotes, technical talks, codelabs, mentoring and startup demos. | Economy or Business Class. |
+| Sat 12 Dec | A community mixer and two workshops, one on AI in the cloud and one on preparing projects. | Business Class |
+| Sun 13 Dec | Keynotes, technical talks, codelabs, mentoring and startup demos, **10:30–20:00 IST**. | Economy or Business Class |
 
-The [GDG Nagpur event page](https://gdg.community.dev/events/details/google-gdg-nagpur-presents-devfest-nagpur-2026-central-indias-largest-developer-conference-7th-edition/) lists **₹799** for Economy and **₹1,699** for Business Class. The main day is at the **Dr Babasaheb Ambedkar International Convention Centre**, 89 Kamptee Road, Nagpur. Check the organiser’s listing for pre-day logistics before travelling.
-
-If you are mainly going for technical sessions and demos, the main-day pass covers that programme. The higher tier makes sense if you want the extra workshop and networking time. As of **5 December**, the listing described the programme by format and topic without giving a timed speaker schedule.
+The **₹799 Economy pass** covers Sunday at the **Dr Babasaheb Ambedkar International Convention Centre**, 89 Kamptee Road, Nagpur. The **₹1,699 Business Class pass** includes both days. [GDG Nagpur’s ticket page](https://gdg.community.dev/events/details/google-gdg-nagpur-presents-devfest-nagpur-2026-central-indias-largest-developer-conference-7th-edition/) has registration and arrangements for Saturday.

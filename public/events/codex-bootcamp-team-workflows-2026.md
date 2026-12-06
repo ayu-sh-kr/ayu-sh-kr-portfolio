@@ -1,13 +1,9 @@
 # Codex Bootcamp 201: Team Workflows
 
-Getting useful results from Codex on your own is one thing. Getting a teammate to reproduce the same workflow from a fresh checkout is another. This intermediate OpenAI Academy session looks at the instructions, tools and approvals a team can share instead of rebuilding that setup for each task.
+A teammate opens a fresh checkout and asks Codex to run the tests. Where does it find the command your team uses, and which steps need someone’s approval? In this intermediate OpenAI Academy session, Lisa Preissler and Tanner Wride explain how to set those defaults for everyone working in the repository.
+
+Repository instructions give Codex a common starting point. Sandbox settings and approvals govern what it can do, while the Model Context Protocol (MCP) connects it to other tools. The session also covers skills and automations for recurring tasks, and Git worktrees for running longer jobs in separate working directories.
 
 ## When to join
 
-The [OpenAI Academy livestream](https://academy.openai.com/public/clubs/builders-etkn1/events/codex-bootcamp-201-team-workflows-d1w8vdodq7) runs on **10 December, 18:00–19:00 UTC**. In India it starts at **23:30 IST** and ends at **00:30 IST on 11 December**. The event page lists registration and names OpenAI’s Lisa Preissler and Tanner Wride as speakers.
-
-## What the session covers
-
-The agenda starts with shared context and repository guidance, then covers approvals, sandbox defaults and connecting tools through MCP. Skills and automations address work a team repeats. Worktrees address a different problem: keeping longer-running tasks in separate checkouts so they do not compete for the same working files.
-
-If your team only tries one idea afterward, pick a task two people already run differently and give them the same repository instructions. That gives you a practical test of whether the setup travels.
+The [OpenAI Academy livestream](https://academy.openai.com/public/clubs/builders-etkn1/events/codex-bootcamp-201-team-workflows-d1w8vdodq7) runs on **Thursday, 10 December, from 18:00 to 19:00 UTC**. In India, it starts at **23:30 IST on Thursday** and finishes at **00:30 IST on Friday, 11 December**. Registration is on the livestream page.

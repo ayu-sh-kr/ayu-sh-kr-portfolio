@@ -1,19 +1,15 @@
 # AWS re:Invent 2026
 
-An engineer bringing an AI application into production faces several decisions at once, including how to test generated code, which data an agent can use, and what infrastructure will carry an uneven workload. Those questions connect three of the [five keynotes](https://aws.amazon.com/events/reinvent/sessions/keynotes/) at re:Invent. The other two cover AWS’s product direction and its partner business. Across the wider conference, AWS lists [more than 2,200 sessions](https://aws.amazon.com/events/reinvent/faqs/), including hands-on labs and small-group technical discussions.
+How do you test code written with AI, decide which data an agent can use, or find enough computing power when demand spikes? Those questions ran through three of the [five keynotes](https://aws.amazon.com/events/reinvent/sessions/keynotes/) on the AWS re:Invent programme. The other two focused on AWS’s product plans and its partner business. The wider programme listed [more than 2,200 sessions](https://aws.amazon.com/events/reinvent/faqs/), including hands-on labs and small-group discussions.
 
-## Where and when
+## The week in Las Vegas
 
-The main programme runs **30 November–4 December 2026** across several Las Vegas properties. The Venetian hosts the keynotes and expo, while Caesars Forum hosts the customer showcase. Technical sessions also use other venues, including MGM Grand and Wynn and Encore. Check the building as well as the room in the [daily agenda](https://aws.amazon.com/events/reinvent/agenda/) before booking consecutive sessions. All times below are **Pacific Standard Time (UTC−8)**.
+The conference ran from **30 November to 4 December 2026**. The Venetian hosted the keynotes and expo, Caesars Forum was the venue for the customer showcase, and technical sessions were spread across properties including MGM Grand, Wynn and Encore. The [daily agenda](https://aws.amazon.com/events/reinvent/agenda/) gives the rooms and buildings for individual sessions. All times below are **Pacific Standard Time (UTC−8)**.
 
-## Five days in Las Vegas
-
-| Day | Programme highlights |
+| Day | On the programme |
 | --- | --- |
-| Mon 30 Nov | Technical sessions start at **08:00**. The developer keynote runs **19:30–20:45** at The Venetian. AWS engineer Marc Brooker and applied science director Neha Rungta are among the speakers addressing how developers build and trust AI-assisted applications. |
-| Tue 1 Dec | **08:30–10:45** AWS CEO Matt Garman presents the product keynote. AWS’s Peter DeSantis and DoorDash CEO Tony Xu also join the keynote. Breakouts resume at **11:30**. |
-| Wed 2 Dec | Two keynotes serve different audiences. **08:30–10:00** Swami Sivasubramanian and colleagues cover the data systems behind production agents. **15:00–16:00** Ruba Borno leads the partner programme on selling and delivering solutions through AWS. |
-| Thu 3 Dec | **08:30–10:00** Matt Wood, security chief Amy Herzog and Trainium architect Ron Diamant are among the speakers on infrastructure for variable AI workloads. The security programme continues through **17:30**. |
-| Fri 4 Dec | Technical sessions run **08:00–12:30** at The Venetian and at Wynn and Encore. If you’re heading to the airport that afternoon, check where your last session finishes. |
-
-The agenda also links to the session catalogue for individual breakouts and labs. If you’re watching online, check the livestream schedule before choosing a keynote.
+| Mon 30 Nov | Technical sessions began at **08:00**. The **19:30–20:45** developer keynote featured AWS engineer Marc Brooker and applied science director Neha Rungta on building AI-assisted applications and testing how well they work. |
+| Tue 1 Dec | AWS CEO Matt Garman led the **08:30–10:45** product keynote. The speaker lineup included AWS’s Peter DeSantis and DoorDash CEO Tony Xu. Breakouts were scheduled from **11:30**. |
+| Wed 2 Dec | Swami Sivasubramanian and colleagues were on the programme from **08:30–10:00** to discuss the data systems that agents rely on in production. Ruba Borno’s **15:00–16:00** partner keynote focused on how companies sell and deliver services through AWS. |
+| Thu 3 Dec | The **08:30–10:00** infrastructure keynote addressed the demands AI workloads place on hardware. Scheduled speakers included Matt Wood, security chief Amy Herzog and Trainium architect Ron Diamant. Security sessions continued through **17:30**. |
+| Fri 4 Dec | The final morning of technical sessions ran from **08:00 to 12:30** at The Venetian, Wynn and Encore. |
