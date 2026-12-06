@@ -24,3 +24,10 @@ The release also makes upgrades easier to diagnose. Some settings that version 0
 For the Friday deadlines, the answer is still grounded in the full email thread. If a worker has already processed those emails and the router sends the follow-up there, the model can go straight to the new part of the conversation. That can shorten the pause between asking a quick question and seeing the reply begin.
 
 *Related reading · [How faster inference changes the cost of running a coding agent](/news/deepseek-fireworks-deepinfer-faster-inference/).*
+
+## Sources
+
+- [SGLang 1.0 announcement and router changes](https://www.lmsys.org/blog/2026-12-04-sglang-v1)
+- [How SGLang caches shared token prefixes](https://www.lmsys.org/blog/2026-08-11-unified-radix-cache/)
+- [SGLang 1.0 release notes and upgrade requirements](https://github.com/sgl-project/sglang/releases/tag/v1.0.0)
+- [DeepSeek-V4.1-Flash prompt encoding benchmark on four B300 GPUs](https://github.com/sgl-project/sglang/pull/48928)
