@@ -8,7 +8,9 @@ Rocket began in Surat as DhiWise, a developer-tools company. It launched its AI 
 
 The round that mattered this autumn was the one Rocket couldn’t close. A spokesperson told TechCrunch that investors pulled out after co-founder and CEO Vishal Virani became seriously ill and his return was uncertain. Rocket said it had about two months of cash left. Moneycontrol separately reported that investors reviewing the business had questioned its revenue figures. Rocket disputed that account and said the financial review was unfinished.
 
-Rocket told customers on November 28 that it would wind down. December 5 was the last day to use credits to build. Customers can still download projects or sync code to GitHub before **December 31, 2026**, when the platform closes. Sites hosted by Rocket will go offline, including those using a domain their owner bought separately.
+Rocket told customers on November 28 that it would wind down. December 5 was the last day to use credits to build. Sites hosted by Rocket go offline when the platform closes on **December 31, 2026**, including sites using a domain their owner bought separately.
+
+Owners can download a ZIP to keep the source code or sync it to a GitHub repository they control. To keep a web app running, Rocket’s migration guide shows how to deploy that repository to the owner’s Vercel account. If the app already uses a Supabase project the owner controls, the new deployment can connect to the same database, sign-in service and uploaded files. An owner who only wants to archive the project should save those records separately from the code.
 
 ## Anything is leaving app building
 
@@ -16,16 +18,22 @@ Anything grew out of Create, a tool for generating app components. Its users wan
 
 In an email to customers, Anything said it was taking the company in a new direction. The message announced the end of its app builder and hosting service and left its next product unspecified.
 
-Anything’s editor closes on **December 11, 2026**. Published apps stay online until **January 4, 2027**. Owners can use the migration page to move a project to Replit or download its code, database, uploaded files and the credentials it uses to connect to other services. Exports remain available after hosting ends. Anything will permanently delete the remaining projects and data on **March 4, 2027**.
+Anything’s editor closes on **December 11, 2026**. Published apps stay online until **January 4, 2027**. Owners on free and paid plans have two options at [Anything’s migration page](https://www.anything.com/migrate). To keep editing in an AI builder, import one project at a time into Replit, run the setup prompt Anything supplies, then publish it. To use a different host or hand the project to a developer, choose the full export. It includes the code, database, uploaded files and credentials for connected services. Owners can still retrieve that archive after hosting ends, until Anything deletes the remaining data on **March 4, 2027**.
+
+Two details matter for a live business. Owners who bought a domain through Anything can request a free move to their own Name.com account by December 11, or start an eligible transfer to another registrar by December 28. If the app takes payments, Anything says to release the Stripe account only after the replacement app is live.
 
 ## Keeping the booking link working
 
-For the owner of that booking page, a useful test is to open it on the new host, find an existing appointment and make a fresh booking. That checks whether both the old records and the form made the move. Once those work, the owner can point the familiar domain at the new host, or share a replacement link if customers used an address supplied by the builder. For an Anything customer, that makes January 4 the deadline that matters to the people booking appointments, even though the owner can still retrieve files into March.
+Before switching the booking page’s address, the owner can open the new deployment, find an existing appointment and make a fresh booking. Once both work, they can point their domain to the new host or send customers a replacement link.
+
+For someone who booked an appointment, the move belongs to the business that runs the page. A customer can save their confirmation while the app is available and ask the business whether the same link will still work. If the owner keeps the domain and carries the records over, the customer can return to the familiar address and find their booking.
 
 ## Sources
 
 - [TechCrunch’s interview with Rocket about the wind-down](https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down/)
 - [Moneycontrol on Rocket’s funding talks and customer shutdown notice](https://www.moneycontrol.com/news/business/startup/ai-vibe-coding-startup-rocket-new-informs-users-it-is-shutting-down-by-end-of-year-14091142.html)
+- [Rocket’s guide to moving a web project to your own Vercel account](https://docs.rocket.new/help/migrate-to-vercel/code-download/)
+- [Rocket’s guide to its hosting and backend services](https://docs.rocket.new/help/faq/)
 - [Anything’s account of its origins and Series A](https://www.createanything.com/blog/anything-series-a)
 - [Tech Funding News on Anything’s total funding](https://techfundingnews.com/anything-raises-11m-series-a-no-code-ai-app-development/)
 - [Excerpt from Anything’s customer email](https://news.ycombinator.com/item?id=50767181)
