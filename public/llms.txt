@@ -7,6 +7,7 @@
 - [Home](https://www.ayu-sh-kr.com/): Professional profile, production responsibilities, selected work, and contact information.
 - [Showcase](https://www.ayu-sh-kr.com/showcase/): Case studies covering websites, web products, integrations, platforms, open-source tools, and client delivery.
 - [Blog](https://www.ayu-sh-kr.com/blog/): Technical articles on the web platform, product engineering, cloud infrastructure, databases, and distributed systems.
+- [Events](https://www.ayu-sh-kr.com/events/): Ongoing and upcoming technology conferences with dates and organiser resources.
 - [Yarrtube replaces YouTube recommendations with a feed you choose](https://www.ayu-sh-kr.com/news/yarrtube-self-hosted-youtube-no-recommendations/): Yarrtube mirrors selected YouTube channels to a home server. Retention settings, favorites and Plex watch-state sync give a household control over what stays in its library.
 - [Angular Native brings native iOS and Android apps to Angular](https://www.ayu-sh-kr.com/news/angular-native-mobile-apps/): Angular Native uses React Native Fabric to render iOS and Android controls from Angular templates. See what carries over from the web and how to try it with Expo.
 - [The Dispatch](https://www.ayu-sh-kr.com/news/): Short notes on backend systems, infrastructure, useful reading, and shipped work.
@@ -49,6 +50,20 @@
 - [Operating EventBridge Scheduler](https://www.ayu-sh-kr.com/blog/eventbridge-scheduler-quirks/)
 - [Business logic and authentication middleware](https://www.ayu-sh-kr.com/blog/business-logic-auth-middleware/)
 - [Why use Redis channels?](https://www.ayu-sh-kr.com/blog/why-use-redis-channels/)
+
+## Events
+
+- [AWS re:Invent 2026](https://www.ayu-sh-kr.com/events/aws-reinvent-2026/): The Las Vegas programme spanned more than 2,200 sessions. Five keynotes covered developer tools, data, infrastructure, AWS product plans and the partner business. [Markdown](https://www.ayu-sh-kr.com/events/aws-reinvent-2026.md)
+- [NeurIPS 2026 in Sydney](https://www.ayu-sh-kr.com/events/neurips-sydney-2026/): Six invited talks and 48 workshops fill the Sydney programme, with sessions on AI evaluation, scientific discovery and how agents learn. [Markdown](https://www.ayu-sh-kr.com/events/neurips-sydney-2026.md)
+- [FOSDEM 2027](https://www.ayu-sh-kr.com/events/fosdem-2027/): Open-source communities are hosting 77 developer rooms in Brussels. Project stands give visitors a chance to meet contributors throughout the weekend. [Markdown](https://www.ayu-sh-kr.com/events/fosdem-2027.md)
+- [CNCF On-Demand: Multi-tenant bare-metal Kubernetes with Magnum Cluster API](https://www.ayu-sh-kr.com/events/cncf-bare-metal-kubernetes-2026/): Rico Lin demonstrates how to give each tenant a Kubernetes cluster using Magnum Cluster API, with examples on virtual machines and dedicated hardware. [Markdown](https://www.ayu-sh-kr.com/events/cncf-bare-metal-kubernetes-2026.md)
+- [Codex Bootcamp 201: Team Workflows](https://www.ayu-sh-kr.com/events/codex-bootcamp-team-workflows-2026/): OpenAI Academy’s one-hour livestream covers the repository instructions, tool connections and approvals a team can share when working with Codex. [Markdown](https://www.ayu-sh-kr.com/events/codex-bootcamp-team-workflows-2026.md)
+- [Merry Shipmas 2026](https://www.ayu-sh-kr.com/events/merry-shipmas-2026/): An online hackathon gives AI app builders a week to reach their first users, with optional kickoffs in Bengaluru, San Francisco, London and New York. [Markdown](https://www.ayu-sh-kr.com/events/merry-shipmas-2026.md)
+- [DevFest Nagpur 2026](https://www.ayu-sh-kr.com/events/devfest-nagpur-2026/): GDG Nagpur hosts two days of developer events, with Saturday workshops and a mixer ahead of Sunday’s talks, codelabs and startup demos. [Markdown](https://www.ayu-sh-kr.com/events/devfest-nagpur-2026.md)
+- [HackOdisha 6.0](https://www.ayu-sh-kr.com/events/hackodisha-6-2026/): Solo entrants and teams of up to five can take part in HackOdisha, a free online hackathon organised by NIT Rourkela’s tech club. [Markdown](https://www.ayu-sh-kr.com/events/hackodisha-6-2026.md)
+- [DevFest Gurugram 2026](https://www.ayu-sh-kr.com/events/devfest-gurugram-2026/): Local developers meet for technical talks and conversation at GDG Gurugram’s one-day conference. [Markdown](https://www.ayu-sh-kr.com/events/devfest-gurugram-2026.md)
+- [DevFest Prayagraj 2026](https://www.ayu-sh-kr.com/events/devfest-prayagraj-2026/): DevFest brings a full day of AI, Google Cloud, Android and web sessions to Prayagraj’s North Central Zone Cultural Centre. [Markdown](https://www.ayu-sh-kr.com/events/devfest-prayagraj-2026.md)
+- [Salesforce Developer Group Lucknow: Year-End Recap](https://www.ayu-sh-kr.com/events/salesforce-lucknow-year-end-2026/): Lucknow’s Salesforce developers meet at CloudCentric Infotech to share lessons from 2026 and set learning goals for the coming year. [Markdown](https://www.ayu-sh-kr.com/events/salesforce-lucknow-year-end-2026.md)
 
 ## Recent Dispatch notes
 

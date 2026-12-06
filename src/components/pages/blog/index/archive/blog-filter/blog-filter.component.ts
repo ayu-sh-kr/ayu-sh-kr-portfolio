@@ -1,3 +1,4 @@
+import {renderFilterPill} from "@app/components/navigation/filter-pill/filter-pill.ts";
 import {TemplateResult, html} from "@ayu-sh-kr/dota-wrap/rendering";
 import {ApplicationEventService, BaseElement, BindEvent, Component, WindowListener} from "@ayu-sh-kr/dota-wrap/core";
 import {type ApplicationEvent, OnEvent} from "@ayu-sh-kr/dota-wrap/event";
@@ -57,15 +58,15 @@ export class BlogFilterComponent extends BaseElement {
   }
 
   /** Updates the hash and publishes a category selected by a user-facing control. */
-  @BindEvent({event: "click", id: "[data-blog-filter]"})
+  @BindEvent({event: "click", id: "[data-filter-value]"})
   changeFilter(event: Event): void {
-    const filter = (event.target as HTMLElement | null)?.closest<HTMLButtonElement>("[data-blog-filter]");
+    const filter = (event.target as HTMLElement | null)?.closest<HTMLButtonElement>("[data-filter-value]");
     if (!filter) {
       return;
     }
 
     event.preventDefault();
-    const value = filter.dataset.blogFilter as BlogCategory | "all";
+    const value = filter.dataset.filterValue as BlogCategory | "all";
     const hash = blogFilters.find((item) => item.value === value)?.hash ?? "all";
     window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}#/${hash}`);
     this.publishFilterChange(value);
@@ -88,21 +89,9 @@ export class BlogFilterComponent extends BaseElement {
       <div class="blog-filterbar" aria-label="${blogIndexContent.filter.ariaLabel}">
         <div class="blog-container blog-filter-inner">
           <div class="blog-filter-pills">
-            ${blogFilters.map(
-              (filter) => html`
-                <button
-                  class="form-choice input-sm input-round input-bordered blog-pill${this
-                    .currentFilter === filter.value
-                    ? " is-active"
-                    : ""}"
-                  type="button"
-                  data-blog-filter="${filter.value}"
-                  aria-pressed="${this.currentFilter === filter.value}"
-                >
-                  ${filter.label}
-                </button>
-              `
-            )}
+            ${blogFilters.map(filter => renderFilterPill(
+              filter.value, filter.label, this.currentFilter === filter.value, filter.label
+            ))}
           </div>
           <span class="blog-count"
             >${visibleCount}

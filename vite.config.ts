@@ -1,3 +1,4 @@
+import {events} from "./src/configs/events.config.ts";
 import {archivePageCount, archivePagePath} from "./src/utils/archive-page.utils.ts";
 import { defineConfig, loadEnv, type Plugin } from "vite";
 import { existsSync } from "node:fs";
@@ -265,7 +266,7 @@ export default defineConfig(({ mode }) => {
         ssg: {
           entry: "/src/main.ts",
           autoDetectRoutes: true,
-          routes: ["/offline", ...archiveRoutes, ...blogRoutes, ...newsRoutes, ...showcaseRoutes],
+          routes: ["/offline", "/events", ...events.map(event => `/events/${event.slug}`), ...archiveRoutes, ...blogRoutes, ...newsRoutes, ...showcaseRoutes],
           // Route documents are independent, so prerender them across isolated workers.
           concurrency: 4,
           // Vercel updates the existing vercel.json; kept explicitly in the new deployment form.

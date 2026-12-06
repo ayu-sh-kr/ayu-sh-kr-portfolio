@@ -310,6 +310,91 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/events/event-programme/event-programme.component.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "EventProgrammeComponent",
+          "customElement": true,
+          "tagName": "event-programme",
+          "superclass": {
+            "name": "BaseElement"
+          },
+          "members": [],
+          "attributes": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "EventProgrammeComponent",
+          "declaration": {
+            "name": "EventProgrammeComponent"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "event-programme",
+          "declaration": {
+            "name": "EventProgrammeComponent"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/events/event-story/event-story.component.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "EventStoryComponent",
+          "customElement": true,
+          "tagName": "event-story",
+          "superclass": {
+            "name": "BaseElement"
+          },
+          "members": [
+            {
+              "kind": "field",
+              "name": "slug",
+              "attribute": "slug",
+              "type": {
+                "text": "string"
+              },
+              "default": ""
+            }
+          ],
+          "attributes": [
+            {
+              "name": "slug",
+              "fieldName": "slug",
+              "type": {
+                "text": "string"
+              },
+              "default": ""
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "EventStoryComponent",
+          "declaration": {
+            "name": "EventStoryComponent"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "event-story",
+          "declaration": {
+            "name": "EventStoryComponent"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/pages/blog/article/blog-article-header/blog-article-header.component.js",
       "declarations": [
         {
@@ -7875,6 +7960,72 @@
           "name": "app-error",
           "declaration": {
             "name": "ErrorPage"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/pages/events/event-article.page.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "EventArticlePage",
+          "customElement": true,
+          "tagName": "event-article-page",
+          "superclass": {
+            "name": "DotaPageElement"
+          },
+          "members": [],
+          "attributes": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "EventArticlePage",
+          "declaration": {
+            "name": "EventArticlePage"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "event-article-page",
+          "declaration": {
+            "name": "EventArticlePage"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/pages/events/events.page.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "EventsPage",
+          "customElement": true,
+          "tagName": "events-page",
+          "superclass": {
+            "name": "DotaPageElement"
+          },
+          "members": [],
+          "attributes": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "EventsPage",
+          "declaration": {
+            "name": "EventsPage"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "events-page",
+          "declaration": {
+            "name": "EventsPage"
           }
         }
       ]

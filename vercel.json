@@ -261,6 +261,46 @@
       "permanent": true
     },
     {
+      "source": "/events",
+      "destination": "/events/",
+      "permanent": true
+    },
+    {
+      "source": "/events/aws-reinvent-2026",
+      "destination": "/events/aws-reinvent-2026/",
+      "permanent": true
+    },
+    {
+      "source": "/events/cncf-bare-metal-kubernetes-2026",
+      "destination": "/events/cncf-bare-metal-kubernetes-2026/",
+      "permanent": true
+    },
+    {
+      "source": "/events/codex-bootcamp-team-workflows-2026",
+      "destination": "/events/codex-bootcamp-team-workflows-2026/",
+      "permanent": true
+    },
+    {
+      "source": "/events/devfest-nagpur-2026",
+      "destination": "/events/devfest-nagpur-2026/",
+      "permanent": true
+    },
+    {
+      "source": "/events/fosdem-2027",
+      "destination": "/events/fosdem-2027/",
+      "permanent": true
+    },
+    {
+      "source": "/events/merry-shipmas-2026",
+      "destination": "/events/merry-shipmas-2026/",
+      "permanent": true
+    },
+    {
+      "source": "/events/neurips-sydney-2026",
+      "destination": "/events/neurips-sydney-2026/",
+      "permanent": true
+    },
+    {
       "source": "/legal/privacy",
       "destination": "/legal/privacy/",
       "permanent": true

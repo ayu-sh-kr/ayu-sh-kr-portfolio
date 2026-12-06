@@ -687,7 +687,7 @@
           "name": "blog-filter",
           "source": {
             "file": "./src/components/pages/blog/index/archive/blog-filter/blog-filter.component.ts",
-            "offset": 1214
+            "offset": 1302
           },
           "attributes": [],
           "js": {
@@ -1849,6 +1849,73 @@
           }
         },
         {
+          "name": "event-article-page",
+          "source": {
+            "file": "./src/pages/events/event-article.page.ts",
+            "offset": 510
+          },
+          "attributes": [],
+          "js": {
+            "properties": []
+          }
+        },
+        {
+          "name": "event-programme",
+          "source": {
+            "file": "./src/components/events/event-programme/event-programme.component.ts",
+            "offset": 1897
+          },
+          "attributes": [],
+          "js": {
+            "properties": []
+          }
+        },
+        {
+          "name": "event-story",
+          "source": {
+            "file": "./src/components/events/event-story/event-story.component.ts",
+            "offset": 855
+          },
+          "attributes": [
+            {
+              "name": "slug",
+              "default": "",
+              "required": false,
+              "value": {
+                "type": "string"
+              },
+              "source": {
+                "file": "./src/components/events/event-story/event-story.component.ts",
+                "offset": 1036
+              }
+            }
+          ],
+          "js": {
+            "properties": [
+              {
+                "name": "slug",
+                "type": "string",
+                "default": "",
+                "source": {
+                  "file": "./src/components/events/event-story/event-story.component.ts",
+                  "offset": 1036
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "events-page",
+          "source": {
+            "file": "./src/pages/events/events.page.ts",
+            "offset": 505
+          },
+          "attributes": [],
+          "js": {
+            "properties": []
+          }
+        },
+        {
           "name": "footer-baseline",
           "source": {
             "file": "./src/components/utils/footer/footer-baseline/footer-baseline.component.ts",
@@ -1885,7 +1952,7 @@
           "name": "news-article",
           "source": {
             "file": "./src/components/pages/news/article/news-article/news-article.component.ts",
-            "offset": 3088
+            "offset": 3111
           },
           "attributes": [],
           "js": {
@@ -1907,7 +1974,7 @@
           "name": "news-index",
           "source": {
             "file": "./src/components/pages/news/index/news-index/news-index.component.ts",
-            "offset": 3457
+            "offset": 3545
           },
           "attributes": [],
           "js": {

@@ -155,6 +155,8 @@
 }
 
 .news-dock-panel {
+  max-block-size: calc(100dvh - var(--layout-nav-h) - var(--layout-space-9));
+  overflow-y: auto;
   inline-size: 100%;
   max-inline-size: var(--layout-form-max);
   margin-block-end: var(--layout-space-3);
