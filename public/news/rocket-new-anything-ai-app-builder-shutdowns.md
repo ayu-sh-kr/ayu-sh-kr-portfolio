@@ -6,7 +6,7 @@ A customer who booked an appointment last week expects the same link to work nex
 
 Rocket began in Surat as DhiWise, a developer-tools company. It launched its AI app builder in June 2025 and raised $15 million that September in a round led by Salesforce Ventures. Across its funding rounds, the company raised **$25.2 million** in equity, according to Tracxn figures reported by TechCrunch.
 
-The round that mattered this autumn was the one Rocket couldn’t close. A spokesperson told TechCrunch that investors pulled out after co-founder and CEO Vishal Virani became seriously ill and his return was uncertain. Rocket said it had about two months of cash left. Moneycontrol separately reported that investors reviewing the business had questioned its revenue figures. Rocket disputed that account and said the financial review was unfinished.
+The round that mattered this autumn was the one Rocket couldn’t close. A spokesperson told TechCrunch that investors pulled out after **co-founder and CEO Vishal Virani became seriously ill** and his return was uncertain. Rocket said it had about two months of cash left. Moneycontrol separately reported that investors reviewing the business had questioned its revenue figures. Rocket disputed that account and said the financial review was unfinished.
 
 Rocket told customers on November 28 that it would wind down. December 5 was the last day to use credits to build. Sites hosted by Rocket go offline when the platform closes on **December 31, 2026**, including sites using a domain their owner bought separately.
 
