@@ -1,17 +1,19 @@
 # AirMind and Junie Local: Where local AI puts its memory
 
-A coding agent may fit on your computer when you first open it. Then you feed it source files, test failures and a long conversation, and the memory it needs starts to grow. **AirMind** and **JetBrains’ Junie Local preview** tackle different parts of that problem. One makes a model fit in a Mac’s shared memory. The other makes a long session fit on a discrete GPU by keeping part of its working state in system RAM.
+A debugging session might start with a single error message. By the time a coding assistant suggests a fix, it may have read the failing test, opened the function it calls and worked through a page of logs. When the assistant runs locally, your computer needs memory both for the model itself and for the context it gathers along the way.
 
-## AirMind puts Qwen 4 on a 16 GiB Mac
+## AirMind runs Qwen 4 on a 16 GiB Mac
 
-[AirMind](https://github.com/fxsjy/AirMind) is a Zig and Metal inference runtime with a built-in terminal coding agent for [Qwen 4 35B-A3B](/news/qwen4-35b-a3b-open-weights/). The Mac’s CPU and GPU share one pool of memory, so what the runtime uses comes out of the same budget as your editor and other apps.
+[AirMind](https://github.com/fxsjy/AirMind) runs [Qwen 4 35B-A3B](/news/qwen4-35b-a3b-open-weights/) on Apple silicon and includes a terminal coding agent. Its runtime is written in Zig and uses Metal to run the model on the GPU. The CPU and GPU share the Mac’s memory, so the model draws from the same pool as your editor and other apps.
 
-AirMind’s default on a 16 GiB Mac uses **quantized weights**, a lower-precision representation of the model’s learned parameters. The maintainer’s M4 test reports that the 10.6 GiB weight set stays in unified memory and generates 28–36 tokens per second. A separate 4-bit mode keeps some weights in memory and reads others from the SSD when needed. The same table puts that mode at 15–18 tokens per second. On that Mac, the choice is between keeping smaller weights ready in memory and reading larger ones from disk as the model runs.
+AirMind uses **quantization** to store the model’s weights at lower precision. Its default configuration for a 16 GiB Mac keeps all 10.6 GiB of weights in memory. With that configuration, the maintainer measured 28–36 tokens per second during generation on an M4 Mac. The higher-precision 4-bit version keeps frequently used weights in memory and reads others from the SSD as needed. In the same benchmark, it generated 15–18 tokens per second.
 
-## Junie Local gives long sessions room in system RAM
+## Junie Local uses system RAM for longer sessions
 
-[JetBrains’ preview](https://blog.jetbrains.com/junie/2026/12/inkling-2-mini-junie-local/) starts with [Inkling 2 Mini](/news/inkling-2-mini/) and tackles the memory that grows as you add files and tool output. Its **KV cache** holds intermediate results from earlier tokens so the model can reuse them while generating an answer. JetBrains keeps the full cache in system RAM and a compressed copy in GPU memory. The runtime uses the smaller copy to decide which higher-precision entries to bring back to the GPU.
+In its [Junie Local preview](https://blog.jetbrains.com/junie/2026/12/inkling-2-mini-junie-local/), JetBrains focuses on what grows after [Inkling 2 Mini](/news/inkling-2-mini/) is running. As the model processes more code and tool output, its **key-value (KV) cache** stores the keys and values its attention layers use to refer back to earlier tokens. A long session can take that cache beyond the space left in GPU memory.
 
-JetBrains reports a **500,000-token context** on a machine with 16 GB of GPU memory and 16 GB of system RAM. In its separate RTX 4090 throughput test, the model generated about 76 tokens per second at a 384,000-token context.
+Junie Local keeps the full cache in system RAM and a compressed copy on the GPU. While generating a reply, it uses the compressed copy to predict which entries the model will need in higher precision and fetches those entries ahead of time.
 
-If you’re sizing a machine for local coding, ask two questions: what does it take to load the model, and what does it take to keep a real session going? The first tells you whether the agent starts. The second tells you how much room is left after you give it the files and logs it needs.
+JetBrains reports a **500,000-token context window** on a machine with 16 GB of GPU memory and 16 GB of system RAM. It measured generation speed in a separate test on an RTX 4090, where Inkling 2 Mini produced 76 tokens per second with a 384,000-token context.
+
+Loading the model is only the start of a local debugging session. AirMind’s 10.6 GiB tells you how much memory Qwen’s weights occupy before the first question. Junie Local shows why the space left over matters when a suggested fix depends on a test failure from ten turns ago and the code the assistant has read since.
