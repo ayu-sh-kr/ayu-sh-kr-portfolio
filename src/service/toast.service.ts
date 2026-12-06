@@ -61,6 +61,8 @@ export interface ToastOptions {
   duration?: number;
   /** Keeps the toast visible until a caller or visitor dismisses it. */
   sticky?: boolean;
+  /** Adds a close button and reports explicit dismissal by button, swipe or keyboard. */
+  onDismiss?: () => void;
   /** An optional action shown while the toast is active. */
   action?: ToastAction;
 }
@@ -109,10 +111,14 @@ export interface ToastHost {
  */
 export class ToastService {
   private host: ToastHost | null = null;
+  private signalReady!: () => void;
+  /** Resolves when the persistent notification rail first connects during browser startup. */
+  readonly ready = new Promise<void>(resolve => { this.signalReady = resolve; });
 
   /** Registers the mounted host so application handlers can publish notifications. */
   connect(host: ToastHost): void {
     this.host = host;
+    this.signalReady();
   }
 
   /** Clears the host only when the disconnecting element is still the active host. */

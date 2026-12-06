@@ -68,6 +68,17 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "rocket-new-anything-ai-app-builder-shutdowns",
+    date: "2026-12-06",
+    title: "How to migrate your app before Rocket.new and Anything end hosting",
+    summary: "Rocket.new hosting ends December 31, 2026. Anything hosting ends January 4, 2027. See what to export and which AI app builders can import your existing code.",
+    kind: "infra",
+    document: "/news/rocket-new-anything-ai-app-builder-shutdowns.md",
+    keywords: ["Rocket.new shutdown", "Anything app builder shutdown", "AI app builder migration", "import an existing app", "Replit alternatives"],
+    minutes: 4,
+    reference: {label: "Anything’s project migration guide", href: "https://www.create.xyz/docs/closure"}
+  },
+  {
     slug: "glamscribe-browser-ocr-library-scans",
     date: "2026-12-05",
     title: "GlamScribe lets volunteers turn library scans into searchable text",

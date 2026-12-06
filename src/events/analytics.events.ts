@@ -8,6 +8,8 @@ const ANALYTICS_CONTACT_METHODS: readonly AnalyticsContactMethod[] = ["email", "
 
 /** Stable UI surfaces used to group conversion and navigation events. */
 export type AnalyticsSurface =
+  | "migration_help_inline"
+  | "migration_help_toast"
   | "home_contact"
   | "pricing_contact"
   | "showcase_cta"
@@ -48,6 +50,7 @@ export type AnalyticsPage =
  * viewport, keeping scroll noise out of the analytics stream.
  */
 export type AnalyticsSection =
+  | "migration_help_inline"
   | "news_feed"
   | "news_subscription"
   | "coffee_order"
@@ -315,6 +318,7 @@ export type AnalyticsTrackEvent =
     };
 
 const ANALYTICS_SECTIONS: readonly AnalyticsSection[] = [
+  "migration_help_inline",
   "news_feed",
   "news_subscription",
   "coffee_order",

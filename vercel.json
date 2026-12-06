@@ -886,6 +886,11 @@
       "permanent": true
     },
     {
+      "source": "/news/rocket-new-anything-ai-app-builder-shutdowns",
+      "destination": "/news/rocket-new-anything-ai-app-builder-shutdowns/",
+      "permanent": true
+    },
+    {
       "source": "/news/rune-native-ui-framework",
       "destination": "/news/rune-native-ui-framework/",
       "permanent": true

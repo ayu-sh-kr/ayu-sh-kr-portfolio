@@ -2,6 +2,9 @@ import {BaseElement, BeforeInit, BindEvent, Component} from "@ayu-sh-kr/dota-wra
 import {type ApplicationEvent, OnEvent} from "@ayu-sh-kr/dota-wrap/event";
 import {html, trustedHTML} from "@ayu-sh-kr/dota-wrap/rendering";
 import {MD_RENDERED_EVENT, type MdRenderedDetail} from "@ayu-sh-kr/dota-md";
+import {newsContent} from "@app/data/news-content.ts";
+import {publishAnalyticsEvent} from "@app/utils/analytics.utils.ts";
+import {Toast} from "@app/service/toast.service.ts";
 import {NEWS_MARKDOWN_SOURCE_EVENT} from "@app/events/news.events.ts";
 import {MarkdownLifecycleUtils} from "@app/utils/markdown-lifecycle.utils.ts";
 
@@ -19,6 +22,11 @@ import {MarkdownLifecycleUtils} from "@app/utils/markdown-lifecycle.utils.ts";
 export class NewsMarkdownViewComponent extends BaseElement {
   readonly markdownLifecycle = new MarkdownLifecycleUtils(this);
 
+  private migrationObserver?: IntersectionObserver;
+  private migrationToastId?: string;
+  private migrationHandled = false;
+  private hasViewedMigrationLink = false;
+
   constructor() {
     super();
   }
@@ -31,6 +39,69 @@ export class NewsMarkdownViewComponent extends BaseElement {
     if (!hasHydratedContent) {
       this.markdownLifecycle.startSkeletonTimeout();
     }
+  }
+
+  /** Counts a link activation without including the address or draft in analytics. */
+  @BindEvent({event: "click", id: "[data-migration-email]"})
+  onMigrationEmailClick(): void {
+    this.rememberMigrationAction();
+    if (this.migrationToastId) Toast.dismiss(this.migrationToastId);
+    publishAnalyticsEvent({eventName: "contact_click", params: {method: "email", surface: "migration_help_inline"}});
+  }
+
+  /** Remembers a reader’s explicit choice for return visits in this tab. */
+  private rememberMigrationAction(): void {
+    this.migrationHandled = true;
+    try {
+      sessionStorage.setItem("dispatch-migration-help-handled", "1");
+    } catch {
+      // The per-visit flag still works when browser storage is unavailable.
+    }
+  }
+
+  /** Offers migration help when the article is ready, including on a direct or hydrated visit. */
+  @OnEvent("connected", true)
+  async activateMigrationHelp(): Promise<void> {
+    if (import.meta.env.SSR) return;
+    const email = this.querySelector<HTMLAnchorElement>("a[data-migration-email]");
+    if (!email) return;
+
+    this.migrationObserver?.disconnect();
+    if (!this.hasViewedMigrationLink && typeof IntersectionObserver !== "undefined") {
+      this.migrationObserver = new IntersectionObserver((entries, observer) => {
+        if (!entries.some(entry => entry.isIntersecting && entry.intersectionRatio >= 0.5)) return;
+        if (observer !== this.migrationObserver || !this.isConnected) return;
+        observer.disconnect();
+        this.hasViewedMigrationLink = true;
+        publishAnalyticsEvent({
+          eventName: "section_view",
+          params: {section: "migration_help_inline", page_path: window.location.pathname},
+        });
+      }, {threshold: 0.5});
+      this.migrationObserver.observe(email);
+    }
+
+    await Toast.ready;
+    if (!this.isConnected || !this.contains(email) || this.migrationToastId || this.migrationHandled) return;
+    try {
+      if (sessionStorage.getItem("dispatch-migration-help-handled") === "1") return;
+    } catch {
+      // The in-memory flag covers this visit when browser storage is unavailable.
+    }
+
+    const help = newsContent.article.migrationHelp;
+    this.migrationToastId = Toast.note(help.message, {
+      sticky: true,
+      onDismiss: () => this.rememberMigrationAction(),
+      action: {
+        label: help.action,
+        onClick: () => {
+          this.rememberMigrationAction();
+          publishAnalyticsEvent({eventName: "contact_click", params: {method: "email", surface: "migration_help_toast"}});
+          window.location.assign(email.href);
+        },
+      },
+    });
   }
 
   /** Accepts the active route's document without coupling Markdown rendering to fetch. */
@@ -46,13 +117,20 @@ export class NewsMarkdownViewComponent extends BaseElement {
     this.markdownLifecycle.revealSkeleton();
     container.querySelector("h1")?.remove();
     this.closest("[data-news-document]")?.setAttribute("aria-busy", "false");
+    void this.activateMigrationHelp();
     this.markdownLifecycle.scheduleHashScroll();
   }
 
   /** Cancels pending Markdown work when navigation removes the note. */
-  @OnEvent("disconnected", true)
-  cleanupMarkdown(): void {
+  override disconnectedCallback(): void {
+    this.migrationObserver?.disconnect();
+    this.migrationObserver = undefined;
+    if (this.migrationToastId) {
+      Toast.dismiss(this.migrationToastId);
+      this.migrationToastId = undefined;
+    }
     this.markdownLifecycle.disconnect();
+    super.disconnectedCallback();
   }
 
   /** Renders the article skeleton around the themed `<md-view>`. */
