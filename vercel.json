@@ -901,6 +901,11 @@
       "permanent": true
     },
     {
+      "source": "/news/airmind-junie-local-ai-memory",
+      "destination": "/news/airmind-junie-local-ai-memory/",
+      "permanent": true
+    },
+    {
       "source": "/news/typescript-71-import-syntax",
       "destination": "/news/typescript-71-import-syntax/",
       "permanent": true

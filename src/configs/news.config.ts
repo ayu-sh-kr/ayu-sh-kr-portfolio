@@ -79,6 +79,17 @@ export const newsNotes: readonly NewsNote[] = [
     reference: {label: "GlamScribe public library", href: "https://glamscribe.com/"}
   },
   {
+    slug: "airmind-junie-local-ai-memory",
+    date: "2026-12-06",
+    title: "AirMind and Junie Local: Where local AI puts its memory",
+    summary: "AirMind runs Qwen 4 on a 16 GiB Mac, while JetBrains uses system RAM to give Inkling 2 Mini a 500K-token context in Junie Local.",
+    kind: "infra",
+    document: "/news/airmind-junie-local-ai-memory.md",
+    keywords: ["AirMind", "Junie Local", "Qwen 4 local inference", "Inkling 2 Mini", "KV cache offloading"],
+    minutes: 2,
+    reference: {label: "JetBrains’ Junie Local engineering write-up", href: "https://blog.jetbrains.com/junie/2026/12/inkling-2-mini-junie-local/"}
+  },
+  {
     slug: "typescript-71-import-syntax",
     date: "2026-12-05",
     title: "TypeScript 7.1 RC: New import syntax for Wasm and assets",
