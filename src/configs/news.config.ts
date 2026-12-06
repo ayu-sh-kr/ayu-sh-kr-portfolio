@@ -134,6 +134,17 @@ export const newsNotes: readonly NewsNote[] = [
     reference: {label: "Qwen 4 releases and model downloads", href: "https://github.com/QwenLM/Qwen4"}
   },
   {
+    slug: "sglang-1-0-rust-router-upgrade",
+    date: "2026-12-06",
+    title: "How SGLang 1.0 handles follow-up questions in AI chat",
+    summary: "SGLang can reuse work from earlier messages. Version 1.0 adds a cache-aware Rust router and cuts the wait for a reply in a DeepSeek benchmark.",
+    kind: "infra",
+    document: "/news/sglang-1-0-rust-router-upgrade.md",
+    keywords: ["SGLang 1.0", "LLM inference", "prefix caching", "sgl-router", "time to first token"],
+    minutes: 2,
+    reference: {label: "LMSYS: Announcing SGLang v1.0", href: "https://www.lmsys.org/blog/2026-12-04-sglang-v1"}
+  },
+  {
     slug: "tinygo-xbintsc-kotlin-hare-language-tooling",
     date: "2026-12-03",
     title: "TinyGo adds ESP32-P4 support and Kotlin/Wasm goes stable",
