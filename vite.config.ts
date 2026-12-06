@@ -45,6 +45,7 @@ const newsRoutes = [
   "/news/ferrow-mead-pushq-duckcat-developer-tools",
   "/news/chrome-p256-certificates-github-sha256",
   "/news/qwen4-35b-a3b-open-weights",
+  "/news/sglang-1-0-rust-router-upgrade",
   "/news/tinygo-xbintsc-kotlin-hare-language-tooling",
   "/news/gemini-4-live-cloudflare-varlock",
   "/news/cursor-grok-build-openai-claude-aws",
