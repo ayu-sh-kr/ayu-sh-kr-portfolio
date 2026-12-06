@@ -8,11 +8,21 @@ A debugging session might start with a single error message. By the time a codin
 
 AirMind uses **quantization** to store the model’s weights at lower precision. Its default configuration for a 16 GiB Mac keeps all 10.6 GiB of weights in memory. With that configuration, the maintainer measured 28–36 tokens per second during generation on an M4 Mac. The higher-precision 4-bit version keeps frequently used weights in memory and reads others from the SSD as needed. In the same benchmark, it generated 15–18 tokens per second.
 
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="/news/assets/airmind-junie-local-ai-memory/airmind-weight-placement.svg#still">
+  <img src="/news/assets/airmind-junie-local-ai-memory/airmind-weight-placement.svg" width="660" height="369" loading="lazy" alt="On a 16 GiB M4 Mac, AirMind keeps the default weights in unified memory. In 4-bit mode, it reads missing expert weights from the SSD into its cache.">
+</picture>
+
 ## Junie Local uses system RAM for longer sessions
 
 In its [Junie Local preview](https://blog.jetbrains.com/junie/2026/12/inkling-2-mini-junie-local/), JetBrains focuses on what grows after [Inkling 2 Mini](/news/inkling-2-mini/) is running. As the model processes more code and tool output, its **key-value (KV) cache** stores the keys and values its attention layers use to refer back to earlier tokens. A long session can take that cache beyond the space left in GPU memory.
 
 Junie Local keeps the full cache in system RAM and a compressed copy on the GPU. While generating a reply, it uses the compressed copy to predict which entries the model will need in higher precision and fetches those entries ahead of time.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="/news/assets/airmind-junie-local-ai-memory/junie-cache-prefetch.svg#still">
+  <img src="/news/assets/airmind-junie-local-ai-memory/junie-cache-prefetch.svg" width="660" height="395" loading="lazy" alt="Junie Local uses the compressed KV cache on the GPU to select higher-precision entries to fetch from system RAM before an attention layer needs them.">
+</picture>
 
 JetBrains reports a **500,000-token context window** on a machine with 16 GB of GPU memory and 16 GB of system RAM. It measured generation speed in a separate test on an RTX 4090, where Inkling 2 Mini produced 76 tokens per second with a 384,000-token context.
 
