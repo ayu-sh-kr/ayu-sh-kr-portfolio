@@ -136,11 +136,11 @@ export const newsNotes: readonly NewsNote[] = [
   {
     slug: "sglang-1-0-rust-router-upgrade",
     date: "2026-12-06",
-    title: "SGLang 1.0: What changes when you upgrade from 0.5",
-    summary: "SGLang 1.0 replaces its model gateway with a Rust router, gives admin routes their own key, and rejects settings that 0.5 sometimes accepted with a warning.",
+    title: "How SGLang 1.0 handles follow-up questions in AI chat",
+    summary: "SGLang can reuse work from earlier messages. Version 1.0 adds a cache-aware Rust router and cuts the wait for a reply in a DeepSeek benchmark.",
     kind: "infra",
     document: "/news/sglang-1-0-rust-router-upgrade.md",
-    keywords: ["SGLang 1.0", "SGLang 0.5 upgrade", "sgl-router", "sgl-model-gateway migration", "SGLang admin API key"],
+    keywords: ["SGLang 1.0", "LLM inference", "prefix caching", "sgl-router", "time to first token"],
     minutes: 2,
     reference: {label: "LMSYS: Announcing SGLang v1.0", href: "https://www.lmsys.org/blog/2026-12-04-sglang-v1"}
   },
