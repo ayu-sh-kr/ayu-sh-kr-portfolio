@@ -1985,7 +1985,7 @@
           "name": "news-markdown-view",
           "source": {
             "file": "./src/components/pages/news/article/news-markdown-view/news-markdown-view.component.ts",
-            "offset": 925
+            "offset": 1033
           },
           "attributes": [],
           "js": {
