@@ -316,11 +316,6 @@
       "permanent": true
     },
     {
-      "source": "/events/devfest-agreste-2026",
-      "destination": "/events/devfest-agreste-2026/",
-      "permanent": true
-    },
-    {
       "source": "/events/neurips-sydney-2026",
       "destination": "/events/neurips-sydney-2026/",
       "permanent": true
