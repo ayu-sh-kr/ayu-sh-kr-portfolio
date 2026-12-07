@@ -68,6 +68,17 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "sgx-coding-agent-project-memory",
+    date: "2026-12-07",
+    title: "SGX gives coding agents project memory that lives in Git",
+    summary: "SGX stores code-specific decisions in Git and surfaces them in Claude Code and Codex. See how its local index, agent hooks and review queue fit together.",
+    kind: "shipped",
+    document: "/news/sgx-coding-agent-project-memory.md",
+    keywords: ["SGX.sh", "coding agent project memory", "Claude Code hooks", "Codex project memory", "code decisions in Git"],
+    minutes: 2,
+    reference: {label: "SGX source and README", href: "https://github.com/TimMikeladze/sgx"}
+  },
+  {
     slug: "rocket-new-anything-ai-app-builder-shutdowns",
     date: "2026-12-06",
     title: "How to migrate your app before Rocket.new and Anything end hosting",
