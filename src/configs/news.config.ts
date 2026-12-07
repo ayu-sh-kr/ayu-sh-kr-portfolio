@@ -76,7 +76,7 @@ export const newsNotes: readonly NewsNote[] = [
     document: "/news/rocket-new-anything-ai-app-builder-shutdowns.md",
     keywords: ["Rocket.new shutdown", "Anything app builder shutdown", "AI app builder migration", "import an existing app", "Replit alternatives"],
     minutes: 4,
-    reference: {label: "Anything’s project migration guide", href: "https://www.create.xyz/docs/closure"}
+    reference: {label: "Anything’s project migration guide", href: "https://www.anything.com/docs/closure"}
   },
   {
     slug: "glamscribe-browser-ocr-library-scans",
