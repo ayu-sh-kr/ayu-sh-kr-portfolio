@@ -40,6 +40,7 @@ const showcaseRoutes = [
   "/showcase/dota-rest",
 ];
 const newsRoutes = [
+  "/news/camelrun-diagrid-durable-agent-execution",
   "/news/sgx-coding-agent-project-memory",
   "/news/rocket-new-anything-ai-app-builder-shutdowns",
   "/news/glamscribe-browser-ocr-library-scans",
