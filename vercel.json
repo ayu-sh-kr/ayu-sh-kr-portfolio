@@ -451,6 +451,11 @@
       "permanent": true
     },
     {
+      "source": "/news/camelrun-diagrid-durable-agent-execution",
+      "destination": "/news/camelrun-diagrid-durable-agent-execution/",
+      "permanent": true
+    },
+    {
       "source": "/news/cirg-cryptographic-break-disclosure",
       "destination": "/news/cirg-cryptographic-break-disclosure/",
       "permanent": true

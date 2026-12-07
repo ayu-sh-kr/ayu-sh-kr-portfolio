@@ -68,6 +68,17 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "camelrun-diagrid-durable-agent-execution",
+    date: "2026-12-07",
+    title: "What happens when an AI agent stops mid-task? camelRun and Diagrid",
+    summary: "camelRun brings sleeping agents back on Cloudflare, while Diagrid records completed steps on AWS AgentCore. Here’s what each approach means when a tool call is interrupted.",
+    kind: "infra",
+    document: "/news/camelrun-diagrid-durable-agent-execution.md",
+    keywords: ["durable execution for AI agents", "camelRun", "Diagrid", "Amazon Bedrock AgentCore", "Cloudflare Durable Objects"],
+    minutes: 3,
+    reference: {label: "Diagrid and AWS webinar", href: "https://www.aicamp.ai/event/eventdetails/W2026120910"}
+  },
+  {
     slug: "sgx-coding-agent-project-memory",
     date: "2026-12-07",
     title: "SGX gives coding agents project memory that lives in Git",
