@@ -3,7 +3,7 @@ import {resolve} from "node:path";
 import {expect, it} from "vitest";
 import {eventStatus} from "../data/events-content.ts";
 import {filterValues} from "../components/events/event-programme/event-selection.ts";
-import {events, eventSeo, upcomingEvents} from "./events.config.ts";
+import {events, eventSeo, recommendedEvents, upcomingEvents} from "./events.config.ts";
 
 it("maps each unique event permalink to its Markdown title, metadata and local assets", () => {
   expect(new Set(events.map(event => event.slug)).size).toBe(events.length);
@@ -11,6 +11,9 @@ it("maps each unique event permalink to its Markdown title, metadata and local a
     expect(event.document).toBe(`/events/${event.slug}.md`);
     const markdown = readFileSync(resolve("public", "." + event.document), "utf8");
     expect(markdown.split("\n")[0]).toBe(`# ${event.title}`);
+    expect(event.minutes).toBeGreaterThan(0);
+    expect(new URL(event.source.href).protocol).toBe("https:");
+    expect(markdown).toContain(event.source.href);
     expect(event.keywords.length).toBeGreaterThan(0);
     expect(eventSeo(event)).toMatchObject({description: event.summary, ogDescription: event.summary, keywords: event.keywords});
     for (const [, asset] of markdown.matchAll(/\]\((\/events\/assets\/[^)]+)\)/g)) {
@@ -36,4 +39,16 @@ it("keeps the CNCF on-demand window open through the organiser’s last publishe
   expect(Date.parse(event.start)).toBe(Date.parse("2026-12-10T00:01:00-08:00"));
   expect(eventStatus(event, lastMinute + 59_999)).toBe("Ongoing");
   expect(eventStatus(event, lastMinute + 60_000)).toBe("Ended");
+});
+
+it("recommends current guides in editorial order without dead, duplicate or self links", () => {
+  for (const event of events) {
+    const slugs = recommendedEvents(event).map(related => related.slug);
+    expect(slugs.length).toBeGreaterThan(0);
+    expect(slugs).toEqual(event.relatedSlugs);
+    expect(slugs).not.toContain(event.slug);
+  }
+
+  const [event, related] = events;
+  expect(recommendedEvents({...event, relatedSlugs: [event.slug, "removed", related.slug, related.slug]})).toEqual([related]);
 });
