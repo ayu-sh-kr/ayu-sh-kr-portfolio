@@ -1,20 +1,23 @@
 # SGX gives coding agents project memory that lives in Git
 
-A pull request can explain why a shortcut was rejected. Months later, a coding agent can find the function in seconds and still never see that discussion. **SGX** is a local developer tool that brings decisions like these into Claude Code and Codex when they work on the relevant code.
+A login function tries once to save a session. Why doesn’t it retry if the write fails? In the sample project used to test **SGX**, an earlier retry created two sessions for one login. A coding agent asked to make login more reliable may see a missing retry and put it back.
 
-## Notes follow the code they describe
+SGX gives teams a way to record that history in Git and bring it into Claude Code or Codex when the agent works on the relevant code.
 
-A team can attach a decision, rule, or gotcha to a file or function. Suppose a report deliberately uses UTC because billing closes at midnight UTC. Put that rule next to the report function as a Markdown note in `.sgx/notes/`, and Git carries it to teammates alongside the code. SGX can surface the note when an agent opens the file, and flag it for review when the function body changes. Agents can propose notes; people can accept, edit, or retire them.
+## How a note reaches the agent
 
-Underneath, SGX uses **Tree-sitter** to identify functions and classes and keeps a local SQLite index. Hooks can add relevant excerpts to a prompt or bring up related notes during a file read. A local dashboard shows the change’s affected code and, from the agent’s transcript, which tests ran after the last edit.
+SGX stores each decision as a Markdown file in `.sgx/notes/`. The team can link a note to a whole file or to a particular function or class. SGX uses Tree-sitter to identify those definitions and builds a local SQLite index. For a note linked to a function, it also records a fingerprint of the function body. When the implementation changes, a reviewer can see which notes may need another look.
 
-## Finding the rule is only half the job
+Hooks let SGX respond when the agent receives a prompt or uses a tool. It can add a matching note to the prompt or bring it up when the agent works on the file. Agents can propose new notes, and people decide which ones to keep. During review, the local dashboard also shows which tests the agent ran after its last edit, using the session transcript.
 
-In the project’s December 5 tests, Codex surfaced a fixture’s no-retry rule in all three runs with SGX, versus none without it. It still added the retry in one of those runs. The maintainer also found that SGX reduced input tokens on code questions but increased them for a rename that brought many references into context.
+## What happened in the login test
 
-That’s where SGX fits alongside [code-search tools like Jevgrep](/news/jevgrep-jev-agent-code-search/): finding the right function and knowing **why it behaves that way** are different jobs. Keep the UTC decision in Git so the next agent finds it, and keep the midnight-boundary test so you know the edit respected it.
+On December 5, the maintainer gave Codex the same retry task three times with SGX enabled and three times without it. Codex read the decision in all three runs without SGX and still added the retry each time. With SGX, it added the retry once. In a separate batch of tasks, both Claude Code and Codex used fewer input tokens to answer questions about the code with SGX enabled. Renaming a symbol used more tokens with SGX enabled. For that task, SGX included the places the old name appeared.
+
+[Code search can find the login function](/news/jevgrep-jev-agent-code-search/). The SGX note gives the next person or agent who edits it the reason retries belong in the code that calls it. A reviewer can put that decision into a regression test by simulating a failed write and checking that the login function calls the session store only once.
 
 ## Sources
 
 - [SGX project documentation](https://sgx.sh/)
+- [How SGX stores notes and connects them to Claude Code and Codex](https://github.com/TimMikeladze/sgx#write-down-what-the-code-doesnt-say)
 - [The maintainer’s benchmark runs and test setup](https://github.com/TimMikeladze/sgx/blob/main/docs/v2/agents.md)
