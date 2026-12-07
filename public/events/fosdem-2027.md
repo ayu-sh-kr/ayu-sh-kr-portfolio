@@ -1,14 +1,23 @@
 # FOSDEM 2027
 
-At FOSDEM, open-source communities run their own tracks, known as developer rooms or “devrooms”. The organisers [accepted 77 of 128 proposals](https://fosdem.org/2027/news/accepted-developer-rooms/) for Brussels. A browser developer might spend the morning in the web platform room and the afternoon on accessibility. Other rooms bring together people working on amateur radio, software-defined storage and digital archives.
+A PostgreSQL user heading to Brussels in January has three ways to meet the project. There's a separate weekday conference, a free Saturday room for database talks and a project stand where contributors will take questions throughout the weekend. That pattern helps explain how FOSDEM works. Open-source communities run their own tracks, called developer rooms or “devrooms”, and the stands give conversations somewhere to continue when the next talk begins.
 
-## Two days in Brussels
+FOSDEM selected **77 developer rooms from 128 proposals** for **30–31 January** at the ULB Solbosch campus in Brussels. Tracks cover everything from the web platform and accessibility to software-defined storage and digital archives. Choosing one room to start in is a more manageable way to approach the weekend than trying to cross campus for every talk.
 
-FOSDEM takes place on **30–31 January 2027** at the [ULB Solbosch campus](https://fosdem.org/2027/), Avenue Franklin D. Roosevelt 50. The organisers gave devroom hosts the following planning windows, all in **Central European Time (UTC+1)**.
+## The Brussels timeline
 
-| Day | Devroom hours | Project stands |
-| --- | --- | --- |
-| Sat 30 Jan | Start at **10:30** and finish between **18:00 and 19:00**. | The Grist project has a stand on Saturday. |
-| Sun 31 Jan | Start between **09:00 and 10:00** and finish by **17:00**. | Bor and Kiwi TCMS share a listing for visitors interested in software testing. |
+| Day | Programme and local times (CET) |
+| --- | --- |
+| Thu 28–Fri 29 Jan | PostgreSQL Europe runs its separately registered PGDay at the Brussels Marriott Hotel Grand Place. |
+| Sat 30 Jan | FOSDEM devrooms start at 10:30 and finish between 18:00 and 19:00. PostgreSQL and Open Research both run on Saturday. Grist has a Saturday project stand. |
+| Sun 31 Jan | Devrooms start between 09:00 and 10:00 and finish by 17:00. PostgreSQL's stand continues, and Bor and Kiwi TCMS are on the Sunday stands list for visitors interested in software testing. |
 
-Some projects have a stand for just one day. The [list of accepted stands](https://fosdem.org/2027/news/accepted-stands-complete/) gives the day for each, which can help if you have a particular project in mind. Devroom coordinators have [until 7 December to enter their schedules](https://fosdem.org/2027/news/call-for-devrooms/). For news as the talks are announced, follow the [FOSDEM programme updates](https://fosdem.org/2027/news/).
+## Two rooms worth planning around
+
+The **PostgreSQL project** has set aside 45 minutes per talk, including questions. Its Saturday room is free and requires no registration. If you maintain a database and have a question specific to your installation, the weekend stand gives you another chance to speak with contributors outside the shared question period.
+
+The **Open Research** room brings software developers into conversation with journalists, scientists and archivists. Its programme committee includes **Jim Madge**, a research software engineer at the Alan Turing Institute, and **Mathieu Jacomy**, a designer of the network visualisation tool Gephi. The room covers questions such as how another researcher can reproduce an analysis or how a reader can spot bias in a chart. Full talks run for 20 minutes, followed by ten minutes for questions and changeover. Lightning talks use a shorter ten-plus-five format.
+
+Both rooms meet on Saturday. If you split the day between them, the Open Research organisers also plan to stream and record their sessions, while the PostgreSQL stand gives you a Sunday fallback on campus.
+
+[FOSDEM developer rooms](https://fosdem.org/2027/news/accepted-developer-rooms/) · [Project stands by day](https://fosdem.org/2027/news/accepted-stands-complete/) · [PostgreSQL programme](https://2027.fosdempgday.org/) · [Open Research programme and committee](https://research-fosdem.github.io/)
