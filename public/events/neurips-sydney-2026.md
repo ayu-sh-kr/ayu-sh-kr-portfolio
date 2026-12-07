@@ -15,3 +15,7 @@ The [Sydney meeting](https://neurips.cc/Conferences/2026/Dates) runs **6–12 De
 | Thu 10 Dec | **09:00–10:00** Philosopher Shannon Vallor asks what happens to human knowledge when people delegate judgement to AI. **14:00–15:00** José Hernández-Orallo examines how to evaluate AI capabilities. |
 | Fri 11 Dec | Workshops and competitions begin. The [Meta Agents workshop](https://meta-agents-workshop.github.io/) looks at how one agent coordinates others and how to evaluate their work as a group. |
 | Sat 12 Dec | [Linguistic Principles for Foundation Models](https://lp4fm.github.io/) explores why changing the wording of a task can change a model’s reasoning. |
+
+## The Atlanta and Paris satellites
+
+NeurIPS also has programmes in [Atlanta](/events/neurips-atlanta-2026/) and [Paris](/events/neurips-paris-2026/) on **9–13 December**. Use the [official conference page](https://neurips.cc/Conferences/2026) for site-specific schedules and virtual registration options.

@@ -34,26 +34,6 @@
       "permanent": true
     },
     {
-      "source": "/news/9",
-      "destination": "/news/9/",
-      "permanent": true
-    },
-    {
-      "source": "/news/ferrow-mead-pushq-duckcat-developer-tools",
-      "destination": "/news/ferrow-mead-pushq-duckcat-developer-tools/",
-      "permanent": true
-    },
-    {
-      "source": "/news/chrome-p256-certificates-github-sha256",
-      "destination": "/news/chrome-p256-certificates-github-sha256/",
-      "permanent": true
-    },
-    {
-      "source": "/news/cursor-grok-build-openai-claude-aws",
-      "destination": "/news/cursor-grok-build-openai-claude-aws/",
-      "permanent": true
-    },
-    {
       "source": "/news/praveen-kumar-ascii-web-section-design",
       "destination": "/news/ascii-animation-web-design/",
       "permanent": true
@@ -281,8 +261,28 @@
       "permanent": true
     },
     {
+      "source": "/events/devfest-agreste-2026",
+      "destination": "/events/devfest-agreste-2026/",
+      "permanent": true
+    },
+    {
+      "source": "/events/devfest-gurugram-2026",
+      "destination": "/events/devfest-gurugram-2026/",
+      "permanent": true
+    },
+    {
       "source": "/events/devfest-nagpur-2026",
       "destination": "/events/devfest-nagpur-2026/",
+      "permanent": true
+    },
+    {
+      "source": "/events/devfest-prayagraj-2026",
+      "destination": "/events/devfest-prayagraj-2026/",
+      "permanent": true
+    },
+    {
+      "source": "/events/diagrid-aws-durable-execution-agents-2026",
+      "destination": "/events/diagrid-aws-durable-execution-agents-2026/",
       "permanent": true
     },
     {
@@ -291,13 +291,38 @@
       "permanent": true
     },
     {
+      "source": "/events/gitex-global-dubai-2026",
+      "destination": "/events/gitex-global-dubai-2026/",
+      "permanent": true
+    },
+    {
+      "source": "/events/hackodisha-6-2026",
+      "destination": "/events/hackodisha-6-2026/",
+      "permanent": true
+    },
+    {
       "source": "/events/merry-shipmas-2026",
       "destination": "/events/merry-shipmas-2026/",
       "permanent": true
     },
     {
+      "source": "/events/neurips-atlanta-2026",
+      "destination": "/events/neurips-atlanta-2026/",
+      "permanent": true
+    },
+    {
+      "source": "/events/neurips-paris-2026",
+      "destination": "/events/neurips-paris-2026/",
+      "permanent": true
+    },
+    {
       "source": "/events/neurips-sydney-2026",
       "destination": "/events/neurips-sydney-2026/",
+      "permanent": true
+    },
+    {
+      "source": "/events/salesforce-lucknow-year-end-2026",
+      "destination": "/events/salesforce-lucknow-year-end-2026/",
       "permanent": true
     },
     {
@@ -351,6 +376,11 @@
       "permanent": true
     },
     {
+      "source": "/news/9",
+      "destination": "/news/9/",
+      "permanent": true
+    },
+    {
       "source": "/news/abliterated-models-origin-refusals-use-cases",
       "destination": "/news/abliterated-models-origin-refusals-use-cases/",
       "permanent": true
@@ -368,6 +398,11 @@
     {
       "source": "/news/aipoch-open-science-research-packages",
       "destination": "/news/aipoch-open-science-research-packages/",
+      "permanent": true
+    },
+    {
+      "source": "/news/airmind-junie-local-ai-memory",
+      "destination": "/news/airmind-junie-local-ai-memory/",
       "permanent": true
     },
     {
@@ -451,6 +486,11 @@
       "permanent": true
     },
     {
+      "source": "/news/chrome-p256-certificates-github-sha256",
+      "destination": "/news/chrome-p256-certificates-github-sha256/",
+      "permanent": true
+    },
+    {
       "source": "/news/cirg-cryptographic-break-disclosure",
       "destination": "/news/cirg-cryptographic-break-disclosure/",
       "permanent": true
@@ -501,6 +541,11 @@
       "permanent": true
     },
     {
+      "source": "/news/cursor-grok-build-openai-claude-aws",
+      "destination": "/news/cursor-grok-build-openai-claude-aws/",
+      "permanent": true
+    },
+    {
       "source": "/news/decision-models-openai-typesafe-cloudflare",
       "destination": "/news/decision-models-openai-typesafe-cloudflare/",
       "permanent": true
@@ -523,6 +568,11 @@
     {
       "source": "/news/fastvm-microvm-sleep-wake-benchmarks",
       "destination": "/news/fastvm-microvm-sleep-wake-benchmarks/",
+      "permanent": true
+    },
+    {
+      "source": "/news/ferrow-mead-pushq-duckcat-developer-tools",
+      "destination": "/news/ferrow-mead-pushq-duckcat-developer-tools/",
       "permanent": true
     },
     {
@@ -771,13 +821,13 @@
       "permanent": true
     },
     {
-      "source": "/news/openorange-cloudflare-workers-self-hosting",
-      "destination": "/news/openorange-cloudflare-workers-self-hosting/",
+      "source": "/news/openeurollm-prelude-9b",
+      "destination": "/news/openeurollm-prelude-9b/",
       "permanent": true
     },
     {
-      "source": "/news/openeurollm-prelude-9b",
-      "destination": "/news/openeurollm-prelude-9b/",
+      "source": "/news/openorange-cloudflare-workers-self-hosting",
+      "destination": "/news/openorange-cloudflare-workers-self-hosting/",
       "permanent": true
     },
     {
@@ -861,11 +911,6 @@
       "permanent": true
     },
     {
-      "source": "/news/railway-environment-variables-security-breach",
-      "destination": "/news/railway-environment-variables-security-breach/",
-      "permanent": true
-    },
-    {
       "source": "/news/qwen-inkling-2-hugging-face-open-weight-models",
       "destination": "/news/qwen-inkling-2-hugging-face-open-weight-models/",
       "permanent": true
@@ -873,6 +918,11 @@
     {
       "source": "/news/qwen4-35b-a3b-open-weights",
       "destination": "/news/qwen4-35b-a3b-open-weights/",
+      "permanent": true
+    },
+    {
+      "source": "/news/railway-environment-variables-security-breach",
+      "destination": "/news/railway-environment-variables-security-breach/",
       "permanent": true
     },
     {
@@ -948,11 +998,6 @@
     {
       "source": "/news/tinytraffic-self-hosted-web-analytics",
       "destination": "/news/tinytraffic-self-hosted-web-analytics/",
-      "permanent": true
-    },
-    {
-      "source": "/news/airmind-junie-local-ai-memory",
-      "destination": "/news/airmind-junie-local-ai-memory/",
       "permanent": true
     },
     {
