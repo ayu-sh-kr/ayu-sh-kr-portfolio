@@ -311,6 +311,11 @@
       "permanent": true
     },
     {
+      "source": "/events/ndc-ai-oslo-2026",
+      "destination": "/events/ndc-ai-oslo-2026/",
+      "permanent": true
+    },
+    {
       "source": "/events/neurips-atlanta-2026",
       "destination": "/events/neurips-atlanta-2026/",
       "permanent": true
