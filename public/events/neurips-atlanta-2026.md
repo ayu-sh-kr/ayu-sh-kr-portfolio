@@ -1,32 +1,24 @@
 # NeurIPS 2026 in Atlanta
 
-A warehouse robot can complete a route in a test facility and still be difficult to work alongside. A worker may need to cross its path, signal that something has fallen or take control when it stops. Roboticist **Ayanna Howard** opens the Atlanta invited programme with the people who live with those design decisions. Over five days, NeurIPS Atlanta moves from the design of individual systems to the electricity they consume and the tests used to decide whether they are ready for people to use.
+A warehouse robot can navigate an empty aisle. The harder test comes when someone steps into its path or needs to take control. Roboticist **Ayanna Howard** opens NeurIPS Atlanta with that human side of deployment. The other invited talks look inside a learned algorithm and outside the lab, at the communities that supply the electricity for AI.
 
-## The Atlanta timeline
+## Atlanta programme, 9–13 December
 
-The satellite runs **9–13 December** at the Georgia World Congress Center. The three invited talks are in Hall C3. Times below are local to Atlanta (EST, UTC−5).
+The three invited talks run from **9 to 10 a.m.** in **Hall C3** at the Georgia World Congress Center. All times are local (EST, UTC−5).
 
-| Date | Programme |
-| --- | --- |
-| Wed 9 Dec | 9–10 a.m. · Howard on robots, work and public trust. The conference, tutorials and exhibit hall open. |
-| Thu 10 Dec | 9–10 a.m. · Stefanie Jegelka on how neural networks learn algorithms. Main conference sessions and exhibits continue. |
-| Fri 11 Dec | 9–10 a.m. · Sasha Luccioni on data centres, energy grids and local opposition. Final day of the main conference. |
-| Sat 12 Dec | Workshops begin. JUDGe examines the reliability of AI evaluators. The exhibit hall is open for its final day. |
-| Sun 13 Dec | The Workshop on Evaluation of Interactive Agents meets in rooms C208–C209 on the closing workshop day. |
+| When | Speaker or workshop | What it covers |
+| --- | --- | --- |
+| Wed 9 Dec | **Ayanna Howard**, Spelman College | How engineers earn workers’ trust when designing robots that share their workspace. Tutorials and exhibits also open. |
+| Thu 10 Dec | **Stefanie Jegelka**, Technical University of Munich | How training data and network design shape the procedure a neural network learns. |
+| Fri 11 Dec | **Sasha Luccioni**, Sustainable AI Group | Why communities oppose some data centres, and what their electricity demand means for local grids. |
+| Sat 12 Dec | **JUDGe** workshop | How to check whether a language model can reliably grade another model’s output. Final day of exhibits. |
+| Sun 13 Dec | **Evaluation of Interactive Agents**, rooms C208–C209 | How to evaluate a conversation or a sequence of tool calls from beginning to end. |
 
-## Three speakers and three scales of deployment
+## From a research talk to a working test
 
-Howard, president of Spelman College and a former NASA Jet Propulsion Laboratory roboticist, has worked on autonomous machines and on assistive technology for children with disabilities. Her Atlanta talk brings those experiences to a question about inclusion. The person buying a robot, the engineer specifying its behaviour and the worker expected to rely on it may each have a different idea of what successful operation looks like. Who gets to influence the design before it arrives on the floor?
+Jegelka’s Thursday session is a good choice for readers interested in how models generalise. Consider a network trained to find routes on small maps. Two models could score equally well on those maps, yet only one might learn a procedure that works when the map gets larger. The original score offers little help in telling them apart. Jegelka examines what the choice of examples and the structure of the network contribute to that difference.
 
-**Stefanie Jegelka**, a professor of AI at the Technical University of Munich, takes a closer look at the computation inside a learned system. Training examples, the representation of a problem and the network architecture all shape the procedure a model learns. Consider a system trained to find routes on small maps. It could discover a method that also works on larger maps, or learn regularities specific to the training examples. Both can look equally good on the original test. That distinction gives a concrete way into Thursday’s talk on neural algorithms.
-
-On Friday, **Sasha Luccioni**, co-founder and chief scientist of Sustainable AI Group, turns to the communities where AI infrastructure is built. A model developer may measure the electricity consumed by one run. A local grid operator has to account for the demand of an entire facility, including when it draws power and what else depends on that capacity. Luccioni examines why communities have opposed proposed data centres and how to take those concerns into account when planning them.
-
-## Two weekend workshops on testing AI
-
-Saturday’s **JUDGe** workshop follows an evaluation score downstream. A language model might grade an answer, and another team might use that grade to select training data. If the grader consistently favours one style of answer, the preference can carry into the next model. The organisers are developing a disclosure template that records how a judge is used, which decisions depend on it and where its scores have been validated.
-
-Sunday’s **Evaluation of Interactive Agents** workshop follows an entire conversation. A support assistant might eventually solve a customer’s problem after repeatedly asking for information the customer already supplied. A final-answer score would miss that cost. The programme covers simulated users, human feedback and checks on individual steps. Together, the two workshops return to Howard’s opening concern with a test that travels beyond robotics. Watch what happens to the person working with a system over the whole task.
+The weekend workshops offer two ways to investigate a misleading score. At JUDGe, the organisers are developing a disclosure template for teams using AI graders. It records where a grader has been validated and which decisions depend on its verdict. On Sunday, the interactive agents workshop looks at simulated users and human feedback across multiple turns. A support assistant can eventually fix a problem after making the customer repeat the same details three times. Like the worker sharing an aisle with a robot, the customer experiences every step. A useful test has to capture that effort, too.
 
 [Atlanta invited speakers](https://neurips.cc/Conferences/2026/InvitedSpeakers?location=atlanta) · [Conference dates](https://neurips.cc/Conferences/2026/Dates) · [Venue and access](https://neurips.cc/Conferences/2026/Atlanta-AtTheConference) · [JUDGe](https://judge2026.github.io/) · [Interactive agents programme](https://eval-interactive-agents-workshop.github.io/)
 

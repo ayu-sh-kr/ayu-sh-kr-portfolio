@@ -1,33 +1,30 @@
 # Diagrid and AWS: Durable execution for agents
 
-A support agent has found a customer’s order, checked the return policy and opened a ticket. Then its container stops during a deployment. Starting over could open a second ticket. Recovering the conversation gets the agent back to what the customer asked, but the application also needs to know which actions actually finished. That is the problem AWS and Diagrid are bringing to AICamp’s live session on **9 December**.
+A support agent opens a return ticket just before a deployment stops its container. When the replacement starts, it needs to know whether to open the ticket or use the one already created. The customer’s chat history contains the request. The ticket number lives in the record of what the agent actually did. AWS and Diagrid’s AICamp webinar examines how to recover that record and resume the job.
 
-## When to join
+## Speakers and session time
 
-AICamp lists a single technical talk. The same hour falls on two calendar dates in India. Register through AICamp for the joining details or to receive the recording.
+- **Jean Malha** — Principal Specialist Solutions Architect, AWS
+- **Mark Fussell** — Co-founder and Chief Evangelist Officer, Diagrid
+- **Yaron Schneider** — Co-founder and Chief Technology Officer, Diagrid
 
-| Milestone | US Pacific time | India time |
+The three speakers share one session on running an agent in Amazon Bedrock AgentCore and saving its progress with Diagrid. The examples are relevant to teams using Strands, LangGraph or Mastra.
+
+| Live webinar | US Pacific (PST), Wed 9 Dec | India (IST) |
 | --- | --- | --- |
-| Live webinar opens | Wed 9 Dec, 10 a.m. PST | Wed 9 Dec, 11:30 p.m. IST |
-| Scheduled finish | Wed 9 Dec, 11 a.m. PST | Thu 10 Dec, 12:30 a.m. IST |
-| Replay | Available to registrants after the event | Use the recording if the live session runs too late |
+| Live session starts | 10 a.m. | 11:30 p.m., Wed 9 Dec |
+| Scheduled finish | 11 a.m. | 12:30 a.m., Thu 10 Dec |
 
-## The speakers and the system they’ll discuss
+Register through AICamp for the joining link. Registrants can also watch the recording.
 
-**Jean Malha**, a principal specialist solutions architect at AWS, joins Diagrid co-founders **Mark Fussell** and **Yaron Schneider**. The session brings together two parts of an agent deployment that developers often encounter at different times. Amazon Bedrock AgentCore runs the agent in a session with its own compute environment and an AWS role for accessing services. Diagrid keeps the execution history so that work can continue after the process that started it goes away.
+## Three topics behind the return ticket
 
-The session description names Strands, LangGraph and Mastra. The framework still expresses the agent’s decisions and tools. The integration, which Diagrid documents as a preview, records model and tool calls as steps in a workflow. Once a step’s result is saved, a replacement worker can pick it up and continue. In the support example, the recorded ticket number gives the next step something concrete to use when it prepares a reply.
+**Saving a completed step.** AgentCore gives the agent a compute environment and an AWS role for calling services. Diagrid’s preview integration records model calls and tool calls as workflow steps. Once the ticket number is saved, a replacement worker can use it to prepare a reply without repeating the earlier order lookup or opening another ticket.
 
-## Who restarts the worker?
+**Restarting the worker.** An application can call AgentCore directly and invoke the session again after an interruption. Alternatively, it can submit the job to Diagrid and collect the result later. In that setup, Diagrid starts a replacement worker in the customer’s AWS account. The distinction matters for an overnight queue, when there may be no client waiting to make a second request.
 
-Diagrid’s integration guide describes two deployment options. In the first, a client calls AgentCore directly. AWS starts a session and the agent records its progress with Diagrid as it works. If the session ends, that history survives. The client can invoke the session again to start it back up and collect the result. This fits an application that already calls AgentCore using AWS credentials and expects a response to its request.
+**Checking what ran.** With verifiable execution enabled, Diagrid signs batches of events and links them in sequence. An engineer tracing a return can follow the policy check through to the ticket service’s response and detect if a stored event has changed.
 
-In the second option, the client submits the job to Diagrid and can collect the answer later. When work is waiting, Diagrid starts an AgentCore worker in the customer’s AWS account. If the worker fails, Diagrid starts a replacement. That arrangement is a closer fit for a queue of support tickets arriving overnight, when there may be no customer connection left open to prompt recovery.
-
-## What the history can tell an operator
-
-Suppose the customer later asks why a ticket was opened. The execution history links the order lookup, the policy check and the ticket service’s response. With verifiable execution enabled, Diagrid signs batches of events and links each signature to the previous one. Someone checking the record can detect a change to a stored event or a gap in the sequence. That gives the support team evidence of which steps the workflow recorded and in what order.
-
-One question worth bringing to the session is what happens if the ticket service accepts the request but the connection drops before the ticket number reaches the worker. That differs from restarting after a completed step has been saved. A service that recognises the same request identifier twice can return the original ticket. For a team evaluating the integration, testing both interruptions makes the recovery behaviour visible at the point where a customer would notice it.
+One failure is worth asking about during the session. If the ticket service accepts the request but the connection drops before the ticket number is saved, what happens on the next attempt? A service that recognises a repeated request can return the original ticket. That is the recovery case the customer will notice.
 
 [AICamp session and registration](https://www.aicamp.ai/event/eventdetails/W2026120910) · [AgentCore integration and deployment options](https://docs.dev.diagrid.io/integrations/aws-bedrock-agentcore/) · [Diagrid’s signed workflow history](https://docs.diagrid.io/concepts/verifiable-execution/)

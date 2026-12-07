@@ -1,35 +1,28 @@
 # NeurIPS 2026 in Sydney
 
-A lab has time for one more experiment. If two models recommend different experiments, how should the researchers decide which recommendation to follow? Cheng Soon Ong takes up that question in one of Sydney’s [six invited talks](https://neurips.cc/Conferences/2026/InvitedSpeakers?location=sydney). Other speakers ask what AI can learn from decisions made in industry and how to tell which capabilities a model has acquired. On Friday and Saturday, the focus shifts to [48 workshops](https://blog.neurips.cc/2026/08/10/announcing-the-neurips-2026-workshops/) on individual research topics.
+A lab has funding for one more experiment. Should it choose the one most likely to confirm a result or the one that could resolve the greatest uncertainty? **Cheng Soon Ong** examines how the score built into a model can steer that decision. His is one of six invited talks at ICC Sydney, followed by two days of workshops where researchers take questions about evaluation into specific systems.
 
-## The week at ICC Sydney
+## Sydney programme, 6–12 December
 
-The [Sydney meeting](https://neurips.cc/Conferences/2026/Dates) runs **6–12 December 2026** at [ICC Sydney](https://neurips.cc/Conferences/2026/Sydney-AtTheConference). Invited talks take place in the TikTok Entertainment Center. All times below are **Australian Eastern Daylight Time (UTC+11)**.
+The expo opens on **Sunday 6 December** and tutorials run on **Monday 7 December**. All six invited talks are in the TikTok Entertainment Center. Times are Sydney local time (AEDT, UTC+11).
 
-| Day | On the programme |
-| --- | --- |
-| Sun 6 Dec | The conference opens with the expo. |
-| Mon 7 Dec | Tutorials run ahead of the research presentations. The exhibit hall opens for the first of four days. |
-| Tue 8 Dec | **09:00–10:00** Tie-Yan Liu discusses learning from decisions made in industry. **14:00–15:00** Biomedical data scientist Barbara Engelhardt speaks about bridging two research cultures. |
-| Wed 9 Dec | **09:00–10:00** Satinder Singh asks how to design rewards that account for the long-term consequences of an agent’s actions. **14:00–15:00** Cheng Soon Ong explores how model scores shape the choice of a scientific experiment. |
-| Thu 10 Dec | **09:00–10:00** Philosopher Shannon Vallor asks what happens to human knowledge when people delegate judgement to AI. **14:00–15:00** José Hernández-Orallo examines how to evaluate AI capabilities. |
-| Fri 11 Dec | Workshops and competitions begin. The [Meta Agents workshop](https://meta-agents-workshop.github.io/) looks at how one agent coordinates others and how to evaluate their work as a group. |
-| Sat 12 Dec | [Linguistic Principles for Foundation Models](https://lp4fm.github.io/) explores why changing the wording of a task can change a model’s reasoning. |
+| When | Speaker | What it covers |
+| --- | --- | --- |
+| Tue 8 Dec, 9–10 a.m. | **Tie-Yan Liu** | How industry teams turn proprietary workflows and physical experiments into training experience for AI. |
+| Tue 8 Dec, 2–3 p.m. | **Barbara Engelhardt** | Bridging two research cultures, from the perspective of a biomedical data scientist who uses models to choose experiments. |
+| Wed 9 Dec, 9–10 a.m. | **Satinder Singh** | Designing rewards that account for the long-term consequences of an agent’s actions. |
+| Wed 9 Dec, 2–3 p.m. | **Cheng Soon Ong** | How the choice of a score changes which scientific experiment a model recommends next. |
+| Thu 10 Dec, 9–10 a.m. | **Shannon Vallor** | What happens to human knowledge when people delegate judgement to AI. |
+| Thu 10 Dec, 2–3 p.m. | **José Hernández-Orallo** | Identifying the capabilities a task demands and testing whether a model has them. |
 
-## Six invited speakers on how AI learns and how we judge it
+## Where to take the question next
 
-Tuesday begins with **Tie-Yan Liu** on learning from industrial experience. A factory has records of decisions and physical experiments that a researcher outside the company may never see. Liu describes work in which domain experts specify tasks and acceptance criteria while agents help coordinate experiments. The setting matters because the company that holds the data also has to decide whether a proposed result is good enough to use. In the afternoon, **Barbara Engelhardt**, a Stanford biomedical data scientist and Gladstone investigator, brings the perspective of someone who uses statistical models to predict the results of interventions and choose experiments.
+Ong and Hernández-Orallo make a useful pair for anyone choosing a model for a lab. Two systems may earn the same average score while one excels at generating candidate experiments and the other at ranking them. Deciding which job the model will do changes which test result matters.
 
-Wednesday puts two meanings of a score side by side. For **Satinder Singh**, a reward guides what an agent learns to do. A reward for following an immediate instruction may overlook consequences that appear much later. **Cheng Soon Ong** looks at a score that influences what a scientist gets to observe next. Suppose two experiments look promising. One is likely to confirm an existing result, while the other could resolve a much larger uncertainty. Changing what the model rewards can change which experiment the lab funds, and therefore which evidence the next round of modelling has to work with.
+On **Friday 11 December**, *Managing Agents that Manage Agents* looks at what happens when one agent assigns work to others. Graham Neubig speaks at **9:10 a.m.**, Chelsea Finn at **10:40 a.m.**, and the poster and demo session starts at **11:30 a.m.** The group’s performance gives Singh’s question about rewards a practical setting.
 
-On Thursday, philosopher **Shannon Vallor** asks what happens to human knowledge when people hand over more of the work of producing it. **José Hernández-Orallo** approaches evaluation through profiles of capabilities. Two systems with the same average score can differ sharply on the particular skills a task demands. For the lab choosing its next experiment, that distinction affects whether the team should rely on a model for generating candidates, ranking them or interpreting the result.
+On **Saturday 12 December**, *Linguistic Principles for Foundation Models* meets in room **C3.3**. At **10:58 a.m.**, Kaibang Zhang examines how rephrasing a prompt changes a model’s reasoning even when the answer stays the same. For a lab about to act on a recommendation, that is a small, inexpensive test to run before the experiment itself.
 
-## Two workshops to follow after the main talks
+[Sydney invited talks](https://neurips.cc/Conferences/2026/InvitedSpeakers?location=sydney) · [Dates and venue](https://neurips.cc/Conferences/2026/Sydney-AtTheConference) · [Meta-agents workshop](https://meta-agents-workshop.github.io/) · [Linguistic principles workshop](https://lp4fm.github.io/)
 
-Friday’s **Managing Agents that Manage Agents** takes Singh’s question about rewards into systems where one agent assigns work to others. The programme includes Graham Neubig at **9:10 a.m.**, Chelsea Finn at **10:40 a.m.** and a poster and demo session at **11:30 a.m.** If a manager learns to improve a team’s score, how can an evaluator tell whether the team has become more capable on unfamiliar tasks?
-
-Saturday’s **Linguistic Principles for Foundation Models** works at the scale of a single input. In room C3.3, Kaibang Zhang’s **10:58 a.m.** talk examines how to measure sensitivity to prompt wording even when the final answer stays the same. Tim Tomov follows with a talk on how ambiguity depends on the model reading the prompt. These short talks give the opening lab question a practical follow-up. Before committing scarce lab time to a recommendation, try asking for it in two equivalent ways and look at what changes in the reasoning.
-
-## The Atlanta and Paris satellites
-
-NeurIPS also has programmes in [Atlanta](/events/neurips-atlanta-2026/) and [Paris](/events/neurips-paris-2026/) on **9–13 December**. The [official conference page](https://neurips.cc/Conferences/2026) links the three schedules and virtual registration options.
+Other NeurIPS guides cover [Atlanta](/events/neurips-atlanta-2026/) and [Paris](/events/neurips-paris-2026/).
