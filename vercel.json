@@ -281,8 +281,23 @@
       "permanent": true
     },
     {
+      "source": "/events/devfest-gurugram-2026",
+      "destination": "/events/devfest-gurugram-2026/",
+      "permanent": true
+    },
+    {
       "source": "/events/devfest-nagpur-2026",
       "destination": "/events/devfest-nagpur-2026/",
+      "permanent": true
+    },
+    {
+      "source": "/events/devfest-prayagraj-2026",
+      "destination": "/events/devfest-prayagraj-2026/",
+      "permanent": true
+    },
+    {
+      "source": "/events/diagrid-aws-durable-execution-agents-2026",
+      "destination": "/events/diagrid-aws-durable-execution-agents-2026/",
       "permanent": true
     },
     {
@@ -291,8 +306,23 @@
       "permanent": true
     },
     {
-      "source": "/events/merry-shipmas-2026",
-      "destination": "/events/merry-shipmas-2026/",
+      "source": "/events/gitex-global-dubai-2026",
+      "destination": "/events/gitex-global-dubai-2026/",
+      "permanent": true
+    },
+    {
+      "source": "/events/ndc-ai-oslo-2026",
+      "destination": "/events/ndc-ai-oslo-2026/",
+      "permanent": true
+    },
+    {
+      "source": "/events/neurips-atlanta-2026",
+      "destination": "/events/neurips-atlanta-2026/",
+      "permanent": true
+    },
+    {
+      "source": "/events/neurips-paris-2026",
+      "destination": "/events/neurips-paris-2026/",
       "permanent": true
     },
     {

@@ -30,6 +30,12 @@ export interface PortfolioEvent {
   summary: string;
   /** Public Markdown source. Place its media under /events/assets/<slug>/. */
   document: string;
+  /** Estimated minutes to read the guide, excluding organiser links. */
+  minutes: number;
+  /** The organiser's primary event page, programme or replay for this guide. */
+  source: {label: string; href: string};
+  /** Editorially related guide slugs, ordered by relevance. */
+  relatedSlugs: readonly string[];
   /** Search terms specific to the session topic. */
   keywords: readonly string[];
 }
@@ -45,8 +51,11 @@ export const events: PortfolioEvent[] = [
     timeZone: "America/Los_Angeles",
     venue: "Las Vegas, USA",
     highlighted: true,
-    summary: "The Las Vegas programme spanned more than 2,200 sessions. Five keynotes covered developer tools, data, infrastructure, AWS product plans and the partner business.",
+    summary: "Choose an AWS re:Invent keynote replay by topic, from testing AI-generated code to the data and infrastructure behind production agents.",
     document: "/events/aws-reinvent-2026.md",
+    minutes: 2,
+    source: {label: "AWS re:Invent keynote recordings", href: "https://aws.amazon.com/events/reinvent/sessions/keynotes/"},
+    relatedSlugs: ["diagrid-aws-durable-execution-agents-2026", "gitex-global-dubai-2026", "cncf-bare-metal-kubernetes-2026"],
     keywords: ["AWS re:Invent 2026", "cloud engineering", "AWS workshops"],
   },
   {
@@ -59,7 +68,85 @@ export const events: PortfolioEvent[] = [
     venue: "Sydney, Australia",
     summary: "Six invited talks and 48 workshops fill the Sydney programme, with sessions on AI evaluation, scientific discovery and how agents learn.",
     document: "/events/neurips-sydney-2026.md",
+    minutes: 2,
+    source: {label: "NeurIPS Sydney programme", href: "https://neurips.cc/Conferences/2026/Sydney-AtTheConference"},
+    relatedSlugs: ["neurips-atlanta-2026", "neurips-paris-2026"],
     keywords: ["NeurIPS 2026", "Sydney", "machine learning research"],
+  },
+  {
+    slug: "ndc-ai-oslo-2026",
+    title: "NDC AI 2026 in Oslo",
+    format: "Developer conference",
+    start: "2026-12-07T09:00:00+01:00",
+    end: "2026-12-10T00:00:00+01:00",
+    timeZone: "Europe/Oslo",
+    venue: "Rebel Oslo, Norway",
+    summary: "Choose among NDC AI’s Oslo sessions on human–agent teams, prompt testing, agent interfaces and locally hosted workflows.",
+    document: "/events/ndc-ai-oslo-2026.md",
+    minutes: 2,
+    source: {label: "Official NDC AI agenda", href: "https://ndc-ai.com/agenda"},
+    relatedSlugs: ["codex-bootcamp-team-workflows-2026", "diagrid-aws-durable-execution-agents-2026"],
+    keywords: ["NDC AI Oslo 2026", "developer conference Oslo", "agentic software engineering"],
+  },
+  {
+    slug: "gitex-global-dubai-2026",
+    title: "GITEX Global 2026 in Dubai",
+    format: "Technology expo",
+    start: "2026-12-08T00:00:00+04:00",
+    end: "2026-12-12T00:00:00+04:00",
+    timeZone: "Asia/Dubai",
+    venue: "Dubai Exhibition Centre, Expo City Dubai, UAE",
+    summary: "Plan the Dubai summit, startup exhibition and AWS training days, with speakers, venues and a day-by-day agenda.",
+    document: "/events/gitex-global-dubai-2026.md",
+    minutes: 2,
+    source: {label: "GITEX Global agenda", href: "https://www.gitex.com/Agenda"},
+    relatedSlugs: ["aws-reinvent-2026", "diagrid-aws-durable-execution-agents-2026"],
+    keywords: ["GITEX Global 2026", "GITEX Dubai December", "Dubai Exhibition Centre"],
+  },
+  {
+    slug: "diagrid-aws-durable-execution-agents-2026",
+    title: "Diagrid and AWS: Durable execution for agents",
+    format: "Webinar",
+    start: "2026-12-09T10:00:00-08:00",
+    end: "2026-12-09T11:00:00-08:00",
+    timeZone: "America/Los_Angeles",
+    venue: "Online · AICamp",
+    summary: "AWS and Diagrid explain how an AgentCore worker resumes an interrupted run and how engineers can verify its execution history.",
+    document: "/events/diagrid-aws-durable-execution-agents-2026.md",
+    minutes: 2,
+    source: {label: "AICamp webinar and registration", href: "https://www.aicamp.ai/event/eventdetails/W2026120910"},
+    relatedSlugs: ["codex-bootcamp-team-workflows-2026", "aws-reinvent-2026", "cncf-bare-metal-kubernetes-2026"],
+    keywords: ["durable execution for AI agents", "Diagrid AWS AgentCore webinar", "Amazon Bedrock AgentCore"],
+  },
+  {
+    slug: "neurips-atlanta-2026",
+    title: "NeurIPS 2026 in Atlanta",
+    format: "Research conference",
+    start: "2026-12-09T00:00:00-05:00",
+    end: "2026-12-14T00:00:00-05:00",
+    timeZone: "America/New_York",
+    venue: "Georgia World Congress Center, Atlanta, USA",
+    summary: "Ayanna Howard, Stefanie Jegelka and Sasha Luccioni headline Atlanta’s research programme, followed by weekend workshops on evaluating AI.",
+    document: "/events/neurips-atlanta-2026.md",
+    minutes: 2,
+    source: {label: "NeurIPS Atlanta programme", href: "https://neurips.cc/Conferences/2026/Atlanta-AtTheConference"},
+    relatedSlugs: ["neurips-paris-2026", "neurips-sydney-2026"],
+    keywords: ["NeurIPS Atlanta 2026", "machine learning conference Atlanta", "NeurIPS workshops"],
+  },
+  {
+    slug: "neurips-paris-2026",
+    title: "NeurIPS 2026 in Paris",
+    format: "Research conference",
+    start: "2026-12-09T00:00:00+01:00",
+    end: "2026-12-14T00:00:00+01:00",
+    timeZone: "Europe/Paris",
+    venue: "Paris, France",
+    summary: "Four invited speakers explore explanations, mathematical proofs, climate simulations and multilingual speech across the Paris programme.",
+    document: "/events/neurips-paris-2026.md",
+    minutes: 2,
+    source: {label: "NeurIPS Paris programme", href: "https://neurips-europe.cc/"},
+    relatedSlugs: ["neurips-atlanta-2026", "neurips-sydney-2026"],
+    keywords: ["NeurIPS Paris 2026", "machine learning conference Paris", "NeurIPS satellite"],
   },
   {
     slug: "fosdem-2027",
@@ -72,8 +159,11 @@ export const events: PortfolioEvent[] = [
     end: "2027-02-01T00:00:00+01:00",
     timeZone: "Europe/Brussels",
     venue: "Brussels, Belgium",
-    summary: "Open-source communities are hosting 77 developer rooms in Brussels. Project stands give visitors a chance to meet contributors throughout the weekend.",
+    summary: "Plan the Brussels weekend around the PostgreSQL and Open Research developer rooms, their talk formats and the projects available at stands.",
     document: "/events/fosdem-2027.md",
+    minutes: 2,
+    source: {label: "FOSDEM developer rooms", href: "https://fosdem.org/2027/news/accepted-developer-rooms/"},
+    relatedSlugs: ["cncf-bare-metal-kubernetes-2026", "devfest-nagpur-2026"],
     keywords: ["FOSDEM 2027", "open-source software", "Brussels"],
   },
   {
@@ -84,8 +174,11 @@ export const events: PortfolioEvent[] = [
     end: "2026-12-11T08:00:00+00:00",
     timeZone: "UTC",
     venue: "Online",
-    summary: "Rico Lin demonstrates how to give each tenant a Kubernetes cluster using Magnum Cluster API, with examples on virtual machines and dedicated hardware.",
+    summary: "Rico Lin follows a Kubernetes cluster from an OpenStack tenant’s request to workload placement and the return of GPU hardware to the pool.",
     document: "/events/cncf-bare-metal-kubernetes-2026.md",
+    minutes: 2,
+    source: {label: "CNCF webinar and registration", href: "https://community2.cncf.io/events/details/cncf-cncf-online-programs-presents-cncf-on-demand-multi-tenant-bare-metal-kubernetes-with-magnum-cluster-api/"},
+    relatedSlugs: ["fosdem-2027", "diagrid-aws-durable-execution-agents-2026"],
     keywords: ["CNCF webinar December 2026", "bare-metal Kubernetes", "Magnum Cluster API"],
   },
   {
@@ -96,21 +189,12 @@ export const events: PortfolioEvent[] = [
     end: "2026-12-10T19:00:00+00:00",
     timeZone: "UTC",
     venue: "Online · OpenAI Academy",
-    summary: "OpenAI Academy’s one-hour livestream covers the repository instructions, tool connections and approvals a team can share when working with Codex.",
+    summary: "Lisa Preissler and Tanner Wride cover repository instructions, approvals, shared tools and Git worktrees in a one-hour OpenAI Academy livestream.",
     document: "/events/codex-bootcamp-team-workflows-2026.md",
+    minutes: 2,
+    source: {label: "OpenAI Academy event page", href: "https://academy.openai.com/public/clubs/builders-etkn1/events/codex-bootcamp-201-team-workflows-d1w8vdodq7"},
+    relatedSlugs: ["diagrid-aws-durable-execution-agents-2026", "devfest-nagpur-2026"],
     keywords: ["Codex Bootcamp 201", "Codex team workflows", "OpenAI Academy December 2026"],
-  },
-  {
-    slug: "merry-shipmas-2026",
-    title: "Merry Shipmas 2026",
-    format: "Hackathon",
-    start: "2026-12-12T00:00:00-08:00",
-    end: "2026-12-20T00:00:00-08:00",
-    timeZone: "America/Los_Angeles",
-    venue: "Online worldwide · optional city kickoffs",
-    summary: "An online hackathon gives AI app builders a week to reach their first users, with optional kickoffs in Bengaluru, San Francisco, London and New York.",
-    document: "/events/merry-shipmas-2026.md",
-    keywords: ["Merry Shipmas 2026", "online AI hackathon December 2026", "Bengaluru hackathon"],
   },
   {
     slug: "devfest-nagpur-2026",
@@ -120,21 +204,12 @@ export const events: PortfolioEvent[] = [
     end: "2026-12-13T20:00:00+05:30",
     timeZone: "Asia/Kolkata",
     venue: "Dr Babasaheb Ambedkar International Convention Centre, Nagpur, India",
-    summary: "GDG Nagpur hosts two days of developer events, with Saturday workshops and a mixer ahead of Sunday’s talks, codelabs and startup demos.",
+    summary: "Compare the two passes and find talks on debugging agents, data quality, graph databases and real-time voice at DevFest Nagpur.",
     document: "/events/devfest-nagpur-2026.md",
+    minutes: 2,
+    source: {label: "GDG Nagpur event page", href: "https://gdg.community.dev/events/details/google-gdg-nagpur-presents-devfest-nagpur-2026-central-indias-largest-developer-conference-7th-edition/"},
+    relatedSlugs: ["devfest-gurugram-2026", "devfest-prayagraj-2026", "codex-bootcamp-team-workflows-2026"],
     keywords: ["DevFest Nagpur 2026", "GDG Nagpur developer conference", "DevFest Nagpur tickets"],
-  },
-  {
-    slug: "hackodisha-6-2026",
-    title: "HackOdisha 6.0",
-    format: "Hackathon",
-    start: "2026-12-11T00:00:00+05:30",
-    end: "2026-12-14T00:00:00+05:30",
-    timeZone: "Asia/Kolkata",
-    venue: "Online · NIT Rourkela",
-    summary: "Solo entrants and teams of up to five can take part in HackOdisha, a free online hackathon organised by NIT Rourkela’s tech club.",
-    document: "/events/hackodisha-6-2026.md",
-    keywords: ["HackOdisha 6.0", "online hackathon December 2026", "NIT Rourkela"],
   },
   {
     slug: "devfest-gurugram-2026",
@@ -144,8 +219,11 @@ export const events: PortfolioEvent[] = [
     end: "2026-12-12T16:00:00+05:30",
     timeZone: "Asia/Kolkata",
     venue: "Google office, Gurugram, India",
-    summary: "Local developers meet for technical talks and conversation at GDG Gurugram’s one-day conference.",
+    summary: "Compare Gurugram’s technology and creator tracks, from Anuj Duggal’s opening keynote to Pooja Bhaumik’s session on AI-powered storytelling.",
     document: "/events/devfest-gurugram-2026.md",
+    minutes: 2,
+    source: {label: "GDG Gurugram event page", href: "https://gdg.community.dev/events/details/google-gdg-gurugram-presents-devfest-gurugram-2026/"},
+    relatedSlugs: ["devfest-nagpur-2026", "devfest-prayagraj-2026"],
     keywords: ["DevFest Gurugram 2026", "GDG Gurugram", "developer conference Gurugram"],
   },
   {
@@ -156,27 +234,26 @@ export const events: PortfolioEvent[] = [
     end: "2026-12-19T18:00:00+05:30",
     timeZone: "Asia/Kolkata",
     venue: "North Central Zone Cultural Centre, Prayagraj, India",
-    summary: "DevFest brings a full day of AI, Google Cloud, Android and web sessions to Prayagraj’s North Central Zone Cultural Centre.",
+    summary: "Meet Prayagraj’s featured speakers and choose between two parallel labs on Gemini tool integration and Android development with Firebase.",
     document: "/events/devfest-prayagraj-2026.md",
+    minutes: 2,
+    source: {label: "DevFest Prayagraj agenda", href: "https://devfest.gdgprayagraj.com/agenda"},
+    relatedSlugs: ["devfest-nagpur-2026", "devfest-gurugram-2026"],
     keywords: ["DevFest Prayagraj 2026", "GDG Prayagraj", "AI and cloud conference Prayagraj"],
-  },
-  {
-    slug: "salesforce-lucknow-year-end-2026",
-    title: "Salesforce Developer Group Lucknow: Year-End Recap",
-    format: "Developer meetup",
-    start: "2026-12-19T10:00:00+05:30",
-    end: "2026-12-19T15:00:00+05:30",
-    timeZone: "Asia/Kolkata",
-    venue: "CloudCentric Infotech, Lucknow, India",
-    summary: "Lucknow’s Salesforce developers meet at CloudCentric Infotech to share lessons from 2026 and set learning goals for the coming year.",
-    document: "/events/salesforce-lucknow-year-end-2026.md",
-    keywords: ["Salesforce Developer Group Lucknow", "Salesforce meetup Lucknow December 2026", "Trailblazer Community Lucknow"],
   },
 ];
 
 /** Unknown or empty slugs have no session, allowing routes to render their fallback. */
 export function findEvent(slug: string) {
   return events.find(event => event.slug === slug);
+}
+
+/** Resolve editorial follow-ons against the current catalogue so removed guides never leave dead links. */
+export function recommendedEvents(event: PortfolioEvent): PortfolioEvent[] {
+  return [...new Set(event.relatedSlugs)].flatMap(slug => {
+    const related = findEvent(slug);
+    return related && related.slug !== event.slug ? [related] : [];
+  }).slice(0, 3);
 }
 
 /** Returns sessions in start order, including an ongoing session until its end. Pass epoch milliseconds to evaluate a specific instant. */

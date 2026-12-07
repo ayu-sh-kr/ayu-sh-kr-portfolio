@@ -1,9 +1,22 @@
 # Codex Bootcamp 201: Team Workflows
 
-A teammate opens a fresh checkout and asks Codex to run the tests. Where does it find the command your team uses, and which steps need someone’s approval? In this intermediate OpenAI Academy session, Lisa Preissler and Tanner Wride explain how to set those defaults for everyone working in the repository.
+On one developer's machine, “run the tests” means a familiar command, a local service and a test database that's already running. A teammate opening a fresh checkout can lose an afternoon discovering those assumptions. Giving Codex the same request exposes the same gaps. OpenAI Academy's intermediate bootcamp looks at which parts of that working knowledge belong in the repository and which actions still need a developer's approval.
 
-Repository instructions give Codex a common starting point. Sandbox settings and approvals govern what it can do, while the Model Context Protocol (MCP) connects it to other tools. The session also covers skills and automations for recurring tasks, and Git worktrees for running longer jobs in separate working directories.
+**Lisa Preissler**, AI Deployment Manager at OpenAI, and **Tanner Wride**, a member of OpenAI's deployment team working with builders, present the hour together. The session is aimed at people who already use Codex for individual tasks and want teammates to be able to repeat a workflow across checkouts or projects.
 
-## When to join
+## Livestream times
 
-The [OpenAI Academy livestream](https://academy.openai.com/public/clubs/builders-etkn1/events/codex-bootcamp-201-team-workflows-d1w8vdodq7) runs on **Thursday, 10 December, from 18:00 to 19:00 UTC**. In India, it starts at **23:30 IST on Thursday** and finishes at **00:30 IST on Friday, 11 December**. Registration is on the livestream page.
+| Milestone | UTC | India |
+| --- | --- | --- |
+| Session starts | Thu 10 Dec, 18:00 | Thu 10 Dec, 23:30 IST |
+| Session ends | Thu 10 Dec, 19:00 | Fri 11 Dec, 00:30 IST |
+
+## What the team can share
+
+**Repository guidance and permissions.** Take a pull request that touches the database. The repository can tell Codex how to start the local test service, where migrations live and which checks reviewers expect. Sandbox and approval settings answer a different question about which actions it can carry out. Writing down a command gives the agent context. Deciding whether it may execute that command against a particular environment is a separate team decision.
+
+**Tools and recurring work.** The Model Context Protocol (MCP) lets Codex connect to external tools. A reusable skill can capture the steps for a recurring job, such as checking a change against a release checklist. An automation can start recurring work on a schedule. For a first shared workflow, a good test is whether a second developer can use the same instructions and understand the resulting changes without asking the author to interpret them.
+
+**Working in parallel.** Git worktrees give separate jobs their own working files. One checkout can stay on a release fix while a longer refactor runs in another. Each change still comes back through review, where the team can inspect the diff and test the combined result. That makes a familiar, slightly awkward repository task a good example to bring to the session.
+
+[OpenAI Academy programme and registration](https://academy.openai.com/public/clubs/builders-etkn1/events/codex-bootcamp-201-team-workflows-d1w8vdodq7) · [Git worktree reference](https://git-scm.com/docs/git-worktree)
