@@ -911,6 +911,11 @@
       "permanent": true
     },
     {
+      "source": "/news/sgx-coding-agent-project-memory",
+      "destination": "/news/sgx-coding-agent-project-memory/",
+      "permanent": true
+    },
+    {
       "source": "/news/sglang-1-0-rust-router-upgrade",
       "destination": "/news/sglang-1-0-rust-router-upgrade/",
       "permanent": true

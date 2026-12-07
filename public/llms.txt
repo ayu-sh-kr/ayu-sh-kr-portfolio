@@ -67,6 +67,7 @@
 
 ## Recent Dispatch notes
 
+- [SGX gives coding agents project memory that lives in Git](https://www.ayu-sh-kr.com/news/sgx-coding-agent-project-memory/): SGX stores code-specific decisions in Git and surfaces them in Claude Code and Codex. See how its local index, agent hooks and review queue fit together. [Article Markdown](https://www.ayu-sh-kr.com/news/sgx-coding-agent-project-memory.md).
 - [How to migrate your app before Rocket.new and Anything end hosting](https://www.ayu-sh-kr.com/news/rocket-new-anything-ai-app-builder-shutdowns/): Rocket.new hosting ends December 31, 2026. Anything hosting ends January 4, 2027. See what to export and which AI app builders can import your existing code. [Article Markdown](https://www.ayu-sh-kr.com/news/rocket-new-anything-ai-app-builder-shutdowns.md).
 - [GlamScribe lets volunteers turn library scans into searchable text](https://www.ayu-sh-kr.com/news/glamscribe-browser-ocr-library-scans/): GlamScribe sends historical page images to volunteer browser tabs for OCR, then publishes reusable transcriptions alongside the original scans. [Article Markdown](https://www.ayu-sh-kr.com/news/glamscribe-browser-ocr-library-scans.md).
 - [AirMind and Junie Local: Where local AI puts its memory](https://www.ayu-sh-kr.com/news/airmind-junie-local-ai-memory/): AirMind runs Qwen 4 on a 16 GiB Mac, while JetBrains uses system RAM to give Inkling 2 Mini a 500K-token context in Junie Local. [Article Markdown](https://www.ayu-sh-kr.com/news/airmind-junie-local-ai-memory.md).
