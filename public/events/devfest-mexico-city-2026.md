@@ -1,28 +1,24 @@
 # DevFest Mexico City 2026
 
-Once a coding agent can generate a first draft, the harder part is explaining what counts as a good result. At **DevFest Mexico City**, two consecutive talks approach that problem from different sides. One asks when a retrieval system needs an agent to choose what to look up. The next looks at how a specification can give a coding agent requirements that someone else can review.
+One talk at **DevFest Mexico City** starts with a developer’s account of a flight to Mexico and a production alert they couldn’t fix. Another comes from a team using Google Workspace and AI agents to manage operations across four countries. Both are on the main stage at Tecnológico de Monterrey on Wednesday, 9 December.
 
-## Agenda at Tec de Monterrey
+## On the main stage
 
-[GDG CDMX’s programme](https://gdg.community.dev/events/details/google-gdg-cdmx-presents-devfest-2026-ciudad-de-mexico/) lists the event at Tecnológico de Monterrey’s Mexico City campus on **Wednesday, 9 December**, with workshops and a hackathon arena alongside the main tent. These selections are from the main-tent agenda. Mexico City is on CST (UTC−6).
+At noon, the Gemma 4 session looks at how an AI assistant finds information for an answer. The build uses Google’s Agent Development Kit (ADK) to let the agent decide what to look up next. At 12:40 the focus shifts to writing software. The OpenSpec talk starts with a written description of what a feature should do and uses that specification to guide a coding agent.
 
-| Mexico City (CST) | India (IST) | Main-tent programme |
+| Mexico City (CST), Wed 9 Dec | India (IST) | Selected sessions |
 | --- | --- | --- |
-| 08:00, Wed 9 Dec | 19:30, Wed 9 Dec | Check-in |
+| 08:00 | 19:30, Wed 9 Dec | Check-in |
 | 09:15 | 20:45, Wed 9 Dec | Opening keynote |
 | 12:00 | 23:30, Wed 9 Dec | Agentic retrieval with Gemma 4 and ADK |
 | 12:40 | 00:10, Thu 10 Dec | Specification-driven development with OpenSpec |
 | 15:00 | 02:30, Thu 10 Dec | Data, optimisation and FinOps |
+| 15:40 | 03:10, Thu 10 Dec | Running operations in four countries with Apps Script |
 | 16:20 | 03:50, Thu 10 Dec | Building agents with Google Cloud |
+| 18:25 | 05:55, Thu 10 Dec | A flight to Mexico and a production alert |
 
-## Speakers and topics to prioritise
+## Speakers and venue
 
-GDG CDMX lists **Aaron Guerrero**, a Google Developer Expert in Cloud and data scientist at Kayum; **Kevin Blanco**, Senior DevRel Advocate at Appsmith; and **Barbara Gaspar**, a senior FinOps engineer. Use the programme for speaker and room updates; the main-tent overview lists the time slots separately from its speaker roster.
+The line-up includes **Aaron Guerrero**, a data scientist at Kayum and Google Developer Expert in Cloud, **Barbara Gaspar**, a senior engineer specialising in cloud costs, and **Kevin Blanco**, who works in developer relations at Appsmith.
 
-**If you build with company documents:** The noon session is a way to compare a fixed retrieval pipeline with one where an agent decides what information to fetch next. Ask which queries actually benefit from the extra step and what you would measure to tell.
-
-**If generated code is hard to review:** The OpenSpec talk follows at 12:40. Bring one feature request whose edge cases usually get lost in chat. Think about which parts belong in the specification and which belong in a test.
-
-## Attendance
-
-Use the [organiser’s RSVP page](https://gdg.community.dev/events/details/google-gdg-cdmx-presents-devfest-2026-ciudad-de-mexico/) for venue and access details. It lists an in-person programme; a public livestream is not listed.
+Alongside the main stage, the Mexico City campus has two workshop rooms and a hackathon arena. The evening programme ends with a posada, the community’s holiday gathering. [GDG CDMX’s agenda and RSVP](https://gdg.community.dev/events/details/google-gdg-cdmx-presents-devfest-2026-ciudad-de-mexico/) include the programme for each room and a campus map.
