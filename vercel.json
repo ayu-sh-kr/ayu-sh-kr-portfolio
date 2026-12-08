@@ -741,6 +741,11 @@
       "permanent": true
     },
     {
+      "source": "/news/meta-muse-eu-velox-linux-foundation",
+      "destination": "/news/meta-muse-eu-velox-linux-foundation/",
+      "permanent": true
+    },
+    {
       "source": "/news/mcp-discovery-apm-torchneuron-ai-tooling",
       "destination": "/news/mcp-discovery-apm-torchneuron-ai-tooling/",
       "permanent": true
