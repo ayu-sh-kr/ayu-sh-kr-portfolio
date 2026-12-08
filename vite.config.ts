@@ -45,6 +45,7 @@ const newsRoutes = [
   "/news/camelrun-diagrid-durable-agent-execution",
   "/news/cloudflare-basin-sql-iceberg-metadata-cache",
   "/news/sgx-coding-agent-project-memory",
+  "/news/interoperable-context-openai-microsoft-notion",
   "/news/rocket-new-anything-ai-app-builder-shutdowns",
   "/news/glamscribe-browser-ocr-library-scans",
   "/news/invokeai-7-workbench-portable-projects",

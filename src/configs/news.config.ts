@@ -123,6 +123,17 @@ export const newsNotes: readonly NewsNote[] = [
     reference: {label: "SGX source and README", href: "https://github.com/TimMikeladze/sgx"}
   },
   {
+    slug: "interoperable-context-openai-microsoft-notion",
+    date: "2026-12-08",
+    title: "OpenAI, Microsoft, Notion and NVIDIA back portable AI agent context",
+    summary: "Four companies want AI agents to work from the same documents, instructions and skills. Their existing cloud and workspace deals explain why.",
+    kind: "infra",
+    document: "/news/interoperable-context-openai-microsoft-notion.md",
+    keywords: ["Interoperable Context letter", "AI agent interoperability", "Notion MCP", "Microsoft OpenAI partnership"],
+    minutes: 2,
+    reference: {label: "Interoperable Context letter", href: "https://interoperable-context.org/letter"}
+  },
+  {
     slug: "rocket-new-anything-ai-app-builder-shutdowns",
     date: "2026-12-06",
     title: "How to migrate your app before Rocket.new and Anything end hosting",
