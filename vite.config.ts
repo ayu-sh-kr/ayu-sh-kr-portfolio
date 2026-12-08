@@ -45,6 +45,7 @@ const newsRoutes = [
   "/news/sgx-coding-agent-project-memory",
   "/news/rocket-new-anything-ai-app-builder-shutdowns",
   "/news/glamscribe-browser-ocr-library-scans",
+  "/news/invokeai-7-workbench-portable-projects",
   "/news/airmind-junie-local-ai-memory",
   "/news/typescript-71-import-syntax",
   "/news/openeurollm-prelude-9b",
