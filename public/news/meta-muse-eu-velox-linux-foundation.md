@@ -18,6 +18,8 @@ Say a retailer wants to know how many orders it received this month in each coun
 
 Velox provides reusable building blocks for that second part. The host system decides on the plan and coordinates the query. Velox turns its part of the plan into a pipeline of operations. One detail in the [operator documentation](https://velox-lib.io/docs/develop/operators.html) shows why teams reuse it: when a filter is followed by a step that selects or computes columns, Velox can combine them into a single operator. In the orders example, that can mean discarding older rows and passing just the country column along to the counting step.
 
+![Isometric view of Velox receiving a host query plan, scanning batches of orders, keeping this month’s country values and returning counts grouped by country.](/news/assets/meta-muse-eu-velox-linux-foundation/velox-query-execution.svg)
+
 There is already production use to build on. IBM says Velox powers Presto C++ in watsonx.data, and Microsoft uses it in Fabric’s native execution engine. Meta contributed the existing project to the Linux Foundation, which announced plans for a dedicated **Velox Foundation**. The governance move gives companies that already depend on the library a shared place to maintain it.
 
 ## What changes in practice
