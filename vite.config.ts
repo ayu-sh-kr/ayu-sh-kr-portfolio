@@ -42,6 +42,7 @@ const showcaseRoutes = [
 const newsRoutes = [
   "/news/meta-muse-eu-velox-linux-foundation",
   "/news/camelrun-diagrid-durable-agent-execution",
+  "/news/cloudflare-basin-sql-iceberg-metadata-cache",
   "/news/sgx-coding-agent-project-memory",
   "/news/rocket-new-anything-ai-app-builder-shutdowns",
   "/news/glamscribe-browser-ocr-library-scans",
