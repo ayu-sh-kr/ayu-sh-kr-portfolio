@@ -68,6 +68,17 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "openpencil-0-18-vue-figma-motion",
+    date: "2026-12-08",
+    title: "OpenPencil 0.18 edits Figma Motion timelines and exports Vue components",
+    summary: "How OpenPencil reads Figma files, lays out and draws their layers, and turns an editable Motion timeline into CSS, Vue or React code.",
+    kind: "shipped",
+    document: "/news/openpencil-0-18-vue-figma-motion.md",
+    keywords: ["OpenPencil 0.18", "Figma Motion export", "OpenPencil Vue SDK", "Skia CanvasKit", "Tauri design editor"],
+    minutes: 2.5,
+    reference: {label: "OpenPencil 0.18 release notes", href: "https://github.com/open-pencil/open-pencil/releases/tag/v0.18.0"}
+  },
+  {
     slug: "meta-muse-eu-velox-linux-foundation",
     date: "2026-12-08",
     title: "Meta brings Muse to the EU and contributes Velox to the Linux Foundation",
