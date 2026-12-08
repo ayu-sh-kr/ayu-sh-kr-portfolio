@@ -79,6 +79,17 @@ export const newsNotes: readonly NewsNote[] = [
     reference: {label: "OpenPencil 0.18 release notes", href: "https://github.com/open-pencil/open-pencil/releases/tag/v0.18.0"}
   },
   {
+    slug: "meta-muse-eu-velox-linux-foundation",
+    date: "2026-12-08",
+    title: "Meta brings Muse to the EU and contributes Velox to the Linux Foundation",
+    summary: "Meta’s AI agent reaches EU adults on the web, mobile and WhatsApp. Separately, the Linux Foundation plans a new home for the Velox query execution library.",
+    kind: "infra",
+    document: "/news/meta-muse-eu-velox-linux-foundation.md",
+    keywords: ["Meta Muse EU", "Muse WhatsApp", "Velox execution engine", "Velox Linux Foundation", "Presto C++"],
+    minutes: 3,
+    reference: {label: "Linux Foundation announcement", href: "https://www.linuxfoundation.org/press/linux-foundation-announces-intent-to-launch-velox-foundation"}
+  },
+  {
     slug: "camelrun-diagrid-durable-agent-execution",
     date: "2026-12-07",
     title: "What happens when an AI agent stops mid-task? camelRun and Diagrid",
