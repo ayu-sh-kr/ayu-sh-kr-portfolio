@@ -40,6 +40,7 @@ const showcaseRoutes = [
   "/showcase/dota-rest",
 ];
 const newsRoutes = [
+  "/news/openpencil-0-18-vue-figma-motion",
   "/news/camelrun-diagrid-durable-agent-execution",
   "/news/sgx-coding-agent-project-memory",
   "/news/rocket-new-anything-ai-app-builder-shutdowns",

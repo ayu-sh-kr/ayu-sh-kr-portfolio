@@ -816,6 +816,11 @@
       "permanent": true
     },
     {
+      "source": "/news/openpencil-0-18-vue-figma-motion",
+      "destination": "/news/openpencil-0-18-vue-figma-motion/",
+      "permanent": true
+    },
+    {
       "source": "/news/openscience-ai-research-workbench-stable",
       "destination": "/news/openscience-ai-research-workbench-stable/",
       "permanent": true

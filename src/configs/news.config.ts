@@ -68,6 +68,17 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "openpencil-0-18-vue-figma-motion",
+    date: "2026-12-08",
+    title: "OpenPencil 0.18 edits Figma Motion timelines and exports Vue components",
+    summary: "OpenPencil 0.18 edits Figma animation timelines and exports them as CSS, Vue or React. Here’s where Vue fits in the editor and what its download sizes tell you.",
+    kind: "shipped",
+    document: "/news/openpencil-0-18-vue-figma-motion.md",
+    keywords: ["OpenPencil 0.18", "Figma Motion export", "OpenPencil Vue SDK", "Skia CanvasKit", "Tauri design editor"],
+    minutes: 2.5,
+    reference: {label: "OpenPencil 0.18 release notes", href: "https://github.com/open-pencil/open-pencil/releases/tag/v0.18.0"}
+  },
+  {
     slug: "camelrun-diagrid-durable-agent-execution",
     date: "2026-12-07",
     title: "What happens when an AI agent stops mid-task? camelRun and Diagrid",
