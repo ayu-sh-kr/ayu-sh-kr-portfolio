@@ -12,6 +12,8 @@ To work out where those layers go, the editor translates the card’s auto-layou
 
 Skia’s CanvasKit then draws the card’s shape, text and button at those coordinates. Changing the gap means calculating new positions. Changing the title’s color leaves its position alone, and in 0.18 the renderer can repaint the area around the title.
 
+![An exploded registration press shows a padding edit moving from the Vue inspector through the scene graph and Taffy’s layout guides to the title and button painted by CanvasKit.](/news/assets/openpencil-0-18-vue-figma-motion/openpencil-padding.svg)
+
 ## Where Vue fits in a custom editor
 
 OpenPencil exposes its editing tools through a Vue SDK. For example, a team building a template editor could give users a single padding control. The SDK’s `useSelectionState` tells the panel which layer is selected, while `useLayout` connects its controls to that layer’s layout settings. The team can style the panel to match its app and reuse the same layout and drawing code.
