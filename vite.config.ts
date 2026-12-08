@@ -43,6 +43,7 @@ const newsRoutes = [
   "/news/meta-muse-eu-velox-linux-foundation",
   "/news/camelrun-diagrid-durable-agent-execution",
   "/news/sgx-coding-agent-project-memory",
+  "/news/interoperable-context-openai-microsoft-notion",
   "/news/rocket-new-anything-ai-app-builder-shutdowns",
   "/news/glamscribe-browser-ocr-library-scans",
   "/news/airmind-junie-local-ai-memory",

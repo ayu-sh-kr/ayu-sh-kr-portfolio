@@ -671,6 +671,11 @@
       "permanent": true
     },
     {
+      "source": "/news/interoperable-context-openai-microsoft-notion",
+      "destination": "/news/interoperable-context-openai-microsoft-notion/",
+      "permanent": true
+    },
+    {
       "source": "/news/instacloud-agent-native-serverless-cloud",
       "destination": "/news/instacloud-agent-native-serverless-cloud/",
       "permanent": true
