@@ -1,24 +1,32 @@
 # OpenPencil 0.18 edits Figma Motion timelines and exports Vue components
 
-A designer adds an entrance animation to a card. When the card reaches a developer, the frame is easy to inspect; the timing and easing often have to be rebuilt by hand. **OpenPencil 0.18**, released December 6, lets you edit a Figma Motion timeline and export it as CSS or as a Vue or React component with the animation attached.
+A card fades in as it slides into place. A still frame tells a developer where the card lands. To reproduce the entrance, they also need to know when the fade ends and how gently the movement slows. **OpenPencil 0.18** lets the designer edit those details on a Figma Motion timeline and hand them over as working animation code.
 
-OpenPencil is an MIT-licensed design editor for the browser and desktop. It already opens and saves Figma’s `.fig` design files. [Version 0.18](https://github.com/open-pencil/open-pencil/releases/tag/v0.18.0) adds editable Figma Slides decks, Sketch imports for file format 121 and newer, and a Motion timeline beneath the canvas. The timeline is the addition that makes the biggest difference for a developer working from an animated design.
+OpenPencil is an MIT-licensed design editor written primarily in TypeScript. It opens and saves Figma’s `.fig` files in the browser and on the desktop. The December 6 release also adds editing for Figma Slides decks and support for Sketch files in format 121 and later.
 
-## Where Vue fits in OpenPencil’s architecture
+## How a layout edit reaches the canvas
 
-Most of the editor is written in [**TypeScript**](https://openpencil.dev/development/tech-stack). Vue 3 runs the interface around the canvas: the layer tree, property panels and controls. If you select a card and change its padding, Vue keeps the controls in sync. The underlying **scene graph**, a tree of frames, layers and their properties, holds the change. Taffy, a Rust layout engine compiled to WebAssembly, computes positions for auto-layout frames. Skia’s CanvasKit draws the result onto the canvas.
+Take a card with a title and a button stacked inside it. Select the card and increase its top padding from 16 to 24 pixels. Vue 3 runs the properties panel where you make the edit. The value itself belongs to the editor’s **scene graph**, the model that describes the document. Each layer has an ID. The title and button both point back to the card as their parent, so the layout engine knows which layers its padding applies to.
 
-That separation is also what makes the [Vue SDK](https://openpencil.dev/developers/sdk/) useful. Its composables connect Vue to editor state such as selection, and its unstyled components handle the canvas and panels. A team building a template editor can keep its own toolbar and design system while reusing OpenPencil’s editing logic. The desktop app wraps the same web interface in Tauri v2, using the operating system’s webview and Rust for native integration.
+To work out where those layers go, the editor translates the card’s auto-layout settings into rules much like CSS flexbox. The vertical stack becomes a column, the space between the title and button becomes a gap, and the new padding moves the content down inside the card. Taffy, a Rust layout engine compiled to WebAssembly, uses those rules to calculate each layer’s position and size.
 
-## What the release numbers tell you
+Skia’s CanvasKit then draws the card’s shape, text and button at those coordinates. Changing the gap means calculating new positions. Changing the title’s color leaves its position alone, and in 0.18 the renderer can repaint the area around the title.
 
-The [release files](https://github.com/open-pencil/open-pencil/releases/tag/v0.18.0) put the Apple Silicon installer at **19.4 MiB**, Windows x64 at **18.6 MiB**, and the Linux x64 Debian package at **21.8 MiB**. The Linux x64 AppImage is **96.0 MiB**. Those are download sizes for specific packages; the format matters when comparing them.
+## Where Vue fits in a custom editor
 
-The maintainers also report that the WebAssembly module used for HTML import dropped from **7.4 MB to 6.0 MB**, or **2.3 MB** after gzip. That’s the importer download. It doesn’t tell you how quickly a large design opens or how much memory the editor uses.
+OpenPencil exposes its editing tools through a Vue SDK. For example, a team building a template editor could give users a single padding control. The SDK’s `useSelectionState` tells the panel which layer is selected, while `useLayout` connects its controls to that layer’s layout settings. The team can style the panel to match its app and reuse the same layout and drawing code.
 
-## What to try on a real handoff
+## How the desktop editor ships
 
-Start with one card that already uses a shared color variable and a short entrance animation. Open it in OpenPencil, adjust the timing, and export it to Vue. The [Vue export uses `motion-v`](https://openpencil.dev/user-guide/motion); the HTML export uses CSS keyframes. If the card relies on 3D motion, keep an eye on the HTML path: the release notes say those fields aren’t exported there yet. Check the shared color in the saved design and the timing in the exported component separately. OpenPencil’s [format notes](https://openpencil.dev/reference/file-format#figma-round-trip-limitations) point out that a file can keep the same layer count and still look different when reopened.
+On desktop, Tauri v2 hosts the web editor in the operating system’s webview. The 0.18 downloads are 19.4 MiB for the Apple Silicon installer, 18.6 MiB for Windows x64, and either 21.8 MiB (Debian package) or 96.0 MiB (AppImage) for Linux x64. For HTML import, the maintainers reduced the WebAssembly download from 7.4 MB to 6.0 MB (2.3 MB with gzip).
+
+## What the developer gets from the timeline
+
+In the Motion tab, the card’s position and opacity have separate tracks. A **keyframe** records a value at a particular time. The designer can set the card to reach full opacity at 200 milliseconds and settle into place at 300. Moving the opacity keyframe changes when the fade finishes. Adjusting the easing on the position track changes how the card slows as it lands.
+
+The HTML export expresses that entrance as CSS keyframes. For designs that also use 3D transforms, those still need to be added to the HTML by hand. The Vue export plays the timeline through `motion-v`, and the React export uses `motion/react`.
+
+When the developer puts the card on the page, the fade already finishes just before the slide. They can judge how that last tenth of a second feels alongside the rest of the interface.
 
 ## Sources
 
