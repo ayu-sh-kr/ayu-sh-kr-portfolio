@@ -134,6 +134,17 @@ export const newsNotes: readonly NewsNote[] = [
     reference: {label: "GlamScribe public library", href: "https://glamscribe.com/"}
   },
   {
+    slug: "invokeai-7-workbench-portable-projects",
+    date: "2026-12-08",
+    title: "InvokeAI 7 puts image generation and editing in one workbench",
+    summary: "InvokeAI 7 saves the canvas, workflows and media as a project, exports it as an .invk file, and changes how existing v6 installations can upgrade.",
+    kind: "shipped",
+    document: "/news/invokeai-7-workbench-portable-projects.md",
+    keywords: ["InvokeAI 7", "InvokeAI workbench", "InvokeAI project export", "invk file", "InvokeAI v6 upgrade"],
+    minutes: 2,
+    reference: {label: "InvokeAI 7.0 release notes", href: "https://github.com/invoke-ai/InvokeAI/releases/tag/v7.0.0"}
+  },
+  {
     slug: "airmind-junie-local-ai-memory",
     date: "2026-12-06",
     title: "AirMind and Junie Local: Where local AI puts its memory",
