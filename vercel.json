@@ -461,6 +461,11 @@
       "permanent": true
     },
     {
+      "source": "/news/cloudflare-basin-sql-iceberg-metadata-cache",
+      "destination": "/news/cloudflare-basin-sql-iceberg-metadata-cache/",
+      "permanent": true
+    },
+    {
       "source": "/news/beam-embeddinggemma-2-flow-1",
       "destination": "/news/beam-embeddinggemma-2-flow-1/",
       "permanent": true

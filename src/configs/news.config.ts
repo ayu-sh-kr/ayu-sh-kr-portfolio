@@ -90,6 +90,17 @@ export const newsNotes: readonly NewsNote[] = [
     reference: {label: "Diagrid and AWS webinar", href: "https://www.aicamp.ai/event/eventdetails/W2026120910"}
   },
   {
+    slug: "cloudflare-basin-sql-iceberg-metadata-cache",
+    date: "2026-12-08",
+    title: "Cloudflare Basin SQL cuts Iceberg query latency by caching metadata",
+    summary: "Cloudflare’s Basin SQL now validates and reuses Iceberg metadata before reading R2. Across successful queries in Cloudflare’s comparison, p95 fell from 10.5 seconds to 3.63 seconds.",
+    kind: "infra",
+    document: "/news/cloudflare-basin-sql-iceberg-metadata-cache.md",
+    keywords: ["Cloudflare Basin SQL", "Apache Iceberg metadata cache", "Basin Catalog", "R2 storage", "query latency"],
+    minutes: 2,
+    reference: {label: "Cloudflare Basin SQL latency changelog", href: "https://developers.cloudflare.com/changelog/post/2026-12-07-basin-sql-query-latency-improvements/"}
+  },
+  {
     slug: "sgx-coding-agent-project-memory",
     date: "2026-12-07",
     title: "SGX gives coding agents project memory that lives in Git",
