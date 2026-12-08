@@ -281,8 +281,18 @@
       "permanent": true
     },
     {
+      "source": "/events/dapr-advent-of-workflow-2026",
+      "destination": "/events/dapr-advent-of-workflow-2026/",
+      "permanent": true
+    },
+    {
       "source": "/events/devfest-gurugram-2026",
       "destination": "/events/devfest-gurugram-2026/",
+      "permanent": true
+    },
+    {
+      "source": "/events/devfest-mexico-city-2026",
+      "destination": "/events/devfest-mexico-city-2026/",
       "permanent": true
     },
     {
@@ -328,6 +338,16 @@
     {
       "source": "/events/neurips-sydney-2026",
       "destination": "/events/neurips-sydney-2026/",
+      "permanent": true
+    },
+    {
+      "source": "/events/one-summit-japan-2026",
+      "destination": "/events/one-summit-japan-2026/",
+      "permanent": true
+    },
+    {
+      "source": "/events/vs-code-live-release-recap-december-2026",
+      "destination": "/events/vs-code-live-release-recap-december-2026/",
       "permanent": true
     },
     {
