@@ -68,6 +68,17 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "k8s-now-kubernetes-in-browser",
+    date: "2026-12-09",
+    title: "k8s.now runs a Kubernetes cluster inside a browser tab",
+    summary: "The browser lab boots Linux with WebAssembly and runs a single K3s node. Here’s what you can test with a Deployment and where the browser sets the limits.",
+    kind: "infra",
+    document: "/news/k8s-now-kubernetes-in-browser.md",
+    keywords: ["k8s.now", "Kubernetes in the browser", "K3s", "WebAssembly Linux", "Unkernel"],
+    minutes: 3,
+    reference: {label: "k8s.now on Show HN", href: "https://news.ycombinator.com/item?id=50814458"}
+  },
+  {
     slug: "gelato-0-6-scoop-parallel-installs",
     date: "2026-12-09",
     title: "Gelato 0.6 installs Scoop packages in parallel",

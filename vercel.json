@@ -14,6 +14,26 @@
   ],
   "redirects": [
     {
+      "source": "/news/k8s-now-kubernetes-in-browser",
+      "destination": "/news/k8s-now-kubernetes-in-browser/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/k8s-now-kubernetes-in-browser",
+      "destination": "/news/k8s-now-kubernetes-in-browser/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/k8s-now-kubernetes-in-browser/",
+      "destination": "/news/k8s-now-kubernetes-in-browser/",
+      "permanent": true
+    },
+    {
+      "source": "/blogs/tutorial/k8s-now-kubernetes-in-browser.md",
+      "destination": "/news/k8s-now-kubernetes-in-browser.md",
+      "permanent": true
+    },
+    {
       "source": "/news/gelato-0-6-scoop-parallel-installs",
       "destination": "/news/gelato-0-6-scoop-parallel-installs/",
       "permanent": true
@@ -138,11 +158,6 @@
     {
       "source": "/blog/eventbridge-scheduler-quirks",
       "destination": "/blog/eventbridge-scheduler-quirks/",
-      "permanent": true
-    },
-    {
-      "source": "/blog/k8s-now-kubernetes-in-browser",
-      "destination": "/blog/k8s-now-kubernetes-in-browser/",
       "permanent": true
     },
     {

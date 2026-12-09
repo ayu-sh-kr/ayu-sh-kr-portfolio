@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
+        <loc>https://www.ayu-sh-kr.com/news/k8s-now-kubernetes-in-browser/</loc>
+        <lastmod>2026-12-09</lastmod>
+    </url>
+    <url>
         <loc>https://www.ayu-sh-kr.com/news/gelato-0-6-scoop-parallel-installs/</loc>
         <lastmod>2026-12-09</lastmod>
     </url>
@@ -83,10 +87,6 @@
     <url>
         <loc>https://www.ayu-sh-kr.com/news/aipoch-open-science-research-packages/</loc>
         <lastmod>2026-12-03</lastmod>
-    </url>
-    <url>
-        <loc>https://www.ayu-sh-kr.com/blog/k8s-now-kubernetes-in-browser/</loc>
-        <lastmod>2026-12-09</lastmod>
     </url>
     <url>
         <loc>https://www.ayu-sh-kr.com/blog/hadwiger-covering-conjecture-3d/</loc>
@@ -765,7 +765,7 @@
     </url>
     <url>
         <loc>https://www.ayu-sh-kr.com/events/cncf-bare-metal-kubernetes-2026/</loc>
-        <lastmod>2026-12-07</lastmod>
+        <lastmod>2026-12-09</lastmod>
     </url>
     <url>
         <loc>https://www.ayu-sh-kr.com/events/codex-bootcamp-team-workflows-2026/</loc>
@@ -788,6 +788,30 @@
         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
+        <loc>https://www.ayu-sh-kr.com/events/pytorch-day-china-2026/</loc>
+        <lastmod>2026-12-09</lastmod>
+    </url>
+    <url>
+        <loc>https://www.ayu-sh-kr.com/events/devfest-cloud-jakarta-2026/</loc>
+        <lastmod>2026-12-09</lastmod>
+    </url>
+    <url>
+        <loc>https://www.ayu-sh-kr.com/events/tampa-java-spec-driven-development-2026/</loc>
+        <lastmod>2026-12-09</lastmod>
+    </url>
+    <url>
+        <loc>https://www.ayu-sh-kr.com/events/devopsdays-recife-2026/</loc>
+        <lastmod>2026-12-09</lastmod>
+    </url>
+    <url>
+        <loc>https://www.ayu-sh-kr.com/events/devfest-ahlen-2026/</loc>
+        <lastmod>2026-12-09</lastmod>
+    </url>
+    <url>
+        <loc>https://www.ayu-sh-kr.com/events/devfest-athens-2026/</loc>
+        <lastmod>2026-12-09</lastmod>
+    </url>
+    <url>
         <loc>https://www.ayu-sh-kr.com/events/devfest-nagpur-2026/</loc>
         <lastmod>2026-12-07</lastmod>
     </url>
@@ -801,6 +825,6 @@
     </url>
     <url>
         <loc>https://www.ayu-sh-kr.com/events/</loc>
-        <lastmod>2026-12-07</lastmod>
+        <lastmod>2026-12-09</lastmod>
     </url>
 </urlset>

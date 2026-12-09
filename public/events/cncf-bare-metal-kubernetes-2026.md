@@ -2,7 +2,7 @@
 
 A platform team may get two requests that look identical in a service portal. One developer needs a Kubernetes cluster to test an application. Another needs a cluster with a physical GPU server for training. A virtual machine is relatively easy to allocate and replace. Once a team occupies a physical server, everyone else who needs that hardware has to wait for it to become available again.
 
-**Rico Lin** walks through both requests in this recorded CNCF session. Using architecture diagrams and command-line examples, he follows a cluster from the template a tenant selects to the machines that run its workloads. The talk is particularly relevant to teams offering Kubernetes as an internal service on OpenStack.
+**Rico Lin**, an OpenStack cloud engineer at Workday, walks through both requests in this recorded CNCF session. Using architecture diagrams and command-line examples, he follows a cluster from the template a tenant selects to the machines that run its workloads. The talk is particularly relevant to teams offering Kubernetes as an internal service on OpenStack.
 
 ## Viewing window
 

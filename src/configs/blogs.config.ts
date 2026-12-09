@@ -52,18 +52,6 @@ export type BlogPost = {
 export const blogPosts: readonly BlogPost[] = [
 
   {
-    slug: "k8s-now-kubernetes-in-browser",
-    date: "2026-12-09",
-    writer: siteIdentity.name,
-    header: "How k8s.now runs Kubernetes inside a browser tab",
-    description: "See how k8s.now boots Linux with WebAssembly and runs K3s. Try replacing a Pod, check what survives a reload, and see how service previews reach the guest.",
-    keywords: ["k8s.now", "Kubernetes in the browser", "K3s", "WebAssembly Linux", "Kubernetes Pod reconciliation"],
-    category: "tutorial",
-    tags: ["kubernetes", "webassembly", "infrastructure"],
-    source: "/blogs/tutorial/k8s-now-kubernetes-in-browser.md",
-    minutes: 5,
-  },
-  {
     slug: "hadwiger-covering-conjecture-3d",
     date: "2026-12-01",
     updated: "2026-12-02",
