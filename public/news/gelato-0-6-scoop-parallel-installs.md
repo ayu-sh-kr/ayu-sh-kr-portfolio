@@ -1,24 +1,31 @@
-# Gelato 0.6 runs Scoop installs in parallel
+# Gelato 0.6 installs Scoop packages in parallel
 
-Setting up a Windows dev machine usually means installing the same handful of tools before you can get to work. **Gelato 0.6** can install up to four independent apps at once, using the same package definitions as Scoop. If you already use Scoop for per-user installs, you can try Gelato against that setup without reinstalling your apps. The [0.6 release notes](https://github.com/usegelato/gelato/releases/tag/v0.6.0) link to the implementation and the project’s measurements.
+Setting up a Windows dev machine usually means installing the same handful of tools before you can get to work. **Gelato 0.6** can install up to four independent apps at once using Scoop’s package definitions. If you use Scoop for per-user installs, Gelato can work with your existing setup without reinstalling your apps. The [0.6 release notes](https://github.com/usegelato/gelato/releases/tag/v0.6.0) cover what changed.
 
-## What carries over from Scoop
+## From a Scoop package to a terminal command
 
-Gelato is a Windows package manager written in Rust. It reads Scoop’s **buckets**, repositories of package definitions. Each definition, or manifest, tells Gelato where to download the app, how to check the file it receives and what it needs to do to make the app usable. Gelato can use an existing Scoop folder, buckets and config, or create its own setup without Scoop installed. Existing apps stay in place until Gelato updates them. If your setup depends on machine-wide installs or `app@version` syntax, the project lists both as unsupported.
+Gelato is a Windows package manager written in Rust. It reads Scoop’s **buckets**, repositories of package definitions, but runs the install itself. It can reuse Scoop’s folder, buckets and configuration, or start with its own setup on a machine without Scoop.
 
-## Where one batch gets faster
+Take ripgrep, one of the five apps in Gelato’s benchmark. Its [Scoop manifest](https://github.com/ScoopInstaller/Main/blob/master/bucket/ripgrep.json) lists the ZIP and expected hash for each Windows architecture. Gelato selects the right ZIP, checks it against that hash and unpacks it into a staging folder. Once the files are ready, it moves them into the app’s `current` directory and creates a **shim**, a small launcher on PATH that makes `rg` work from the terminal.
 
-Start with the project’s own five-app batch: Git, Node.js LTS, Python, ripgrep and 7-Zip. Gelato can download and unpack independent packages side by side. A package that needs an unpacking tool waits for that tool. Gelato still runs Windows installers one at a time and serializes changes to shared state such as PATH and the shortcuts that make commands available. Packages that expose the same command also wait for one another.
+## What can run side by side
 
-The [release’s implementation](https://github.com/usegelato/gelato/pull/14/files) shows another change inside the unpacking step. Gelato can extract files from supported MSI packages directly in Rust instead of launching Windows Installer to unpack them. If it cannot handle an MSI, it falls back to Windows Installer. It also decodes blocks of 7z archives in parallel. That gives a batch two ways to save time: more than one app can make progress, and some individual archives take less time to unpack.
+Ripgrep can unpack while another independent app is doing the same. Gelato waits when an app depends on another package or an unpacking helper. It also runs Windows installers one at a time and takes turns when changing shared state such as PATH or the launcher for a command.
 
-## What the five-app run tells you
+For packages that ship a Windows Installer file rather than a ZIP, the [0.6 implementation](https://github.com/usegelato/gelato/pull/14/files) can unpack supported MSI files directly in Rust and fall back to Windows Installer when needed. It also decodes 7z archive blocks in parallel. So the batch can finish sooner both because independent apps overlap and because some archives take less time to unpack.
 
-On the maintainer’s four-thread benchmark runner, the batch took **11.4 seconds in Gelato 0.6 and 31.7 seconds in Scoop**. The maintainer also reported 13.5 seconds versus 34.8 seconds for the update test. The five-app mix matters: it gives Gelato independent work and includes packages that exercise the new extraction paths.
+## Gelato vs. Scoop: five-app install benchmark
 
-If that batch looks like your own setup, try it on a fresh Windows profile. Once Gelato is installed, `gelato --verbose install git nodejs-lts python ripgrep 7zip` shows where the install spends its time. Restore the clean profile before running the same list with Scoop, and check that the commands work in a new terminal after each run. If you also want to try an update, Gelato’s rollback command, introduced in 0.5, can restore and hold the previous app version after a successful update. For a machine you set up more than once, a quicker batch matters most when the tools are ready to use as soon as it finishes.
+The [maintainer’s comparison](https://github.com/usegelato/gelato/pull/14) timed a batch of Git, Node.js LTS, Python, ripgrep and 7-Zip on a four-thread runner. Each row pairs Gelato with the Scoop time reported for that run.
+
+| Install comparison | Gelato | Scoop |
+| --- | ---: | ---: |
+| Gelato 0.6 | 11.4 s | 31.7 s |
+| Earlier Gelato 0.5 comparison | 24.1 s | 26.0 s |
+
+If you regularly set up per-user developer tools, try the same batch on a clean Windows VM once Gelato is installed: `gelato --verbose install git nodejs-lts python ripgrep 7zip` breaks down where time is spent. Compare it with Scoop from an equivalent snapshot, using the same package versions and download-cache conditions. Check that `rg --version` and the other commands work in a new terminal. If your setup relies on machine-wide installs or `app@version`, stay with Scoop for those workflows; Gelato doesn’t support them yet.
 
 ## Sources
 
 - [Gelato usage and Scoop migration](https://github.com/usegelato/gelato#coming-from-scoop)
-- [Maintainer’s benchmark and release changes](https://github.com/usegelato/gelato/pull/14)
+- [Gelato 0.6 design notes](https://github.com/usegelato/gelato/blob/v0.6.0/docs/DESIGN.md)

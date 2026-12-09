@@ -70,7 +70,7 @@ export const newsNotes: readonly NewsNote[] = [
   {
     slug: "gelato-0-6-scoop-parallel-installs",
     date: "2026-12-09",
-    title: "Gelato 0.6 runs Scoop installs in parallel",
+    title: "Gelato 0.6 installs Scoop packages in parallel",
     summary: "Gelato can use your existing Scoop setup and install up to four independent apps at once. Here’s where the time goes, and what still has to wait.",
     kind: "shipped",
     document: "/news/gelato-0-6-scoop-parallel-installs.md",
