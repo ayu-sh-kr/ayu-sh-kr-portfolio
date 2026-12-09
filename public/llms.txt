@@ -79,6 +79,8 @@
 
 ## Recent Dispatch notes
 
+- [k8s.now runs a Kubernetes cluster inside a browser tab](https://www.ayu-sh-kr.com/news/k8s-now-kubernetes-in-browser/): The browser lab boots Linux with WebAssembly and runs a single K3s node. Here’s what you can test with a Deployment and where the browser sets the limits. [Article Markdown](https://www.ayu-sh-kr.com/news/k8s-now-kubernetes-in-browser.md).
+
 - [Gelato 0.6 installs Scoop packages in parallel](https://www.ayu-sh-kr.com/news/gelato-0-6-scoop-parallel-installs/): Gelato can use your existing Scoop setup and install up to four independent apps at once. Here’s where the time goes, and what still has to wait. [Article Markdown](https://www.ayu-sh-kr.com/news/gelato-0-6-scoop-parallel-installs.md).
 - [OpenPencil 0.18 edits Figma Motion timelines and exports Vue components](https://www.ayu-sh-kr.com/news/openpencil-0-18-vue-figma-motion/): How OpenPencil reads Figma files, lays out and draws their layers, and turns an editable Motion timeline into CSS, Vue or React code. [Article Markdown](https://www.ayu-sh-kr.com/news/openpencil-0-18-vue-figma-motion.md).
 - [Meta brings Muse to the EU and contributes Velox to the Linux Foundation](https://www.ayu-sh-kr.com/news/meta-muse-eu-velox-linux-foundation/): Meta’s AI agent reaches EU adults on the web, mobile and WhatsApp. Separately, the Linux Foundation plans a new home for the Velox query execution library. [Article Markdown](https://www.ayu-sh-kr.com/news/meta-muse-eu-velox-linux-foundation.md).
