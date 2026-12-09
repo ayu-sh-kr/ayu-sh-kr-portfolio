@@ -141,6 +141,11 @@
       "permanent": true
     },
     {
+      "source": "/blog/k8s-now-kubernetes-in-browser",
+      "destination": "/blog/k8s-now-kubernetes-in-browser/",
+      "permanent": true
+    },
+    {
       "source": "/blog/hadwiger-covering-conjecture-3d",
       "destination": "/blog/hadwiger-covering-conjecture-3d/",
       "permanent": true
