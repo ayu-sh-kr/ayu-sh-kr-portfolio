@@ -68,6 +68,17 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "gelato-0-6-scoop-parallel-installs",
+    date: "2026-12-09",
+    title: "Gelato 0.6 runs Scoop installs in parallel",
+    summary: "Gelato can use your existing Scoop setup and install up to four independent apps at once. Here’s where the time goes, and what still has to wait.",
+    kind: "shipped",
+    document: "/news/gelato-0-6-scoop-parallel-installs.md",
+    keywords: ["Gelato 0.6", "Scoop alternative", "Windows package manager", "parallel app installs", "native MSI extraction"],
+    minutes: 2.5,
+    reference: {label: "Gelato 0.6 release notes", href: "https://github.com/usegelato/gelato/releases/tag/v0.6.0"}
+  },
+  {
     slug: "openpencil-0-18-vue-figma-motion",
     date: "2026-12-08",
     title: "OpenPencil 0.18 edits Figma Motion timelines and exports Vue components",
