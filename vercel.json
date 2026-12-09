@@ -14,6 +14,11 @@
   ],
   "redirects": [
     {
+      "source": "/news/gelato-0-6-scoop-parallel-installs",
+      "destination": "/news/gelato-0-6-scoop-parallel-installs/",
+      "permanent": true
+    },
+    {
       "source": "/news/hadwiger-covering-conjecture-3d",
       "destination": "/blog/hadwiger-covering-conjecture-3d/",
       "permanent": true
