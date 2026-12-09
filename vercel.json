@@ -14,6 +14,11 @@
   ],
   "redirects": [
     {
+      "source": "/news/gelato-0-6-scoop-parallel-installs",
+      "destination": "/news/gelato-0-6-scoop-parallel-installs/",
+      "permanent": true
+    },
+    {
       "source": "/news/hadwiger-covering-conjecture-3d",
       "destination": "/blog/hadwiger-covering-conjecture-3d/",
       "permanent": true
@@ -31,6 +36,26 @@
     {
       "source": "/news/assets/hadwiger-covering-conjecture-3d/:file",
       "destination": "/blogs/tutorial/assets/hadwiger-covering-conjecture-3d/:file",
+      "permanent": true
+    },
+    {
+      "source": "/news/9",
+      "destination": "/news/9/",
+      "permanent": true
+    },
+    {
+      "source": "/news/ferrow-mead-pushq-duckcat-developer-tools",
+      "destination": "/news/ferrow-mead-pushq-duckcat-developer-tools/",
+      "permanent": true
+    },
+    {
+      "source": "/news/chrome-p256-certificates-github-sha256",
+      "destination": "/news/chrome-p256-certificates-github-sha256/",
+      "permanent": true
+    },
+    {
+      "source": "/news/cursor-grok-build-openai-claude-aws",
+      "destination": "/news/cursor-grok-build-openai-claude-aws/",
       "permanent": true
     },
     {
@@ -346,11 +371,6 @@
       "permanent": true
     },
     {
-      "source": "/news/10",
-      "destination": "/news/10/",
-      "permanent": true
-    },
-    {
       "source": "/news/2",
       "destination": "/news/2/",
       "permanent": true
@@ -386,11 +406,6 @@
       "permanent": true
     },
     {
-      "source": "/news/9",
-      "destination": "/news/9/",
-      "permanent": true
-    },
-    {
       "source": "/news/abliterated-models-origin-refusals-use-cases",
       "destination": "/news/abliterated-models-origin-refusals-use-cases/",
       "permanent": true
@@ -408,11 +423,6 @@
     {
       "source": "/news/aipoch-open-science-research-packages",
       "destination": "/news/aipoch-open-science-research-packages/",
-      "permanent": true
-    },
-    {
-      "source": "/news/airmind-junie-local-ai-memory",
-      "destination": "/news/airmind-junie-local-ai-memory/",
       "permanent": true
     },
     {
@@ -476,6 +486,11 @@
       "permanent": true
     },
     {
+      "source": "/news/cloudflare-basin-sql-iceberg-metadata-cache",
+      "destination": "/news/cloudflare-basin-sql-iceberg-metadata-cache/",
+      "permanent": true
+    },
+    {
       "source": "/news/beam-embeddinggemma-2-flow-1",
       "destination": "/news/beam-embeddinggemma-2-flow-1/",
       "permanent": true
@@ -498,11 +513,6 @@
     {
       "source": "/news/camelrun-diagrid-durable-agent-execution",
       "destination": "/news/camelrun-diagrid-durable-agent-execution/",
-      "permanent": true
-    },
-    {
-      "source": "/news/chrome-p256-certificates-github-sha256",
-      "destination": "/news/chrome-p256-certificates-github-sha256/",
       "permanent": true
     },
     {
@@ -536,11 +546,6 @@
       "permanent": true
     },
     {
-      "source": "/news/cloudflare-basin-sql-iceberg-metadata-cache",
-      "destination": "/news/cloudflare-basin-sql-iceberg-metadata-cache/",
-      "permanent": true
-    },
-    {
       "source": "/news/cloudflare-cf-cli-wrangler-migration",
       "destination": "/news/cloudflare-cf-cli-wrangler-migration/",
       "permanent": true
@@ -558,11 +563,6 @@
     {
       "source": "/news/crowdstrike-zscaler-acquisition",
       "destination": "/news/crowdstrike-zscaler-acquisition/",
-      "permanent": true
-    },
-    {
-      "source": "/news/cursor-grok-build-openai-claude-aws",
-      "destination": "/news/cursor-grok-build-openai-claude-aws/",
       "permanent": true
     },
     {
@@ -591,18 +591,8 @@
       "permanent": true
     },
     {
-      "source": "/news/ferrow-mead-pushq-duckcat-developer-tools",
-      "destination": "/news/ferrow-mead-pushq-duckcat-developer-tools/",
-      "permanent": true
-    },
-    {
       "source": "/news/flashraw-rust-camera-raw-decoder-benchmarks",
       "destination": "/news/flashraw-rust-camera-raw-decoder-benchmarks/",
-      "permanent": true
-    },
-    {
-      "source": "/news/gelato-0-6-scoop-parallel-installs",
-      "destination": "/news/gelato-0-6-scoop-parallel-installs/",
       "permanent": true
     },
     {
@@ -711,13 +701,13 @@
       "permanent": true
     },
     {
-      "source": "/news/instacloud-agent-native-serverless-cloud",
-      "destination": "/news/instacloud-agent-native-serverless-cloud/",
+      "source": "/news/interoperable-context-openai-microsoft-notion",
+      "destination": "/news/interoperable-context-openai-microsoft-notion/",
       "permanent": true
     },
     {
-      "source": "/news/interoperable-context-openai-microsoft-notion",
-      "destination": "/news/interoperable-context-openai-microsoft-notion/",
+      "source": "/news/instacloud-agent-native-serverless-cloud",
+      "destination": "/news/instacloud-agent-native-serverless-cloud/",
       "permanent": true
     },
     {
@@ -791,13 +781,13 @@
       "permanent": true
     },
     {
-      "source": "/news/mcp-discovery-apm-torchneuron-ai-tooling",
-      "destination": "/news/mcp-discovery-apm-torchneuron-ai-tooling/",
+      "source": "/news/meta-muse-eu-velox-linux-foundation",
+      "destination": "/news/meta-muse-eu-velox-linux-foundation/",
       "permanent": true
     },
     {
-      "source": "/news/meta-muse-eu-velox-linux-foundation",
-      "destination": "/news/meta-muse-eu-velox-linux-foundation/",
+      "source": "/news/mcp-discovery-apm-torchneuron-ai-tooling",
+      "destination": "/news/mcp-discovery-apm-torchneuron-ai-tooling/",
       "permanent": true
     },
     {
@@ -861,13 +851,13 @@
       "permanent": true
     },
     {
-      "source": "/news/openeurollm-prelude-9b",
-      "destination": "/news/openeurollm-prelude-9b/",
+      "source": "/news/openorange-cloudflare-workers-self-hosting",
+      "destination": "/news/openorange-cloudflare-workers-self-hosting/",
       "permanent": true
     },
     {
-      "source": "/news/openorange-cloudflare-workers-self-hosting",
-      "destination": "/news/openorange-cloudflare-workers-self-hosting/",
+      "source": "/news/openeurollm-prelude-9b",
+      "destination": "/news/openeurollm-prelude-9b/",
       "permanent": true
     },
     {
@@ -956,6 +946,11 @@
       "permanent": true
     },
     {
+      "source": "/news/railway-environment-variables-security-breach",
+      "destination": "/news/railway-environment-variables-security-breach/",
+      "permanent": true
+    },
+    {
       "source": "/news/qwen-inkling-2-hugging-face-open-weight-models",
       "destination": "/news/qwen-inkling-2-hugging-face-open-weight-models/",
       "permanent": true
@@ -963,11 +958,6 @@
     {
       "source": "/news/qwen4-35b-a3b-open-weights",
       "destination": "/news/qwen4-35b-a3b-open-weights/",
-      "permanent": true
-    },
-    {
-      "source": "/news/railway-environment-variables-security-breach",
-      "destination": "/news/railway-environment-variables-security-breach/",
       "permanent": true
     },
     {
@@ -1006,13 +996,13 @@
       "permanent": true
     },
     {
-      "source": "/news/sglang-1-0-rust-router-upgrade",
-      "destination": "/news/sglang-1-0-rust-router-upgrade/",
+      "source": "/news/sgx-coding-agent-project-memory",
+      "destination": "/news/sgx-coding-agent-project-memory/",
       "permanent": true
     },
     {
-      "source": "/news/sgx-coding-agent-project-memory",
-      "destination": "/news/sgx-coding-agent-project-memory/",
+      "source": "/news/sglang-1-0-rust-router-upgrade",
+      "destination": "/news/sglang-1-0-rust-router-upgrade/",
       "permanent": true
     },
     {
@@ -1048,6 +1038,11 @@
     {
       "source": "/news/tinytraffic-self-hosted-web-analytics",
       "destination": "/news/tinytraffic-self-hosted-web-analytics/",
+      "permanent": true
+    },
+    {
+      "source": "/news/airmind-junie-local-ai-memory",
+      "destination": "/news/airmind-junie-local-ai-memory/",
       "permanent": true
     },
     {
