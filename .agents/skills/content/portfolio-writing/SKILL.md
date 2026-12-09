@@ -1,6 +1,6 @@
 ---
 name: portfolio-writing
-description: Write, revise, and publish this portfolio's technical blog articles and Dispatch news briefs. Use for requests to add or improve article hooks, narrative flow, readability, SEO metadata, sources, closures, and route wiring.
+description: Pitch, write, revise, and publish this portfolio's technical blog articles and Dispatch news briefs. Use for requests to add or improve article hooks, narrative flow, readability, SEO metadata, sources, closures, and route wiring.
 ---
 
 # Portfolio Writing
@@ -10,6 +10,24 @@ Write for developers who want to understand what happened, how it works, and why
 ## Editorial focus
 
 Default to practical backend engineering and the infrastructure behind AI developer tools. Serve developers building and operating software, especially small teams. Connect stories to one of three pillars: backend reliability (databases, messaging, security), AI developer infrastructure (coordination, context, isolation, permissions, cost), or deployment (runtimes, native builds, cloud operations). Follow an explicitly requested adjacent topic without forcing it into a pillar.
+
+## Reader intent and engagement
+
+At the pitch stage, name the reader, the question that brought them here, and what they should be able to decide or do after reading. When revising, check how far someone must scroll to find the answer promised by the title. Use page-filtered Search Console queries when available. A product-name search alone leaves the reader's intent open.
+
+- **Engineering decisions.** The Discord/GPUI/Rune explainer and the REA article led the November–December 2026 review among articles with at least ten active users. Both carry a recognizable action through a technical choice. Give the short answer early, then follow one operation, show the evidence that changes the decision, and explain where the result applies. For a comparison query, put the distinguishing criteria near the top. Kiri also covered Rust and benchmarks but drew much shorter engagement, so topic and format alone are weak selection criteria.
+- **Quick lookups.** For release-note searches, lead with the affected version, who needs to act, and the official notes. For a named demo or tool, make the project and its documented entry point easy to find. Offer a worked example for the reader who wants to continue. A successful source or demo click can be a better outcome than extra reading time.
+- **Curiosity-led explainers.** AI Telepathy showed unusually long engagement among only six active users. Treat that as a hypothesis worth testing. Open with a recognizable experience, let the reader's next question determine each section, and show the boundary between a demonstrated capability and the larger idea.
+
+When evaluating an edit, compare similar articles over comparable windows and keep the active-user count beside GA4 average engagement time per active user. Separate index pages and flag very small samples. Assess search demand with Search Console clicks and impressions, and check relevant onward clicks when tracked. Average engagement alone cannot establish completion, repeat readership, or a causal effect of writing style.
+
+### Follow-up pitches
+
+Check current coverage and primary evidence before assigning a pitch. These are starting points for new articles.
+
+- **Can a Rust desktop UI keep a long list smooth?** For developers choosing a renderer, trace one scroll through a small list demo and measure frame times as row count grows. Record build, hardware and workload. Link the existing GPUI/Rune overview for architecture background.
+- **What breaks when one small service moves to Spring Boot 4.2?** For maintainers arriving from release-note searches, take a minimal service from a stated earlier version through the upgrade. Show the dependency change, the test result and any verified compatibility issue. Link the existing release overview for the wider release train.
+- **How does a silent-speech interface recognize one intended word?** For readers of AI Telepathy, follow one documented study from the participant's task through sensing, decoding and feedback. Explain the vocabulary, training and evaluation conditions so readers can judge what the demonstration supports.
 
 ## Dispatch news workflow
 
