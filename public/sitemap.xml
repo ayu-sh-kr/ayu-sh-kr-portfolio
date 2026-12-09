@@ -757,7 +757,7 @@
     </url>
     <url>
         <loc>https://www.ayu-sh-kr.com/events/cncf-bare-metal-kubernetes-2026/</loc>
-        <lastmod>2026-12-07</lastmod>
+        <lastmod>2026-12-09</lastmod>
     </url>
     <url>
         <loc>https://www.ayu-sh-kr.com/events/codex-bootcamp-team-workflows-2026/</loc>
@@ -780,6 +780,14 @@
         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
+        <loc>https://www.ayu-sh-kr.com/events/pytorch-day-china-2026/</loc>
+        <lastmod>2026-12-09</lastmod>
+    </url>
+    <url>
+        <loc>https://www.ayu-sh-kr.com/events/devfest-cloud-jakarta-2026/</loc>
+        <lastmod>2026-12-09</lastmod>
+    </url>
+    <url>
         <loc>https://www.ayu-sh-kr.com/events/devfest-nagpur-2026/</loc>
         <lastmod>2026-12-07</lastmod>
     </url>
@@ -793,6 +801,6 @@
     </url>
     <url>
         <loc>https://www.ayu-sh-kr.com/events/</loc>
-        <lastmod>2026-12-07</lastmod>
+        <lastmod>2026-12-09</lastmod>
     </url>
 </urlset>
