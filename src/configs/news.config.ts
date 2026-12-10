@@ -68,6 +68,17 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "sculta-headless-3d-modeling",
+    date: "2026-12-10",
+    title: "Sculta turns short scripts into 3D meshes without opening Blender",
+    summary: "Sculta uses Rust and WebAssembly to generate, check and export 3D parts. Follow a tested mounting plate and see what the Blender comparison measures.",
+    kind: "shipped",
+    document: "/news/sculta-headless-3d-modeling.md",
+    keywords: ["Sculta", "headless 3D modeling", "Sculta-Pipe", "Blender Python", "WebAssembly", "GLB export"],
+    minutes: 3,
+    reference: {label: "Sculta 0.4.6 release notes", href: "https://github.com/wrong-nebula/sculta/releases/tag/v0.4.6"}
+  },
+  {
     slug: "k8s-now-kubernetes-in-browser",
     date: "2026-12-09",
     title: "k8s.now runs a Kubernetes cluster inside a browser tab",
