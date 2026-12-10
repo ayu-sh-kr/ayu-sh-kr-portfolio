@@ -12,11 +12,11 @@ Gemini 4 Neon handles the more demanding work in Google’s setup, with Argon an
 
 ## Personal AI Ultra gets a separate coding allowance
 
-The [coding pilot](https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/) lets eligible personal AI Ultra subscribers sign in to Amp, Vercel’s fx, Hermes Agent, omp, OpenClaw, OpenCode, or Pi and use Gemini 4 there. Google gives participating tools a separate monthly allowance, so trying the same repository task in OpenCode does not draw down Antigravity, Gemini app, or AI Studio usage. The pilot is scheduled through **January 9, 2027**. Teams choosing a model inside the business agent use a separate set of controls.
+The [coding pilot](https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/) lets eligible personal AI Ultra subscribers sign in to Amp, Vercel’s fx, Hermes Agent, omp, OpenClaw, OpenCode, or Pi and use Gemini 4 there. Google gives participating tools a separate monthly allowance, so trying the same repository task in OpenCode does not draw down Antigravity, Gemini app, or AI Studio usage. The pilot is scheduled through **January 9, 2027**. The allowance is for personal projects. Google directs work or commercial code to a paid Gemini API key.
 
-## Gemini Live reaches retail eyewear
+## Gemini glasses reach their first stores
 
-The [Warby Parker and Gentle Monster frames engineered by Samsung](https://news.samsung.com/global/samsung-announces-december-release-for-intelligent-eyewear-bringing-a-smarter-way-to-see-the-world) reached their **December 10** retail launch date in the US and South Korea. A camera supplies visual context and the frames answer through audio, without a display in the lens. Translating a conversation or asking about something you’re looking at are the natural fits. US pricing starts at [$395 at Warby Parker](https://www.warbyparker.com/help/intelligent-eyewear/how-much-IE) and [$449 at Gentle Monster](https://www.gentlemonster.com/us/en/intelligent-eyewear/overview). The retail rollout puts the [Gemini 4 Live models announced earlier this month](/news/gemini-4-live-cloudflare-varlock/) into a hands-free format.
+The [Warby Parker and Gentle Monster frames engineered by Samsung](https://news.samsung.com/global/samsung-announces-december-release-for-intelligent-eyewear-bringing-a-smarter-way-to-see-the-world) had a **December 10** retail launch date in the US. Gentle Monster also launched in South Korea. A camera supplies visual context and the frames answer through audio, without a display in the lens. Translating a conversation or asking about something you’re looking at are the natural fits. US pricing starts at [$395 at Warby Parker](https://www.warbyparker.com/help/intelligent-eyewear/how-much-IE) and [$449 at Gentle Monster](https://www.gentlemonster.com/us/en/intelligent-eyewear/overview). For more on Google’s voice and translation models, see our [earlier Gemini 4 Live coverage](/news/gemini-4-live-cloudflare-varlock/).
 
 ## Smaller updates for images, notebooks, and analytics
 
@@ -26,4 +26,4 @@ In Google Analytics, the Gemini-powered [Ask Advisor beta](https://blog.google/p
 
 ## What to try first
 
-That project update is a good first test for a team: connect one source of record, ask Gemini for a draft, then check whether it pulled the right version before anyone sends it. For developers with Ultra, the parallel test is simpler: run a familiar repository task in a tool you already use while the pilot is open. This week’s news gives Gemini more places to work; the useful comparison is how well it handles a task you can already judge.
+That project update is a good first test for a team: connect one source of record, ask Gemini for a draft, then check whether it pulled the right version before anyone sends it. For developers with Ultra, the parallel test is simpler: run a familiar task in a personal, non-commercial repository while the pilot is open. This week’s news gives Gemini more places to work; the useful comparison is how well it handles a task you can already judge.

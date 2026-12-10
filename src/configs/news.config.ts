@@ -71,7 +71,7 @@ export const newsNotes: readonly NewsNote[] = [
     slug: "gemini-work-coding-eyewear",
     date: "2026-12-10",
     title: "Gemini expands into Workspace, coding tools, and smart glasses",
-    summary: "Google’s Gemini agent expands globally, AI Ultra adds a third-party coding pilot, and Gemini Live reaches retail eyewear. Nano Banana 3 adds targeted image edits.",
+    summary: "Google’s Gemini agent expands globally, AI Ultra adds a third-party coding pilot, and Gemini-equipped glasses reach their first stores. Nano Banana 3 adds targeted image edits.",
     kind: "shipped",
     document: "/news/gemini-work-coding-eyewear.md",
     keywords: ["Gemini agent for business", "Gemini Workspace plugins", "Gemini 4 coding pilot", "Gemini smart glasses", "Nano Banana 3"],
