@@ -112,6 +112,22 @@
     </div>
     <dota-alert></dota-alert>
     <dota-toast></dota-toast>
+    <script>
+      // The static guide is already clickable while its route component is loading.
+      if (location.search) {
+        const back = document.querySelector("a[data-event-return-keys]");
+        if (back) {
+          const query = new URLSearchParams(location.search);
+          const destination = new URL(back.href);
+          for (const key of back.dataset.eventReturnKeys.split(" ")) {
+            for (const value of query.getAll(key)) {
+              if (value) destination.searchParams.append(key, value);
+            }
+          }
+          back.href = destination.href;
+        }
+      }
+    </script>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

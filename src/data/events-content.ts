@@ -11,8 +11,10 @@ export const eventCopy = {
   indexTitle: "Technology conferences and events",
   allDates: "All dates",
   thisMonth: "This month",
-  soonest: "Soonest first",
-  latest: "Latest first",
+  soonest: "Soonest",
+  latest: "Latest start",
+  addedOn: (date: string) => `Added ${date}`,
+  recentlyAdded: "Recently added",
   sort: "Sort events",
   pages: "Event pages",
   quietMonth: "There are no ongoing or upcoming events this month.",
@@ -66,11 +68,14 @@ export function eventDate(event: PortfolioEvent, options: Intl.DateTimeFormatOpt
 /** The programme and its permalinks share these four URL parameters. */
 export const eventFilterKeys = ["month", "category", "language", "framework"] as const;
 
+/** Static guide links use the same allowed query keys before the component hydrates. */
+export const eventNavigationKeys = [...eventFilterKeys, "dates", "sort", "page"] as const;
+
 /** Builds a trailing-slash event URL and carries the programme filters between views. */
 export function eventHref(search: string, slug?: string): string {
   const selected = new URLSearchParams(search);
   const filters = new URLSearchParams();
-  for (const key of [...eventFilterKeys, "dates", "sort", "page"]) {
+  for (const key of eventNavigationKeys) {
     for (const value of selected.getAll(key)) {
       if (value) filters.append(key, value);
     }
@@ -91,6 +96,12 @@ export function eventScheduleCopy(event: PortfolioEvent) {
     day: "numeric", month: "short", year: "numeric", timeZone: event.timeZone,
   });
   return {start: formatter.formatRange(new Date(event.start), new Date(Date.parse(event.end) - 1)), details: event.venue};
+}
+
+/** A guide carries the recent-addition label for 48 hours from its first publication. */
+export function isRecentlyAdded(event: PortfolioEvent, now = Date.now()): boolean {
+  const age = now - Date.parse(event.addedAt);
+  return age >= 0 && age < 48 * 60 * 60 * 1000;
 }
 
 /** Compare absolute instants so the status changes at the venue's local day boundary. */
@@ -120,6 +131,3 @@ export function eventOptionRange(first: number, last: number, total: number): st
 export function eventYearSelection(count: number): string {
   return `${count} ${count === 1 ? "month" : "months"} selected`;
 }
-
-/** Describes the visible result page to readers and assistive technology. */
-export const eventPageLabel = (page: number, total: number) => `Page ${page} of ${total}`;

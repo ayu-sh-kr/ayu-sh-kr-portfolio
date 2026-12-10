@@ -1,7 +1,7 @@
 import {readFileSync} from "node:fs";
 import {resolve} from "node:path";
 import {expect, it} from "vitest";
-import {eventStatus} from "../data/events-content.ts";
+import {eventStatus, isRecentlyAdded} from "../data/events-content.ts";
 import {filterValues} from "../components/events/event-programme/event-selection.ts";
 import {events, eventSeo, recommendedEvents, upcomingEvents} from "./events.config.ts";
 
@@ -11,6 +11,7 @@ it("maps each unique event permalink to its Markdown title, metadata and local a
     expect(event.document).toBe(`/events/${event.slug}.md`);
     const markdown = readFileSync(resolve("public", "." + event.document), "utf8");
     expect(markdown.split("\n")[0]).toBe(`# ${event.title}`);
+    expect(Number.isFinite(Date.parse(event.addedAt))).toBe(true);
     expect(event.minutes).toBeGreaterThan(0);
     expect(new URL(event.source.href).protocol).toBe("https:");
     expect(markdown).toContain(event.source.href);
@@ -51,4 +52,13 @@ it("recommends current guides in editorial order without dead, duplicate or self
 
   const [event, related] = events;
   expect(recommendedEvents({...event, relatedSlugs: [event.slug, "removed", related.slug, related.slug]})).toEqual([related]);
+});
+
+it("marks a guide for 48 hours from its first catalogue publication", () => {
+  const guide = events[0];
+  const added = Date.parse(guide.addedAt);
+  expect(isRecentlyAdded(guide, added - 1)).toBe(false);
+  expect(isRecentlyAdded(guide, added)).toBe(true);
+  expect(isRecentlyAdded(guide, added + 48 * 3_600_000 - 1)).toBe(true);
+  expect(isRecentlyAdded(guide, added + 48 * 3_600_000)).toBe(false);
 });

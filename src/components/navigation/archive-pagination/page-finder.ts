@@ -2,7 +2,7 @@ import { html } from "@ayu-sh-kr/dota-wrap/rendering";
 import type { PageSummary } from "./pager-contract.ts";
 
 /** Shared by all pagination variants, with the same destination for typing and scrubbing. */
-export function renderPageFinder(current: number, total: number) {
+export function renderPageFinder(current: number, total: number, ends: readonly [string, string]) {
   const id = "news-page-finder";
   return html`
     <button type="button" class="pager-bookmark" aria-haspopup="dialog" aria-controls="${id}">
@@ -25,7 +25,7 @@ export function renderPageFinder(current: number, total: number) {
             <span class="sr-only">Browse pages</span>
             <input type="range" min="1" max="${total}" step="1" value="${current}">
           </label>
-          <div class="finder-ends" aria-hidden="true"><span>Newest</span><span>Oldest</span></div>
+          <div class="finder-ends" aria-hidden="true"><span>${ends[0]}</span><span>${ends[1]}</span></div>
         </div>
         <div class="finder-foot">
           <div class="finder-preview" aria-live="polite" aria-atomic="true">
