@@ -40,6 +40,7 @@ const showcaseRoutes = [
   "/showcase/dota-rest",
 ];
 const newsRoutes = [
+  "/news/gemini-work-coding-eyewear",
   "/news/sculta-headless-3d-modeling",
   "/news/k8s-now-kubernetes-in-browser",
   "/news/gelato-0-6-scoop-parallel-installs",

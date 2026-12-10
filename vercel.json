@@ -14,6 +14,11 @@
   ],
   "redirects": [
     {
+      "source": "/news/gemini-work-coding-eyewear",
+      "destination": "/news/gemini-work-coding-eyewear/",
+      "permanent": true
+    },
+    {
       "source": "/news/sculta-headless-3d-modeling",
       "destination": "/news/sculta-headless-3d-modeling/",
       "permanent": true
