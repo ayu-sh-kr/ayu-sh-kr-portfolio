@@ -768,10 +768,10 @@ export const newsNotes: readonly NewsNote[] = [
     slug: "rust-native-apps-discord-gpui-rune",
     date: "2026-11-07",
     title: "Discord, GPUI and Rune: Rust’s native desktop push",
-    summary: "Why Discord and Cap are moving beyond browser-rendered interfaces, how GPUI and GPUI Kit work, and where Anomaly’s Rune fits. Includes Cap’s playback benchmarks.",
+    summary: "GPUI 0.3.0 ships from its own Apache 2.0 repository. How the Rust framework draws desktop apps, why Discord and Cap chose it, and where Rune fits.",
     kind: "explainer",
     document: "/news/rust-native-apps-discord-gpui-rune.md",
-    keywords: ["Discord Rust rewrite", "GPUI framework", "GPUI Kit components", "Rune Anomaly OpenCode", "Cap Tauri GPUI benchmark", "Rust native desktop apps"],
+    keywords: ["Discord Rust rewrite", "GPUI Apache 2.0", "GPUI Kit components", "Rune Anomaly OpenCode", "Cap Tauri GPUI benchmark", "Rust native desktop apps"],
     minutes: 6,
     reference: {
       label: "GPUI — framework and documentation",
