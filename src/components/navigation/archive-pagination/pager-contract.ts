@@ -18,9 +18,8 @@ const dateFormat = new Intl.DateTimeFormat("en-US", {
 /** Use the same chronological slice for the archive, gesture preview and jump dialog. */
 export function summarizePage(entries: readonly ArchiveEntry[], page: number): PageSummary {
   const slice = archiveSlice(entries, page);
-  const dates = slice.length ? dateFormat.formatRange(
-    new Date(slice[slice.length - 1].date), new Date(slice[0].date),
-  ) : "";
+  const times = slice.map(entry => Date.parse(entry.date));
+  const dates = times.length ? dateFormat.formatRange(Math.min(...times), Math.max(...times)) : "";
   const offset = (page - 1) * archivePageSize;
   return {
     dates, count: slice.length, first: offset + 1, last: offset + slice.length,

@@ -14,6 +14,8 @@ export interface PortfolioEvent {
   languages?: string[];
   /** Framework choices for browsing, including Framework-free for native platform sessions. */
   frameworks?: string[];
+  /** First catalogue publication, in ISO 8601 time. Keep this when revising a guide. */
+  addedAt: string;
   /** ISO timestamp including the scheduled UTC offset. */
   start: string;
   /** Exclusive end of the last programme day in the venue's local time. */
@@ -44,6 +46,7 @@ export interface PortfolioEvent {
 export const events: PortfolioEvent[] = [
   {
     slug: "aws-reinvent-2026",
+    addedAt: "2026-12-04T07:19:25Z",
     title: "AWS re:Invent 2026",
     format: "Cloud conference",
     start: "2026-11-30T00:00:00-08:00",
@@ -60,6 +63,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "neurips-sydney-2026",
+    addedAt: "2026-12-04T07:19:25Z",
     title: "NeurIPS 2026 in Sydney",
     format: "Research conference",
     start: "2026-12-06T00:00:00+11:00",
@@ -75,6 +79,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "ndc-ai-oslo-2026",
+    addedAt: "2026-12-07T17:47:07Z",
     title: "NDC AI 2026 in Oslo",
     format: "Developer conference",
     start: "2026-12-07T09:00:00+01:00",
@@ -90,6 +95,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "gitex-global-dubai-2026",
+    addedAt: "2026-12-07T09:54:02Z",
     title: "GITEX Global 2026 in Dubai",
     format: "Technology expo",
     start: "2026-12-08T00:00:00+04:00",
@@ -105,6 +111,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "diagrid-aws-durable-execution-agents-2026",
+    addedAt: "2026-12-07T09:54:02Z",
     title: "Diagrid and AWS: Durable execution for agents",
     format: "Webinar",
     start: "2026-12-09T10:00:00-08:00",
@@ -120,6 +127,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "neurips-atlanta-2026",
+    addedAt: "2026-12-07T09:54:02Z",
     title: "NeurIPS 2026 in Atlanta",
     format: "Research conference",
     start: "2026-12-09T00:00:00-05:00",
@@ -135,6 +143,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "neurips-paris-2026",
+    addedAt: "2026-12-07T09:54:02Z",
     title: "NeurIPS 2026 in Paris",
     format: "Research conference",
     start: "2026-12-09T00:00:00+01:00",
@@ -150,6 +159,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "fosdem-2027",
+    addedAt: "2026-12-04T07:19:25Z",
     title: "FOSDEM 2027",
     format: "Open-source conference",
     // Programme coverage from the accepted developer rooms and project stands linked in the article.
@@ -168,6 +178,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "cncf-bare-metal-kubernetes-2026",
+    addedAt: "2026-12-05T14:41:41Z",
     title: "CNCF On-Demand: Multi-tenant bare-metal Kubernetes with Magnum Cluster API",
     format: "Webinar",
     start: "2026-12-10T08:01:00+00:00",
@@ -183,6 +194,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "codex-bootcamp-team-workflows-2026",
+    addedAt: "2026-12-05T14:41:41Z",
     title: "Codex Bootcamp 201: Team Workflows",
     format: "Livestream",
     start: "2026-12-10T18:00:00+00:00",
@@ -198,6 +210,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "dapr-advent-of-workflow-2026",
+    addedAt: "2026-12-08T03:18:39Z",
     title: "Dapr Advent of Workflow 2026",
     format: "Coding challenge",
     start: "2026-12-01T00:00:00+01:00",
@@ -214,6 +227,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "devfest-mexico-city-2026",
+    addedAt: "2026-12-08T03:18:39Z",
     title: "DevFest Mexico City 2026",
     format: "Developer conference",
     start: "2026-12-09T08:00:00-06:00",
@@ -229,6 +243,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "one-summit-japan-2026",
+    addedAt: "2026-12-08T03:18:39Z",
     title: "ONE Summit Japan 2026",
     format: "Open-source conference",
     start: "2026-12-10T00:00:00+09:00",
@@ -244,6 +259,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "vs-code-live-release-recap-december-2026",
+    addedAt: "2026-12-08T03:18:39Z",
     title: "VS Code Live: December 2026 Release Recap",
     format: "Livestream",
     start: "2026-12-10T16:00:00+00:00",
@@ -259,6 +275,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "pytorch-day-china-2026",
+    addedAt: "2026-12-09T04:47:01Z",
     title: "PyTorch Day China 2026",
     format: "Open-source conference",
     start: "2026-12-12T08:00:00+08:00",
@@ -274,6 +291,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "devfest-cloud-jakarta-2026",
+    addedAt: "2026-12-09T04:47:01Z",
     title: "DevFest Cloud Jakarta 2026",
     format: "Developer conference",
     start: "2026-12-12T08:30:00+07:00",
@@ -289,6 +307,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "tampa-java-spec-driven-development-2026",
+    addedAt: "2026-12-09T05:03:23Z",
     title: "Spec Driven Development with Java & AI",
     format: "Meetup",
     start: "2026-12-10T17:30:00-05:00",
@@ -304,6 +323,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "devopsdays-recife-2026",
+    addedAt: "2026-12-09T05:03:23Z",
     title: "DevOpsDays Recife 2026",
     format: "Developer conference",
     start: "2026-12-12T08:00:00-03:00",
@@ -319,6 +339,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "devfest-ahlen-2026",
+    addedAt: "2026-12-09T15:13:03Z",
     title: "DevFest Ahlen 2026",
     format: "Developer conference",
     frameworks: ["Flutter", "Serverpod"],
@@ -335,6 +356,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "devfest-athens-2026",
+    addedAt: "2026-12-09T15:13:03Z",
     title: "DevFest Athens 2026",
     format: "Developer conference",
     frameworks: ["Angular", "Flutter", "Google ADK"],
@@ -351,6 +373,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "devfest-nagpur-2026",
+    addedAt: "2026-12-05T14:41:41Z",
     title: "DevFest Nagpur 2026",
     format: "Developer conference",
     start: "2026-12-12T00:00:00+05:30",
@@ -366,6 +389,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "devfest-gurugram-2026",
+    addedAt: "2026-12-06T13:39:59Z",
     title: "DevFest Gurugram 2026",
     format: "Developer conference",
     start: "2026-12-12T09:30:00+05:30",
@@ -381,6 +405,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "devfest-prayagraj-2026",
+    addedAt: "2026-12-06T13:39:59Z",
     title: "DevFest Prayagraj 2026",
     format: "Developer conference",
     start: "2026-12-19T09:00:00+05:30",

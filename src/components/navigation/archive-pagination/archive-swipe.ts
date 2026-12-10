@@ -1,16 +1,13 @@
-import { getNewsNotes } from "@app/configs/news.config.ts";
 import { resolvePagerVariant } from "@app/configs/archive-pagination.config.ts";
-import { archivePagePath } from "@app/utils/archive-page.utils.ts";
 import { RouterUtils } from "@app/utils/router.utils.ts";
 import { openPageFinder } from "./page-finder.ts";
-import { bound, summarizePage, type ArchiveEntry, type MountedVisual, type PageSummary, type VisualContext } from "./pager-contract.ts";
+import { bound, type MountedVisual, type PageSummary, type VisualContext } from "./pager-contract.ts";
 import { pagerVisuals } from "./visuals/index.ts";
 
 /** Owns intent, selection and navigation; each visual only paints the temporary gesture surface. */
 export class ArchiveSwipe extends HTMLElement {
   private events?: AbortController;
-  private entries?: readonly ArchiveEntry[];
-  private summaries = new Map<number, PageSummary>();
+
   private pointer?: { id: number; x: number; y: number; dragging: boolean };
   private session?: { visual: MountedVisual; context: VisualContext };
   private frame = 0;
@@ -42,24 +39,25 @@ export class ArchiveSwipe extends HTMLElement {
     this.events?.abort();
     this.pointer = undefined;
     this.clear();
-    this.entries = undefined;
-    this.summaries.clear();
   }
 
   private onStrip(event: Event) {
     return event.target instanceof Element && !!event.target.closest(".archive-pager-controls");
   }
 
-  private summary = (page: number): PageSummary => {
-    const cached = this.summaries.get(page);
-    if (cached) return cached;
-    this.entries ??= getNewsNotes();
-    const result = summarizePage(this.entries, page);
-    this.summaries.set(page, result);
-    return result;
-  };
+  /** Read the rendered page destinations and previews, including the calendar's current filters. */
+  private pageData(page: number): {href: string; summary: PageSummary} {
+    return JSON.parse(this.dataset.pages!)[page - 1];
+  }
 
-  private navigate = (page: number) => RouterUtils.navigate(archivePagePath(page));
+  private summary = (page: number) => this.pageData(page).summary;
+
+  private navigate = (page: number) => {
+    const path = this.pageData(page).href;
+    // A query-only change needs a fresh calendar render at the same route.
+    if (new URL(path, window.location.href).pathname === window.location.pathname) window.location.assign(path);
+    else RouterUtils.navigate(path);
+  };
 
   private begin(): VisualContext {
     if (this.session) return this.session.context;
