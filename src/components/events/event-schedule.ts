@@ -17,6 +17,6 @@ export function eventSchedule(event: PortfolioEvent) {
 export function eventTags(event: PortfolioEvent) {
   return html`<span class="news-tag">${eventStatus(event)}</span>
     <span class="news-tag">${event.format}</span>
-    ${isRecentlyAdded(event) ? html`<span class="news-tag">${eventCopy.recentlyAdded}</span>` : ""}
+    ${isRecentlyAdded(event) ? html`<span class="news-tag event-tag-recent">${eventCopy.recentlyAdded}</span>` : ""}
     ${event.promotional ? html`<span class="news-tag event-tag-promotional">${eventCopy.promotional}</span>` : ""}`;
 }

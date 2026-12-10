@@ -4,3 +4,9 @@
   background-color: light-dark(var(--primary-800), var(--primary-300));
   border-color: light-dark(var(--primary-700), var(--primary-400));
 }
+
+.event-tag-recent {
+  color: var(--primary-color-strong);
+  background: var(--primary-color-subtle);
+  border-color: var(--primary-color);
+}

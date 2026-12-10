@@ -11,8 +11,9 @@ export const eventCopy = {
   indexTitle: "Technology conferences and events",
   allDates: "All dates",
   thisMonth: "This month",
-  soonest: "Soonest first",
-  latest: "Latest start first",
+  soonest: "Soonest",
+  latest: "Latest start",
+  addedOn: (date: string) => `Added ${date}`,
   recentlyAdded: "Recently added",
   sort: "Sort events",
   pages: "Event pages",
@@ -127,6 +128,3 @@ export function eventOptionRange(first: number, last: number, total: number): st
 export function eventYearSelection(count: number): string {
   return `${count} ${count === 1 ? "month" : "months"} selected`;
 }
-
-/** Describes the visible result page to readers and assistive technology. */
-export const eventPageLabel = (page: number, total: number) => `Page ${page} of ${total}`;

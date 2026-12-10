@@ -209,3 +209,38 @@ event-programme [data-news-dock-label] {
 }
 .event-selected-line > span { flex: none; }
 .event-selected-months { gap: var(--layout-space-2); }
+
+.event-calendar-toolbar, .event-sort-choices {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--layout-space-2);
+}
+.event-calendar-toolbar {
+  justify-content: space-between;
+  row-gap: var(--layout-space-3);
+}
+.event-sort-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--layout-space-1);
+  min-block-size: 2.75rem;
+  padding-inline: var(--layout-space-2);
+  border-bottom: 2px solid transparent;
+  color: var(--muted-color);
+  font-size: var(--type-compact-size);
+  text-decoration: none;
+}
+.event-sort-choice[aria-current="true"] {
+  border-color: var(--primary-color);
+  color: var(--foreground-color);
+  font-weight: var(--type-control-weight);
+}
+.event-sort-choice:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+@media (max-width: 30rem) {
+  .event-sort-choices { column-gap: 0; }
+  .event-sort-choice { padding-inline: 0.1875rem; }
+}

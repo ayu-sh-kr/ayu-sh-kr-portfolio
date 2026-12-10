@@ -5,9 +5,10 @@ import {filterValues, matchesSelection, type EventFilterKey} from "./event-selec
 import {renderFilterDock} from "@app/components/navigation/filter-dock/filter-dock.ts";
 import {BaseElement, BindEvent, Component, HostListener, WindowListener} from "@ayu-sh-kr/dota-wrap/core";
 import {html, render, type TemplateResult} from "@ayu-sh-kr/dota-wrap/rendering";
-import {eventCopy, eventCountLabel, eventYearSelection, eventDockLabel, eventOptionRange, eventSelectionSummary, eventFilterKeys, eventHref, eventPageLabel} from "@app/data/events-content.ts";
+import {eventCopy, eventCountLabel, eventYearSelection, eventDockLabel, eventOptionRange, eventSelectionSummary, eventFilterKeys, eventHref} from "@app/data/events-content.ts";
 import {eventSchedule, eventTags} from "../event-schedule.ts";
 
+import {renderArchivePagination} from "@app/components/navigation/archive-pagination/archive-pagination.ts";
 import {archivePageCount, archiveSlice} from "@app/utils/archive-page.utils.ts";
 
 /** No date parameter follows the reader's current month. An empty picker explicitly selects all dates. */
@@ -29,6 +30,12 @@ function viewLink(query: URLSearchParams, changes: Record<string, string | null>
 }
 
 const OPTIONS_PER_PAGE = 6;
+const addedDate = new Intl.DateTimeFormat("en-GB", {day: "numeric", month: "short", year: "numeric", timeZone: "UTC"});
+const sortChoices = [
+  {value: "soonest", label: eventCopy.soonest, icon: "lucide:arrow-up-narrow-wide"},
+  {value: "latest", label: eventCopy.latest, icon: "lucide:arrow-down-wide-narrow"},
+  {value: "added", label: eventCopy.recentlyAdded, icon: "lucide:calendar-plus"},
+] as const;
 
 /** The Events feed uses the Dispatch month groups, note rows and filter pills. */
 @Component({selector: "event-programme", shadow: false})
@@ -379,20 +386,22 @@ export class EventProgrammeComponent extends BaseElement {
     const description = [eventDockLabel(active), eventCountLabel(results.length), ...(active.length > 1 ? active : [])].join(eventCopy.listSeparator);
     const pages = archivePageCount(results.length);
     const page = Math.max(1, Math.min(pages, /^\d+$/.test(raw.get("page") ?? "") ? Number(raw.get("page")) : 1));
-    const latest = raw.get("sort") === "latest";
-    if (latest) results.reverse();
+    const sort = sortChoices.find(choice => choice.value === raw.get("sort"))?.value ?? "soonest";
+    if (sort === "latest") results.reverse();
+    if (sort === "added") results.sort((left, right) => Date.parse(right.addedAt) - Date.parse(left.addedAt));
     const visible = archiveSlice(results, page);
     const months = applied.getAll("month");
     const thisMonth = months.length === 1 && months[0] === this.currentMonth;
     const scopeLabel = months.length ? months.join(eventCopy.listSeparator) : eventCopy.allDates;
-    const highlights = visible.filter(event => event.highlighted && pages <= 1 && !latest);
+    const highlights = visible.filter(event => event.highlighted && pages <= 1 && sort === "soonest");
     const calendar = visible.filter(event => !highlights.includes(event));
-    const byMonth = new Map<string, typeof sessions>();
+    const groupsByDate = new Map<string, typeof sessions>();
     for (const event of calendar) {
       const spans = filterValues(event, "month");
-      const month = spans.find(value => months.includes(value)) ?? spans[0];
-      if (!byMonth.has(month)) byMonth.set(month, []);
-      byMonth.get(month)!.push(event);
+      const heading = sort === "added" ? eventCopy.addedOn(addedDate.format(new Date(event.addedAt)))
+        : spans.find(value => months.includes(value)) ?? spans[0];
+      if (!groupsByDate.has(heading)) groupsByDate.set(heading, []);
+      groupsByDate.get(heading)!.push(event);
     }
 
     return html`<main class="news-index-main">
@@ -403,27 +412,29 @@ export class EventProgrammeComponent extends BaseElement {
           <p class="news-lede type-lede">${eventCopy.hero.summary}</p>
         </div>
       </header>
-      <div class="layout-content layout-section-sm layout-row layout-row-split">
+      <div class="layout-content event-calendar-toolbar">
         <div class="layout-row layout-row-tight">
           <strong>${scopeLabel}</strong>
-          ${months.length ? html`<a class="app-link app-link--text" href="${viewLink(raw, {month: null, dates: "all"})}">${eventCopy.allDates}</a>` : ""}
+          ${months.length ? html`<a class="news-back-link" href="${viewLink(raw, {month: null, dates: "all"})}">
+            <span aria-hidden="true">←</span> ${active.length === months.length ? eventCopy.back : eventCopy.allDates}
+          </a>` : ""}
           ${thisMonth ? "" : html`<a class="app-link app-link--text" href="${viewLink(raw, {month: null, dates: null})}">${eventCopy.thisMonth}</a>`}
         </div>
-        ${results.length > 1 ? html`<div class="layout-row layout-row-tight">
-          <span class="news-meta">${eventCopy.sort}</span>
-          <span aria-current="true">${latest ? eventCopy.latest : eventCopy.soonest}</span>
-          <a class="app-link app-link--button app-link--ghost app-link--compact" data-event-sort href="${viewLink(raw, {sort: latest ? null : "latest"})}">
-            <dota-icon name="${latest ? "lucide:arrow-up-narrow-wide" : "lucide:arrow-down-wide-narrow"}" size="sm" aria-hidden="true"></dota-icon>
-            ${latest ? eventCopy.soonest : eventCopy.latest}
-          </a>
-        </div>` : ""}
+        ${results.length > 1 ? html`<nav class="event-sort-choices" aria-label="${eventCopy.sort}">
+          ${sortChoices.map(choice => html`
+            <a class="event-sort-choice" data-event-sort="${choice.value}" aria-current="${sort === choice.value}"
+              href="${viewLink(raw, {sort: choice.value === "soonest" ? null : choice.value})}">
+              <dota-icon name="${choice.icon}" size="sm" aria-hidden="true"></dota-icon>
+              ${choice.label}
+            </a>`)}
+        </nav>` : ""}
       </div>
       ${highlights.length ? html`<section class="layout-content layout-section-sm layout-section-flush layout-stack layout-stack-lg" aria-label="${eventCopy.highlights}">
         ${highlights.map(event => this.featuredCard(event))}
       </section>` : ""}
       <section class="layout-content layout-section layout-section-flush" aria-label="${eventCopy.calendar}">
         <div class="layout-section-sm">
-          ${[...byMonth].map(([label, events]) => html`<section class="news-month">
+          ${[...groupsByDate].map(([label, events]) => html`<section class="news-month">
             <div class="news-month-heading"><h2 class="news-label">${label}</h2></div>
             ${events.map(event => event.highlighted ? this.featuredCard(event) : html`
               <article class="news-note is-visible">
@@ -435,12 +446,10 @@ export class EventProgrammeComponent extends BaseElement {
           </section>`)}
           ${results.length ? "" : html`<p class="news-lede">${sessions.length ? (thisMonth && active.length === 1 ? eventCopy.quietMonth : eventCopy.noMatches) : eventCopy.empty}</p>`}
         </div>
+        ${renderArchivePagination(page, results.map(event => ({
+          title: event.title, date: sort === "added" ? event.addedAt : event.start.slice(0, 10),
+        })), target => viewLink(raw, {page: target === 1 ? null : String(target)}), eventCopy.pages, ["1", String(pages)])}
       </section>
-      ${pages > 1 ? html`<nav class="layout-content layout-section-sm layout-row" aria-label="${eventCopy.pages}">
-        ${page > 1 ? html`<a class="app-link app-link--text" rel="prev" href="${viewLink(raw, {page: page === 2 ? null : String(page - 1)})}">${eventCopy.previous}</a>` : ""}
-        <span class="news-meta" aria-current="page">${eventPageLabel(page, pages)}</span>
-        ${page < pages ? html`<a class="app-link app-link--text" rel="next" href="${viewLink(raw, {page: String(page + 1)})}">${eventCopy.next}</a>` : ""}
-      </nav>` : ""}
       ${renderFilterDock("event-filter-panel", eventDockLabel(active), results.length, active.length > 0,
         description, html`
         <div class="event-choice-groups">

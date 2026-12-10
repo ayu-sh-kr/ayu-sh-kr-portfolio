@@ -80,6 +80,7 @@ it("opens on this month and preserves broad selections across sorted result page
   const sample = content.upcomingEvents(Date.parse("2026-12-01"))[0];
   const sessions = Array.from({length: 18}, (_, i) => ({
     ...sample, highlighted: false, slug: `event-${i}`, title: `Conference ${i}`,
+    addedAt: new Date(Date.UTC(2029, 0, i === 4 ? 30 : i + 1)).toISOString(),
     start: new Date(Date.UTC(2030, i, 10)).toISOString(),
     end: new Date(Date.UTC(2030, i, 11)).toISOString(),
   }));
@@ -103,11 +104,15 @@ it("opens on this month and preserves broad selections across sorted result page
     const all = visit(month.querySelector<HTMLAnchorElement>('a[href*="dates=all"]')!.href);
     expect(all.querySelectorAll(".news-note-title")).toHaveLength(15);
     const shortList = visit("/events/?month=January+2030&month=February+2030");
-    const sortLink = shortList.querySelector<HTMLAnchorElement>("[data-event-sort]")!;
+    const sortLink = shortList.querySelector<HTMLAnchorElement>('[data-event-sort="latest"]')!;
     expect(sortLink.querySelector('dota-icon[aria-hidden="true"]')).toBeTruthy();
     expect(visit(sortLink.href).querySelector(".news-note-title")?.textContent).toBe("Conference 1");
-    const latest = visit(all.querySelector<HTMLAnchorElement>("[data-event-sort]")!.href);
+    const latest = visit(all.querySelector<HTMLAnchorElement>('[data-event-sort="latest"]')!.href);
     expect(latest.querySelector(".news-note-title")?.textContent).toBe("Conference 17");
+    const added = visit(all.querySelector<HTMLAnchorElement>('[data-event-sort="added"]')!.href);
+    expect(added.querySelector(".news-note-title")?.textContent).toBe("Conference 4");
+    expect(added.querySelector(".news-month-heading")?.textContent).toContain("Added 30 Jan 2029");
+    expect(added.querySelector(".archive-key[href]")?.getAttribute("href")).toBe("/events/?dates=all&sort=added&page=2");
     const last = visit(latest.querySelector<HTMLAnchorElement>('[rel="next"]')!.href);
     expect(last.querySelectorAll(".news-note-title")).toHaveLength(3);
     expect(last.querySelector(".news-note-title a")?.getAttribute("href")).toBe("/events/event-2/?dates=all&sort=latest&page=2");
