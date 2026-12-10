@@ -102,6 +102,10 @@ it("opens on this month and preserves broad selections across sorted result page
     expect(month.querySelector("[data-event-sort]")).toBeNull();
     const all = visit(month.querySelector<HTMLAnchorElement>('a[href*="dates=all"]')!.href);
     expect(all.querySelectorAll(".news-note-title")).toHaveLength(15);
+    const shortList = visit("/events/?month=January+2030&month=February+2030");
+    const sortLink = shortList.querySelector<HTMLAnchorElement>("[data-event-sort]")!;
+    expect(sortLink.querySelector('dota-icon[aria-hidden="true"]')).toBeTruthy();
+    expect(visit(sortLink.href).querySelector(".news-note-title")?.textContent).toBe("Conference 1");
     const latest = visit(all.querySelector<HTMLAnchorElement>("[data-event-sort]")!.href);
     expect(latest.querySelector(".news-note-title")?.textContent).toBe("Conference 17");
     const last = visit(latest.querySelector<HTMLAnchorElement>('[rel="next"]')!.href);

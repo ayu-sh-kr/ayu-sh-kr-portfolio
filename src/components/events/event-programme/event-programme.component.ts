@@ -379,13 +379,13 @@ export class EventProgrammeComponent extends BaseElement {
     const description = [eventDockLabel(active), eventCountLabel(results.length), ...(active.length > 1 ? active : [])].join(eventCopy.listSeparator);
     const pages = archivePageCount(results.length);
     const page = Math.max(1, Math.min(pages, /^\d+$/.test(raw.get("page") ?? "") ? Number(raw.get("page")) : 1));
-    const latest = pages > 1 && raw.get("sort") === "latest";
+    const latest = raw.get("sort") === "latest";
     if (latest) results.reverse();
     const visible = archiveSlice(results, page);
     const months = applied.getAll("month");
     const thisMonth = months.length === 1 && months[0] === this.currentMonth;
     const scopeLabel = months.length ? months.join(eventCopy.listSeparator) : eventCopy.allDates;
-    const highlights = visible.filter(event => event.highlighted && pages <= 1);
+    const highlights = visible.filter(event => event.highlighted && pages <= 1 && !latest);
     const calendar = visible.filter(event => !highlights.includes(event));
     const byMonth = new Map<string, typeof sessions>();
     for (const event of calendar) {
@@ -409,10 +409,14 @@ export class EventProgrammeComponent extends BaseElement {
           ${months.length ? html`<a class="app-link app-link--text" href="${viewLink(raw, {month: null, dates: "all"})}">${eventCopy.allDates}</a>` : ""}
           ${thisMonth ? "" : html`<a class="app-link app-link--text" href="${viewLink(raw, {month: null, dates: null})}">${eventCopy.thisMonth}</a>`}
         </div>
-        ${pages > 1 ? html`<div class="layout-row layout-row-tight">
+        ${results.length > 1 ? html`<div class="layout-row layout-row-tight">
           <span class="news-meta">${eventCopy.sort}</span>
           <span aria-current="true">${latest ? eventCopy.latest : eventCopy.soonest}</span>
-          <a class="app-link app-link--text" data-event-sort href="${viewLink(raw, {sort: latest ? null : "latest"})}">${latest ? eventCopy.soonest : eventCopy.latest}</a></div>` : ""}
+          <a class="app-link app-link--button app-link--ghost app-link--compact" data-event-sort href="${viewLink(raw, {sort: latest ? null : "latest"})}">
+            <dota-icon name="${latest ? "lucide:arrow-up-narrow-wide" : "lucide:arrow-down-wide-narrow"}" size="sm" aria-hidden="true"></dota-icon>
+            ${latest ? eventCopy.soonest : eventCopy.latest}
+          </a>
+        </div>` : ""}
       </div>
       ${highlights.length ? html`<section class="layout-content layout-section-sm layout-section-flush layout-stack layout-stack-lg" aria-label="${eventCopy.highlights}">
         ${highlights.map(event => this.featuredCard(event))}
