@@ -5,7 +5,7 @@ import {MarkdownLifecycleUtils} from "@app/utils/markdown-lifecycle.utils.ts";
 import {findEvent, recommendedEvents} from "@app/configs/events.config.ts";
 import {BaseElement, BeforeInit, BindEvent, Component, Property, String} from "@ayu-sh-kr/dota-wrap/core";
 import {html, trustedHTML, type TemplateResult} from "@ayu-sh-kr/dota-wrap/rendering";
-import {eventCopy, eventHref, eventScheduleCopy} from "@app/data/events-content.ts";
+import {eventCopy, eventHref, eventNavigationKeys, eventScheduleCopy} from "@app/data/events-content.ts";
 import {eventSchedule, eventTags} from "../event-schedule.ts";
 
 /** Presents a session in the Dispatch reading column and returns readers to their filtered programme. */
@@ -72,7 +72,7 @@ export class EventStoryComponent extends BaseElement {
         <article>
           <header class="layout-section-hero">
             <div class="layout-page">
-              <a class="news-back-link" href="${eventHref(search)}">
+              <a class="news-back-link" data-event-return-keys="${eventNavigationKeys.join(" ")}" href="${eventHref(search)}">
                 <span aria-hidden="true">←</span> ${eventCopy.back}
               </a>
             </div>

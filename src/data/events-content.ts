@@ -68,11 +68,14 @@ export function eventDate(event: PortfolioEvent, options: Intl.DateTimeFormatOpt
 /** The programme and its permalinks share these four URL parameters. */
 export const eventFilterKeys = ["month", "category", "language", "framework"] as const;
 
+/** Static guide links use the same allowed query keys before the component hydrates. */
+export const eventNavigationKeys = [...eventFilterKeys, "dates", "sort", "page"] as const;
+
 /** Builds a trailing-slash event URL and carries the programme filters between views. */
 export function eventHref(search: string, slug?: string): string {
   const selected = new URLSearchParams(search);
   const filters = new URLSearchParams();
-  for (const key of [...eventFilterKeys, "dates", "sort", "page"]) {
+  for (const key of eventNavigationKeys) {
     for (const value of selected.getAll(key)) {
       if (value) filters.append(key, value);
     }
