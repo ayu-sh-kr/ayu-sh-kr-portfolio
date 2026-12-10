@@ -1,6 +1,8 @@
 # Discord, GPUI and Rune: Rust’s native desktop push
 
-The “rewrite it in Rust” trend is reaching desktop interfaces. Discord’s November 4 announcement puts a widely used chat app alongside Zed’s native editor and Rune, the UI framework being developed by Anomaly, the team behind OpenCode. They are at different stages, but share an ambition: more control over how an application responds and draws its interface across operating systems.
+When Discord announced its new desktop client on November 4, it chose GPUI, the Rust framework Zed built to draw its editor. On December 9, Zed gave that framework a repository of its own and published **GPUI 0.3.0** on crates.io under the **Apache 2.0 license**.
+
+The earlier 0.2.2 release already carried the same license. What changes for developers is where they follow the work. Zed and its newer app, Delta, now take GPUI from the same repository as other Rust apps. A developer tracking a scrolling bug can follow the fix there and check the framework’s release notes directly.
 
 For years, **Electron** gave teams a practical answer: build an interface with the same HTML, CSS and JavaScript used for websites, then package it with Chromium, the browser engine behind Chrome. One web interface could become an app for Windows, macOS and Linux. **Tauri** kept that familiar approach while using the operating system’s web view and a Rust backend, avoiding the need to bundle Chromium. The web layer also brings memory overhead, layout work and, with different system browsers, platform-specific quirks.
 
@@ -38,7 +40,7 @@ Browsers already accelerate graphics with the GPU. GPUI gives developers a more 
 
 ## GPUI Kit: the controls around the renderer
 
-[GPUI Kit](https://gpui-kit.com/), developed by Longbridge, packages **75-plus components and primitives** for building those interfaces. Its software uses the permissive Apache-2.0 licence, and Longbridge says it has powered its Pro desktop application from the beginning.
+[GPUI Kit](https://gpui-kit.com/), developed by Longbridge, packages **75-plus components and primitives** for building those interfaces. Longbridge publishes the kit under Apache 2.0 as well and says it has powered its Pro desktop application from the beginning.
 
 Its collection covers ordinary forms and denser editor or dashboard interfaces:
 
@@ -78,6 +80,8 @@ Zed established a working foundation, Cap has shipped a migration with measurabl
 
 - [Discord CTO’s November 4 announcement and replies](https://x.com/svishnevskiy/status/2118081920194203799) and [November 5 demonstration](https://x.com/svishnevskiy/status/2118398632236073156).
 - [Cap’s October 21 migration report and benchmark methodology](https://cap.so/blog/rebuilding-cap-in-gpui).
-- [GPUI’s current documentation](https://gpui.rs/examples/), [core framework overview](https://github.com/zed-industries/zed/blob/main/crates/gpui/README.md) and [Zed’s original rendering architecture](https://zed.dev/blog/videogame).
+- [Zed’s December 9 announcement](https://zed.dev/blog/gpui-own-repository), [GPUI 0.3.0 on crates.io](https://crates.io/crates/gpui/0.3.0) and [the standalone repository’s Apache 2.0 license](https://github.com/zed-industries/gpui/blob/main/LICENSE-APACHE).
+- [GPUI 0.2.2 package manifest](https://docs.rs/crate/gpui/0.2.2/source/Cargo.toml), which records the earlier license and repository.
+- [GPUI documentation](https://gpui.rs/), [framework release notes](https://github.com/zed-industries/gpui/blob/main/RELEASE_NOTES.md) and [Zed’s original rendering architecture](https://zed.dev/blog/videogame).
 - [GPUI Kit component collection](https://gpui-kit.com/component/), [repository](https://github.com/longbridge/gpui-kit) and [architecture](https://github.com/longbridge/gpui-kit/blob/main/docs/ARCHITECTURE.md).
 - [Rune’s repository](https://github.com/anomalyco/rune), [core documentation](https://github.com/anomalyco/rune/blob/dev/crates/rune/README.md), [roadmap](https://github.com/anomalyco/rune/blob/dev/PLAN.md) and [Hex integration](https://github.com/anomalyco/hex/blob/dev/AGENTS.md).
