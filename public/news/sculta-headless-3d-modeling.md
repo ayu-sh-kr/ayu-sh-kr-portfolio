@@ -29,14 +29,14 @@ That feedback is useful when an agent is making revisions. The [engine takes a s
 
 ## What the Blender comparison measures
 
-The [maintainer’s benchmark](https://github.com/wrong-nebula/sculta/blob/main/docs/EXTENDED_BENCHMARK_REPORT.md) gave language models six geometry tasks, including a flange plate and a pipe tee, and allowed up to three attempts. One route used Blender 5.3’s Python API (`bpy`); the other used Sculta-Pipe. The aggregate covers **67 paired trials**, including one model that completed only one pair.
+The [maintainer’s benchmark](https://github.com/wrong-nebula/sculta/blob/v0.4.6/docs/EXTENDED_BENCHMARK_REPORT.md#2-part-a--cross-lab-generalization-12-late-2026-models-9-labs) gave language models six geometry tasks, including a flange plate and a pipe tee, and allowed up to three attempts. One route used Blender 5.3’s Python API (`bpy`); the other used Sculta-Pipe, called Forma-Pipe in the report. The aggregate covers **67 paired trials**, including one model that completed only one pair.
 
 | Across 67 paired trials | Blender Python | Sculta-Pipe |
 | --- | ---: | ---: |
-| Passed within three attempts | 79.1% | 95.5% |
+| Passed within three attempts | 53 of 67 (79.1%) | 64 of 67 (95.5%) |
 | Total completion tokens | 294,661 | 84,551 |
 
-The results measure how well the models produced dimensioned parts with each interface. The token totals count model output, so they speak to the amount of code each route asked the model to write.
+The results measure how well the models produced dimensioned parts with each interface. The token totals show how much output the models generated across those trials. The benchmark reports that separately from how long either engine takes to build a mesh.
 
 For a mounting plate you’ll revise repeatedly, keep the script as the source and regenerate the GLB when the dimensions change. Use Blender when the work moves into manual scene editing, animation or detailed rendering. If the destination is a browser scene, [our look at Three.js worlds](/news/saltline-ai-browser-3d-evolution/) picks up at the next step: drawing and running the scene around the asset.
 
