@@ -68,6 +68,17 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "gemini-work-coding-eyewear",
+    date: "2026-12-10",
+    title: "Gemini expands into Workspace, coding tools, and smart glasses",
+    summary: "Google’s Gemini agent expands globally, AI Ultra adds a third-party coding pilot, and Gemini Live reaches retail eyewear. Nano Banana 3 adds targeted image edits.",
+    kind: "shipped",
+    document: "/news/gemini-work-coding-eyewear.md",
+    keywords: ["Gemini agent for business", "Gemini Workspace plugins", "Gemini 4 coding pilot", "Gemini smart glasses", "Nano Banana 3"],
+    minutes: 4,
+    reference: {label: "Google Cloud’s Gemini agent rollout", href: "https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent"}
+  },
+  {
     slug: "sculta-headless-3d-modeling",
     date: "2026-12-10",
     title: "Sculta turns short scripts into 3D meshes without opening Blender",

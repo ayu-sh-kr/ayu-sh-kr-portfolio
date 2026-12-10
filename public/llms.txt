@@ -79,6 +79,7 @@
 
 ## Recent Dispatch notes
 
+- [Gemini expands into Workspace, coding tools, and smart glasses](https://www.ayu-sh-kr.com/news/gemini-work-coding-eyewear/): Google’s Gemini agent expands globally, AI Ultra adds a third-party coding pilot, and Gemini Live reaches retail eyewear. Nano Banana 3 adds targeted image edits. [Article Markdown](https://www.ayu-sh-kr.com/news/gemini-work-coding-eyewear.md).
 - [Sculta turns short scripts into 3D meshes without opening Blender](https://www.ayu-sh-kr.com/news/sculta-headless-3d-modeling/): Sculta uses Rust and WebAssembly to generate, check and export 3D parts. Follow a tested mounting plate and see what the Blender comparison measures. [Article Markdown](https://www.ayu-sh-kr.com/news/sculta-headless-3d-modeling.md).
 - [k8s.now runs a Kubernetes cluster inside a browser tab](https://www.ayu-sh-kr.com/news/k8s-now-kubernetes-in-browser/): The browser lab boots Linux with WebAssembly and runs a single K3s node. Here’s what you can test with a Deployment and where the browser sets the limits. [Article Markdown](https://www.ayu-sh-kr.com/news/k8s-now-kubernetes-in-browser.md).
 
