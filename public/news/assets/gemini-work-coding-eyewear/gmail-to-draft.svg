@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="348" viewBox="18 53 644 330" role="img" aria-labelledby="title desc">
+  <title id="title">From a project question to a reply for review</title>
+  <desc id="desc">A message in Gmail and a timeline in Drive feed the Gemini agent. The agent prepares a reply that the sender can review before sending.</desc>
+  <style>
+    .edge { stroke: #68686d; stroke-width: 1; stroke-linejoin: round; }
+    .seam, .rail, .trace, .terminal { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .seam { stroke: #454549; stroke-width: .85; }
+    .rail { stroke: #18181a; stroke-width: 5; }
+    .trace { stroke: #9ba580; stroke-width: 1.45; }
+    .terminal { stroke: #c8d5ac; stroke-width: 1.35; }
+    .packet, .agent-light, .review-light { opacity: 0; }
+    .drive-packet { animation: drive 4.8s linear; }
+    .mail-packet { animation: mail 4.8s linear; }
+    .agent-light { animation: agent 4.8s ease-in-out; }
+    .draft-packet { animation: draft 4.8s linear; }
+    .review-light { animation: review 4.8s ease-in-out; }
+    @keyframes drive { 0%, 5%, 32%, 100% { opacity: 0; } 8%, 28% { opacity: 1; } }
+    @keyframes mail { 0%, 11%, 40%, 100% { opacity: 0; } 14%, 37% { opacity: 1; } }
+    @keyframes agent { 0%, 36%, 63%, 100% { opacity: 0; } 47%, 52% { opacity: 1; } }
+    @keyframes draft { 0%, 51%, 78%, 100% { opacity: 0; } 54%, 75% { opacity: 1; } }
+    @keyframes review { 0%, 75%, 100% { opacity: 0; } 82%, 94% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      .packet, .agent-light, .review-light { display: none; animation: none; }
+    }
+  </style>
+  <rect x="18" y="53" width="644" height="330" rx="18" fill="#1a1a1a"/>
+  <defs>
+    <clipPath id="platform"><polygon points="344.9,87.0 600.4,234.5 604.7,277.0 483.5,347.0 320.7,346.0 66.9,199.5 66.1,158.0 189.1,87.0"/></clipPath>
+  </defs>
+  <g id="common-platform">
+    <polygon points="483.5,347.0 320.7,346.0 320.7,357.0 483.5,358.0" fill="#343438" class="edge"/>
+    <polygon points="320.7,346.0 66.9,199.5 66.9,210.5 320.7,357.0" fill="#242427" class="edge"/>
+    <polygon points="66.9,199.5 66.1,158.0 66.1,169.0 66.9,210.5" fill="#28282c" class="edge"/>
+    <polygon points="66.1,158.0 189.1,87.0 189.1,98.0 66.1,169.0" fill="#313135" class="edge"/>
+    <polygon points="604.7,277.0 483.5,347.0 483.5,358.0 604.7,288.0" fill="#39393d" class="edge"/>
+    <polygon points="344.9,87.0 600.4,234.5 604.7,277.0 483.5,347.0 320.7,346.0 66.9,199.5 66.1,158.0 189.1,87.0" fill="#28282b" class="edge"/>
+    <g clip-path="url(#platform)" opacity=".55">
+      <path d="M284.3,52.0 L47.9,188.5" class="seam"/>
+      <path d="M305.1,64.0 L68.7,200.5" class="seam"/>
+      <path d="M325.9,76.0 L89.5,212.5" class="seam"/>
+      <path d="M346.7,88.0 L110.2,224.5" class="seam"/>
+      <path d="M367.5,100.0 L131.0,236.5" class="seam"/>
+      <path d="M388.2,112.0 L151.8,248.5" class="seam"/>
+      <path d="M409.0,124.0 L172.6,260.5" class="seam"/>
+      <path d="M429.8,136.0 L193.4,272.5" class="seam"/>
+      <path d="M450.6,148.0 L214.2,284.5" class="seam"/>
+      <path d="M471.4,160.0 L235.0,296.5" class="seam"/>
+      <path d="M492.2,172.0 L255.7,308.5" class="seam"/>
+      <path d="M513.0,184.0 L276.5,320.5" class="seam"/>
+      <path d="M533.7,196.0 L297.3,332.5" class="seam"/>
+      <path d="M554.5,208.0 L318.1,344.5" class="seam"/>
+      <path d="M575.3,220.0 L338.9,356.5" class="seam"/>
+      <path d="M596.1,232.0 L359.7,368.5" class="seam"/>
+      <path d="M616.9,244.0 L380.4,380.5" class="seam"/>
+      <path d="M637.7,256.0 L401.2,392.5" class="seam"/>
+      <path d="M249.7,52.0 L622.1,267.0" class="seam"/>
+      <path d="M228.9,64.0 L601.3,279.0" class="seam"/>
+      <path d="M208.1,76.0 L580.5,291.0" class="seam"/>
+      <path d="M187.3,88.0 L559.7,303.0" class="seam"/>
+      <path d="M166.5,100.0 L538.9,315.0" class="seam"/>
+      <path d="M145.8,112.0 L518.1,327.0" class="seam"/>
+      <path d="M125.0,124.0 L497.4,339.0" class="seam"/>
+      <path d="M104.2,136.0 L476.6,351.0" class="seam"/>
+      <path d="M83.4,148.0 L455.8,363.0" class="seam"/>
+      <path d="M62.6,160.0 L435.0,375.0" class="seam"/>
+      <path d="M41.8,172.0 L414.2,387.0" class="seam"/>
+    </g>
+    <path d="M340.6,92.5 L590.0,236.5 L592.6,276.0 L480.0,341.0 L324.2,340.0 L77.3,197.5 L77.3,159.5 L192.5,93.0 L340.6,92.5" class="seam"/>
+    <circle cx="165.7" cy="160.5" r="2.2" fill="#333337" stroke="#626265"/>
+    <circle cx="317.2" cy="150.0" r="2.2" fill="#333337" stroke="#626265"/>
+    <circle cx="467.9" cy="202.0" r="2.2" fill="#333337" stroke="#626265"/>
+    <circle cx="472.2" cy="305.5" r="2.2" fill="#333337" stroke="#626265"/>
+    <circle cx="230.6" cy="269.0" r="2.2" fill="#333337" stroke="#626265"/>
+    <circle cx="342.3" cy="315.5" r="2.2" fill="#333337" stroke="#626265"/>
+  </g>
+  <g id="signal-paths">
+    <path d="M298.2,195.0 L313.8,204.0 L295.6,214.5 L309.4,222.5" class="rail"/>
+    <path d="M298.2,195.0 L313.8,204.0 L295.6,214.5 L309.4,222.5" class="trace"/>
+    <path d="M163.1,203.0 L204.6,227.0 L227.2,214.0 L275.7,242.0" class="rail"/>
+    <path d="M163.1,203.0 L204.6,227.0 L227.2,214.0 L275.7,242.0" class="trace"/>
+    <path d="M354.5,267.5 L383.0,284.0 L458.4,240.5 L487.0,257.0" class="rail"/>
+    <path d="M354.5,267.5 L383.0,284.0 L458.4,240.5 L487.0,257.0" class="trace"/>
+    <path d="M474.8,245.0 L474.8,250.0 L466.2,250.0" class="terminal"/>
+    <path d="M304.2,215.5 L304.2,219.5 L297.3,219.5" class="terminal"/>
+    <path d="M270.5,235.0 L270.5,239.0 L263.5,239.0" class="terminal"/>
+  </g>
+  <g id="drive-timeline">
+    <polygon points="220.2,165.0 276.5,197.5 276.5,207.5 220.2,175.0" fill="#2e2e32" class="edge"/>
+    <polygon points="276.5,197.5 324.2,170.0 324.2,180.0 276.5,207.5" fill="#39393d" class="edge"/>
+    <polygon points="267.9,137.5 324.2,170.0 276.5,197.5 220.2,165.0" fill="#48484c" class="edge"/>
+    <polygon points="228.9,160.0 276.5,187.5 276.5,192.5 228.9,165.0" fill="#404044" class="edge"/>
+    <polygon points="276.5,187.5 315.5,165.0 315.5,170.0 276.5,192.5" fill="#4a4a4f" class="edge"/>
+    <polygon points="267.9,137.5 315.5,165.0 276.5,187.5 228.9,160.0" fill="#59595f" class="edge"/>
+    <g transform="matrix(.866 .5 -.866 .5 271.3 139.5)" stroke-linejoin="round">
+      <path d="M0 9V2h18l7 7h21v31H0Z" fill="#333437" stroke="#bfc1bc" stroke-width="1.35"/>
+      <path d="M5 15h36v21H5Z" fill="#747675" stroke="#dbdcd5" stroke-width="1.1"/>
+      <path d="M10 21h25M10 26h25M10 31h25" fill="none" stroke="#414343" stroke-width="1.25"/>
+      <path d="M13 21h9m-4 5h12m-7 5h11" fill="none" stroke="#e2e8d5" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <path d="M302.5,190.5 L293.8,195.5" class="terminal"/>
+  </g>
+  <g id="gmail-message">
+    <polygon points="85.1,177.0 138.0,207.5 138.0,217.5 85.1,187.0" fill="#2e2e32" class="edge"/>
+    <polygon points="138.0,207.5 187.3,179.0 187.3,189.0 138.0,217.5" fill="#39393d" class="edge"/>
+    <polygon points="134.5,148.5 187.3,179.0 138.0,207.5 85.1,177.0" fill="#48484c" class="edge"/>
+    <polygon points="93.8,172.0 138.0,197.5 138.0,202.5 93.8,177.0" fill="#404044" class="edge"/>
+    <polygon points="138.0,197.5 178.7,174.0 178.7,179.0 138.0,202.5" fill="#4a4a4f" class="edge"/>
+    <polygon points="134.5,148.5 178.7,174.0 138.0,197.5 93.8,172.0" fill="#59595f" class="edge"/>
+    <g transform="matrix(.866 .5 -.866 .5 133.6 152.0)" stroke="#d8d9d4" stroke-width="1.35" stroke-linejoin="round">
+      <rect x="1" y="2" width="42" height="34" rx="3" fill="#747579"/>
+      <path d="m2 33 13-13m27 13L29 20" fill="none" opacity=".65"/>
+      <path d="m2 5 20 20L42 5" fill="#969798"/>
+    </g>
+    <path d="M167.4,198.5 L158.7,203.5" class="terminal"/>
+  </g>
+  <g id="gemini-agent">
+    <polygon points="261.8,238.0 323.3,273.5 323.3,285.5 261.8,250.0" fill="#303035" class="edge"/>
+    <polygon points="323.3,273.5 387.4,236.5 387.4,248.5 323.3,285.5" fill="#414146" class="edge"/>
+    <polygon points="325.9,201.0 387.4,236.5 323.3,273.5 261.8,238.0" fill="#515156" class="edge"/>
+    <polygon points="270.5,225.0 323.3,255.5 323.3,268.5 270.5,238.0" fill="#414146" class="edge"/>
+    <polygon points="323.3,255.5 378.7,223.5 378.7,236.5 323.3,268.5" fill="#505056" class="edge"/>
+    <polygon points="325.9,193.0 378.7,223.5 323.3,255.5 270.5,225.0" fill="#626369" class="edge"/>
+    <polygon points="280.9,210.0 323.3,234.5 323.3,249.5 280.9,225.0" fill="#46474a" class="edge"/>
+    <polygon points="323.3,234.5 368.3,208.5 368.3,223.5 323.3,249.5" fill="#56575b" class="edge"/>
+    <polygon points="325.9,184.0 368.3,208.5 323.3,234.5 280.9,210.0" fill="#696b6d" class="edge"/>
+    <path d="M272.2,233.0 L321.6,261.5" class="seam"/>
+    <path d="M373.5,233.5 L328.5,259.5" class="seam"/>
+    <path d="M276.5,235.5 L280.0,237.5" class="terminal"/>
+    <path d="M284.3,240.0 L287.8,242.0" class="terminal"/>
+    <path d="M292.1,244.5 L295.6,246.5" class="terminal"/>
+    <path d="M313.8,218.0 L305.1,223.0" class="terminal"/>
+    <path d="M280.0,237.5 L271.3,242.5" class="terminal"/>
+    <path d="M358.8,263.0 L350.1,268.0" class="terminal"/>
+    <g transform="matrix(.866 .5 -.866 .5 324.6 208.2)">
+      <rect x="-19" y="-19" width="38" height="38" rx="5" fill="#404342" stroke="#b4b7ae" stroke-width="1.35"/>
+      <path d="M0-16C2-5 5-2 16 0 5 2 2 5 0 16-2 5-5 2-16 0-5-2-2-5 0-16Z" fill="#d8e1c7"/>
+      <rect class="agent-light" x="-19" y="-19" width="38" height="38" rx="5" fill="none" stroke="#e1efc6" stroke-width="2.7"/>
+    </g>
+  </g>
+  <g id="reply-for-review">
+    <polygon points="456.7,264.5 513.0,297.0 513.0,307.0 456.7,274.5" fill="#2e2e32" class="edge"/>
+    <polygon points="513.0,297.0 574.4,261.5 574.4,271.5 513.0,307.0" fill="#39393d" class="edge"/>
+    <polygon points="518.1,229.0 574.4,261.5 513.0,297.0 456.7,264.5" fill="#48484c" class="edge"/>
+    <polygon points="465.3,258.5 513.0,286.0 513.0,292.0 465.3,264.5" fill="#404044" class="edge"/>
+    <polygon points="513.0,286.0 565.8,255.5 565.8,261.5 513.0,292.0" fill="#4a4a4f" class="edge"/>
+    <polygon points="518.1,228.0 565.8,255.5 513.0,286.0 465.3,258.5" fill="#59595f" class="edge"/>
+    <polygon points="474.0,253.5 513.0,276.0 513.0,280.0 474.0,257.5" fill="#656660" class="edge"/>
+    <polygon points="513.0,276.0 557.1,250.5 557.1,254.5 513.0,280.0" fill="#757670" class="edge"/>
+    <polygon points="518.1,228.0 557.1,250.5 513.0,276.0 474.0,253.5" fill="#979894" class="edge"/>
+    <polygon points="474.0,251.5 513.0,274.0 513.0,278.0 474.0,255.5" fill="#797b72" class="edge"/>
+    <polygon points="513.0,274.0 557.1,248.5 557.1,252.5 513.0,278.0" fill="#8b8d84" class="edge"/>
+    <polygon points="518.1,226.0 557.1,248.5 513.0,274.0 474.0,251.5" fill="#b8bab3" class="edge"/>
+    <path d="M491.3,252.5 L482.6,257.5" class="terminal"/>
+    <g transform="matrix(.866 .5 -.866 .5 517.3 230.5)" fill="none" stroke-linecap="round">
+      <path d="M0 3h16" stroke="#50544e" stroke-width="2.4"/>
+      <path d="M0 11h32M0 17h26M0 23h29M0 29h16M0 35h11" stroke="#72766e" stroke-width="1.4"/>
+    </g>
+    <g transform="matrix(.866 .5 -.866 .5 517.3 255.5)">
+      <path d="m8 8 11 11" stroke="#3b3d3a" stroke-width="6" stroke-linecap="round"/>
+      <path d="m8 8 11 11" stroke="#d9e5c6" stroke-width="2.6" stroke-linecap="round"/>
+      <circle r="11" fill="#41473e" fill-opacity=".84" stroke="#222522" stroke-width="5"/>
+      <circle r="11" fill="none" stroke="#d9e5c6" stroke-width="2.6"/>
+      <circle r="14" class="review-light" fill="none" stroke="#e3efc9" stroke-width="2"/>
+    </g>
+  </g>
+  <g id="moving-signals">
+    <g class="packet drive-packet">
+      <circle r="4.3" fill="#2a3023" stroke="#b4c494" stroke-width="1.15">
+        <animateMotion path="M298.2,195.0 L313.8,204.0 L295.6,214.5 L309.4,222.5" begin="0.24s" dur="1.28s" fill="freeze"/>
+      </circle>
+      <circle r="1.65" fill="#eff7de">
+        <animateMotion path="M298.2,195.0 L313.8,204.0 L295.6,214.5 L309.4,222.5" begin="0.24s" dur="1.28s" fill="freeze"/>
+      </circle>
+    </g>
+    <g class="packet mail-packet">
+      <circle r="4.3" fill="#2a3023" stroke="#b4c494" stroke-width="1.15">
+        <animateMotion path="M163.1,203.0 L204.6,227.0 L227.2,214.0 L275.7,242.0" begin="0.53s" dur="1.37s" fill="freeze"/>
+      </circle>
+      <circle r="1.65" fill="#eff7de">
+        <animateMotion path="M163.1,203.0 L204.6,227.0 L227.2,214.0 L275.7,242.0" begin="0.53s" dur="1.37s" fill="freeze"/>
+      </circle>
+    </g>
+    <g class="packet draft-packet">
+      <circle r="4.3" fill="#2a3023" stroke="#b4c494" stroke-width="1.15">
+        <animateMotion path="M354.5,267.5 L383.0,284.0 L458.4,240.5 L487.0,257.0" begin="2.45s" dur="1.28s" fill="freeze"/>
+      </circle>
+      <circle r="1.65" fill="#eff7de">
+        <animateMotion path="M354.5,267.5 L383.0,284.0 L458.4,240.5 L487.0,257.0" begin="2.45s" dur="1.28s" fill="freeze"/>
+      </circle>
+    </g>
+  </g>
+</svg>
