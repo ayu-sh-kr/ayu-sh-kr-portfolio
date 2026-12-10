@@ -1,6 +1,8 @@
 # DevFest Soweto 2026
 
-DevFest Soweto splits its Saturday programme between a main hall and the computer labs at **Boundless Soweto Campus**. The labs have different jobs: one takes you through guided AI tooling exercises, another is for more hands-on developer codelabs, and the Vibe Lounge leaves more room to experiment with a prototype.
+At **DevFest Soweto**, the morning labs run in parallel, so the room you pick determines what you get to build. One track walks through Google’s AI tools, another sets aside time for developer codelabs, and the Vibe Lounge gives participants room to try a prototype of their own.
+
+The conference takes place on **Saturday, 12 December**, at **Boundless Soweto Campus, 3707 Molatedi Street**. Check-in starts at 09:00 and the room assignments are announced on the day.
 
 ## Saturday at Boundless
 
@@ -9,13 +11,20 @@ DevFest Soweto splits its Saturday programme between a main hall and the compute
 | 09:00–10:00 | 12:30–13:30 | Check-in |
 | 10:00–11:00 | 13:30–14:30 | Opening and keynote |
 | 10:00–13:00 | 13:30–16:30 | Morning breakout window |
+| 13:00–14:00 | 16:30–17:30 | Lunch |
 | 14:00–15:00 | 17:30–18:30 | Final session |
-| 15:30–16:00 | 19:00–19:30 | Closing and prizes, per the detailed agenda |
+| 15:30–16:00 | 19:00–19:30 | Closing and prizes, per the detailed programme |
 
-The event header lists 15:00 as the finish, while the detailed programme places the closing afterward. Check the [GDG Soweto agenda and RSVP](https://gdg.community.dev/events/details/google-gdg-soweto-presents-devfest-soweto-2026/) before arranging a pickup or planning which sessions to attend.
+Use **16:00 SAST** if you’re planning to stay for the prizes. The organiser’s event header gives 15:00 as the end, and its detailed agenda puts the closing afterwards.
 
-## Pick a lab before you arrive
+## Choose a lab for the work you want to do
 
-The **Builder Track** mixes talks with guided Google AI Studio and Antigravity exercises. Pick it if you’d like to take a small idea into a working prototype with a group. The **Developer Track** is the better choice for a structured codelab led by Google Developer Experts. The **Vibe Lounge** is the more open-ended option for trying ideas with Gemini.
+**Builder Track.** The sessions mix talks with exercises in Google AI Studio and Antigravity. Choose this track if you want a guided way to turn an idea into something you can try out during the morning.
 
-Labs run in parallel. The organiser asks participants to set up a [Google Skills account](https://www.skills.google/) before the event and says places in the computer labs are limited. If a particular lab is the reason you’re going, arrive during registration and use the room assignments announced on the day rather than trying to fit all three tracks into one morning.
+**Developer Track.** Google Developer Experts lead the codelabs. This track sets aside time to work through an exercise step by step, with people nearby to ask when the code or setup gets in the way.
+
+**Vibe Lounge.** This room is for open-ended prototyping with Gemini. Bring a small idea you want to test so you can get started when you sit down.
+
+Lab seats are limited. Set up your [Google Skills account](https://www.skills.google/) before arriving, and ask at check-in where your preferred lab will run.
+
+[GDG Soweto agenda, venue and RSVP](https://gdg.community.dev/events/details/google-gdg-soweto-presents-devfest-soweto-2026/)

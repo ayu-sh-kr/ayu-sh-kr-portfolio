@@ -1,20 +1,24 @@
 # 40C3 in Hamburg: Chaos Communication Congress
 
-On the first day of **40C3**, Filip Pizlo will show what happens when existing C and C++ code is compiled with memory checks built in. It’s a hands-on entry point to a four-day programme at Hamburg Messe, where talks on open chips and precision timekeeping share a day with language runtimes and tools.
+A pointer in C can still hold an address after the object at that address has been freed. At **40C3**, Filip Pizlo will explain how the Fil-C compiler and runtime catch that kind of mistake. The same opening day at Hamburg Messe offers two other ways into the congress: how to make an open chip in a commercial fabrication process and how to compare clocks over fibre.
 
-## Three Sunday talks to make time for
+The **Chaos Communication Congress** runs from **27 to 30 December**. These Sunday sessions are in English, and the Chaos Computer Club’s streaming site lists 40C3 on its calendar.
+
+## Sunday’s opening and selected talks
 
 | Hamburg (CET), Sun 27 Dec | India (IST) | Programme |
 | --- | --- | --- |
 | 11:00 | 15:30, Sun 27 Dec | Opening ceremony |
-| 15:40 | 20:10, Sun 27 Dec | bunnie on building open chips in a closed fabrication process |
+| 15:40 | 20:10, Sun 27 Dec | bunnie on building open chips in a commercial fab |
 | 18:05 | 22:35, Sun 27 Dec | Felix Schneider on comparing clocks over telecommunications fibre |
-| 19:55 | 00:25, Mon 28 Dec | Filip Pizlo demonstrates Fil-C |
+| 19:55 | 00:25, Mon 28 Dec | Filip Pizlo on how Fil-C makes C memory-safe |
 
-## What the Fil-C demo can show
+## What each speaker is working on
 
-Fil-C adds runtime checks when compiled code uses a pointer. Among other things, those checks can tell whether the memory still belongs to a live object and whether the access stays inside it. Pizlo’s talk covers what the compiler adds, what the runtime keeps track of and how the toolchain integrates with Linux. The planned demonstration is a chance to see how much existing code it can run and what the checks mean for that code, rather than treating a new compiler as a drop-in replacement without testing it.
+**bunnie** follows the Baochip-1x microcontroller from design to fabrication. Its hardware design is mostly open, while manufacturing still depends on a commercial foundry. His account covers the work around the design itself, including testing, packaging and getting the chip into people’s hands.
 
-## Follow the congress from home
+**Felix Schneider** draws on his group’s work at TU Wien to explain how researchers compare precise clocks in different places. A long fibre link can add its own timing variations to a signal. Schneider explains how a stabilised link helps researchers distinguish those variations from differences between the clocks.
 
-The congress runs **27–30 December**. The [Fahrplan](https://fahrplan.events.ccc.de/congress/2026/fahrplan/) lists talks by day and room; use the [CCC streaming page](https://streaming.media.ccc.de/) to find the live rooms when the event starts. For a single session from India, note that the [Fil-C talk](https://fahrplan.events.ccc.de/congress/2026/fahrplan/event/how-fil-c-makes-c-memory-safe/) crosses into Monday on the local clock. The afternoon open-chip talk gives you an earlier option on Sunday.
+**Filip Pizlo** covers the compiler checks and runtime behind Fil-C. The checks verify that a pointer still refers to a live object and that an access stays inside its bounds. For viewers in India, the talk starts at **00:25 on Monday**. The open-chip session is an earlier option on Sunday evening.
+
+[40C3 programme and speaker schedule](https://fahrplan.events.ccc.de/congress/2026/fahrplan/) · [CCC livestream](https://streaming.media.ccc.de/)
