@@ -72,7 +72,9 @@ export class EventStoryComponent extends BaseElement {
         <article>
           <header class="layout-section-hero">
             <div class="layout-page">
-              <a class="news-back-link" href="${eventHref(search)}">${eventCopy.back}</a>
+              <a class="news-back-link" href="${eventHref(search)}">
+                <span aria-hidden="true">←</span> ${eventCopy.back}
+              </a>
             </div>
             <div class="news-article-block layout-grid layout-section-sm text-center">
               ${event ? html`

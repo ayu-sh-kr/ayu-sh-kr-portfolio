@@ -22,7 +22,7 @@ export class EventsPage extends DotaPageElement {
     return html`
       <app-header></app-header>
       <event-programme></event-programme>
-      <app-footer></app-footer>
+      <footer class="site-footer"><footer-baseline></footer-baseline></footer>
     `;
   }
 }

@@ -28,7 +28,7 @@ export class EventArticlePage extends DotaPageElement {
     return html`
       <app-header></app-header>
       <event-story slug="${this.slug}"></event-story>
-      <app-footer></app-footer>
+      <footer class="site-footer"><footer-baseline></footer-baseline></footer>
     `;
   }
 }
