@@ -46,8 +46,10 @@ export const eventCopy = {
   "calendar": "On the calendar",
   status: {ongoing: "Ongoing", upcoming: "Upcoming", ended: "Ended"},
   "back": "All events",
+  dateLabel: "Date",
+  locationLabel: "Location",
   readTime: (minutes: number) => `${minutes} min read`,
-  sourceOfRecord: "Source of record",
+  sourceOfRecord: "Official source",
   recommended: "Recommended events",
   subscribe: {
     heading: "Follow upcoming tech events",
