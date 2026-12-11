@@ -50,9 +50,9 @@ export const eventCopy = {
   sourceOfRecord: "Source of record",
   recommended: "Recommended events",
   subscribe: {
-    heading: "Get the week's tech notes.",
-    description: "A short email from the Dispatch with tech news and useful reads.",
-    ariaLabel: "Subscribe to the Dispatch",
+    heading: "Follow upcoming tech events",
+    description: "Get conference, meetup and online talk picks in the Dispatch email.",
+    ariaLabel: "Subscribe for tech event updates",
   },
   loadError: "The session details could not be loaded.",
   "unavailable": "Event unavailable",

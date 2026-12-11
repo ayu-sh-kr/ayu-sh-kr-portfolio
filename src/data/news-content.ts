@@ -18,7 +18,7 @@ export const newsContent = {
     blogAction: "Read the blog",
     subscription: {
       ariaLabel: "Subscribe to the Dispatch",
-      title: "Get the week's notes on Friday.",
+      title: "Get the weekly Dispatch",
       copy: "One email, four or five items, no tracking pixels. Unsubscribe from any of them.",
     },
   },
@@ -39,7 +39,7 @@ export const newsContent = {
     },
     subscription: {
       ariaLabel: "Subscribe to the Dispatch",
-      title: "Get the week's notes on Friday.",
+      title: "Get the weekly Dispatch",
       copy: "One email, four or five items, no tracking pixels.",
     },
   },
