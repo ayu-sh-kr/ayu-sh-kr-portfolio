@@ -4,10 +4,10 @@ A Flutter screen and the service it depends on are often learned in different pl
 
 ## Saturday at ITI Smart Village
 
-| Egypt (EET), Sat 12 Dec | India (IST) | Schedule |
-| --- | --- | --- |
-| 09:00 | 12:30 | Published start |
-| 18:00 | 21:30 | Published end |
+| Egypt time (EET) | Schedule |
+| --- | --- |
+| 09:00 | Published start |
+| 18:00 | Published end |
 
 The organiser gives a nine-hour window and a speaker roster. As checked on 11 December, the public page does not assign each speaker to a talk time. If you’re travelling for a workshop, check the programme or ask the organisers when you arrive.
 

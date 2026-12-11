@@ -6,10 +6,10 @@ The in-person event is at the **Technical University of Machala (UTMACH)** in El
 
 ## Friday at UTMACH
 
-| Machala (ECT), Fri 11 Dec | India (IST) | Schedule |
-| --- | --- | --- |
-| 09:00 | 19:30, Fri 11 Dec | Published start of talks, demos and workshops |
-| 15:00 | 01:30, Sat 12 Dec | Published end |
+| Machala time (ECT) | Schedule |
+| --- | --- |
+| 09:00 | Published start of talks, demos and workshops |
+| 15:00 | Published end |
 
 The event page gives the full programme window and a speaker list. Individual talk times were not posted there when checked on 11 December. Check the organiser’s page again before timing your visit around one speaker.
 

@@ -6,15 +6,15 @@ The meetup is **in person on Thursday, 17 December**. The organisers close the d
 
 ## Thursday at Google Zürich
 
-| Zürich (CET), Thu 17 Dec | India (IST) | Session |
-| --- | --- | --- |
-| 17:25 | 21:55, Thu 17 Dec | Doors open |
-| 17:55 | 22:25, Thu 17 Dec | Doors close |
-| 18:00 | 22:30, Thu 17 Dec | Welcome |
-| 18:10 | 22:40, Thu 17 Dec | Riccardo Carlesso on the history of AI |
-| 18:35 | 23:05, Thu 17 Dec | Erin La and Emma Heinzer on custom hardware and real-time audio |
-| 19:00 | 23:30, Thu 17 Dec | Networking and refreshments |
-| 21:00 | 01:30, Fri 18 Dec | Meetup ends |
+| Zürich time (CET) | Session |
+| --- | --- |
+| 17:25 | Doors open |
+| 17:55 | Doors close |
+| 18:00 | Welcome |
+| 18:10 | Riccardo Carlesso on the history of AI |
+| 18:35 | Erin La and Emma Heinzer on custom hardware and real-time audio |
+| 19:00 | Networking and refreshments |
+| 21:00 | Meetup ends |
 
 ## What the talks cover
 

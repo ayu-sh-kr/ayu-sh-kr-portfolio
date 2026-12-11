@@ -6,11 +6,11 @@ Microsoft hosts the **three online sessions from Tuesday, 15 December through Th
 
 ## Webinar schedule
 
-| US Pacific (PST) | India (IST) | Session |
-| --- | --- | --- |
-| 09:00, Tue 15 Dec | 22:30, Tue 15 Dec | [Scale secure, adaptive access without policy sprawl](https://techcommunity.microsoft.com/event/microsoft-security-events/scale-secure-adaptive-access-without-policy-sprawl/4569715) |
-| 09:00, Wed 16 Dec | 22:30, Wed 16 Dec | [Strengthen governance, privileged access and resilience](https://techcommunity.microsoft.com/event/microsoft-security-events/strengthen-governance-privileged-access-and-resilience-across-every-identity-and/4569719) |
-| 09:00, Thu 17 Dec | 22:30, Thu 17 Dec | [Secure identity and access for every agent, local or cloud](https://techcommunity.microsoft.com/event/microsoft-security-events/secure-identity-and-access-for-every-agent-local-or-cloud/4569722) |
+| US Pacific time (PST) | Session |
+| --- | --- |
+| 09:00, Tue 15 Dec | [Scale secure, adaptive access without policy sprawl](https://techcommunity.microsoft.com/event/microsoft-security-events/scale-secure-adaptive-access-without-policy-sprawl/4569715) |
+| 09:00, Wed 16 Dec | [Strengthen governance, privileged access and resilience](https://techcommunity.microsoft.com/event/microsoft-security-events/strengthen-governance-privileged-access-and-resilience-across-every-identity-and/4569719) |
+| 09:00, Thu 17 Dec | [Secure identity and access for every agent, local or cloud](https://techcommunity.microsoft.com/event/microsoft-security-events/secure-identity-and-access-for-every-agent-local-or-cloud/4569722) |
 
 ## Which session to watch
 

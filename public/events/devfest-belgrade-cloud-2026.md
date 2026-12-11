@@ -4,10 +4,10 @@ The gap between an app that runs on your laptop and one someone else can reach i
 
 ## Saturday at the Faculty of Organizational Sciences
 
-| Belgrade (CET), Sat 12 Dec | India (IST) | Schedule |
-| --- | --- | --- |
-| 10:00 | 14:30 | Published start |
-| 16:45 | 21:15 | Published end |
+| Belgrade time (CET) | Schedule |
+| --- | --- |
+| 10:00 | Published start |
+| 16:45 | Published end |
 
 The public programme lists introductory cloud sessions, a hands-on deployment and a closing career panel. It does not give individual session times. Bring a laptop if you want to follow the deployment rather than watch, and check the timing with the organisers if you can only make part of the day.
 

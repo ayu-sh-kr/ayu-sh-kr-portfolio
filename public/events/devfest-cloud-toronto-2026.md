@@ -6,10 +6,10 @@ Both tracks are in person on **Friday, 11 December**, at **Toronto Pavilion, 190
 
 ## Friday at Toronto Pavilion
 
-| Toronto (EST), Fri 11 Dec | India (IST) | Schedule |
-| --- | --- | --- |
-| 09:30 | 20:00, Fri 11 Dec | Published start of the conference and workshop programme |
-| 16:00 | 02:30, Sat 12 Dec | Published end |
+| Toronto time (EST) | Schedule |
+| --- | --- |
+| 09:30 | Published start of the conference and workshop programme |
+| 16:00 | Published end |
 
 GDG lists the overall window and describes both tracks. It does not put individual sessions on that timetable. If a particular workshop is the reason you’re going, check its timing with the ticket desk before planning your arrival.
 

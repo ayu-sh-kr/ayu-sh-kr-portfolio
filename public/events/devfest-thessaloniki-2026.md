@@ -4,15 +4,15 @@ A page can look fast in a test and still feel slow when someone moves around the
 
 ## Saturday’s schedule
 
-| Thessaloniki (EET), Sat 12 Dec | India (IST) | Session |
-| --- | --- | --- |
-| 10:00 | 13:30 | Doors and registration |
-| 11:30 | 15:00 | Fabian Krumbholz: modern web development with Google’s AI tools |
-| 12:15 | 15:45 | Medhat Dawoud: navigation performance and Core Web Vitals |
-| 14:00 | 17:30 | Alexey Kourotchkin: managing agent state, retrieval and tools with MongoDB |
-| 16:35 | 20:05 | Milena Nikolić: a practical privacy audit with Gemini |
+| Thessaloniki time (EET) | Session |
+| --- | --- |
+| 10:00 | Doors and registration |
+| 11:30 | Fabian Krumbholz: modern web development with Google’s AI tools |
+| 12:15 | Medhat Dawoud: navigation performance and Core Web Vitals |
+| 14:00 | Alexey Kourotchkin: managing agent state, retrieval and tools with MongoDB |
+| 16:35 | Milena Nikolić: a practical privacy audit with Gemini |
 
-The event listing gives **10:00–18:00 EET (13:30–21:30 IST)** as its main window. Its detailed agenda lists networking from **17:40 EET** and runs that final block until **19:00 EET**. Check the organiser’s page before making evening plans.
+The event listing gives **10:00–18:00 EET** as its main window. Its detailed agenda lists networking from **17:40 EET** and runs that final block until **19:00 EET**. Check the organiser’s page before making evening plans.
 
 ## Which talks to put on your list
 
