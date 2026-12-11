@@ -14,6 +14,11 @@
   ],
   "redirects": [
     {
+      "source": "/news/xolve-dazzle-ccbuild-cosmopolitan",
+      "destination": "/news/xolve-dazzle-ccbuild-cosmopolitan/",
+      "permanent": true
+    },
+    {
       "source": "/news/wisp-coding-agent-session-handoff",
       "destination": "/news/wisp-coding-agent-session-handoff/",
       "permanent": true

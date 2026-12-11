@@ -68,6 +68,16 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "xolve-dazzle-ccbuild-cosmopolitan",
+    date: "2026-12-11",
+    title: "Xolve, Dazzle, ccbuild and Cosmopolitan: four changes from query to binary",
+    summary: "A JVM query engine, a language that now emits C, a C++ build tool and a portable C runtime. See what each changes and where to measure it.",
+    kind: "shipped",
+    document: "/news/xolve-dazzle-ccbuild-cosmopolitan.md",
+    keywords: ["Xolve JVM query engine", "Dazzle 0.4", "ccbuild C++ build system", "Cosmopolitan Libc 5.0", "portable C executables"],
+    minutes: 4
+  },
+  {
     slug: "wisp-coding-agent-session-handoff",
     date: "2026-12-11",
     title: "Wisp moves Claude Code and Codex sessions between machines",
