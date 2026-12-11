@@ -14,6 +14,11 @@
   ],
   "redirects": [
     {
+      "source": "/news/wisp-coding-agent-session-handoff",
+      "destination": "/news/wisp-coding-agent-session-handoff/",
+      "permanent": true
+    },
+    {
       "source": "/news/gemini-work-coding-eyewear",
       "destination": "/news/gemini-work-coding-eyewear/",
       "permanent": true
