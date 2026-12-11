@@ -40,6 +40,7 @@ const showcaseRoutes = [
   "/showcase/dota-rest",
 ];
 const newsRoutes = [
+  "/news/qeep-go-deep-learning",
   "/news/wisp-coding-agent-session-handoff",
   "/news/gemini-work-coding-eyewear",
   "/news/sculta-headless-3d-modeling",
