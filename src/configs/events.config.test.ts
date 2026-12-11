@@ -1,7 +1,7 @@
 import {readFileSync} from "node:fs";
 import {resolve} from "node:path";
 import {expect, it} from "vitest";
-import {eventStatus, isRecentlyAdded} from "../data/events-content.ts";
+import {eventStatus} from "../data/events-content.ts";
 import {filterValues} from "../components/events/event-programme/event-selection.ts";
 import {events, eventSeo, recommendedEvents, upcomingEvents} from "./events.config.ts";
 
@@ -52,13 +52,4 @@ it("recommends current guides in editorial order without dead, duplicate or self
 
   const [event, related] = events;
   expect(recommendedEvents({...event, relatedSlugs: [event.slug, "removed", related.slug, related.slug]})).toEqual([related]);
-});
-
-it("marks a guide for 48 hours from its first catalogue publication", () => {
-  const guide = events[0];
-  const added = Date.parse(guide.addedAt);
-  expect(isRecentlyAdded(guide, added - 1)).toBe(false);
-  expect(isRecentlyAdded(guide, added)).toBe(true);
-  expect(isRecentlyAdded(guide, added + 48 * 3_600_000 - 1)).toBe(true);
-  expect(isRecentlyAdded(guide, added + 48 * 3_600_000)).toBe(false);
 });

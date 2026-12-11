@@ -26,19 +26,23 @@
 
 .blog-subscribe-form {
   display: grid;
-  gap: var(--layout-space-2);
+  gap: var(--layout-space-3);
+  container-type: inline-size;
 }
 
 .blog-subscribe-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: var(--layout-space-2);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: var(--layout-space-3);
 }
 
 .blog-subscribe-form input {
   min-inline-size: 0;
-  flex: 1 1 var(--layout-col-sm);
+}
+
+.blog-subscribe-controls .action-button {
+  inline-size: 100%;
 }
 
 .blog-subscribe-hint {
@@ -51,4 +55,18 @@
 .blog-subscribe-inner > div {
   min-inline-size: 0;
   flex: 1 1 var(--layout-col-md);
+}
+
+@media (min-width: 40rem) {
+  @container (min-width: 22rem) {
+    .blog-subscribe-controls {
+      grid-template-columns: minmax(0, 1fr) max-content;
+    }
+  }
+}
+
+@media (max-width: 40rem) {
+  .blog-subscribe-inner {
+    padding-block: var(--layout-space-6);
+  }
 }

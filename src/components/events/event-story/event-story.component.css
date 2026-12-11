@@ -1,0 +1,61 @@
+.event-story-header {
+  display: grid;
+  justify-items: start;
+  gap: var(--layout-space-5);
+  padding-block: calc(var(--layout-nav-h) + var(--layout-space-5)) var(--layout-space-5);
+}
+
+.event-story-intro {
+  display: grid;
+  gap: var(--layout-space-3);
+  min-inline-size: 0;
+}
+
+.event-story-intro h1 {
+  margin: 0;
+}
+
+.event-story-facts {
+  display: grid;
+  grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
+  gap: var(--layout-space-5);
+  inline-size: 100%;
+  margin: 0;
+  border-block: 1px solid var(--border-color);
+  padding-block: var(--layout-space-3);
+  font-size: var(--type-compact-size);
+  line-height: var(--type-compact-leading);
+}
+
+.event-story-facts dd {
+  margin: var(--layout-space-1) 0 0;
+}
+
+.event-story-status {
+  display: block;
+}
+
+.event-story-prose {
+  padding-block-end: var(--layout-space-5);
+}
+
+/* Two-column schedules have room to wrap both times and sessions on narrow screens. */
+.event-story-prose table:has(> thead th:nth-child(2):last-child) {
+  display: table;
+  table-layout: fixed;
+  margin-block: var(--layout-space-4) var(--layout-space-5);
+
+  & :is(th, td) {
+    min-inline-size: 0;
+    padding: var(--layout-space-3) var(--layout-space-2);
+    overflow-wrap: anywhere;
+  }
+
+  & th:first-child {
+    inline-size: clamp(6rem, 36%, 11rem);
+  }
+
+  & td:first-child {
+    font-variant-numeric: tabular-nums;
+  }
+}

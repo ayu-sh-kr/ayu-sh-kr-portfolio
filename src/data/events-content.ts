@@ -19,7 +19,7 @@ export const eventCopy = {
   pages: "Event pages",
   quietMonth: "There are no ongoing or upcoming events this month.",
   listSeparator: ", ",
-  "highlights": "Highlighted events",
+  highlight: "Highlighted event",
   "promotional": "Promotional",
   "all": "All",
   "year": "Year",
@@ -46,13 +46,15 @@ export const eventCopy = {
   "calendar": "On the calendar",
   status: {ongoing: "Ongoing", upcoming: "Upcoming", ended: "Ended"},
   "back": "All events",
+  dateLabel: "Date",
+  locationLabel: "Location",
   readTime: (minutes: number) => `${minutes} min read`,
-  sourceOfRecord: "Source of record",
+  sourceOfRecord: "Official source",
   recommended: "Recommended events",
   subscribe: {
-    heading: "Get the week's tech notes.",
-    description: "A short email from the Dispatch with tech news and useful reads.",
-    ariaLabel: "Subscribe to the Dispatch",
+    heading: "Follow upcoming tech events",
+    description: "Get conference, meetup and online talk picks in the Dispatch email.",
+    ariaLabel: "Subscribe for tech event updates",
   },
   loadError: "The session details could not be loaded.",
   "unavailable": "Event unavailable",
@@ -96,12 +98,6 @@ export function eventScheduleCopy(event: PortfolioEvent) {
     day: "numeric", month: "short", year: "numeric", timeZone: event.timeZone,
   });
   return {start: formatter.formatRange(new Date(event.start), new Date(Date.parse(event.end) - 1)), details: event.venue};
-}
-
-/** A guide carries the recent-addition label for 48 hours from its first publication. */
-export function isRecentlyAdded(event: PortfolioEvent, now = Date.now()): boolean {
-  const age = now - Date.parse(event.addedAt);
-  return age >= 0 && age < 48 * 60 * 60 * 1000;
 }
 
 /** Compare absolute instants so the status changes at the venue's local day boundary. */

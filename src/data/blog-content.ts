@@ -61,7 +61,7 @@ export const blogIndexContent = {
     ariaLabel: "Browse blog posts",
   },
   subscription: {
-    ariaLabel: "Subscribe",
+    ariaLabel: "Subscribe to blog updates",
     title: "Receive new articles",
     copy: "Occasional email updates when a new article is published.",
     emailLabel: "Email address",

@@ -5,8 +5,7 @@ import {MarkdownLifecycleUtils} from "@app/utils/markdown-lifecycle.utils.ts";
 import {findEvent, recommendedEvents} from "@app/configs/events.config.ts";
 import {BaseElement, BeforeInit, BindEvent, Component, Property, String} from "@ayu-sh-kr/dota-wrap/core";
 import {html, trustedHTML, type TemplateResult} from "@ayu-sh-kr/dota-wrap/rendering";
-import {eventCopy, eventHref, eventNavigationKeys, eventScheduleCopy} from "@app/data/events-content.ts";
-import {eventSchedule, eventTags} from "../event-schedule.ts";
+import {eventCopy, eventHref, eventNavigationKeys, eventScheduleCopy, eventStatus} from "@app/data/events-content.ts";
 
 /** Presents a session in the Dispatch reading column and returns readers to their filtered programme. */
 @Component({selector: "event-story", shadow: false})
@@ -65,32 +64,45 @@ export class EventStoryComponent extends BaseElement {
   render(): TemplateResult {
     const event = findEvent(this.slug);
     const search = window.location.search;
+    const schedule = event && eventScheduleCopy(event);
     const recommendations = event ? recommendedEvents(event) : [];
 
     return html`
       <main>
         <article>
-          <header class="layout-section-hero">
-            <div class="layout-page">
-              <a class="news-back-link" data-event-return-keys="${eventNavigationKeys.join(" ")}" href="${eventHref(search)}">
-                <span aria-hidden="true">←</span> ${eventCopy.back}
-              </a>
-            </div>
-            <div class="news-article-block layout-grid layout-section-sm text-center">
+          <header class="news-article-block event-story-header">
+            <a class="news-back-link" data-event-return-keys="${eventNavigationKeys.join(" ")}" href="${eventHref(search)}">
+              <span aria-hidden="true">←</span> ${eventCopy.back}
+            </a>
+            <div class="event-story-intro">
+              <h1 class="type-subsection">${event?.title ?? eventCopy.unavailable}</h1>
+              <p class="news-lede type-lede">${event?.summary ?? eventCopy.browse}</p>
               ${event ? html`
-                <div class="news-article-byline layout-row layout-row-tight justify-center">
-                  ${eventTags(event)}
-                  ${eventSchedule(event)}
-                  <span class="news-meta" aria-hidden="true">·</span>
-                  <span class="news-meta">${eventCopy.readTime(event.minutes)}</span>
+                <div class="news-meta layout-row">
+                  <span>${event.format}</span>
+                  <span>${eventCopy.readTime(event.minutes)}</span>
+                  ${event.promotional ? html`<span class="news-tag event-tag-promotional">${eventCopy.promotional}</span>` : ""}
                 </div>
               ` : ""}
-              <h1 class="news-article-title type-section">${event?.title ?? eventCopy.unavailable}</h1>
-              <p class="news-lede type-lede layout-center">${event?.summary ?? eventCopy.browse}</p>
             </div>
+            ${event && schedule ? html`
+              <dl class="event-story-facts">
+                <div>
+                  <dt class="news-label">${eventCopy.dateLabel}</dt>
+                  <dd>
+                    <time class="news-number" datetime="${event.start}">${schedule.start}</time>
+                    <span class="news-meta event-story-status">${eventStatus(event)}</span>
+                  </dd>
+                </div>
+                <div>
+                  <dt class="news-label">${eventCopy.locationLabel}</dt>
+                  <dd>${schedule.details}</dd>
+                </div>
+              </dl>
+            ` : ""}
           </header>
           ${event ? html`
-            <div class="news-note-prose layout-section layout-section-flush">
+            <div class="news-note-prose event-story-prose">
               ${this.failed ? html`<p role="status">${eventCopy.loadError}</p>` : html`
                 <div data-event-document aria-busy="true">
                   ${trustedHTML(this.markdown.renderArticleSkeleton("news-markdown-content"))}
