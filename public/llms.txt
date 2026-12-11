@@ -88,6 +88,8 @@
 - [GDG 6 October DevFest 2026: Mobile, Web and Cloud in Egypt](https://www.ayu-sh-kr.com/events/devfest-6-october-egypt-2026/): Plan the GDG 6 October DevFest at ITI Smart Village, with talks and workshops across Flutter, Firebase, web development and Google Cloud. [Markdown](https://www.ayu-sh-kr.com/events/devfest-6-october-egypt-2026.md)
 - [Microsoft Entra Deep Dives: Access for People and Agents](https://www.ayu-sh-kr.com/events/microsoft-entra-december-deep-dives-2026/): Pick a Microsoft Entra webinar on conditional access, identity recovery or how to give local and cloud agents their own access rules. [Markdown](https://www.ayu-sh-kr.com/events/microsoft-entra-december-deep-dives-2026.md)
 - [GDG Cloud Zürich: AI Agents and Real-Time Audio](https://www.ayu-sh-kr.com/events/gdg-cloud-zurich-december-2026/): Plan an in-person evening on AI agent tools and real-time audio, with the Zürich agenda, speakers and a firm door-closing time. [Markdown](https://www.ayu-sh-kr.com/events/gdg-cloud-zurich-december-2026.md)
+- [DevFest Thessaloniki 2026: Web Performance and AI in Practice](https://www.ayu-sh-kr.com/events/devfest-thessaloniki-2026/): Plan DevFest Thessaloniki around web navigation performance, state and retrieval for agents, and a practical Gemini privacy audit. [Markdown](https://www.ayu-sh-kr.com/events/devfest-thessaloniki-2026.md)
+- [DevFest Belgrade 2026: Get Your First App Running in the Cloud](https://www.ayu-sh-kr.com/events/devfest-belgrade-cloud-2026/): Find the free DevFest Belgrade cloud workshop, where you can bring a laptop, deploy an application and hear from platform engineers. [Markdown](https://www.ayu-sh-kr.com/events/devfest-belgrade-cloud-2026.md)
 
 ## Recent Dispatch notes
 

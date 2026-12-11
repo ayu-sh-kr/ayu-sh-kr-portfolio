@@ -396,6 +396,16 @@
       "permanent": true
     },
     {
+      "source": "/events/devfest-thessaloniki-2026",
+      "destination": "/events/devfest-thessaloniki-2026/",
+      "permanent": true
+    },
+    {
+      "source": "/events/devfest-belgrade-cloud-2026",
+      "destination": "/events/devfest-belgrade-cloud-2026/",
+      "permanent": true
+    },
+    {
       "source": "/events/diagrid-aws-durable-execution-agents-2026",
       "destination": "/events/diagrid-aws-durable-execution-agents-2026/",
       "permanent": true
