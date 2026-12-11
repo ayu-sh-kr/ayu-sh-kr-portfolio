@@ -422,7 +422,7 @@ export class EventProgrammeComponent extends BaseElement {
         <div class="layout-row layout-row-tight">
           <strong>${scopeLabel}</strong>
           ${months.length ? html`<a class="news-back-link" href="${viewLink(raw, {month: null, dates: "all"})}">
-            <span aria-hidden="true">←</span> ${active.length === months.length ? eventCopy.back : eventCopy.allDates}
+            ${active.length === months.length ? eventCopy.back : eventCopy.allDates}
           </a>` : ""}
           ${thisMonth ? "" : html`<a class="app-link app-link--text" href="${viewLink(raw, {month: null, dates: null})}">${eventCopy.thisMonth}</a>`}
         </div>
