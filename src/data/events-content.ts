@@ -19,7 +19,7 @@ export const eventCopy = {
   pages: "Event pages",
   quietMonth: "There are no ongoing or upcoming events this month.",
   listSeparator: ", ",
-  "highlights": "Highlighted events",
+  highlight: "Highlighted event",
   "promotional": "Promotional",
   "all": "All",
   "year": "Year",
@@ -96,12 +96,6 @@ export function eventScheduleCopy(event: PortfolioEvent) {
     day: "numeric", month: "short", year: "numeric", timeZone: event.timeZone,
   });
   return {start: formatter.formatRange(new Date(event.start), new Date(Date.parse(event.end) - 1)), details: event.venue};
-}
-
-/** A guide carries the recent-addition label for 48 hours from its first publication. */
-export function isRecentlyAdded(event: PortfolioEvent, now = Date.now()): boolean {
-  const age = now - Date.parse(event.addedAt);
-  return age >= 0 && age < 48 * 60 * 60 * 1000;
 }
 
 /** Compare absolute instants so the status changes at the venue's local day boundary. */

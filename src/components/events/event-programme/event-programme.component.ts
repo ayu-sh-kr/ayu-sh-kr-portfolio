@@ -354,13 +354,18 @@ export class EventProgrammeComponent extends BaseElement {
     </div>`;
   }
 
-  private featuredCard(event: ReturnType<typeof upcomingEvents>[number]) {
-    return html`<a class="blog-featured layout-stack" href="${eventHref(window.location.search, event.slug)}">
-          <div class="layout-row layout-row-tight">${eventTags(event)}</div>
-          <h2 class="type-subsection">${event.title}</h2>
-          <p>${event.summary}</p>
-          <div class="layout-row layout-row-tight">${eventSchedule(event)}</div>
-        </a>`;
+  /** A lead card sits above the calendar. An inline card follows the heading of its month. */
+  private featuredCard(event: ReturnType<typeof upcomingEvents>[number], inline = false) {
+    return html`
+      <a class="blog-featured event-highlight${inline ? " event-highlight--inline" : ""}"
+        href="${eventHref(window.location.search, event.slug)}">
+        <div class="layout-row layout-row-tight">${eventTags(event)}</div>
+        ${inline
+          ? html`<h3 class="type-subsection event-highlight-title">${event.title}</h3>`
+          : html`<h2 class="type-subsection event-highlight-title">${event.title}</h2>`}
+        <p>${event.summary}</p>
+        <div class="layout-row event-highlight-schedule">${eventSchedule(event)}</div>
+      </a>`;
   }
 
   /** Renders only applied choices in the chronological feed; unsupported deep-link values are ignored. */
@@ -383,6 +388,7 @@ export class EventProgrammeComponent extends BaseElement {
     }
     const active = [...applied.values()];
     const results = sessions.filter(event => matchesSelection(event, applied));
+    const highlighted = results.find(event => event.highlighted);
     const description = [eventDockLabel(active), eventCountLabel(results.length), ...(active.length > 1 ? active : [])].join(eventCopy.listSeparator);
     const pages = archivePageCount(results.length);
     const page = Math.max(1, Math.min(pages, /^\d+$/.test(raw.get("page") ?? "") ? Number(raw.get("page")) : 1));
@@ -393,10 +399,10 @@ export class EventProgrammeComponent extends BaseElement {
     const months = applied.getAll("month");
     const thisMonth = months.length === 1 && months[0] === this.currentMonth;
     const scopeLabel = months.length ? months.join(eventCopy.listSeparator) : eventCopy.allDates;
-    const highlights = visible.filter(event => event.highlighted && pages <= 1 && sort === "soonest");
-    const calendar = visible.filter(event => !highlights.includes(event));
+    const leadEvent = pages === 1 && sort === "soonest" ? highlighted : undefined;
     const groupsByDate = new Map<string, typeof sessions>();
-    for (const event of calendar) {
+    for (const event of visible) {
+      if (event === leadEvent) continue;
       const spans = filterValues(event, "month");
       const heading = sort === "added" ? eventCopy.addedOn(addedDate.format(new Date(event.addedAt)))
         : spans.find(value => months.includes(value)) ?? spans[0];
@@ -429,14 +435,14 @@ export class EventProgrammeComponent extends BaseElement {
             </a>`)}
         </nav>` : ""}
       </div>
-      ${highlights.length ? html`<section class="layout-content layout-section-sm layout-section-flush layout-stack layout-stack-lg" aria-label="${eventCopy.highlights}">
-        ${highlights.map(event => this.featuredCard(event))}
+      ${leadEvent ? html`<section class="layout-content layout-section-sm layout-section-flush" aria-label="${eventCopy.highlight}">
+        ${this.featuredCard(leadEvent)}
       </section>` : ""}
       <section class="layout-content layout-section layout-section-flush" aria-label="${eventCopy.calendar}">
         <div class="layout-section-sm">
           ${[...groupsByDate].map(([label, events]) => html`<section class="news-month">
             <div class="news-month-heading"><h2 class="news-label">${label}</h2></div>
-            ${events.map(event => event.highlighted ? this.featuredCard(event) : html`
+            ${events.map(event => event === highlighted ? this.featuredCard(event, true) : html`
               <article class="news-note is-visible">
                 <div class="news-note-head layout-row layout-row-tight">${eventSchedule(event)}</div>
                 <h3 class="news-note-title"><a href="${eventHref(window.location.search, event.slug)}">${event.title}</a></h3>

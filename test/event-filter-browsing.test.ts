@@ -4,6 +4,8 @@ import {render} from "@ayu-sh-kr/dota-wrap/rendering";
 import {EventProgrammeComponent} from "@app/components/events/event-programme/event-programme.component.ts";
 import * as content from "@app/configs/events.config.ts";
 
+customElements.define("test-events-filter-browsing", EventProgrammeComponent);
+
 it("keeps draft selections when their year or page is out of view", () => {
   const sample = content.upcomingEvents(Date.parse("2026-12-01"))[0];
   const sessions = Array.from({length: 24}, (_, index) => ({
@@ -15,7 +17,6 @@ it("keeps draft selections when their year or page is out of view", () => {
   const previousUrl = window.location.href;
   window.history.replaceState(null, "", "?dates=all");
   try {
-    customElements.define("test-events-filter-browsing", EventProgrammeComponent);
     const picker = new EventProgrammeComponent();
     render(picker, picker.render());
     picker.toggleDock();
@@ -72,6 +73,41 @@ it("keeps draft selections when their year or page is out of view", () => {
   } finally {
     window.history.replaceState(null, "", previousUrl);
     catalogue.mockRestore();
+  }
+});
+
+it("highlights one matching event and lists other candidates without a recency tag", () => {
+  const previousUrl = window.location.href;
+  const now = Date.parse("2026-12-11T18:00:00Z");
+  const clock = vi.spyOn(Date, "now").mockReturnValue(now);
+  const candidates = content.upcomingEvents(now).filter(event => event.highlighted);
+  const [first, second] = candidates;
+  const catalogue = vi.spyOn(content, "upcomingEvents").mockReturnValue([
+    {...first, addedAt: new Date(now).toISOString()},
+    {...second, addedAt: new Date(now).toISOString()},
+  ]);
+  const visit = (url: string) => {
+    window.history.replaceState(null, "", url);
+    const programme = new EventProgrammeComponent();
+    render(programme, programme.render());
+    return programme;
+  };
+  try {
+    const programme = visit("/events/?dates=all");
+    expect(programme.querySelectorAll(".event-highlight")).toHaveLength(1);
+    expect(programme.querySelector(".event-highlight h2")?.textContent).toBe(first.title);
+    expect(programme.querySelector(".news-note-title")?.textContent).toBe(second.title);
+    expect([...programme.querySelectorAll(".news-tag")].map(tag => tag.textContent?.trim()))
+      .not.toContain("Recently added");
+
+    const latest = visit("/events/?dates=all&sort=latest");
+    expect(latest.querySelectorAll(".event-highlight")).toHaveLength(1);
+    expect(latest.querySelector(".event-highlight h3")?.textContent).toBe(first.title);
+    expect(latest.querySelector(".news-month-heading + article .news-note-title")?.textContent).toBe(second.title);
+  } finally {
+    window.history.replaceState(null, "", previousUrl);
+    catalogue.mockRestore();
+    clock.mockRestore();
   }
 });
 
