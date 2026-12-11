@@ -68,6 +68,17 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "wisp-coding-agent-session-handoff",
+    date: "2026-12-11",
+    title: "Wisp moves Claude Code and Codex sessions between machines",
+    summary: "Wisp 0.1.0 carries agent history and uncommitted Git edits to a paired host. See what resumes, what falls back to a transcript, and what stays behind.",
+    kind: "shipped",
+    document: "/news/wisp-coding-agent-session-handoff.md",
+    keywords: ["Wisp coding agents", "Claude Code session transfer", "Codex session handoff", "Iroh peer-to-peer", "Git working changes"],
+    minutes: 2.5,
+    reference: {label: "Wisp 0.1.0 release", href: "https://github.com/caesarnine/wisp/releases/tag/v0.1.0"}
+  },
+  {
     slug: "gemini-work-coding-eyewear",
     date: "2026-12-10",
     title: "Google’s Gemini rollout reaches Workspace, coding tools, and smart glasses",

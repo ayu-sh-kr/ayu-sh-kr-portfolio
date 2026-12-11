@@ -86,6 +86,7 @@
 
 ## Recent Dispatch notes
 
+- [Wisp moves Claude Code and Codex sessions between machines](https://www.ayu-sh-kr.com/news/wisp-coding-agent-session-handoff/): Wisp 0.1.0 carries agent history and uncommitted Git edits to a paired host. See what resumes, what falls back to a transcript, and what stays behind. [Article Markdown](https://www.ayu-sh-kr.com/news/wisp-coding-agent-session-handoff.md).
 - [Google’s Gemini rollout reaches Workspace, coding tools, and smart glasses](https://www.ayu-sh-kr.com/news/gemini-work-coding-eyewear/): See how Gemini drafts a Gmail reply using Drive, which coding tools qualify for the AI Ultra pilot, and where Gemini smart glasses launched. [Article Markdown](https://www.ayu-sh-kr.com/news/gemini-work-coding-eyewear.md).
 - [Sculta turns short scripts into 3D meshes without opening Blender](https://www.ayu-sh-kr.com/news/sculta-headless-3d-modeling/): Sculta uses Rust and WebAssembly to generate, check and export 3D parts. Follow a tested mounting plate and see what the Blender comparison measures. [Article Markdown](https://www.ayu-sh-kr.com/news/sculta-headless-3d-modeling.md).
 - [k8s.now runs a Kubernetes cluster inside a browser tab](https://www.ayu-sh-kr.com/news/k8s-now-kubernetes-in-browser/): The browser lab boots Linux with WebAssembly and runs a single K3s node. Here’s what you can test with a Deployment and where the browser sets the limits. [Article Markdown](https://www.ayu-sh-kr.com/news/k8s-now-kubernetes-in-browser.md).
