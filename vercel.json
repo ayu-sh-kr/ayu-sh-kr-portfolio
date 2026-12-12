@@ -14,6 +14,16 @@
   ],
   "redirects": [
     {
+      "source": "/news/haraka-v4-durable-smtp-mail-suite",
+      "destination": "/news/haraka-v4-durable-smtp-mail-suite/",
+      "permanent": true
+    },
+    {
+      "source": "/news/fardesk-claude-code-remote-sessions",
+      "destination": "/news/fardesk-claude-code-remote-sessions/",
+      "permanent": true
+    },
+    {
       "source": "/news/qeep-go-deep-learning",
       "destination": "/news/qeep-go-deep-learning/",
       "permanent": true

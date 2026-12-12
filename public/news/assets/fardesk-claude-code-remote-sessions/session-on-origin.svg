@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="266" viewBox="0 0 660 266" role="img" aria-labelledby="title desc">
+  <title id="title">The question travels. The checkout stays.</title>
+  <desc id="desc">A phone and the Fardesk daemon exchange session state and replies over Tailscale. Claude Code and its checkout stay with the daemon on the original host.</desc>
+  <style>
+    text { text-anchor: middle; font-family: system-ui, sans-serif; fill: #eee; }
+    .title { font-size: 23px; }
+    .label { font-size: 20px; }
+    .sub { font-size: 16px; fill: #b8bab3; }
+    .cue { font-size: 17px; fill: #c7d99c; }
+    path, rect, circle { stroke-linejoin: round; stroke-linecap: round; }
+    .face { fill: #343638; stroke: #666965; }
+    .side { fill: #222326; stroke: #5b6058; }
+    .body { fill: #33363a; stroke: #a2a59e; }
+    .accent { fill: #445039; stroke: #b7cb8f; }
+    .trace { fill: none; stroke: #bdd093; stroke-width: 2; }
+    .quiet { fill: none; stroke: #747970; stroke-width: 1.5; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1 7 4 1 7" fill="none" stroke="#bdd093"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="658" height="264" rx="14" fill="#1d1e20" stroke="#37393a"/>
+  <text class="title" x="330" y="38">The question travels. The checkout stays.</text>
+  <path class="trace" marker-start="url(#arrow)" marker-end="url(#arrow)" d="M149 104H282"/>
+  <path class="trace" marker-start="url(#arrow)" marker-end="url(#arrow)" d="M378 104H491"/>
+  <text class="cue" x="215" y="91">Reply</text>
+  <text class="cue" x="433" y="91">Session state</text>
+  <g transform="translate(118 113)">
+    <path class="side" d="M-69 28 0 53 69 28v12L0 65-69 40Z"/>
+    <path class="face" d="M-69 28 0 3 69 28 0 53Z"/>
+    <rect class="body" x="-19" y="-37" width="38" height="65" rx="7"/><path class="trace" d="M-10-13h20m-20 9h13"/><circle cx="0" cy="19" r="2" fill="#bdd093"/>
+    <text class="label" y="88">Phone</text>
+    <text class="sub" y="108">Review or reply</text>
+  </g>
+  <g transform="translate(330 113)">
+    <path class="side" d="M-69 28 0 53 69 28v12L0 65-69 40Z"/>
+    <path class="face" d="M-69 28 0 3 69 28 0 53Z"/>
+    <path class="accent" d="M0-29 31-15v16C31 14 15 25 0 31-15 25-31 14-31 1v-16Z"/><path class="trace" d="m-10 0 7 7 14-15"/>
+    <text class="label" y="88">Tailscale</text>
+    <text class="sub" y="108">Private connection</text>
+  </g>
+  <g transform="translate(542 113)">
+    <path class="side" d="M-69 28 0 53 69 28v12L0 65-69 40Z"/>
+    <path class="face" d="M-69 28 0 3 69 28 0 53Z"/>
+    <rect class="body" x="-38" y="-26" width="76" height="47" rx="4"/><path class="trace" d="m-25-11 7 6-7 6m12 0h13"/><path class="quiet" d="M-17 27h34"/>
+    <text class="label" y="88">Original host</text>
+    <text class="sub" y="108">Daemon and Claude Code</text>
+  </g>
+  <text class="sub" x="330" y="248">The host keeps its local files, transcript and running tools.</text>
+</svg>

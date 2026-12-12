@@ -68,6 +68,28 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "haraka-v4-durable-smtp-mail-suite",
+    date: "2026-12-12",
+    title: "Haraka v4 saves mail before saying it was accepted",
+    summary: "Haraka v4 adds a durable SMTP queue and a separate mailbox suite. Follow one message from the first 250 reply to delivery, then see the maintainer’s throughput results.",
+    kind: "infra",
+    document: "/news/haraka-v4-durable-smtp-mail-suite.md",
+    keywords: ["Haraka v4", "SMTP queue", "durable mail delivery", "fsync", "haraka-suite"],
+    minutes: 2.5,
+    reference: {label: "Haraka v4 changelog", href: "https://github.com/haraka/Haraka/blob/v4/CHANGELOG.md"}
+  },
+  {
+    slug: "fardesk-claude-code-remote-sessions",
+    date: "2026-12-12",
+    title: "Fardesk lets you answer a local Claude Code session from your phone",
+    summary: "Fardesk brings Claude Code prompts to iPhone and iPad over Tailscale while the session and checkout stay on the original computer.",
+    kind: "shipped",
+    document: "/news/fardesk-claude-code-remote-sessions.md",
+    keywords: ["Fardesk", "Claude Code on iPhone", "Tailscale", "remote Claude Code", "Claude Agent SDK"],
+    minutes: 2,
+    reference: {label: "Fardesk architecture", href: "https://github.com/franzenzenhofer/fardesk-open-source/blob/main/docs/ARCHITECTURE.md"}
+  },
+  {
     slug: "qeep-go-deep-learning",
     date: "2026-12-11",
     title: "Qeep trains neural networks in Go and saves their weights",
