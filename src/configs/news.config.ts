@@ -68,6 +68,17 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "qeep-go-deep-learning",
+    date: "2026-12-11",
+    title: "Qeep trains neural networks in Go and saves their weights",
+    summary: "See how Qeep trains an MNIST classifier in Go, reloads its saved weights for inference, and measures its accuracy.",
+    kind: "shipped",
+    document: "/news/qeep-go-deep-learning.md",
+    keywords: ["Qeep", "Go deep learning", "automatic differentiation", "MNIST", "model weights"],
+    minutes: 2.5,
+    reference: {label: "Qeep v0.7.0 release", href: "https://github.com/sahandsafizadeh/qeep/releases/tag/v0.7.0"}
+  },
+  {
     slug: "wisp-coding-agent-session-handoff",
     date: "2026-12-11",
     title: "Wisp moves Claude Code and Codex sessions between machines",
