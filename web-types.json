@@ -1849,6 +1849,17 @@
           }
         },
         {
+          "name": "event-archive-page",
+          "source": {
+            "file": "./src/pages/events/event-archive.page.ts",
+            "offset": 680
+          },
+          "attributes": [],
+          "js": {
+            "properties": []
+          }
+        },
+        {
           "name": "event-article-page",
           "source": {
             "file": "./src/pages/events/event-article.page.ts",
@@ -1863,7 +1874,7 @@
           "name": "event-programme",
           "source": {
             "file": "./src/components/events/event-programme/event-programme.component.ts",
-            "offset": 1897
+            "offset": 2548
           },
           "attributes": [],
           "js": {
@@ -1874,7 +1885,7 @@
           "name": "event-story",
           "source": {
             "file": "./src/components/events/event-story/event-story.component.ts",
-            "offset": 855
+            "offset": 864
           },
           "attributes": [
             {
@@ -1886,7 +1897,7 @@
               },
               "source": {
                 "file": "./src/components/events/event-story/event-story.component.ts",
-                "offset": 1036
+                "offset": 1045
               }
             }
           ],
@@ -1898,7 +1909,7 @@
                 "default": "",
                 "source": {
                   "file": "./src/components/events/event-story/event-story.component.ts",
-                  "offset": 1036
+                  "offset": 1045
                 }
               }
             ]
@@ -1941,7 +1952,7 @@
           "name": "footer-support",
           "source": {
             "file": "./src/components/utils/footer/footer-support/footer-support.component.ts",
-            "offset": 412
+            "offset": 465
           },
           "attributes": [],
           "js": {

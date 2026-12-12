@@ -3,7 +3,7 @@ import {resolve} from "node:path";
 import {expect, it} from "vitest";
 import {eventStatus} from "../data/events-content.ts";
 import {filterValues} from "../components/events/event-programme/event-selection.ts";
-import {events, eventSeo, recommendedEvents, upcomingEvents} from "./events.config.ts";
+import {events, eventSeo, pastEvents, recommendedEvents, upcomingEvents} from "./events.config.ts";
 
 it("maps each unique event permalink to its Markdown title, metadata and local assets", () => {
   expect(new Set(events.map(event => event.slug)).size).toBe(events.length);
@@ -31,6 +31,8 @@ it("keeps a cross-month conference visible until the end of its final local day"
   expect(upcomingEvents(Date.parse(event.end) - 1)).toContain(event);
   expect(eventStatus(event, Date.parse(event.end))).toBe("Ended");
   expect(upcomingEvents(Date.parse(event.end))).not.toContain(event);
+  expect(pastEvents(Date.parse(event.end) - 1)).not.toContain(event);
+  expect(pastEvents(Date.parse(event.end))).toContain(event);
 });
 
 it("keeps the CNCF on-demand window open through the organiser’s last published minute", () => {

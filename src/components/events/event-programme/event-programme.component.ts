@@ -5,7 +5,9 @@ import {filterValues, matchesSelection, type EventFilterKey} from "./event-selec
 import {renderFilterDock} from "@app/components/navigation/filter-dock/filter-dock.ts";
 import {BaseElement, BindEvent, Component, HostListener, WindowListener} from "@ayu-sh-kr/dota-wrap/core";
 import {html, render, type TemplateResult} from "@ayu-sh-kr/dota-wrap/rendering";
-import {eventCopy, eventCountLabel, eventYearSelection, eventDockLabel, eventOptionRange, eventSelectionSummary, eventFilterKeys, eventHref} from "@app/data/events-content.ts";
+import {eventArchivePath, eventCopy, eventCountLabel, eventYearSelection, eventDockLabel, eventOptionRange, eventSelectionSummary, eventFilterKeys, eventHref, eventNavigationKeys} from "@app/data/events-content.ts";
+import {renderEventCard} from "../event-card.ts";
+import {renderEventGuideLinks} from "../event-guide-links.ts";
 import {eventSchedule, eventTags} from "../event-schedule.ts";
 
 import {renderArchivePagination} from "@app/components/navigation/archive-pagination/archive-pagination.ts";
@@ -52,12 +54,20 @@ export class EventProgrammeComponent extends BaseElement {
     this.setDockOpen(toggle?.getAttribute("aria-expanded") !== "true");
   }
 
-  /** Matches the Dispatch keyboard shortcut and returns focus to the trigger on Escape. */
+  /** Escape dismisses the open controls and returns focus to their trigger. */
   @WindowListener({event: "keydown"})
   handleKeyboard(event: KeyboardEvent): void {
-    if (event.key === "Escape" && this.querySelector("[data-news-dock-panel]:not([hidden])")) {
-      this.setDockOpen(false);
-      this.querySelector<HTMLButtonElement>("[data-news-dock-toggle]")?.focus();
+    if (event.key === "Escape") {
+      const sortMenu = this.querySelector<HTMLDetailsElement>(".event-sort-menu[open]");
+      if (sortMenu) {
+        sortMenu.open = false;
+        sortMenu.querySelector("summary")?.focus();
+        return;
+      }
+      if (this.querySelector("[data-news-dock-panel]:not([hidden])")) {
+        this.setDockOpen(false);
+        this.querySelector<HTMLButtonElement>("[data-news-dock-toggle]")?.focus();
+      }
     }
     if (event.key.toLowerCase() === "f" && !event.metaKey && !event.altKey && !event.ctrlKey &&
         !(event.target as HTMLElement)?.closest?.("input, select, textarea, [contenteditable=true]")) {
@@ -66,12 +76,14 @@ export class EventProgrammeComponent extends BaseElement {
     }
   }
 
-  /** A pointer press outside the disclosure dismisses it without moving the reader's focus. */
+  /** A pointer press outside an open control dismisses it and leaves focus with the pointer. */
   @WindowListener({event: "pointerdown"})
   closeOutside(event: PointerEvent): void {
-    if (event.target instanceof Node && !this.querySelector("[data-news-dock]")?.contains(event.target)) {
-      this.setDockOpen(false);
-    }
+    if (!(event.target instanceof Node)) return;
+    if (!this.querySelector("[data-news-dock]")?.contains(event.target)) this.setDockOpen(false);
+
+    const sortMenu = this.querySelector<HTMLDetailsElement>(".event-sort-menu[open]");
+    if (sortMenu && !sortMenu.contains(event.target)) sortMenu.open = false;
   }
 
   /** Synchronizes the button and panel after the feed replaces its HTML. */
@@ -392,13 +404,21 @@ export class EventProgrammeComponent extends BaseElement {
     const description = [eventDockLabel(active), eventCountLabel(results.length), ...(active.length > 1 ? active : [])].join(eventCopy.listSeparator);
     const pages = archivePageCount(results.length);
     const page = Math.max(1, Math.min(pages, /^\d+$/.test(raw.get("page") ?? "") ? Number(raw.get("page")) : 1));
-    const sort = sortChoices.find(choice => choice.value === raw.get("sort"))?.value ?? "soonest";
+    const sortChoice = sortChoices.find(choice => choice.value === raw.get("sort")) ?? sortChoices[0];
+    const sort = sortChoice.value;
     if (sort === "latest") results.reverse();
     if (sort === "added") results.sort((left, right) => Date.parse(right.addedAt) - Date.parse(left.addedAt));
     const visible = archiveSlice(results, page);
+    const moreUpcoming = eventNavigationKeys.some(key => raw.has(key))
+      ? []
+      : sessions.filter(event => !visible.includes(event));
     const months = applied.getAll("month");
     const thisMonth = months.length === 1 && months[0] === this.currentMonth;
-    const scopeLabel = months.length ? months.join(eventCopy.listSeparator) : eventCopy.allDates;
+    const hasMonthSelection = months.length > 0;
+    const dateAction = hasMonthSelection ? eventCopy.allUpcoming : eventCopy.thisMonth;
+    const dateIcon = hasMonthSelection ? "lucide:calendar-range" : "lucide:calendar-days";
+    const dateHref = viewLink(raw, {month: null, dates: hasMonthSelection ? "all" : null});
+    const sortLabel = [eventCopy.sort, sortChoice.label].join(eventCopy.listSeparator);
     const leadEvent = pages === 1 && sort === "soonest" ? highlighted : undefined;
     const groupsByDate = new Map<string, typeof sessions>();
     for (const event of visible) {
@@ -418,23 +438,33 @@ export class EventProgrammeComponent extends BaseElement {
           <p class="news-lede type-lede">${eventCopy.hero.summary}</p>
         </div>
       </header>
-      <div class="layout-content event-calendar-toolbar">
-        <div class="layout-row layout-row-tight">
-          <strong>${scopeLabel}</strong>
-          ${months.length ? html`<a class="news-back-link" href="${viewLink(raw, {month: null, dates: "all"})}">
-            ${active.length === months.length ? eventCopy.back : eventCopy.allDates}
-          </a>` : ""}
-          ${thisMonth ? "" : html`<a class="app-link app-link--text" href="${viewLink(raw, {month: null, dates: null})}">${eventCopy.thisMonth}</a>`}
-        </div>
-        ${results.length > 1 ? html`<nav class="event-sort-choices" aria-label="${eventCopy.sort}">
-          ${sortChoices.map(choice => html`
-            <a class="event-sort-choice" data-event-sort="${choice.value}" aria-current="${sort === choice.value}"
-              href="${viewLink(raw, {sort: choice.value === "soonest" ? null : choice.value})}">
-              <dota-icon name="${choice.icon}" size="sm" aria-hidden="true"></dota-icon>
-              ${choice.label}
-            </a>`)}
-        </nav>` : ""}
-      </div>
+      <nav class="layout-content event-calendar-actions" aria-label="${eventCopy.controls}">
+        <a class="event-toolbar-control" href="${eventArchivePath}"
+          aria-label="${eventCopy.archive.link}" title="${eventCopy.archive.link}">
+          <dota-icon name="lucide:archive" size="md" aria-hidden="true"></dota-icon>
+          <span class="event-toolbar-label">${eventCopy.archive.link}</span>
+        </a>
+        <details class="event-sort-menu">
+          <summary class="event-toolbar-control" aria-label="${sortLabel}" title="${sortLabel}">
+            <dota-icon name="lucide:arrow-down-up" size="md" aria-hidden="true"></dota-icon>
+            <span class="event-toolbar-label">${eventCopy.sort}</span>
+          </summary>
+          <ul class="event-sort-choices">
+            ${sortChoices.map(choice => html`
+              <li>
+                <a class="event-sort-choice" data-event-sort="${choice.value}" aria-current="${sort === choice.value}"
+                  href="${viewLink(raw, {sort: choice.value === "soonest" ? null : choice.value})}">
+                  <dota-icon name="${choice.icon}" size="sm" aria-hidden="true"></dota-icon>
+                  ${choice.label}
+                </a>
+              </li>`)}
+          </ul>
+        </details>
+        <a class="event-toolbar-control" href="${dateHref}" aria-label="${dateAction}" title="${dateAction}">
+          <dota-icon name="${dateIcon}" size="md" aria-hidden="true"></dota-icon>
+          <span class="event-toolbar-label">${dateAction}</span>
+        </a>
+      </nav>
       ${leadEvent ? html`<section class="layout-content layout-section-sm layout-section-flush" aria-label="${eventCopy.highlight}">
         ${this.featuredCard(leadEvent)}
       </section>` : ""}
@@ -442,13 +472,9 @@ export class EventProgrammeComponent extends BaseElement {
         <div class="layout-section-sm">
           ${[...groupsByDate].map(([label, events]) => html`<section class="news-month">
             <div class="news-month-heading"><h2 class="news-label">${label}</h2></div>
-            ${events.map(event => event === highlighted ? this.featuredCard(event, true) : html`
-              <article class="news-note is-visible">
-                <div class="news-note-head layout-row layout-row-tight">${eventSchedule(event)}</div>
-                <h3 class="news-note-title"><a href="${eventHref(window.location.search, event.slug)}">${event.title}</a></h3>
-                <p class="news-note-body">${event.summary}</p>
-                <div class="news-note-foot layout-row">${eventTags(event)}</div>
-              </article>`)}
+            ${events.map(event => event === highlighted
+              ? this.featuredCard(event, true)
+              : renderEventCard(event, window.location.search))}
           </section>`)}
           ${results.length ? "" : html`<p class="news-lede">${sessions.length ? (thisMonth && active.length === 1 ? eventCopy.quietMonth : eventCopy.noMatches) : eventCopy.empty}</p>`}
         </div>
@@ -456,6 +482,12 @@ export class EventProgrammeComponent extends BaseElement {
           title: event.title, date: sort === "added" ? event.addedAt : event.start.slice(0, 10),
         })), target => viewLink(raw, {page: target === 1 ? null : String(target)}), eventCopy.pages, ["1", String(pages)])}
       </section>
+      ${moreUpcoming.length ? html`
+        <section class="layout-content layout-section layout-section-flush" aria-labelledby="more-upcoming-title">
+          <h2 class="news-label" id="more-upcoming-title">${eventCopy.moreUpcoming}</h2>
+          ${renderEventGuideLinks(moreUpcoming)}
+        </section>
+      ` : ""}
       ${renderFilterDock("event-filter-panel", eventDockLabel(active), results.length, active.length > 0,
         description, html`
         <div class="event-choice-groups">

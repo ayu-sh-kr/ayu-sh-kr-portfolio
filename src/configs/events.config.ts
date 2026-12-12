@@ -667,12 +667,24 @@ export function upcomingEvents(now = Date.now()) {
     .sort((first, second) => Date.parse(first.start) - Date.parse(second.start));
 }
 
-/** Maps the index, article and missing-article states to the portfolio SEO contract. */
-export function eventSeo(event: PortfolioEvent | "missing" | "index"): PageSeoContent {
+/** Lists past sessions by start date, with the newest first, once their local schedule ends. */
+export function pastEvents(now = Date.now()) {
+  return events.filter(event => Date.parse(event.end) <= now)
+    .sort((first, second) => Date.parse(second.start) - Date.parse(first.start));
+}
+
+const eventPageCopy = {
+  index: {title: eventCopy.indexTitle, description: eventCopy.indexDescription},
+  archive: eventCopy.archive,
+  missing: {title: eventCopy.unavailable, description: eventCopy.fallbackDescription},
+};
+
+/** Supplies the page metadata for the calendar, archive and guide permalinks. */
+export function eventSeo(event: PortfolioEvent | keyof typeof eventPageCopy): PageSeoContent {
   const article = typeof event === "object" ? event : undefined;
-  const heading = article?.title ?? (event === "missing" ? eventCopy.unavailable : eventCopy.indexTitle);
-  const description = article?.summary ?? (event === "missing" ? eventCopy.fallbackDescription : eventCopy.indexDescription);
-  const title = `${heading} | ${siteIdentity.name}`;
+  const page = typeof event === "string" ? eventPageCopy[event] : {title: event.title, description: event.summary};
+  const description = page.description;
+  const title = `${page.title} | ${siteIdentity.name}`;
 
   return {
     title,

@@ -136,8 +136,20 @@ it("opens on this month and preserves broad selections across sorted result page
     expect(month.querySelector("[data-filter-value][aria-pressed=true]")?.getAttribute("data-filter-value")).toBe("January 2030");
     expect(month.querySelectorAll("[data-event-choice]:checked")).toHaveLength(0);
     expect(month.querySelectorAll(".news-note-title")).toHaveLength(1);
-    expect(month.querySelector("[data-event-sort]")).toBeNull();
-    const all = visit(month.querySelector<HTMLAnchorElement>('a[href*="dates=all"]')!.href);
+    const controls = month.querySelector('nav[aria-label="Event controls"]')!;
+    expect(controls.children).toHaveLength(3);
+    expect(controls.querySelector('a[href="/events/archive/"]')?.getAttribute("aria-label")).toBe("Past events");
+    const sortMenu = controls.querySelector("details")!;
+    expect(sortMenu.open).toBe(false);
+    expect(sortMenu.querySelector("summary")?.getAttribute("aria-label")).toBe("Sort events, Soonest");
+    expect(sortMenu.querySelectorAll("[data-event-sort]")).toHaveLength(3);
+    const guideLinks = [...month.querySelectorAll('[aria-labelledby="more-upcoming-title"] a')];
+    expect(guideLinks.map(link => link.getAttribute("href")))
+      .toEqual(sessions.slice(1).map(event => `/events/${event.slug}/`));
+    const dateToggle = controls.querySelector<HTMLAnchorElement>('a[aria-label="All upcoming"]')!;
+    expect(dateToggle.getAttribute("href")).toBe("/events/?dates=all");
+    const all = visit(dateToggle.href);
+    expect(all.querySelector('a[aria-label="This month"]')?.getAttribute("href")).toBe("/events/");
     expect(all.querySelectorAll(".news-note-title")).toHaveLength(15);
     const shortList = visit("/events/?month=January+2030&month=February+2030");
     const sortLink = shortList.querySelector<HTMLAnchorElement>('[data-event-sort="latest"]')!;
@@ -145,6 +157,8 @@ it("opens on this month and preserves broad selections across sorted result page
     expect(visit(sortLink.href).querySelector(".news-note-title")?.textContent).toBe("Conference 1");
     const latest = visit(all.querySelector<HTMLAnchorElement>('[data-event-sort="latest"]')!.href);
     expect(latest.querySelector(".news-note-title")?.textContent).toBe("Conference 17");
+    expect(latest.querySelector(".event-sort-menu summary")?.getAttribute("aria-label")).toBe("Sort events, Latest start");
+    expect(latest.querySelector("[data-event-sort][aria-current=true]")?.textContent?.trim()).toBe("Latest start");
     const added = visit(all.querySelector<HTMLAnchorElement>('[data-event-sort="added"]')!.href);
     expect(added.querySelector(".news-note-title")?.textContent).toBe("Conference 4");
     expect(added.querySelector(".news-month-heading")?.textContent).toContain("Added 30 Jan 2029");
