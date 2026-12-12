@@ -1,23 +1,23 @@
-# Fardesk lets you answer a local Claude Code session from your phone
+# Fardesk brings Claude Code prompts to your phone
 
-You leave a Claude Code session working on a change and step away from the computer. It stops to ask which test to run. **Fardesk** brings that question to an iPhone or iPad so you can answer it while the checkout and the work stay on the original machine.
+Claude Code is working through a change when it asks which test to run. You’ve already stepped away from your desk, so the session waits for an answer. **Fardesk** shows the question on an iPhone or iPad and sends your reply back to the computer running the session.
 
-## How the phone finds the running session
+## How your phone reaches Claude Code
 
-A background service called `fardeskd` runs alongside Claude Code on each Mac or Linux machine you pair. It reads local transcripts for conversation history and uses Claude Code hooks, events emitted as the session works, to track its state. The phone connects to the service over your private Tailscale network. If you run several computers, you can use an always-on one as a hub and pair the phone once.
+A background service called `fardeskd` runs on the Mac or Linux host. It reads local transcripts for conversation history and listens for Claude Code hooks, which tell it when a session is working, waiting for input or asking for permission. The app connects to that service over Tailscale and receives session updates as they happen. The running process and checkout stay on the host.
 
-![The Fardesk app exchanges session status and replies over Tailscale with a daemon on the computer running Claude Code. The checkout and transcript stay on that host.](/news/assets/fardesk-claude-code-remote-sessions/session-on-origin.svg)
+![The Fardesk app sends replies and receives session updates over Tailscale. The daemon reads the local transcript and relays input to Claude Code on the host.](/news/assets/fardesk-claude-code-remote-sessions/session-on-origin.svg)
 
-Sessions started from the phone run on the selected computer through the Claude Agent SDK. For a session you started in a terminal, Fardesk can show the transcript and state. Sending input into that same terminal session depends on the terminal integration: the project documents support for **tmux** and **Ghostty**. Its takeover option can instead resume the saved conversation in a daemon-managed session on the same host.
+If you started Claude Code in a terminal, Fardesk can show its transcript and state. To type into that same terminal session, it uses tmux or Ghostty. Fardesk can also take over a session by stopping the terminal process and resuming the conversation on the same host under the daemon. Sessions started from the app run on the selected host through the Claude Agent SDK.
 
-## What changes when you leave the desk
+## Pairing with one computer or several
 
-Pairing gives the phone a revocable token. The daemon can act as your user on the host, so keep normal permission prompts on and limit access to devices you trust. The app uses Tailscale for session traffic; optional push notifications are a separate path. The [project's demo mode](https://fardesk.franzai.com/support/) gives you a look at the interface with sample data before pairing a computer.
+Pairing gives the app a revocable token tied to its Tailscale device. The daemon runs under your user account on the host. You can pair the app directly with each computer or use an always-on computer as a hub for several hosts. Optional push alerts have a separate connection from the session traffic. The app’s demo mode lets you browse sample sessions before pairing.
 
-For the waiting test, Fardesk is useful when the host can stay awake and connected: review the prompt, choose the test and let the original checkout carry on. If you need to shut that computer down and continue on another one, [Wisp's session handoff](/news/wisp-coding-agent-session-handoff/) covers a different job: carrying agent history and uncommitted changes to the new machine.
+When Claude Code is waiting on a test choice, you can answer from your phone while the host stays awake and connected. The test then runs in the same checkout where the work started. For work that needs to move to another computer, [Wisp’s session handoff](/news/wisp-coding-agent-session-handoff/) picks up the session history and uncommitted edits on the new machine.
 
 ## Sources
 
-- [Fardesk architecture: terminal sessions, daemon-managed sessions and the optional hub](https://github.com/franzenzenhofer/fardesk-open-source/blob/main/docs/ARCHITECTURE.md)
-- [Fardesk pairing and supported devices](https://fardesk.franzai.com/support/)
-- [Fardesk security model](https://github.com/franzenzenhofer/fardesk-open-source/blob/main/SECURITY.md)
+- [Fardesk architecture and session types](https://github.com/franzenzenhofer/fardesk-open-source/blob/main/docs/ARCHITECTURE.md#two-kinds-of-sessions)
+- [Fardesk pairing, supported devices and demo mode](https://fardesk.franzai.com/support/)
+- [Fardesk’s security model and optional push relay](https://github.com/franzenzenhofer/fardesk-open-source/blob/main/SECURITY.md)

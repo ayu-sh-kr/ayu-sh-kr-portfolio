@@ -1,34 +1,34 @@
-# Haraka v4 saves mail before saying it was accepted
+# Haraka v4 saves queued mail before acknowledging it
 
-An application hands a receipt to its mail server. The server answers `250`, and the application moves on. If the destination mail server is temporarily unavailable, the relay still has a job to do: keep that receipt and try again. **Haraka v4**, now in alpha, makes the queue write durable before it sends that first success reply. The same release line also adds a separate package for teams that want to host the mailbox where a message is read.
+An order receipt can still be waiting in a mail queue after the shop’s app gets a success reply. If the recipient’s mail server is temporarily unavailable, the relay holds the receipt and tries again. **Haraka v4**, now in alpha, syncs the queued message to disk before sending that first success reply.
 
-## What happens between acceptance and delivery
+## From SMTP acceptance to relay delivery
 
-Haraka is a Node.js mail server that uses SMTP to receive and forward messages. Its plugins run at points such as recipient validation and message acceptance. After the server accepts the recipient and receives the message body, the default v4 relay path saves the message to a queue and syncs that write to disk before replying `250`. A delivery worker then takes the message from the queue and contacts the destination server. A temporary failure leaves the message queued for a later attempt.
+Haraka is a Node.js SMTP server. Plugins can run at points such as recipient validation and message acceptance. Once the relay receives the full message, it writes it to the on-disk queue, syncs the file and its directory, and then replies with SMTP status `250`.
 
-![Haraka accepts an SMTP submission after saving it to a durable queue. A delivery worker tries the destination separately and retries temporary failures.](/news/assets/haraka-v4-durable-smtp-mail-suite/smtp-acceptance.svg)
+![Haraka syncs the message to disk before returning SMTP 250. A delivery worker takes it from the queue and retries if the destination temporarily refuses it.](/news/assets/haraka-v4-durable-smtp-mail-suite/smtp-acceptance.svg)
 
-That first reply tells the application that its relay has taken responsibility. The destination server's reply comes later. Track the two separately when an application needs to distinguish mail it handed off from mail the relay actually delivered.
+A delivery worker then contacts the recipient’s mail server. On a temporary failure, the message stays queued for another attempt. The first `250` means Haraka has taken responsibility for the message. A later success reply from the destination confirms that the next server accepted it.
 
-## A relay and a mailbox suite
+## The SMTP server and mailbox suite
 
-The [v4 branch](https://github.com/haraka/Haraka/tree/v4) packages the TypeScript rewrite in two parts. The standalone SMTP server is on npm as `haraka@next`, alongside the stable 3.x line. The `haraka-suite` package is available at the same v4 alpha version and adds local mail storage and delivery, Sieve filtering rules, mailbox access through IMAP and JMAP, and a webmail and admin interface. A team sending application receipts can evaluate the relay on its own. A team hosting inboxes can use the suite to receive messages and let people read them.
+The v4 branch splits the TypeScript rewrite into two packages. The standalone SMTP server is available as `haraka@next`, with the stable 3.x line on npm’s default tag. For teams hosting inboxes, `haraka-suite` adds local mail storage and delivery, Sieve rules for filtering mail, IMAP and JMAP access for clients, and webmail and admin interfaces. Both packages are available at `4.0.0-alpha.3`.
 
 ## What syncing the queue costs
 
-Haraka's [maintainer benchmark](https://github.com/haraka/Haraka/blob/v4/docs/BENCHMARKS.md#smtp-in--spool--relay-to-the-sink-2-kb-50-sessions-100-messages-per-session) relayed 2 KB messages to a controlled sink over 50 sessions. It ran on a pair of AWS c7i.4xlarge instances with gp3 storage and no spam or authentication filtering. These are median rates from the project's runs.
+Haraka’s maintainers relayed 2 KB messages over 50 SMTP sessions, with 100 messages per session. They used a pair of AWS c7i.4xlarge instances with gp3 storage and ran with mail filtering off. The acceptance rate counts successful SMTP acknowledgements during the load. The relay rate covers the time from the start of the load until the last message reaches the receiving test server.
 
-| Relay configuration | Accepted per second | Delivered per second |
+| Relay configuration | Accepted (msg/s) | Relayed (msg/s) |
 | --- | ---: | ---: |
 | Haraka v4, disk sync on | 2,765 | 2,612 |
 | Haraka v4, disk sync off | 8,879 | 8,471 |
 | Postfix, disk sync on | 3,825 | 3,040 |
 
-Turning off disk sync raised throughput in that setup, but a power loss can then discard recently acknowledged messages. For the receipt in the opening, the useful staging test is to have a test destination defer it once, restart the relay, and check that the queued message reaches the destination when it becomes available. That tests the responsibility the first `250` handed over.
+With disk sync off, Haraka accepted just over three times as many messages per second in this test. The relay can acknowledge a message while its queue entry is still in the operating system’s cache, so a power loss can erase a receipt the app has already handed off. For that receipt, a useful staging check is to have the destination defer it once, restart Haraka, and confirm that the relay picks up the queued message and tries again.
 
 ## Sources
 
-- [Haraka v4 changelog and alpha release dates](https://github.com/haraka/Haraka/blob/v4/CHANGELOG.md)
-- [Standalone package versions](https://www.npmjs.com/package/haraka?activeTab=versions) and [mail suite on npm](https://www.npmjs.com/package/haraka-suite)
-- [Haraka v4 durability and local delivery](https://github.com/haraka/Haraka/blob/v4/docs/guide/README.md#durability-fsync)
-- [Haraka's relay benchmark and test setup](https://github.com/haraka/Haraka/blob/v4/docs/BENCHMARKS.md)
+- [Haraka v4 changelog](https://github.com/haraka/Haraka/blob/v4/CHANGELOG.md)
+- [Haraka on npm](https://www.npmjs.com/package/haraka?activeTab=versions) and [Haraka Suite on npm](https://www.npmjs.com/package/haraka-suite)
+- [Haraka v4 queue and mailbox durability](https://github.com/haraka/Haraka/blob/v4/docs/guide/README.md#durability-fsync)
+- [Maintainer measurements and relay test setup](https://github.com/haraka/Haraka/blob/v4/docs/BENCHMARKS.md#smtp-in--spool--relay-to-the-sink-2-kb-50-sessions-100-messages-per-session)

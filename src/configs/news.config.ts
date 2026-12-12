@@ -70,8 +70,8 @@ export const newsNotes: readonly NewsNote[] = [
   {
     slug: "haraka-v4-durable-smtp-mail-suite",
     date: "2026-12-12",
-    title: "Haraka v4 saves mail before saying it was accepted",
-    summary: "Haraka v4 adds a durable SMTP queue and a separate mailbox suite. Follow one message from the first 250 reply to delivery, then see the maintainer’s throughput results.",
+    title: "Haraka v4 saves queued mail before acknowledging it",
+    summary: "Follow an SMTP message through Haraka v4’s durable queue, see what the separate mailbox suite adds, and compare the maintainers’ relay throughput.",
     kind: "infra",
     document: "/news/haraka-v4-durable-smtp-mail-suite.md",
     keywords: ["Haraka v4", "SMTP queue", "durable mail delivery", "fsync", "haraka-suite"],
@@ -81,8 +81,8 @@ export const newsNotes: readonly NewsNote[] = [
   {
     slug: "fardesk-claude-code-remote-sessions",
     date: "2026-12-12",
-    title: "Fardesk lets you answer a local Claude Code session from your phone",
-    summary: "Fardesk brings Claude Code prompts to iPhone and iPad over Tailscale while the session and checkout stay on the original computer.",
+    title: "Fardesk brings Claude Code prompts to your phone",
+    summary: "See how Fardesk uses Tailscale to send Claude Code updates and replies between your phone and the computer running the session.",
     kind: "shipped",
     document: "/news/fardesk-claude-code-remote-sessions.md",
     keywords: ["Fardesk", "Claude Code on iPhone", "Tailscale", "remote Claude Code", "Claude Agent SDK"],
