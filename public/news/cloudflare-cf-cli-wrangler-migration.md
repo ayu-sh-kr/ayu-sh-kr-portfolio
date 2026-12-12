@@ -1,41 +1,42 @@
-# Cloudflare launches cf CLI: what changes for Wrangler?
+# Cloudflare cf CLI 1.0: what changes for Wrangler?
 
-**Cloudflare has launched cf in open beta**, giving developers and coding agents a command-line tool for more than 3,000 Cloudflare API operations. The September 28 release reaches beyond Wrangler's roughly 280 command paths, covering services around an application as well as the Worker that runs it.
+A CI job builds a Worker for staging. A later job uploads that same build, but its environment points to production. With **Cloudflare CLI (`cf`) 1.0**, the deploy stops when those account IDs disagree. That check is a good place to start if you already deploy with Wrangler: changing the CLI also changes what your build hands to the deploy job.
 
-For developers familiar with Wrangler, the announcement raises an immediate question: **does cf replace it?** Cloudflare is moving toward cf as its main CLI, but Wrangler remains part of the transition. Some builds will still run through Wrangler, and its maintenance period starts only after the cf beta ends.
+Cloudflare made `cf` generally available on **December 8, 2026** and now recommends it as the default CLI. It covers the wider Cloudflare API, including DNS and storage, while Wrangler can still build Workers. For an existing project, using `cf` to manage an account and migrating the Worker are separate decisions.
 
-## Why Cloudflare is moving beyond Wrangler
+## What changes in an existing project?
 
-Wrangler grew around building and deploying **Cloudflare Workers**, the platform's serverless applications. Running an application can involve more services: a database to save submissions, an access policy to restrict an admin page, or firewall rules to protect an endpoint. Cloudflare wants those operations available through the same CLI.
+| If you need to… | What to do |
+| --- | --- |
+| Manage DNS, zones or other account resources | Use `cf` alongside your existing Wrangler project. It has its own interactive sign-in; both CLIs read the same API-token and account variables in CI. |
+| Keep an existing `wrangler.jsonc` or `wrangler.toml` | Keep `wrangler dev` and `wrangler deploy`. In CI, `cf deploy` stops if it finds an unmigrated Wrangler config and cannot prompt. |
+| Move the Worker to `cf` | Run `cf migrate` on a branch and review the generated `cloudflare.config.ts`. A migrated project can use the Cloudflare Vite plugin or still use Wrangler underneath. |
 
-The growing use of coding agents helped drive that decision. Cloudflare says agents accounted for **48% of Wrangler use** in the week before the announcement, up from 25% in March 2026. The figures describe Wrangler usage, rather than the share of Cloudflare customers using agents.
+The TypeScript config describes the Worker and what it uses: bindings give it access to resources such as a database or queue, and triggers tell Cloudflare when to run it. On the Vite path, `cf` 1.0 requires version 2.0 or later of the Cloudflare Vite plugin. Cloudflare's [Wrangler migration guide](https://developers.cloudflare.com/cf/wrangler/migrate/) shows what the converter handles and what you need to review.
 
-Expanding the tool also meant changing how its commands are built. Cloudflare's Forge pipeline generates cf commands from the API definitions used for its documentation and software libraries. That replaces the need to write a separate command by hand for every operation and gives the CLI a more consistent structure across products.
+## Why the same build can refuse to deploy
 
-## How cf helps agents find and read commands
+`cf build` produces the bundle and deployment settings. When the project declares an `accountId`, that ID is recorded in the build output. `cf deploy --prebuilt` reads that output rather than building again. If the deploy job supplies a different `CLOUDFLARE_ACCOUNT_ID`, the CLI rejects the mismatch before sending a deploy request.
 
-With thousands of operations available, an agent needs a way to find the right one. **`cf cli search`** takes a description in ordinary language and returns matching commands based on their API descriptions and parameters. The CLI tells agents about this search when they first request help.
+I tested this in a disposable Worker with `cf` 1.0.0 and the Cloudflare Vite plugin 2.0.0. The build succeeded with one placeholder account ID in the project config. I then ran the deploy command with a different placeholder ID and no Cloudflare credentials:
 
-Finding the command is one step; understanding its result is another. **JSON is the default output** in cf, giving scripts and agents structured fields they can filter. For example, an agent checking a resource can extract its identifier or status without interpreting a table designed for a person reading a terminal.
+```sh
+cf build
+CLOUDFLARE_ACCOUNT_ID=22222222222222222222222222222222 cf deploy --prebuilt
+```
 
-The tool still includes guided forms for people completing operations with several inputs. Its agent features change how commands are discovered and results are read; developers still need to decide which account changes an agent should be allowed to make.
+The second command exited with status **1** and printed both IDs. No Worker was uploaded. If the build targeted the right account, fix the deploy job's environment. If the build targeted the wrong one, correct the project config and rebuild. Changing only the deploy variable does not retarget the artifact.
 
-## TypeScript configuration and Vite become the new path
+## What to check in CI before switching
 
-Alongside the CLI, Cloudflare introduces **`cloudflare.config.ts`**, starting with Worker configuration. TypeScript lets editors check settings and suggest valid options while developers or agents edit the file.
+Review scripts that parse output or pass old flags. The API commands write JSON to stdout and put prompts and progress on stderr. That makes piping a response into `jq` straightforward, but it does not make every Wrangler command a drop-in replacement. For example, the old beta command `cf dns records batch` is now `cf dns records bulk-apply`. The [1.0 release notes](https://developers.cloudflare.com/changelog/post/2026-12-08-general-availability/) list the renames and minimum versions.
 
-The format brings together bindings and triggers. A binding connects a Worker to a service such as a D1 database, R2 storage or a queue. A trigger defines what starts the Worker, such as an HTTP request or a schedule. Configuration can also use code to share settings between development and production environments.
+If Wrangler already deploys your Worker reliably, start by using `cf` for account work. When you move the deployment itself, verify that the build and deploy jobs agree on the account before you switch production over. The benefit of the new guard is that a mismatched pipeline fails with an actionable error before it uploads anything.
 
-Cloudflare intends to extend that format to other products, including DNS and zones. That broader configuration is still planned; the launch begins with Workers.
+Related: [How Cloudflare Artifacts handles Git repositories for AI agents](/news/cloudflare-artifacts-next-git-platform/).
 
-**Vite is cf's default development and build path**, using the Cloudflare Vite plugin. For an existing Vite-based Worker, `cf migrate` converts its configuration to the new format. New projects can start with `cf init`.
+## Sources
 
-## What happens to Wrangler after cf launches?
-
-Wrangler continues to handle development and deployment for JavaScript Workers that need its esbuild path, as well as Rust and Python Workers. In those cases, **cf delegates to Wrangler**. Installing the new CLI therefore does not automatically change how every Worker is built.
-
-After the open beta, Cloudflare plans a final major Wrangler release that directs users toward cf. The company promises **18 months of Wrangler maintenance after the beta ends**. The announcement gives no beta end date, so that support window cannot yet be translated into a calendar deadline.
-
-For an existing project, the build path is the useful starting point. A Vite-based Worker has a migration route to try and test; a project relying on Wrangler can continue through cf's delegated path. Cloudflare is broadening what its CLI can manage while giving developers time to move their Worker workflows across.
-
-Source: [Cloudflare's September 28 announcement](https://blog.cloudflare.com/cloudflare-cf-cli-launch/).
+- [Cloudflare CLI 1.0 release notes](https://developers.cloudflare.com/changelog/post/2026-12-08-general-availability/)
+- [Cloudflare's guide to using cf alongside Wrangler](https://developers.cloudflare.com/cf/wrangler/)
+- [Cloudflare's September beta announcement](https://blog.cloudflare.com/cloudflare-cf-cli-launch/)
