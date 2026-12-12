@@ -1,51 +1,310 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="660" height="266" viewBox="0 0 660 266" role="img" aria-labelledby="title desc">
-  <title id="title">The question travels. The checkout stays.</title>
-  <desc id="desc">A phone and the Fardesk daemon exchange session state and replies over Tailscale. Claude Code and its checkout stay with the daemon on the original host.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="660" height="394" viewBox="0 0 660 394" role="img" aria-labelledby="title desc">
+  <title id="title">A Fardesk reply reaches Claude Code on the original host</title>
+  <desc id="desc">Claude Code pauses for a test choice. On the same computer, fardeskd reads the session update and sends the question over Tailscale to the Fardesk phone app. The phone sends back the selected answer. Claude Code runs the test against the checkout on the host and Fardesk sends the completion status back to the phone.</desc>
   <style>
-    text { text-anchor: middle; font-family: system-ui, sans-serif; fill: #eee; }
-    .title { font-size: 23px; }
-    .label { font-size: 20px; }
-    .sub { font-size: 16px; fill: #b8bab3; }
-    .cue { font-size: 17px; fill: #c7d99c; }
-    path, rect, circle { stroke-linejoin: round; stroke-linecap: round; }
-    .face { fill: #343638; stroke: #666965; }
-    .side { fill: #222326; stroke: #5b6058; }
-    .body { fill: #33363a; stroke: #a2a59e; }
-    .accent { fill: #445039; stroke: #b7cb8f; }
-    .trace { fill: none; stroke: #bdd093; stroke-width: 2; }
-    .quiet { fill: none; stroke: #747970; stroke-width: 1.5; }
+    .face,.left,.right { stroke:#666666;stroke-width:.95;stroke-linejoin:round; }
+    .face { fill:url(#graphite); }
+    .left { fill:#2c2c2c; }
+    .right { fill:#222222; }
+    .base.face { fill:#292929; }
+    .base.right { fill:#202020; }
+    .metal.face { fill:url(#metal); }
+    .host.face { fill:#3e3e3e; }
+    .storage.face { fill:#444444; }
+    .processor.face { fill:#565656; }
+    .glass,.screen-well,.screen-chip,.folder { stroke-linejoin:round;stroke-width:.83; }
+    .glass { fill:#1a1a1a;stroke:#a0a0a0; }
+    .screen-well { fill:#252525;stroke:#555555; }
+    .screen-chip { fill:#3c3c3c;stroke:#707070; }
+    .folder { fill:#515151;stroke:#8c8c8c; }
+    .seam,.rim,.hardware-trace,.pin,.track,.network,.local-io,.leader { fill:none;stroke-linecap:round;stroke-linejoin:round; }
+    .seam { stroke:#555555;stroke-width:.85; }
+    .rim { stroke:#939393;stroke-width:.85; }
+    .hardware-trace { stroke:#999999;stroke-width:1; }
+    .pin { stroke:#8c8c8c;stroke-width:1.2; }
+    .track,.network { stroke:#8c8c8c;stroke-width:1.4; }
+    .local-io { stroke:#757575;stroke-width:1.35; }
+    .pilot { fill:#808080; }
+    .pad { fill:#202020;stroke:#999999;stroke-width:.95; }
+    .screw { fill:#808080;stroke:#b3b3b3;stroke-width:.54; }
+    .leader { stroke:#666666;stroke-width:.85; }
+    .label { fill:#999999;font:16px system-ui,sans-serif;letter-spacing:.1px; }
+    .network-label { fill:#999999;font-size:15px; }
+    .motion .active-dot { fill:#d9e2bd;stroke:#38441b;stroke-width:.9; }
+    .motion .active-line,.motion .inverse { fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.45; }
+    .motion .active-line { stroke:#d9e2bd; }
+    .motion .inverse { stroke:#38441b; }
+    .motion .active-well { fill:#242c12;stroke:#92a951;stroke-width:.9; }
+    .motion .option { fill:#38441b;stroke:#92a951;stroke-width:.65; }
+    .motion .selected { fill:#bdce8a;stroke:#d9e2bd;stroke-width:.7; }
+    @media (prefers-reduced-motion:reduce) { .motion { display:none; } }
   </style>
   <defs>
-    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M1 1 7 4 1 7" fill="none" stroke="#bdd093"/>
-    </marker>
+    <linearGradient id="graphite" x2=".4" y2="1"><stop stop-color="#474747"/><stop offset="1" stop-color="#333333"/></linearGradient>
+    <linearGradient id="metal" x2=".32" y2="1"><stop stop-color="#6a6a6a"/><stop offset="1" stop-color="#404040"/></linearGradient>
+    <g id="prompt-packet">
+      <path d="M-5.5-3.5h11v7h-6l-3 2v-2h-2Z" fill="#d9e2bd" stroke="#38441b" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M-2.8-1h5.6" stroke="#4c5c25" stroke-width=".9" stroke-linecap="round"/>
+    </g>
+    <g id="answer-packet">
+      <circle r="4.25" fill="#bdce8a" stroke="#242c12" stroke-width="1"/>
+      <path d="M-2 0l1.35 1.35L2-1.4" fill="none" stroke="#38441b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="data-packet">
+      <path d="M0-4L4 0 0 4-4 0Z" fill="#d9e2bd" stroke="#38441b" stroke-width="1"/>
+    </g>
   </defs>
-  <rect x="1" y="1" width="658" height="264" rx="14" fill="#1d1e20" stroke="#37393a"/>
-  <text class="title" x="330" y="38">The question travels. The checkout stays.</text>
-  <path class="trace" marker-start="url(#arrow)" marker-end="url(#arrow)" d="M149 104H282"/>
-  <path class="trace" marker-start="url(#arrow)" marker-end="url(#arrow)" d="M378 104H491"/>
-  <text class="cue" x="215" y="91">Reply</text>
-  <text class="cue" x="433" y="91">Session state</text>
-  <g transform="translate(118 113)">
-    <path class="side" d="M-69 28 0 53 69 28v12L0 65-69 40Z"/>
-    <path class="face" d="M-69 28 0 3 69 28 0 53Z"/>
-    <rect class="body" x="-19" y="-37" width="38" height="65" rx="7"/><path class="trace" d="M-10-13h20m-20 9h13"/><circle cx="0" cy="19" r="2" fill="#bdd093"/>
-    <text class="label" y="88">Phone</text>
-    <text class="sub" y="108">Review or reply</text>
+  <rect x="1" y="1" width="658" height="392" rx="17" fill="#1a1a1a" stroke="#333333"/>
+  <ellipse cx="330" cy="366" rx="198" ry="13" fill="#111111" opacity=".42"/>
+  <polygon class="left base" points="73.7,231.0 330.0,379.0 330.0,369.0 73.7,221.0"/>
+  <polygon class="right base" points="586.3,221.0 330.0,369.0 330.0,379.0 586.3,231.0"/>
+  <polygon class="face base" points="330.0,73.0 586.3,221.0 330.0,369.0 73.7,221.0"/>
+  <polygon class="seam" points="330.0,78.9 576.0,220.9 330.0,362.9 84.0,220.9"/>
+  <ellipse cx="330.0" cy="84.8" rx="3.7" ry="2.1" class="screw"/>
+  <path class="seam" d="M328.9,84.1 L331.1,85.3"/>
+  <ellipse cx="565.6" cy="220.8" rx="3.7" ry="2.1" class="screw"/>
+  <path class="seam" d="M564.5,220.1 L566.6,221.3"/>
+  <ellipse cx="330.0" cy="356.8" rx="3.7" ry="2.1" class="screw"/>
+  <path class="seam" d="M328.9,356.1 L331.1,357.3"/>
+  <ellipse cx="94.4" cy="220.8" rx="3.7" ry="2.1" class="screw"/>
+  <path class="seam" d="M93.4,220.1 L95.5,221.3"/>
+  <path class="network" d="M209.6,219.5 L221.7,226.5 L270.2,198.5 L323.9,229.5 L360.3,208.5 L371.6,215.0 L371.6,152.0 L377.6,155.5" id="tailscale-link"/>
+  <polygon class="left base" points="126.5,210.5 181.0,242.0 181.0,236.0 126.5,204.5"/>
+  <polygon class="right base" points="221.7,212.5 181.0,236.0 181.0,242.0 221.7,218.5"/>
+  <polygon class="face base" points="167.2,181.0 221.7,212.5 181.0,236.0 126.5,204.5"/>
+  <polygon class="left metal" points="147.3,206.5 178.4,224.5 178.4,217.5 147.3,199.5"/>
+  <polygon class="right metal" points="201.8,204.0 178.4,217.5 178.4,224.5 201.8,211.0"/>
+  <polygon class="face metal" points="170.7,186.0 201.8,204.0 178.4,217.5 147.3,199.5"/>
+  <polygon class="left metal" points="147.3,191.5 189.7,216.0 189.7,115.0 147.3,90.5"/>
+  <polygon class="right metal" points="196.6,111.0 189.7,115.0 189.7,216.0 196.6,212.0"/>
+  <polygon class="face metal" points="154.2,86.5 196.6,111.0 189.7,115.0 147.3,90.5"/>
+  <polygon class="glass" points="149.7,185.1 153.2,191.1 183.5,208.6 187.0,206.6 187.0,121.6 183.5,115.6 153.2,98.1 149.7,100.1"/>
+  <path class="rim" d="M163.6,110.1 L172.3,115.1"/>
+  <circle cx="175.7" cy="117.1" r="1.0" class="pilot"/>
+  <path class="hardware-trace" d="M156.7,114.1 L168.8,121.1"/>
+  <path class="seam" d="M156.7,121.1 L180.0,134.6"/>
+  <polygon class="screen-well" points="155.7,161.7 180.8,176.2 180.8,143.2 155.7,128.7"/>
+  <path class="hardware-trace" d="M160.0,138.2 L175.5,147.2"/>
+  <polygon class="screen-chip" points="159.1,151.7 177.3,162.2 177.3,155.2 159.1,144.7"/>
+  <polygon class="screen-chip" points="159.1,160.7 173.8,169.2 173.8,163.2 159.1,154.7"/>
+  <path class="seam" d="M156.7,174.1 L174.0,184.1"/>
+  <path class="hardware-trace" d="M162.7,189.6 L174.0,196.1"/>
+  <ellipse cx="209.6" cy="219.3" rx="3.7" ry="2.1" class="pad"/>
+  <polygon class="left storage" points="363.8,215.5 436.5,257.5 436.5,250.5 363.8,208.5"/>
+  <polygon class="right storage" points="492.8,218.0 436.5,250.5 436.5,257.5 492.8,225.0"/>
+  <polygon class="face storage" points="420.1,176.0 492.8,218.0 436.5,250.5 363.8,208.5"/>
+  <polygon class="seam" points="420.1,178.8 487.6,217.8 436.5,247.3 369.0,208.3"/>
+  <ellipse cx="420.1" cy="183.8" rx="3.7" ry="2.1" class="screw"/>
+  <path class="seam" d="M419.0,183.0 L421.1,184.3"/>
+  <ellipse cx="479.0" cy="217.8" rx="3.7" ry="2.1" class="screw"/>
+  <path class="seam" d="M477.9,217.0 L480.0,218.3"/>
+  <ellipse cx="436.5" cy="242.2" rx="3.7" ry="2.1" class="screw"/>
+  <path class="seam" d="M435.4,241.5 L437.6,242.8"/>
+  <ellipse cx="377.6" cy="208.2" rx="3.7" ry="2.1" class="screw"/>
+  <path class="seam" d="M376.5,207.5 L378.7,208.8"/>
+  <path class="hardware-trace" d="M375.9,219.4 L377.6,220.4"/>
+  <path class="hardware-trace" d="M380.2,221.9 L382.0,222.9"/>
+  <path class="hardware-trace" d="M384.6,224.4 L386.3,225.4"/>
+  <path class="hardware-trace" d="M388.9,226.9 L390.6,227.9"/>
+  <path class="hardware-trace" d="M393.2,229.4 L395.0,230.4"/>
+  <polygon class="left metal" points="386.3,209.5 433.1,236.5 433.1,233.5 386.3,206.5"/>
+  <polygon class="right metal" points="470.3,212.0 433.1,233.5 433.1,236.5 470.3,215.0"/>
+  <polygon class="face metal" points="423.5,185.0 470.3,212.0 433.1,233.5 386.3,206.5"/>
+  <polygon class="screen-well" points="423.5,188.8 463.4,211.8 433.1,229.3 393.2,206.3"/>
+  <polygon class="folder" points="419.2,195.1 428.7,200.6 427.0,203.6 443.4,213.1 428.7,221.6 401.0,205.6"/>
+  <path class="hardware-trace" d="M412.3,203.0 L433.1,215.0"/>
+  <path class="rim" d="M465.1,216.0 L468.6,218.0"/>
+  <path class="rim" d="M460.8,218.5 L464.2,220.5"/>
+  <path class="rim" d="M456.4,221.0 L459.9,223.0"/>
+  <path class="rim" d="M452.1,223.5 L455.6,225.5"/>
+  <path class="rim" d="M447.8,226.0 L451.2,228.0"/>
+  <path class="rim" d="M443.4,228.5 L446.9,230.5"/>
+  <ellipse cx="433.1" cy="238.5" rx="3.7" ry="2.1" class="pad"/>
+  <polygon class="left host" points="363.8,162.5 436.5,204.5 436.5,197.5 363.8,155.5"/>
+  <polygon class="right host" points="492.8,165.0 436.5,197.5 436.5,204.5 492.8,172.0"/>
+  <polygon class="face host" points="420.1,123.0 492.8,165.0 436.5,197.5 363.8,155.5"/>
+  <polygon class="seam" points="420.1,125.8 487.6,164.8 436.5,194.3 369.0,155.3"/>
+  <ellipse cx="420.1" cy="130.8" rx="3.7" ry="2.1" class="screw"/>
+  <path class="seam" d="M419.0,130.0 L421.1,131.3"/>
+  <ellipse cx="479.0" cy="164.8" rx="3.7" ry="2.1" class="screw"/>
+  <path class="seam" d="M477.9,164.0 L480.0,165.3"/>
+  <ellipse cx="436.5" cy="189.2" rx="3.7" ry="2.1" class="screw"/>
+  <path class="seam" d="M435.4,188.5 L437.6,189.8"/>
+  <ellipse cx="377.6" cy="155.2" rx="3.7" ry="2.1" class="screw"/>
+  <path class="seam" d="M376.5,154.5 L378.7,155.8"/>
+  <path class="hardware-trace" d="M375.9,166.4 L377.6,167.4"/>
+  <path class="hardware-trace" d="M380.2,168.9 L382.0,169.9"/>
+  <path class="hardware-trace" d="M384.6,171.4 L386.3,172.4"/>
+  <path class="hardware-trace" d="M388.9,173.9 L390.6,174.9"/>
+  <path class="hardware-trace" d="M393.2,176.4 L395.0,177.4"/>
+  <path class="pin" d="M426.1,143.1 L421.8,145.6"/>
+  <path class="pin" d="M402.7,156.6 L398.4,159.1"/>
+  <path class="pin" d="M430.5,145.6 L426.1,148.1"/>
+  <path class="pin" d="M407.1,159.1 L402.7,161.6"/>
+  <path class="pin" d="M434.8,148.1 L430.5,150.6"/>
+  <path class="pin" d="M411.4,161.6 L407.1,164.1"/>
+  <path class="pin" d="M439.1,150.6 L434.8,153.1"/>
+  <path class="pin" d="M415.7,164.1 L411.4,166.6"/>
+  <path class="pin" d="M443.4,153.1 L439.1,155.6"/>
+  <path class="pin" d="M420.1,166.6 L415.7,169.1"/>
+  <path class="pin" d="M447.8,155.6 L443.4,158.1"/>
+  <path class="pin" d="M424.4,169.1 L420.1,171.6"/>
+  <path class="pin" d="M452.1,158.1 L447.8,160.6"/>
+  <path class="pin" d="M428.7,171.6 L424.4,174.1"/>
+  <polygon class="left metal" points="399.3,155.0 433.1,174.5 433.1,170.5 399.3,151.0"/>
+  <polygon class="right metal" points="452.1,159.5 433.1,170.5 433.1,174.5 452.1,163.5"/>
+  <polygon class="face metal" points="418.3,140.0 452.1,159.5 433.1,170.5 399.3,151.0"/>
+  <polygon class="left processor" points="407.1,151.5 433.1,166.5 433.1,163.5 407.1,148.5"/>
+  <polygon class="right processor" points="445.2,156.5 433.1,163.5 433.1,166.5 445.2,159.5"/>
+  <polygon class="face processor" points="419.2,141.5 445.2,156.5 433.1,163.5 407.1,148.5"/>
+  <path class="hardware-trace" d="M419.2,145.3 L427.9,150.3 L423.5,152.8 L433.1,158.3"/>
+  <polygon class="screen-chip" points="415.7,139.2 419.2,141.2 416.6,142.7 413.1,140.7"/>
+  <polygon class="screen-chip" points="459.0,165.2 462.5,167.2 459.9,168.7 456.4,166.7"/>
+  <polygon class="screen-chip" points="441.7,176.2 445.2,178.2 442.6,179.7 439.1,177.7"/>
+  <polygon class="screen-chip" points="391.5,158.2 395.0,160.2 392.4,161.7 388.9,159.7"/>
+  <ellipse cx="377.6" cy="155.5" rx="3.7" ry="2.1" class="pad"/>
+  <ellipse cx="412.3" cy="167.5" rx="3.7" ry="2.1" class="pad"/>
+  <polygon class="left host" points="363.8,107.5 436.5,149.5 436.5,142.5 363.8,100.5"/>
+  <polygon class="right host" points="492.8,110.0 436.5,142.5 436.5,149.5 492.8,117.0"/>
+  <polygon class="face host" points="420.1,68.0 492.8,110.0 436.5,142.5 363.8,100.5"/>
+  <polygon class="seam" points="420.1,70.8 487.6,109.8 436.5,139.3 369.0,100.3"/>
+  <ellipse cx="420.1" cy="75.8" rx="3.7" ry="2.1" class="screw"/>
+  <path class="seam" d="M419.0,75.0 L421.1,76.3"/>
+  <ellipse cx="479.0" cy="109.8" rx="3.7" ry="2.1" class="screw"/>
+  <path class="seam" d="M477.9,109.0 L480.0,110.3"/>
+  <ellipse cx="436.5" cy="134.2" rx="3.7" ry="2.1" class="screw"/>
+  <path class="seam" d="M435.4,133.5 L437.6,134.8"/>
+  <ellipse cx="377.6" cy="100.2" rx="3.7" ry="2.1" class="screw"/>
+  <path class="seam" d="M376.5,99.5 L378.7,100.8"/>
+  <path class="hardware-trace" d="M375.9,111.4 L377.6,112.4"/>
+  <path class="hardware-trace" d="M380.2,113.9 L382.0,114.9"/>
+  <path class="hardware-trace" d="M384.6,116.4 L386.3,117.4"/>
+  <path class="hardware-trace" d="M388.9,118.9 L390.6,119.9"/>
+  <path class="hardware-trace" d="M393.2,121.4 L395.0,122.4"/>
+  <polygon class="left metal" points="400.1,105.5 428.7,122.0 428.7,116.0 400.1,99.5"/>
+  <polygon class="right metal" points="447.8,105.0 428.7,116.0 428.7,122.0 447.8,111.0"/>
+  <polygon class="face metal" points="419.2,88.5 447.8,105.0 428.7,116.0 400.1,99.5"/>
+  <polygon class="left metal" points="416.6,99.0 430.5,107.0 430.5,98.0 416.6,90.0"/>
+  <polygon class="right metal" points="440.9,92.0 430.5,98.0 430.5,107.0 440.9,101.0"/>
+  <polygon class="face metal" points="427.0,84.0 440.9,92.0 430.5,98.0 416.6,90.0"/>
+  <polygon class="left metal" points="402.7,75.0 458.2,107.0 458.2,63.0 402.7,31.0"/>
+  <polygon class="right metal" points="466.0,58.5 458.2,63.0 458.2,107.0 466.0,102.5"/>
+  <polygon class="face metal" points="410.5,26.5 466.0,58.5 458.2,63.0 402.7,31.0"/>
+  <polygon class="glass" points="406.0,73.1 454.5,101.1 454.5,65.1 406.0,37.1"/>
+  <path class="seam" d="M407.7,43.2 L452.7,69.2"/>
+  <circle cx="409.3" cy="41.7" r="1" class="pilot"/>
+  <circle cx="412.8" cy="43.7" r="1" class="pilot"/>
+  <circle cx="416.3" cy="45.7" r="1" class="pilot"/>
+  <path class="hardware-trace" d="M411.1,52.2 L415.4,57.7 L411.1,58.2"/>
+  <path class="hardware-trace" d="M418.9,62.7 L443.1,76.7"/>
+  <path class="seam" d="M411.1,65.2 L448.3,86.7"/>
+  <path class="seam" d="M411.1,71.2 L434.4,84.7"/>
+  <ellipse cx="418.3" cy="122.0" rx="3.7" ry="2.1" class="pad"/>
+  <circle cx="452.8" cy="102.4" r="1.25" class="pilot"/>
+  <path class="track" d="M377.6,155.5 L391.5,163.5 L398.4,159.5 L412.3,167.5 L412.3,112.5 L407.1,115.5 L418.3,122.0" id="session-link"/>
+  <path class="local-io" d="M418.3,122.0 L439.1,134.0 L439.1,242.0 L433.1,238.5" id="checkout-link"/>
+  <path class="leader" d="M491.1,111.0l14,8.1h8"/>
+  <text class="label" text-anchor="start" x="518.1" y="124.1">Claude Code</text>
+  <path class="leader" d="M491.1,166.0l14,8.1h8"/>
+  <text class="label" text-anchor="start" x="518.1" y="179.1">fardeskd</text>
+  <path class="leader" d="M443.4,248.5l-14,8.1h-8"/>
+  <text class="label" text-anchor="end" x="416.4" y="261.6">Checkout</text>
+  <path class="leader" d="M254.7,207.5l-10.4,-6v-8"/>
+  <text class="label network-label" x="242.7" y="188.5" text-anchor="middle">Tailscale</text>
+  <g id="terminal-question" class="motion" opacity="0">
+  <circle cx="447.4" cy="86.2" r="2.4" class="active-dot"/>
+  <path class="active-line" d="M419.7,63.2 L441.3,75.7"/>
+    <animate attributeName="opacity" dur="17s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.032;0.048;0.617;0.644;1"/>
   </g>
-  <g transform="translate(330 113)">
-    <path class="side" d="M-69 28 0 53 69 28v12L0 65-69 40Z"/>
-    <path class="face" d="M-69 28 0 3 69 28 0 53Z"/>
-    <path class="accent" d="M0-29 31-15v16C31 14 15 25 0 31-15 25-31 14-31 1v-16Z"/><path class="trace" d="m-10 0 7 7 14-15"/>
-    <text class="label" y="88">Tailscale</text>
-    <text class="sub" y="108">Private connection</text>
+  <g id="question-to-daemon" class="motion" opacity="0">
+    <use href="#prompt-packet" xlink:href="#prompt-packet"/>
+    <animateMotion dur="17s" repeatCount="indefinite" calcMode="linear" keyPoints="1;1;0;0" keyTimes="0;0.078;0.152;1">
+      <mpath href="#session-link" xlink:href="#session-link"/>
+    </animateMotion>
+    <animate attributeName="opacity" dur="17s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.078;0.087;0.143;0.152;1"/>
   </g>
-  <g transform="translate(542 113)">
-    <path class="side" d="M-69 28 0 53 69 28v12L0 65-69 40Z"/>
-    <path class="face" d="M-69 28 0 3 69 28 0 53Z"/>
-    <rect class="body" x="-38" y="-26" width="76" height="47" rx="4"/><path class="trace" d="m-25-11 7 6-7 6m12 0h13"/><path class="quiet" d="M-17 27h34"/>
-    <text class="label" y="88">Original host</text>
-    <text class="sub" y="108">Daemon and Claude Code</text>
+  <g id="question-to-phone" class="motion" opacity="0">
+    <use href="#prompt-packet" xlink:href="#prompt-packet"/>
+    <animateMotion dur="17s" repeatCount="indefinite" calcMode="linear" keyPoints="1;1;0;0" keyTimes="0;0.152;0.283;1">
+      <mpath href="#tailscale-link" xlink:href="#tailscale-link"/>
+    </animateMotion>
+    <animate attributeName="opacity" dur="17s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.152;0.161;0.274;0.283;1"/>
   </g>
-  <text class="sub" x="330" y="248">The host keeps its local files, transcript and running tools.</text>
+  <g id="phone-question" class="motion" opacity="0">
+  <polygon class="active-well" points="155.6,161.7 180.7,176.2 180.7,143.2 155.6,128.7"/>
+  <path class="active-line" d="M159.8,138.2 L175.4,147.2"/>
+  <polygon class="option" points="159.0,151.7 177.2,162.2 177.2,155.2 159.0,144.7"/>
+  <polygon class="option" points="159.0,160.7 173.7,169.2 173.7,163.2 159.0,154.7"/>
+    <animate attributeName="opacity" dur="17s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.284;0.300;0.484;0.509;1"/>
+  </g>
+  <g id="phone-selection" class="motion" opacity="0">
+  <polygon class="selected" points="159.0,151.8 177.1,162.3 177.1,155.3 159.0,144.8"/>
+  <path class="inverse" d="M162.4,150.8 L164.1,153.2 L166.7,151.3"/>
+    <animate attributeName="opacity" dur="17s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.405;0.419;0.484;0.504;1"/>
+  </g>
+  <g id="reply-to-daemon" class="motion" opacity="0">
+    <use href="#answer-packet" xlink:href="#answer-packet"/>
+    <animateMotion dur="17s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.441;0.574;1">
+      <mpath href="#tailscale-link" xlink:href="#tailscale-link"/>
+    </animateMotion>
+    <animate attributeName="opacity" dur="17s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.441;0.450;0.565;0.574;1"/>
+  </g>
+  <g id="reply-to-session" class="motion" opacity="0">
+    <use href="#answer-packet" xlink:href="#answer-packet"/>
+    <animateMotion dur="17s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.574;0.647;1">
+      <mpath href="#session-link" xlink:href="#session-link"/>
+    </animateMotion>
+    <animate attributeName="opacity" dur="17s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.574;0.583;0.638;0.647;1"/>
+  </g>
+  <g id="local-test-read" class="motion" opacity="0">
+    <use href="#data-packet" xlink:href="#data-packet"/>
+    <animateMotion dur="17s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.651;0.731;1">
+      <mpath href="#checkout-link" xlink:href="#checkout-link"/>
+    </animateMotion>
+    <animate attributeName="opacity" dur="17s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.651;0.660;0.722;0.731;1"/>
+  </g>
+  <g id="checkout-read" class="motion" opacity="0">
+  <path class="active-line" d="M413.1,203.3 L432.2,214.3"/>
+  <circle cx="432.2" cy="218.3" r="2.1" class="active-dot"/>
+    <animate attributeName="opacity" dur="17s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.729;0.737;0.783;0.806;1"/>
+  </g>
+  <g id="test-progress-1" class="motion" opacity="0">
+  <path class="active-line" d="M411.0,68.2 L421.4,74.2"/>
+    <animate attributeName="opacity" dur="17s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.657;0.669;0.789;0.807;1"/>
+  </g>
+  <g id="test-progress-2" class="motion" opacity="0">
+  <path class="active-line" d="M425.7,76.7 L436.1,82.7"/>
+    <animate attributeName="opacity" dur="17s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.698;0.710;0.789;0.807;1"/>
+  </g>
+  <g id="test-progress-3" class="motion" opacity="0">
+  <path class="active-line" d="M440.5,85.2 L450.0,90.7"/>
+    <animate attributeName="opacity" dur="17s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.739;0.751;0.789;0.807;1"/>
+  </g>
+  <g id="terminal-complete" class="motion" opacity="0">
+  <circle cx="447.4" cy="86.2" r="2.9" class="active-dot"/>
+  <path class="active-line" d="M411.9,66.7 L413.6,69.7 L417.1,67.7"/>
+  <path class="active-line" d="M422.3,73.7 L438.7,83.2"/>
+    <animate attributeName="opacity" dur="17s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.790;0.807;0.958;0.991;1"/>
+  </g>
+  <g id="status-to-daemon" class="motion" opacity="0">
+    <use href="#answer-packet" xlink:href="#answer-packet"/>
+    <animateMotion dur="17s" repeatCount="indefinite" calcMode="linear" keyPoints="1;1;0;0" keyTimes="0;0.803;0.850;1">
+      <mpath href="#session-link" xlink:href="#session-link"/>
+    </animateMotion>
+    <animate attributeName="opacity" dur="17s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.803;0.812;0.841;0.850;1"/>
+  </g>
+  <g id="status-to-phone" class="motion" opacity="0">
+    <use href="#answer-packet" xlink:href="#answer-packet"/>
+    <animateMotion dur="17s" repeatCount="indefinite" calcMode="linear" keyPoints="1;1;0;0" keyTimes="0;0.850;0.933;1">
+      <mpath href="#tailscale-link" xlink:href="#tailscale-link"/>
+    </animateMotion>
+    <animate attributeName="opacity" dur="17s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.850;0.859;0.924;0.933;1"/>
+  </g>
+  <g id="phone-complete" class="motion" opacity="0">
+  <polygon class="active-well" points="155.6,161.7 180.7,176.2 180.7,143.2 155.6,128.7"/>
+  <path class="active-line" d="M161.5,145.3 L165.9,153.8 L171.9,146.3"/>
+  <path class="active-line" d="M162.4,157.8 L174.5,164.8"/>
+    <animate attributeName="opacity" dur="17s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.934;0.945;0.975;0.998;1"/>
+  </g>
 </svg>
