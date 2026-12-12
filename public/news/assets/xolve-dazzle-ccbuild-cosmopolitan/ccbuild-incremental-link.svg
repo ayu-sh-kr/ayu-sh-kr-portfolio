@@ -1,111 +1,126 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
-     width="660" height="340" viewBox="0 0 660 340" role="img" aria-labelledby="title desc">
-  <title id="title">After editing main.cc</title>
-  <desc id="desc">Ninja recompiles main.cc to main.o and relinks myapp using the new object and the existing libutils.a. The unchanged archive is reused.</desc>
+     width="660" height="338" viewBox="0 0 660 338" role="img" aria-labelledby="title desc">
+  <title id="title">ccbuild’s incremental rebuild after editing main.cc</title>
+  <desc id="desc">Ninja recompiles main.cc into a new object file, reuses the unchanged libutils.a archive, and relinks myapp with both inputs.</desc>
   <style>
-    text { text-anchor: middle; fill: #e8e8e6; font: 23px system-ui, sans-serif; }
-    .heading { fill: #f7f7f6; font-size: 26px; letter-spacing: -.4px; }
-    .detail { fill: #bdc0bd; font-size: 19px; }
-    .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
-    .active-text { fill: #c7d99c; }
-    .top, .left, .right { stroke: #727478; stroke-width: 1.1; stroke-linejoin: round; }
-    .top { fill: #3a3c40; }
-    .left { fill: #292b2e; }
-    .right { fill: #303236; }
-    .top.on { fill: #49553b; stroke: #93a775; }
-    .left.on { fill: #323b2b; stroke: #81916d; }
-    .right.on { fill: #3d4931; stroke: #889972; }
-    .rail, .seam, .signal { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-    .rail { stroke: #a1a5a1; stroke-width: 1.8; }
-    .rail.active { stroke: #b5ca8c; }
-    .seam { stroke: #8b8f8c; stroke-width: 1.1; }
-    .signal { stroke: #c4d5a4; stroke-width: 1.6; }
-    .pin { fill: #c4d5a4; stroke: #343b2c; stroke-width: 1; }
-    .motion { fill: #e1efc0; stroke: #263120; stroke-width: 1.1; }
-    @media (prefers-reduced-motion: reduce) { .motion { display: none; } }
+    .face,.left,.right { stroke:#76787b; stroke-width:1.1; stroke-linejoin:round; }
+    .face { fill:#343638; }
+    .left { fill:#232526; }
+    .right { fill:#292b2d; }
+    .face.lit { fill:#45513a; stroke:#92a770; }
+    .left.lit { fill:#30382a; stroke:#77865f; }
+    .right.lit { fill:#373f30; stroke:#849568; }
+    .edge,.detail,.trace,.accent,.leader,.flow { fill:none; stroke-linecap:round; stroke-linejoin:round; }
+    .edge { stroke:#5b5f5c; stroke-width:.85; }
+    .detail { stroke:#92948f; stroke-width:1; }
+    .trace { stroke:#a6aaa4; stroke-width:1.2; }
+    .accent { stroke:#c4d5a3; stroke-width:1.65; }
+    .leader { stroke:#888b86; stroke-width:1.05; }
+    .flow { stroke:#a2a99b; stroke-width:1.35; }
+    .flow.active { stroke:#b7cc8f; }
+    .dot { fill:#c4d5a3; stroke:#384331; stroke-width:.9; }
+    .port { fill:#202322; stroke:#9fac8e; stroke-width:1; }
+    .cell { fill:#454b41; stroke:#9aab86; stroke-width:.85; }
+    .lock { fill:#3b4931; stroke:#c4d5a3; stroke-width:1.25; }
+    .label { fill:#e1e2de; font:21px system-ui,sans-serif; }
+    .focus { fill:#c7d99c; }
+    .motion { fill:#e1edc9; stroke:#2c3526; stroke-width:1; }
+    @media (prefers-reduced-motion:reduce) { .motion { display:none; } }
   </style>
   <defs>
-    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
-      <path d="M1 1L7 4L1 7" fill="none" stroke="#bac3ad" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M1 1L7 4L1 7" fill="none" stroke="#a4b48f" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
     </marker>
   </defs>
-  <rect x="1" y="1" width="658" height="338" rx="17" fill="#161618" stroke="#404044"/>
-  <text x="330" y="43" class="heading">After editing main.cc</text>
-  <path class="rail active" d="M166.8,113.0 L225.0,146.6 L283.2,113.0" id="recompile" marker-end="url(#arrow)"/>
-  <path class="rail active" d="M376.8,113.0 L435.0,146.6 L493.2,113.0" id="relink" marker-end="url(#arrow)"/>
-  <path class="rail" d="M376.8,244.0 L389.0,244.0 L517.5,127.0" id="reuse-library" marker-end="url(#arrow)"/>
-  <polygon class="left on" points="73.2,113.0 120.0,140.0 120.0,148.0 73.2,121.0"/>
-  <polygon class="right on" points="166.8,113.0 120.0,140.0 120.0,148.0 166.8,121.0"/>
-  <polygon class="top on" points="120.0,86.0 166.8,113.0 120.0,140.0 73.2,113.0"/>
-  <polygon class="left on" points="80.2,105.0 121.7,129.0 121.7,136.0 80.2,112.0"/>
-  <polygon class="right on" points="159.8,107.0 121.7,129.0 121.7,136.0 159.8,114.0"/>
-  <polygon class="top on" points="118.3,83.0 159.8,107.0 121.7,129.0 80.2,105.0"/>
-  <polygon class="left on" points="80.2,99.0 121.7,123.0 121.7,128.0 80.2,104.0"/>
-  <polygon class="right on" points="159.8,101.0 121.7,123.0 121.7,128.0 159.8,106.0"/>
-  <polygon class="top on" points="118.3,77.0 159.8,101.0 121.7,123.0 80.2,99.0"/>
-  <path class="signal" d="M117.4,85.5 L141.7,99.5"/>
-  <path class="seam" d="M111.3,89.0 L139.9,105.5"/>
-  <path class="signal" d="M110.5,96.5 L99.2,96.0 L100.1,102.5"/>
-  <path class="signal" d="M124.3,104.5 L125.2,111.0 L113.9,110.5"/>
-  <polygon class="left on" points="283.2,113.0 330.0,140.0 330.0,148.0 283.2,121.0"/>
-  <polygon class="right on" points="376.8,113.0 330.0,140.0 330.0,148.0 376.8,121.0"/>
-  <polygon class="top on" points="330.0,86.0 376.8,113.0 330.0,140.0 283.2,113.0"/>
-  <polygon class="left on" points="290.2,96.0 330.0,119.0 330.0,136.0 290.2,113.0"/>
-  <polygon class="right on" points="369.8,96.0 330.0,119.0 330.0,136.0 369.8,113.0"/>
-  <polygon class="top on" points="330.0,73.0 369.8,96.0 330.0,119.0 290.2,96.0"/>
-  <path class="seam" d="M330.0,79.0 L359.4,96.0 L330.0,113.0 L300.6,96.0 L330.0,79.0"/>
-  <path class="signal" d="M317.9,88.0 L330.0,95.0 L339.5,89.5 L349.1,95.0"/>
-  <path class="signal" d="M330.0,95.0 L320.5,100.5 L330.0,106.0"/>
-  <circle cx="317.9" cy="88.0" r="2.7" class="pin"/>
-  <circle cx="349.1" cy="95.0" r="2.7" class="pin"/>
-  <circle cx="330.0" cy="106.0" r="2.7" class="pin"/>
-  <path class="seam" d="M299.7,111.5 L302.3,113.0"/>
-  <path class="seam" d="M306.6,115.5 L309.2,117.0"/>
-  <path class="seam" d="M313.5,119.5 L316.1,121.0"/>
-  <path class="seam" d="M320.5,123.5 L323.1,125.0"/>
-  <polygon class="left" points="493.2,113.0 540.0,140.0 540.0,148.0 493.2,121.0"/>
-  <polygon class="right" points="586.8,113.0 540.0,140.0 540.0,148.0 586.8,121.0"/>
-  <polygon class="top" points="540.0,86.0 586.8,113.0 540.0,140.0 493.2,113.0"/>
-  <polygon class="left" points="500.2,90.0 540.0,113.0 540.0,136.0 500.2,113.0"/>
-  <polygon class="right" points="579.8,90.0 540.0,113.0 540.0,136.0 579.8,113.0"/>
-  <polygon class="top" points="540.0,67.0 579.8,90.0 540.0,113.0 500.2,90.0"/>
-  <path class="seam" d="M540.0,71.0 L571.2,89.0 L540.0,107.0 L508.8,89.0 L540.0,71.0"/>
-  <path class="signal" d="M535.7,80.5 L536.5,87.0 L525.3,86.5"/>
-  <path class="signal" d="M535.7,91.5 L545.2,97.0"/>
-  <polygon class="left" points="283.2,244.0 330.0,271.0 330.0,279.0 283.2,252.0"/>
-  <polygon class="right" points="376.8,244.0 330.0,271.0 330.0,279.0 376.8,252.0"/>
-  <polygon class="top" points="330.0,217.0 376.8,244.0 330.0,271.0 283.2,244.0"/>
-  <polygon class="left" points="291.9,234.0 330.0,256.0 330.0,266.0 291.9,244.0"/>
-  <polygon class="right" points="368.1,234.0 330.0,256.0 330.0,266.0 368.1,244.0"/>
-  <polygon class="top" points="330.0,212.0 368.1,234.0 330.0,256.0 291.9,234.0"/>
-  <polygon class="left" points="291.9,221.0 330.0,243.0 330.0,256.0 291.9,234.0"/>
-  <polygon class="right" points="368.1,221.0 330.0,243.0 330.0,256.0 368.1,234.0"/>
-  <polygon class="top" points="330.0,199.0 368.1,221.0 330.0,243.0 291.9,221.0"/>
-  <path class="signal" d="M349.1,209.0 L312.7,230.0"/>
-  <path class="signal" d="M339.5,211.5 L344.7,214.5"/>
-  <path class="signal" d="M334.3,214.5 L339.5,217.5"/>
-  <path class="signal" d="M329.1,217.5 L334.3,220.5"/>
-  <path class="signal" d="M323.9,220.5 L329.1,223.5"/>
-  <path class="signal" d="M318.7,223.5 L323.9,226.5"/>
-  <path class="signal" d="M313.5,226.5 L318.7,229.5"/>
-  <text x="120" y="165" class="mono active-text">main.cc</text>
-  <text x="120" y="188" class="detail">Edited</text>
-  <text x="330" y="165" class="mono active-text">main.o</text>
-  <text x="330" y="188" class="detail">Recompiled</text>
-  <text x="540" y="165" class="mono">myapp</text>
-  <text x="540" y="188" class="detail">Relinked</text>
-  <text x="330" y="296" class="mono">libutils.a</text>
-  <text x="330" y="319" class="detail">Reused</text>
-  <circle r="3.7" class="motion" opacity="0">
-    <animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.092;0.392;1">
-      <mpath href="#recompile" xlink:href="#recompile"/>
+  <rect x="1" y="1" width="658" height="336" rx="17" fill="#161618" stroke="#404044"/>
+  <polygon class="left" points="142.0,221.0 287.4,305.0 287.4,313.0 142.0,229.0"/>
+  <polygon class="right" points="374.0,255.0 287.4,305.0 287.4,313.0 374.0,263.0"/>
+  <polygon class="face" points="228.6,171.0 374.0,255.0 287.4,305.0 142.0,221.0"/>
+  <path class="edge" d="M228.6,176.0 L365.4,255.0 L287.4,300.0 L150.6,221.0 L228.6,176.0"/>
+  <path class="detail" d="M161.0,236.0 L163.6,237.5"/>
+  <path class="detail" d="M168.8,240.5 L171.4,242.0"/>
+  <path class="detail" d="M176.6,245.0 L179.2,246.5"/>
+  <path class="detail" d="M252.8,289.0 L255.4,290.5"/>
+  <path class="detail" d="M260.6,293.5 L263.2,295.0"/>
+  <path class="detail" d="M268.4,298.0 L271.0,299.5"/>
+  <polygon class="left" points="191.3,226.5 288.3,282.5 288.3,287.5 191.3,231.5"/>
+  <polygon class="right" points="328.1,259.5 288.3,282.5 288.3,287.5 328.1,264.5"/>
+  <polygon class="face" points="231.2,203.5 328.1,259.5 288.3,282.5 191.3,226.5"/>
+  <path class="accent" d="M228.6,215.0 L247.6,226.0 L236.3,232.5 L264.1,248.5"/>
+  <path class="trace" d="M303.0,258.0 L289.2,250.0 L277.9,256.5 L264.1,248.5"/>
+  <path class="accent" d="M264.1,248.5 L254.5,254.0 L271.9,264.0"/>
+  <circle class="dot" cx="264.1" cy="248.5" r="2.35"/>
+  <circle class="dot" cx="271.9" cy="264.0" r="2.35"/>
+  <polygon class="left" points="142.0,148.0 287.4,232.0 287.4,240.0 142.0,156.0"/>
+  <polygon class="right" points="374.0,182.0 287.4,232.0 287.4,240.0 374.0,190.0"/>
+  <polygon class="face" points="228.6,98.0 374.0,182.0 287.4,232.0 142.0,148.0"/>
+  <path class="edge" d="M228.6,103.0 L365.4,182.0 L287.4,227.0 L150.6,148.0 L228.6,103.0"/>
+  <path class="detail" d="M161.0,163.0 L163.6,164.5"/>
+  <path class="detail" d="M168.8,167.5 L171.4,169.0"/>
+  <path class="detail" d="M176.6,172.0 L179.2,173.5"/>
+  <path class="detail" d="M252.8,216.0 L255.4,217.5"/>
+  <path class="detail" d="M260.6,220.5 L263.2,222.0"/>
+  <path class="detail" d="M268.4,225.0 L271.0,226.5"/>
+  <polygon class="left lit" points="193.0,153.5 232.9,176.5 232.9,181.5 193.0,158.5"/>
+  <polygon class="right lit" points="272.7,153.5 232.9,176.5 232.9,181.5 272.7,158.5"/>
+  <polygon class="face lit" points="232.9,130.5 272.7,153.5 232.9,176.5 193.0,153.5"/>
+  <path class="trace" d="M230.3,139.0 L245.9,148.0"/>
+  <path class="accent" d="M222.5,143.5 L242.4,155.0"/>
+  <path class="trace" d="M214.7,148.0 L227.7,155.5"/>
+  <path class="trace" d="M206.9,152.5 L224.2,162.5"/>
+  <polygon class="left" points="244.1,183.0 288.3,208.5 288.3,213.5 244.1,188.0"/>
+  <polygon class="right" points="328.1,185.5 288.3,208.5 288.3,213.5 328.1,190.5"/>
+  <polygon class="face" points="284.0,160.0 328.1,185.5 288.3,208.5 244.1,183.0"/>
+  <path class="trace" d="M279.7,167.5 L313.4,187.0"/>
+  <path class="trace" d="M271.9,172.0 L305.6,191.5"/>
+  <path class="trace" d="M264.1,176.5 L297.8,196.0"/>
+  <path class="trace" d="M256.3,181.0 L290.0,200.5"/>
+  <path class="detail" d="M300.9,174.8 L269.7,192.8"/>
+  <polygon class="left" points="142.0,75.0 287.4,159.0 287.4,167.0 142.0,83.0"/>
+  <polygon class="right" points="374.0,109.0 287.4,159.0 287.4,167.0 374.0,117.0"/>
+  <polygon class="face" points="228.6,25.0 374.0,109.0 287.4,159.0 142.0,75.0"/>
+  <path class="edge" d="M228.6,30.0 L365.4,109.0 L287.4,154.0 L150.6,75.0 L228.6,30.0"/>
+  <path class="detail" d="M161.0,90.0 L163.6,91.5"/>
+  <path class="detail" d="M168.8,94.5 L171.4,96.0"/>
+  <path class="detail" d="M176.6,99.0 L179.2,100.5"/>
+  <path class="detail" d="M252.8,143.0 L255.4,144.5"/>
+  <path class="detail" d="M260.6,147.5 L263.2,149.0"/>
+  <path class="detail" d="M268.4,152.0 L271.0,153.5"/>
+  <polygon class="left lit" points="193.0,80.5 232.9,103.5 232.9,108.5 193.0,85.5"/>
+  <polygon class="right lit" points="272.7,80.5 232.9,103.5 232.9,108.5 272.7,85.5"/>
+  <polygon class="face lit" points="232.9,57.5 272.7,80.5 232.9,103.5 193.0,80.5"/>
+  <path class="trace" d="M230.3,66.0 L245.9,75.0"/>
+  <path class="accent" d="M222.5,70.5 L242.4,82.0"/>
+  <path class="trace" d="M214.7,75.0 L227.7,82.5"/>
+  <path class="trace" d="M206.9,79.5 L224.2,89.5"/>
+  <polygon class="left" points="244.1,110.0 288.3,135.5 288.3,140.5 244.1,115.0"/>
+  <polygon class="right" points="328.1,112.5 288.3,135.5 288.3,140.5 328.1,117.5"/>
+  <polygon class="face" points="284.0,87.0 328.1,112.5 288.3,135.5 244.1,110.0"/>
+  <path class="trace" d="M281.4,95.5 L297.0,104.5"/>
+  <path class="trace" d="M273.6,100.0 L293.5,111.5"/>
+  <path class="trace" d="M265.8,104.5 L278.8,112.0"/>
+  <path class="trace" d="M258.0,109.0 L275.3,119.0"/>
+  <path class="flow active" d="M142.0,75.0 L120.0,87.7 L120.0,135.3 L142.0,148.0" id="compile-main" marker-end="url(#arrow)"/>
+  <path class="flow active" d="M142.0,148.0 L120.0,160.7 L120.0,208.3 L142.0,221.0" id="relink-myapp" marker-end="url(#arrow)"/>
+  <circle class="port" cx="142.0" cy="221.0" r="2.35"/>
+  <circle class="port" cx="142.0" cy="148.0" r="2.35"/>
+  <circle class="port" cx="142.0" cy="75.0" r="2.35"/>
+  <path class="leader" d="M374.0,109.0 L403.0,125.7 L416.0,125.7"/>
+  <text class="label focus" x="427" y="132.2">Edit main.cc</text>
+  <path class="leader" d="M374.0,182.0 L403.0,198.7 L416.0,198.7"/>
+  <text class="label" x="427" y="205.2">Reuse libutils.a</text>
+  <path class="leader" d="M374.0,255.0 L403.0,271.7 L416.0,271.7"/>
+  <text class="label" x="427" y="278.2">Relink myapp</text>
+  <circle r="3.5" class="motion" opacity="0">
+    <animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.117;0.417;1">
+      <mpath href="#compile-main" xlink:href="#compile-main"/>
     </animateMotion>
-    <animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.092;0.129;0.355;0.392;1"/>
+    <animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.117;0.151;0.383;0.417;1"/>
   </circle>
-  <circle r="3.7" class="motion" opacity="0">
-    <animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.508;0.808;1">
-      <mpath href="#relink" xlink:href="#relink"/>
+  <circle r="3.5" class="motion" opacity="0">
+    <animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.5;0.8;1">
+      <mpath href="#relink-myapp" xlink:href="#relink-myapp"/>
     </animateMotion>
-    <animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.508;0.545;0.771;0.808;1"/>
+    <animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.5;0.534;0.766;0.8;1"/>
   </circle>
 </svg>
