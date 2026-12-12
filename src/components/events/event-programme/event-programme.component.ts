@@ -6,6 +6,7 @@ import {renderFilterDock} from "@app/components/navigation/filter-dock/filter-do
 import {BaseElement, BindEvent, Component, HostListener, WindowListener} from "@ayu-sh-kr/dota-wrap/core";
 import {html, render, type TemplateResult} from "@ayu-sh-kr/dota-wrap/rendering";
 import {eventArchivePath, eventCopy, eventCountLabel, eventYearSelection, eventDockLabel, eventOptionRange, eventSelectionSummary, eventFilterKeys, eventHref, eventNavigationKeys} from "@app/data/events-content.ts";
+import {renderEventCard} from "../event-card.ts";
 import {renderEventGuideLinks} from "../event-guide-links.ts";
 import {eventSchedule, eventTags} from "../event-schedule.ts";
 
@@ -447,13 +448,9 @@ export class EventProgrammeComponent extends BaseElement {
         <div class="layout-section-sm">
           ${[...groupsByDate].map(([label, events]) => html`<section class="news-month">
             <div class="news-month-heading"><h2 class="news-label">${label}</h2></div>
-            ${events.map(event => event === highlighted ? this.featuredCard(event, true) : html`
-              <article class="news-note is-visible">
-                <div class="news-note-head layout-row layout-row-tight">${eventSchedule(event)}</div>
-                <h3 class="news-note-title"><a href="${eventHref(window.location.search, event.slug)}">${event.title}</a></h3>
-                <p class="news-note-body">${event.summary}</p>
-                <div class="news-note-foot layout-row">${eventTags(event)}</div>
-              </article>`)}
+            ${events.map(event => event === highlighted
+              ? this.featuredCard(event, true)
+              : renderEventCard(event, window.location.search))}
           </section>`)}
           ${results.length ? "" : html`<p class="news-lede">${sessions.length ? (thisMonth && active.length === 1 ? eventCopy.quietMonth : eventCopy.noMatches) : eventCopy.empty}</p>`}
         </div>

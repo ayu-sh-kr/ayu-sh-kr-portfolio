@@ -1,4 +1,4 @@
-import {renderEventGuideLinks} from "@app/components/events/event-guide-links.ts";
+import {renderEventCard} from "@app/components/events/event-card.ts";
 import {eventSeo, pastEvents} from "@app/configs/events.config.ts";
 import {eventCopy, eventDate, eventHref} from "@app/data/events-content.ts";
 import {toSEO} from "@app/utils/seo.utils.ts";
@@ -39,15 +39,17 @@ export class EventArchivePage extends DotaPageElement {
             <p class="news-lede type-lede">${eventCopy.archive.description}</p>
           </div>
         </header>
-        <div class="layout-content layout-section layout-section-flush">
-          ${[...groups].map(([month, events]) => html`
-            <section class="news-month">
-              <div class="news-month-heading"><h2 class="news-label">${month}</h2></div>
-              ${renderEventGuideLinks(events)}
-            </section>
-          `)}
-          ${groups.size ? "" : html`<p class="news-lede">${eventCopy.archive.empty}</p>`}
-        </div>
+        <section class="layout-content layout-section layout-section-flush" aria-label="${eventCopy.archive.link}">
+          <div class="layout-section-sm">
+            ${[...groups].map(([month, events]) => html`
+              <section class="news-month">
+                <div class="news-month-heading"><h2 class="news-label">${month}</h2></div>
+                ${events.map(event => renderEventCard(event))}
+              </section>
+            `)}
+            ${groups.size ? "" : html`<p class="news-lede">${eventCopy.archive.empty}</p>`}
+          </div>
+        </section>
       </main>
       <app-footer></app-footer>
     `;
