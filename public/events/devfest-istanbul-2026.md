@@ -4,11 +4,11 @@ Where should a search model run: on your server, in a lighter container, or in t
 
 ## Saturday at Wyndham Grand Istanbul Levent
 
-| Istanbul time (TRT) | India time (IST) | Schedule |
-| --- | --- | --- |
-| Dec 19, 09:00 | Dec 19, 11:30 | Published start of DevFest |
-| 09:00–19:00 | 11:30–21:30 | Keynotes, technical tracks and networking |
-| 19:00 | 21:30 | Published end |
+| Istanbul time (TRT) | Schedule |
+| --- | --- |
+| Dec 19, 09:00 | Published start of DevFest |
+| 09:00–19:00 | Keynotes, technical tracks and networking |
+| 19:00 | Published end |
 
 The organiser publishes an [event schedule](https://devfest.istanbul/schedule). Check it before setting an arrival time for either talk; the speaker pages describe their sessions but don't list start times.
 

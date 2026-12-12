@@ -4,15 +4,15 @@ A working prototype answers whether an agent can complete a task. Deploying it r
 
 ## Saturday in Kigali
 
-| Kigali time (CAT) | India time (IST) | Draft schedule |
-| --- | --- | --- |
-| 08:00 | 11:30 | Registration opens |
-| 09:00 | 12:30 | Opening keynote |
-| 10:15–12:30 | 13:45–16:00 | Build, Secure and Scale breakouts |
-| 14:30–16:15 | 18:00–19:45 | Hands-on workshops and codelabs |
-| 16:15–16:45 | 19:45–20:15 | Community panel |
+| Kigali time (CAT) | Draft schedule |
+| --- | --- |
+| 08:00 | Registration opens |
+| 09:00 | Opening keynote |
+| 10:15–12:30 | Build, Secure and Scale breakouts |
+| 14:30–16:15 | Hands-on workshops and codelabs |
+| 16:15–16:45 | Community panel |
 
-Plan around the breakout and lab blocks. The organiser's event card ends at **17:30 CAT (21:00 IST)**, while the draft agenda shows networking until **18:00 CAT (21:30 IST)**. Check the final programme if you're arranging transport.
+Plan around the breakout and lab blocks. The organiser's event card ends at **17:30 CAT**, while the draft agenda shows networking until **18:00 CAT**. Check the final programme if you're arranging transport.
 
 ## Which track fits your project?
 

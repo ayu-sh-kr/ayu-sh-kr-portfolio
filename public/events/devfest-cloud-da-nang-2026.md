@@ -4,11 +4,11 @@ Watching someone build an agent shows you the finished flow. A codelab gives you
 
 ## Sunday at Nesta Danang Hotel
 
-| Da Nang time (ICT) | India time (IST) | Schedule |
-| --- | --- | --- |
-| 12:30 | 11:00 | Published start of the programme |
-| 12:30–18:00 | 11:00–16:30 | Talks, panel, showcases and codelabs |
-| 18:00 | 16:30 | Published end |
+| Da Nang time (ICT) | Schedule |
+| --- | --- |
+| 12:30 | Published start of the programme |
+| 12:30–18:00 | Talks, panel, showcases and codelabs |
+| 18:00 | Published end |
 
 The chapter lists the full event window and the workshop topics, but its listing doesn't assign individual sessions to time slots.
 

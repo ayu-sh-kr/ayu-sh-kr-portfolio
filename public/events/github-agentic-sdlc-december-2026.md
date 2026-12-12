@@ -4,9 +4,9 @@ Getting Copilot to write a change is one step. A teammate still needs to know wh
 
 ## Wednesday webinar
 
-| Pacific time (PST) | India time (IST) | Schedule |
-| --- | --- | --- |
-| Dec 16, 09:00 | Dec 16, 22:30 | Published webinar start |
+| Pacific time (PST) | Schedule |
+| --- | --- |
+| Dec 16, 09:00 | Published webinar start |
 
 [GitHub's events calendar](https://github.com/resources/events) confirms the start and links to registration. The listing doesn't publish a run time, speaker list or public replay for this edition.
 

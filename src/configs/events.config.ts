@@ -671,7 +671,7 @@ export const events: PortfolioEvent[] = [
     end: "2026-12-16T18:00:00-05:00",
     timeZone: "America/New_York",
     venue: "Online · Google Developer Community",
-    summary: "Pick a session from Google’s twelve-hour livestream, with AI code review, Eventarc pipelines and live agent workshops timed for India.",
+    summary: "Pick a session from Google’s twelve-hour livestream, with AI code review, Eventarc pipelines and live agent workshops.",
     document: "/events/virtual-devfest-12-hour-2026.md",
     minutes: 2,
     source: {label: "Google Developer Community schedule and RSVP", href: "https://gdg.community.dev/events/details/google-google-developer-community-online-presents-12-hour-virtual-devfest/"},
