@@ -1852,7 +1852,7 @@
           "name": "event-archive-page",
           "source": {
             "file": "./src/pages/events/event-archive.page.ts",
-            "offset": 693
+            "offset": 680
           },
           "attributes": [],
           "js": {
@@ -1874,7 +1874,7 @@
           "name": "event-programme",
           "source": {
             "file": "./src/components/events/event-programme/event-programme.component.ts",
-            "offset": 2498
+            "offset": 2548
           },
           "attributes": [],
           "js": {
