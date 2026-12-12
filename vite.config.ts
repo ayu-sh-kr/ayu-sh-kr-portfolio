@@ -40,6 +40,8 @@ const showcaseRoutes = [
   "/showcase/dota-rest",
 ];
 const newsRoutes = [
+  "/news/haraka-v4-durable-smtp-mail-suite",
+  "/news/fardesk-claude-code-remote-sessions",
   "/news/xolve-dazzle-ccbuild-cosmopolitan",
   "/news/qeep-go-deep-learning",
   "/news/wisp-coding-agent-session-handoff",

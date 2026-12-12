@@ -93,6 +93,8 @@
 
 ## Recent Dispatch notes
 
+- [Haraka v4 saves queued mail before acknowledging it](https://www.ayu-sh-kr.com/news/haraka-v4-durable-smtp-mail-suite/): Follow an SMTP message through Haraka v4’s durable queue, see what the separate mailbox suite adds, and compare the maintainers’ relay throughput. [Article Markdown](https://www.ayu-sh-kr.com/news/haraka-v4-durable-smtp-mail-suite.md).
+- [Fardesk brings Claude Code prompts to your phone](https://www.ayu-sh-kr.com/news/fardesk-claude-code-remote-sessions/): See how Fardesk uses Tailscale to send Claude Code updates and replies between your phone and the computer running the session. [Article Markdown](https://www.ayu-sh-kr.com/news/fardesk-claude-code-remote-sessions.md).
 - [Xolve, Dazzle, ccbuild and Cosmopolitan Libc](https://www.ayu-sh-kr.com/news/xolve-dazzle-ccbuild-cosmopolitan/): See how Xolve shortens JVM query startup, Dazzle 0.4 emits C, ccbuild plans incremental C++ builds, and Cosmopolitan Libc 5.0 updates portable executables. [Article Markdown](https://www.ayu-sh-kr.com/news/xolve-dazzle-ccbuild-cosmopolitan.md).
 - [Qeep trains neural networks in Go and saves their weights](https://www.ayu-sh-kr.com/news/qeep-go-deep-learning/): See how Qeep trains an MNIST classifier in Go, reloads its saved weights for inference, and measures its accuracy. [Article Markdown](https://www.ayu-sh-kr.com/news/qeep-go-deep-learning.md).
 - [Wisp moves Claude Code and Codex sessions between machines](https://www.ayu-sh-kr.com/news/wisp-coding-agent-session-handoff/): Wisp 0.1.0 carries agent history and uncommitted Git edits to a paired host. See what resumes, what falls back to a transcript, and what stays behind. [Article Markdown](https://www.ayu-sh-kr.com/news/wisp-coding-agent-session-handoff.md).

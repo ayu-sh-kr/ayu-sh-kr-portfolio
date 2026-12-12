@@ -14,6 +14,16 @@
   ],
   "redirects": [
     {
+      "source": "/news/haraka-v4-durable-smtp-mail-suite",
+      "destination": "/news/haraka-v4-durable-smtp-mail-suite/",
+      "permanent": true
+    },
+    {
+      "source": "/news/fardesk-claude-code-remote-sessions",
+      "destination": "/news/fardesk-claude-code-remote-sessions/",
+      "permanent": true
+    },
+    {
       "source": "/news/xolve-dazzle-ccbuild-cosmopolitan",
       "destination": "/news/xolve-dazzle-ccbuild-cosmopolitan/",
       "permanent": true

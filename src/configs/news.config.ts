@@ -68,6 +68,28 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "haraka-v4-durable-smtp-mail-suite",
+    date: "2026-12-12",
+    title: "Haraka v4 saves queued mail before acknowledging it",
+    summary: "Follow an SMTP message through Haraka v4’s durable queue, see what the separate mailbox suite adds, and compare the maintainers’ relay throughput.",
+    kind: "infra",
+    document: "/news/haraka-v4-durable-smtp-mail-suite.md",
+    keywords: ["Haraka v4", "SMTP queue", "durable mail delivery", "fsync", "haraka-suite"],
+    minutes: 2.5,
+    reference: {label: "Haraka v4 changelog", href: "https://github.com/haraka/Haraka/blob/v4/CHANGELOG.md"}
+  },
+  {
+    slug: "fardesk-claude-code-remote-sessions",
+    date: "2026-12-12",
+    title: "Fardesk brings Claude Code prompts to your phone",
+    summary: "See how Fardesk uses Tailscale to send Claude Code updates and replies between your phone and the computer running the session.",
+    kind: "shipped",
+    document: "/news/fardesk-claude-code-remote-sessions.md",
+    keywords: ["Fardesk", "Claude Code on iPhone", "Tailscale", "remote Claude Code", "Claude Agent SDK"],
+    minutes: 2,
+    reference: {label: "Fardesk architecture", href: "https://github.com/franzenzenhofer/fardesk-open-source/blob/main/docs/ARCHITECTURE.md"}
+  },
+  {
     slug: "xolve-dazzle-ccbuild-cosmopolitan",
     date: "2026-12-11",
     title: "Xolve, Dazzle, ccbuild and Cosmopolitan Libc",
