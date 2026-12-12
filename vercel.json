@@ -14,6 +14,11 @@
   ],
   "redirects": [
     {
+      "source": "/news/xolve-dazzle-ccbuild-cosmopolitan",
+      "destination": "/news/xolve-dazzle-ccbuild-cosmopolitan/",
+      "permanent": true
+    },
+    {
       "source": "/news/qeep-go-deep-learning",
       "destination": "/news/qeep-go-deep-learning/",
       "permanent": true

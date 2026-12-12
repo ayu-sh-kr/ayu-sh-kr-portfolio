@@ -68,6 +68,16 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "xolve-dazzle-ccbuild-cosmopolitan",
+    date: "2026-12-11",
+    title: "Xolve, Dazzle, ccbuild and Cosmopolitan Libc",
+    summary: "See how Xolve shortens JVM query startup, Dazzle 0.4 emits C, ccbuild plans incremental C++ builds, and Cosmopolitan Libc 5.0 updates portable executables.",
+    kind: "shipped",
+    document: "/news/xolve-dazzle-ccbuild-cosmopolitan.md",
+    keywords: ["Xolve JVM query engine", "Dazzle 0.4", "ccbuild C++ build system", "Cosmopolitan Libc 5.0", "portable C executables"],
+    minutes: 4
+  },
+  {
     slug: "qeep-go-deep-learning",
     date: "2026-12-11",
     title: "Qeep trains neural networks in Go and saves their weights",
