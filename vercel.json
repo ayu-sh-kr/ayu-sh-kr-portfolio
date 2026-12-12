@@ -421,6 +421,31 @@
       "permanent": true
     },
     {
+      "source": "/events/devfest-cloud-da-nang-2026",
+      "destination": "/events/devfest-cloud-da-nang-2026/",
+      "permanent": true
+    },
+    {
+      "source": "/events/virtual-devfest-12-hour-2026",
+      "destination": "/events/virtual-devfest-12-hour-2026/",
+      "permanent": true
+    },
+    {
+      "source": "/events/github-agentic-sdlc-december-2026",
+      "destination": "/events/github-agentic-sdlc-december-2026/",
+      "permanent": true
+    },
+    {
+      "source": "/events/devfest-kigali-2026",
+      "destination": "/events/devfest-kigali-2026/",
+      "permanent": true
+    },
+    {
+      "source": "/events/devfest-istanbul-2026",
+      "destination": "/events/devfest-istanbul-2026/",
+      "permanent": true
+    },
+    {
       "source": "/events/diagrid-aws-durable-execution-agents-2026",
       "destination": "/events/diagrid-aws-durable-execution-agents-2026/",
       "permanent": true
