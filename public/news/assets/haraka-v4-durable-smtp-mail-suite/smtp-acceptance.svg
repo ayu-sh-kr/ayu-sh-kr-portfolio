@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
-     width="660" height="310" viewBox="0 0 660 310" role="img" aria-labelledby="title desc">
+     width="660" height="394" viewBox="0 0 660 394" role="img" aria-labelledby="title desc">
   <title id="title">Haraka's durable SMTP relay</title>
   <desc id="desc">A receipt enters the SMTP listener and is written to the disk queue. Only after the file and directory sync does the sender receive 250. A delivery worker sends the queued receipt to the destination. A temporary failure leaves it in the queue during backoff. The worker retries and completes delivery after the destination accepts it.</desc>
   <style>
@@ -50,24 +50,20 @@
     <g id="reply-ok"><circle r="4.2" fill="#c7da9f" stroke="#344131" stroke-width="1"/><path d="M-2 0l1.3 1.2L2-1.4" fill="none" stroke="#46563c" stroke-width="1.1" stroke-linecap="round"/></g>
     <g id="reply-defer"><circle r="4.2" fill="#d7b98a" stroke="#6b573c" stroke-width="1"/><path d="M-1.9 0h3.8" stroke="#6b573c" stroke-width="1.1" stroke-linecap="round"/></g>
   </defs>
-  <rect x="1" y="1" width="658" height="308" rx="17" fill="#161618" stroke="#404044"/>
-  <ellipse cx="331" cy="278" rx="240" ry="16" fill="#101011" opacity=".59"/>
-  <polygon class="right rail-base" points="608.0,216.5 515.3,270.0 515.3,280.0 608.0,226.5"/>
-  <polygon class="right rail-base" points="515.3,270.0 144.7,270.0 144.7,280.0 515.3,280.0"/>
-  <polygon class="right rail-base" points="144.7,270.0 52.0,216.5 52.0,226.5 144.7,280.0"/>
-  <polygon class="face rail-base" points="126.5,173.5 533.5,173.5 608.0,216.5 515.3,270.0 144.7,270.0 52.0,216.5"/>
-  <path class="seam" d="M131.7,180.5 L528.3,180.5 L592.4,217.5"/>
-  <path class="seam" d="M71.1,218.5 L149.9,264.0 L510.1,264.0 L587.2,219.5"/>
-  <ellipse cx="127.4" cy="188.0" rx="2.5" ry="1.5" class="screw"/>
-  <path class="etch" d="M126.4,187.4 L128.3,188.6"/>
-  <ellipse cx="76.3" cy="216.5" rx="2.5" ry="1.5" class="screw"/>
-  <path class="etch" d="M75.3,215.9 L77.3,217.1"/>
-  <ellipse cx="155.9" cy="260.5" rx="2.5" ry="1.5" class="screw"/>
-  <path class="etch" d="M154.9,259.9 L156.9,261.1"/>
-  <ellipse cx="498.9" cy="260.5" rx="2.5" ry="1.5" class="screw"/>
-  <path class="etch" d="M497.9,259.9 L499.9,261.1"/>
-  <ellipse cx="582.9" cy="217.0" rx="2.5" ry="1.5" class="screw"/>
-  <path class="etch" d="M581.9,216.4 L583.9,217.6"/>
+  <rect x="1" y="1" width="658" height="392" rx="17" fill="#161618" stroke="#404044"/>
+  <ellipse cx="330" cy="366" rx="198" ry="13" fill="#101011" opacity=".59"/>
+  <polygon class="left rail-base" points="73.7,231.0 330.0,379.0 330.0,369.0 73.7,221.0"/>
+  <polygon class="right rail-base" points="586.3,221.0 330.0,369.0 330.0,379.0 586.3,231.0"/>
+  <polygon class="face rail-base" points="330.0,73.0 586.3,221.0 330.0,369.0 73.7,221.0"/>
+  <polygon class="seam" points="330.0,78.9 576.0,220.9 330.0,362.9 84.0,220.9"/>
+  <ellipse cx="330.0" cy="84.8" rx="2.5" ry="1.5" class="screw"/>
+  <path class="etch" d="M329.0,84.2 L331.0,85.4"/>
+  <ellipse cx="565.6" cy="220.8" rx="2.5" ry="1.5" class="screw"/>
+  <path class="etch" d="M564.6,220.2 L566.6,221.4"/>
+  <ellipse cx="330.0" cy="356.8" rx="2.5" ry="1.5" class="screw"/>
+  <path class="etch" d="M329.0,356.2 L331.0,357.4"/>
+  <ellipse cx="94.4" cy="220.8" rx="2.5" ry="1.5" class="screw"/>
+  <path class="etch" d="M93.4,220.2 L95.4,221.4"/>
   <path class="ingress-track" d="M211.4,218.5 L220.9,224.0 L266.8,197.5 L266.8,72.5 L275.4,77.5" id="incoming"/>
   <path class="egress-track" d="M382.8,204.5 L389.8,208.5 L389.8,232.5 L432.2,208.0 L453.0,220.0" id="outbound"/>
   <polygon class="left base" points="110.9,218.5 166.3,250.5 166.3,244.5 110.9,212.5"/>
