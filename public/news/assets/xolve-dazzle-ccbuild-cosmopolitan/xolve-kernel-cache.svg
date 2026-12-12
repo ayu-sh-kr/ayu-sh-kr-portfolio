@@ -1,140 +1,440 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
-     width="660" height="338" viewBox="0 0 660 338" role="img" aria-labelledby="title desc">
+     width="660" height="345" viewBox="0 0 660 345" role="img" aria-labelledby="title desc">
   <title id="title">Xolve’s compiled kernel across two JVM launches</title>
-  <desc id="desc">The first JVM compiles a query kernel. The disk cache keeps its class files. A fresh JVM loads the same kernel from that cache.</desc>
+  <desc id="desc">The first JVM compiles a query kernel and writes its class files to disk. A fresh JVM reads those files from the cache to run the same query.</desc>
   <style>
-    .face,.left,.right { stroke:#76787b; stroke-width:1.1; stroke-linejoin:round; }
-    .face { fill:#343638; }
-    .left { fill:#232526; }
-    .right { fill:#292b2d; }
-    .face.lit { fill:#45513a; stroke:#92a770; }
-    .left.lit { fill:#30382a; stroke:#77865f; }
-    .right.lit { fill:#373f30; stroke:#849568; }
-    .edge,.detail,.trace,.accent,.leader,.flow { fill:none; stroke-linecap:round; stroke-linejoin:round; }
-    .edge { stroke:#5b5f5c; stroke-width:.85; }
-    .detail { stroke:#92948f; stroke-width:1; }
-    .trace { stroke:#a6aaa4; stroke-width:1.2; }
-    .accent { stroke:#c4d5a3; stroke-width:1.65; }
-    .leader { stroke:#888b86; stroke-width:1.05; }
-    .flow { stroke:#a2a99b; stroke-width:1.35; }
-    .flow.active { stroke:#b7cc8f; }
-    .dot { fill:#c4d5a3; stroke:#384331; stroke-width:.9; }
-    .port { fill:#202322; stroke:#9fac8e; stroke-width:1; }
-    .cell { fill:#454b41; stroke:#9aab86; stroke-width:.85; }
-    .lock { fill:#3b4931; stroke:#c4d5a3; stroke-width:1.25; }
+    .face,.left,.right { stroke:#747775; stroke-width:.95; stroke-linejoin:round; }
+    .face { fill:url(#top-metal); }
+    .left { fill:url(#side-metal); }
+    .right { fill:#272a2b; }
+    .face.package { fill:url(#package-metal); }
+    .left.package,.right.package { fill:#1f2122; }
+    .face.metal { fill:url(#brushed-metal); }
+    .face.metal.lit { fill:url(#active-metal); }
+    .face.board { fill:url(#board-metal); }
+    .face.paper { fill:url(#sheet-metal); }
+    .left.paper { fill:#4b4e4a; }
+    .right.paper { fill:#363938; }
+    .bevel,.inset,.screen,.cell,.page { stroke-width:.9; stroke-linejoin:round; }
+    .bevel { fill:none; stroke:#8c918a; stroke-opacity:.64; }
+    .inset { fill:#333532; stroke:#5a6057; }
+    .screen { fill:#181a19; stroke:#676c64; }
+    .cell { fill:#3e443a; stroke:#828a79; }
+    .page { fill:#5d6c4a; stroke:#c0d39c; }
+    .microcell { fill:#667254; stroke:#a8b58e; stroke-width:.66; }
+    .etch,.engrave,.contact,.vent,.ink,.accent,.reuse,.leader,.active-track,.post-shadow,.post-core,.latch { fill:none; stroke-linecap:round; stroke-linejoin:round; }
+    .etch { stroke:#a4aaa2; stroke-width:.9; }
+    .engrave { stroke:#535950; stroke-width:.9; }
+    .contact { stroke:#a6ab91; stroke-width:1.45; }
+    .vent { stroke:#848982; stroke-width:1; }
+    .ink { stroke:#c1c4bd; stroke-width:1.15; }
+    .accent { stroke:#c6d8a6; stroke-width:1.4; }
+    .reuse { stroke:#90978b; stroke-width:1.35; }
+    .leader { stroke:#777c76; stroke-width:1.05; }
+    .active-track { stroke:#9cb37b; stroke-width:1.6; }
+    .post-shadow { stroke:#222922; stroke-width:6; }
+    .post-core { stroke:#899d71; stroke-width:1.5; }
+    .socket { fill:#1b1e1c; stroke:#75856b; stroke-width:1; }
+    .via { fill:#c1d3a7; }
+    .screw { fill:#777d76; stroke:#acb0a8; stroke-width:.6; }
+    .mark,.solder { fill:#aeb5a5; stroke:#454941; stroke-width:.7; }
+    .latch { stroke:#d1dead; stroke-width:2; }
+    .lock { fill:#5c6b46; stroke:#cbdaa9; stroke-width:1.05; }
+    .key { fill:#20261e; }
     .label { fill:#e1e2de; font:21px system-ui,sans-serif; }
-    .focus { fill:#c7d99c; }
-    .motion { fill:#e1edc9; stroke:#2c3526; stroke-width:1; }
+    .focus { fill:#c8d99e; }
+    .packet { fill:#f1fad9; }
+    .halo { fill:#d1e8a7; opacity:.28; }
     @media (prefers-reduced-motion:reduce) { .motion { display:none; } }
   </style>
   <defs>
-    <marker id="arrow" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="5" markerHeight="5" orient="auto">
-      <path d="M1 1L7 4L1 7" fill="none" stroke="#a4b48f" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
-    </marker>
+    <linearGradient id="top-metal" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#434644"/><stop offset="1" stop-color="#2f3331"/></linearGradient>
+    <linearGradient id="side-metal" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#383d39"/><stop offset="1" stop-color="#262a27"/></linearGradient>
+    <linearGradient id="package-metal" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#3d413e"/><stop offset="1" stop-color="#242724"/></linearGradient>
+    <linearGradient id="brushed-metal" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#737b72"/><stop offset="1" stop-color="#444b43"/></linearGradient>
+    <linearGradient id="active-metal" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#7e8f67"/><stop offset="1" stop-color="#536243"/></linearGradient>
+    <linearGradient id="sheet-metal" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#626960"/><stop offset="1" stop-color="#4b524a"/></linearGradient>
+    <linearGradient id="board-metal" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#465542"/><stop offset="1" stop-color="#303c31"/></linearGradient>
   </defs>
-  <rect x="1" y="1" width="658" height="336" rx="17" fill="#161618" stroke="#404044"/>
-  <polygon class="left" points="142.0,221.0 287.4,305.0 287.4,313.0 142.0,229.0"/>
-  <polygon class="right" points="374.0,255.0 287.4,305.0 287.4,313.0 374.0,263.0"/>
-  <polygon class="face" points="228.6,171.0 374.0,255.0 287.4,305.0 142.0,221.0"/>
-  <path class="edge" d="M228.6,176.0 L365.4,255.0 L287.4,300.0 L150.6,221.0 L228.6,176.0"/>
-  <path class="detail" d="M161.0,236.0 L163.6,237.5"/>
-  <path class="detail" d="M168.8,240.5 L171.4,242.0"/>
-  <path class="detail" d="M176.6,245.0 L179.2,246.5"/>
-  <path class="detail" d="M252.8,289.0 L255.4,290.5"/>
-  <path class="detail" d="M260.6,293.5 L263.2,295.0"/>
-  <path class="detail" d="M268.4,298.0 L271.0,299.5"/>
-  <polygon class="left" points="199.1,231.0 287.4,282.0 287.4,287.0 199.1,236.0"/>
-  <polygon class="right" points="328.1,258.5 287.4,282.0 287.4,287.0 328.1,263.5"/>
-  <polygon class="face" points="239.8,207.5 328.1,258.5 287.4,282.0 199.1,231.0"/>
-  <path class="accent" d="M233.8,222.0 L254.5,234.0 L264.1,228.5 L283.1,239.5 L270.1,247.0 L297.0,262.5"/>
-  <path class="trace" d="M254.5,234.0 L238.1,243.5 L265.8,259.5 L272.7,255.5 L290.9,266.0"/>
-  <circle class="dot" cx="233.8" cy="222.0" r="2.35"/>
-  <circle class="dot" cx="283.1" cy="239.5" r="2.35"/>
-  <circle class="dot" cx="297.0" cy="262.5" r="2.35"/>
-  <circle class="dot" cx="290.9" cy="266.0" r="2.35"/>
-  <path class="detail" d="M317.8,263.5 L322.1,266.0 L329.9,270.5"/>
-  <path class="detail" d="M310.0,268.0 L314.3,270.5 L322.1,275.0"/>
-  <path class="detail" d="M302.2,272.5 L306.5,275.0 L314.3,279.5"/>
-  <path class="detail" d="M294.4,277.0 L298.7,279.5 L306.5,284.0"/>
-  <path class="detail" d="M288.3,280.5 L292.6,283.0 L300.4,287.5"/>
-  <polygon class="left" points="142.0,148.0 287.4,232.0 287.4,240.0 142.0,156.0"/>
-  <polygon class="right" points="374.0,182.0 287.4,232.0 287.4,240.0 374.0,190.0"/>
-  <polygon class="face" points="228.6,98.0 374.0,182.0 287.4,232.0 142.0,148.0"/>
-  <path class="edge" d="M228.6,103.0 L365.4,182.0 L287.4,227.0 L150.6,148.0 L228.6,103.0"/>
-  <path class="detail" d="M161.0,163.0 L163.6,164.5"/>
-  <path class="detail" d="M168.8,167.5 L171.4,169.0"/>
-  <path class="detail" d="M176.6,172.0 L179.2,173.5"/>
-  <path class="detail" d="M252.8,216.0 L255.4,217.5"/>
-  <path class="detail" d="M260.6,220.5 L263.2,222.0"/>
-  <path class="detail" d="M268.4,225.0 L271.0,226.5"/>
-  <polygon class="left" points="193.0,155.5 287.4,210.0 287.4,215.0 193.0,160.5"/>
-  <polygon class="right" points="331.6,184.5 287.4,210.0 287.4,215.0 331.6,189.5"/>
-  <polygon class="face" points="237.2,130.0 331.6,184.5 287.4,210.0 193.0,155.5"/>
-  <polygon class="left lit" points="214.7,152.0 229.4,160.5 229.4,165.5 214.7,157.0"/>
-  <polygon class="right lit" points="254.5,146.0 229.4,160.5 229.4,165.5 254.5,151.0"/>
-  <polygon class="face lit" points="239.8,137.5 254.5,146.0 229.4,160.5 214.7,152.0"/>
-  <path class="accent" d="M236.3,142.5 L244.1,147.0"/>
-  <path class="detail" d="M229.4,146.5 L237.2,151.0"/>
-  <polygon class="left lit" points="235.5,164.0 250.2,172.5 250.2,177.5 235.5,169.0"/>
-  <polygon class="right lit" points="275.3,158.0 250.2,172.5 250.2,177.5 275.3,163.0"/>
-  <polygon class="face lit" points="260.6,149.5 275.3,158.0 250.2,172.5 235.5,164.0"/>
-  <path class="accent" d="M257.1,154.5 L264.9,159.0"/>
-  <path class="detail" d="M250.2,158.5 L258.0,163.0"/>
-  <polygon class="left lit" points="256.3,176.0 271.0,184.5 271.0,189.5 256.3,181.0"/>
-  <polygon class="right lit" points="296.1,170.0 271.0,184.5 271.0,189.5 296.1,175.0"/>
-  <polygon class="face lit" points="281.4,161.5 296.1,170.0 271.0,184.5 256.3,176.0"/>
-  <path class="accent" d="M277.9,166.5 L285.7,171.0"/>
-  <path class="detail" d="M271.0,170.5 L278.8,175.0"/>
-  <polygon class="left lit" points="277.1,188.0 291.8,196.5 291.8,201.5 277.1,193.0"/>
-  <polygon class="right lit" points="316.9,182.0 291.8,196.5 291.8,201.5 316.9,187.0"/>
-  <polygon class="face lit" points="302.2,173.5 316.9,182.0 291.8,196.5 277.1,188.0"/>
-  <path class="accent" d="M298.7,178.5 L306.5,183.0"/>
-  <path class="detail" d="M291.8,182.5 L299.6,187.0"/>
-  <polygon class="left" points="142.0,75.0 287.4,159.0 287.4,167.0 142.0,83.0"/>
-  <polygon class="right" points="374.0,109.0 287.4,159.0 287.4,167.0 374.0,117.0"/>
-  <polygon class="face" points="228.6,25.0 374.0,109.0 287.4,159.0 142.0,75.0"/>
-  <path class="edge" d="M228.6,30.0 L365.4,109.0 L287.4,154.0 L150.6,75.0 L228.6,30.0"/>
-  <path class="detail" d="M161.0,90.0 L163.6,91.5"/>
-  <path class="detail" d="M168.8,94.5 L171.4,96.0"/>
-  <path class="detail" d="M176.6,99.0 L179.2,100.5"/>
-  <path class="detail" d="M252.8,143.0 L255.4,144.5"/>
-  <path class="detail" d="M260.6,147.5 L263.2,149.0"/>
-  <path class="detail" d="M268.4,152.0 L271.0,153.5"/>
-  <polygon class="left" points="199.1,85.0 287.4,136.0 287.4,141.0 199.1,90.0"/>
-  <polygon class="right" points="328.1,112.5 287.4,136.0 287.4,141.0 328.1,117.5"/>
-  <polygon class="face" points="239.8,61.5 328.1,112.5 287.4,136.0 199.1,85.0"/>
-  <path class="accent" d="M233.8,76.0 L254.5,88.0 L264.1,82.5 L283.1,93.5 L270.1,101.0 L297.0,116.5"/>
-  <path class="trace" d="M254.5,88.0 L238.1,97.5 L265.8,113.5 L272.7,109.5 L290.9,120.0"/>
-  <circle class="dot" cx="233.8" cy="76.0" r="2.35"/>
-  <circle class="dot" cx="283.1" cy="93.5" r="2.35"/>
-  <circle class="dot" cx="297.0" cy="116.5" r="2.35"/>
-  <circle class="dot" cx="290.9" cy="120.0" r="2.35"/>
-  <path class="detail" d="M317.8,117.5 L322.1,120.0 L329.9,124.5"/>
-  <path class="detail" d="M310.0,122.0 L314.3,124.5 L322.1,129.0"/>
-  <path class="detail" d="M302.2,126.5 L306.5,129.0 L314.3,133.5"/>
-  <path class="detail" d="M294.4,131.0 L298.7,133.5 L306.5,138.0"/>
-  <path class="detail" d="M288.3,134.5 L292.6,137.0 L300.4,141.5"/>
-  <path class="flow active" d="M142.0,75.0 L120.0,87.7 L120.0,135.3 L142.0,148.0" id="save-classes" marker-end="url(#arrow)"/>
-  <path class="flow active" d="M142.0,148.0 L120.0,160.7 L120.0,208.3 L142.0,221.0" id="load-classes" marker-end="url(#arrow)"/>
-  <circle class="port" cx="142.0" cy="221.0" r="2.35"/>
-  <circle class="port" cx="142.0" cy="148.0" r="2.35"/>
-  <circle class="port" cx="142.0" cy="75.0" r="2.35"/>
-  <path class="leader" d="M374.0,109.0 L403.0,125.7 L416.0,125.7"/>
-  <text class="label" x="427" y="132.2">Compile kernel</text>
-  <path class="leader" d="M374.0,182.0 L403.0,198.7 L416.0,198.7"/>
-  <text class="label focus" x="427" y="205.2">Disk cache</text>
-  <path class="leader" d="M374.0,255.0 L403.0,271.7 L416.0,271.7"/>
-  <text class="label" x="427" y="278.2">Reload kernel</text>
-  <circle r="3.5" class="motion" opacity="0">
-    <animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.117;0.417;1">
-      <mpath href="#save-classes" xlink:href="#save-classes"/>
+  <rect x="1" y="1" width="658" height="343" rx="17" fill="#161618" stroke="#404044"/>
+  <ellipse cx="254" cy="325" rx="112" ry="11" fill="#101011" opacity=".55"/>
+  <polygon class="left " points="134.0,231.0 279.4,315.0 279.4,324.0 134.0,240.0"/>
+  <polygon class="right " points="366.0,265.0 279.4,315.0 279.4,324.0 366.0,274.0"/>
+  <polygon class="face " points="220.6,181.0 366.0,265.0 279.4,315.0 134.0,231.0"/>
+  <polygon class="bevel" points="220.6,185.0 359.1,265.0 279.4,311.0 140.9,231.0"/>
+  <ellipse class="screw" cx="220.6" cy="191.8" rx="3" ry="1.8"/>
+  <path class="engrave" d="M219.3,191.0 L221.8,192.4"/>
+  <ellipse class="screw" cx="347.0" cy="264.8" rx="3" ry="1.8"/>
+  <path class="engrave" d="M345.8,264.0 L348.2,265.4"/>
+  <ellipse class="screw" cx="279.4" cy="303.8" rx="3" ry="1.8"/>
+  <path class="engrave" d="M278.2,303.0 L280.7,304.4"/>
+  <ellipse class="screw" cx="153.0" cy="230.8" rx="3" ry="1.8"/>
+  <path class="engrave" d="M151.8,230.0 L154.2,231.4"/>
+  <path class="vent" d="M155.6,248.5 L158.2,250.0"/>
+  <path class="vent" d="M161.7,252.0 L164.3,253.5"/>
+  <path class="vent" d="M167.7,255.5 L170.3,257.0"/>
+  <path class="vent" d="M173.8,259.0 L176.4,260.5"/>
+  <path class="vent" d="M179.9,262.5 L182.5,264.0"/>
+  <path class="vent" d="M185.9,266.0 L188.5,267.5"/>
+  <path class="vent" d="M350.5,279.0 L347.9,280.5"/>
+  <path class="vent" d="M344.4,282.5 L341.8,284.0"/>
+  <path class="vent" d="M338.3,286.0 L335.7,287.5"/>
+  <path class="vent" d="M332.3,289.5 L329.7,291.0"/>
+  <path class="vent" d="M326.2,293.0 L323.6,294.5"/>
+  <path class="contact" d="M238.7,209.5 L234.4,212.0"/>
+  <path class="contact" d="M194.6,235.0 L190.2,237.5"/>
+  <path class="contact" d="M243.1,212.0 L238.7,214.5"/>
+  <path class="contact" d="M198.9,237.5 L194.6,240.0"/>
+  <path class="contact" d="M247.4,214.5 L243.1,217.0"/>
+  <path class="contact" d="M203.2,240.0 L198.9,242.5"/>
+  <path class="contact" d="M251.7,217.0 L247.4,219.5"/>
+  <path class="contact" d="M207.6,242.5 L203.2,245.0"/>
+  <path class="contact" d="M256.1,219.5 L251.7,222.0"/>
+  <path class="contact" d="M211.9,245.0 L207.6,247.5"/>
+  <path class="contact" d="M260.4,222.0 L256.1,224.5"/>
+  <path class="contact" d="M216.2,247.5 L211.9,250.0"/>
+  <path class="contact" d="M264.7,224.5 L260.4,227.0"/>
+  <path class="contact" d="M220.6,250.0 L216.2,252.5"/>
+  <path class="contact" d="M269.1,227.0 L264.7,229.5"/>
+  <path class="contact" d="M224.9,252.5 L220.6,255.0"/>
+  <path class="contact" d="M273.4,229.5 L269.1,232.0"/>
+  <path class="contact" d="M229.2,255.0 L224.9,257.5"/>
+  <path class="contact" d="M277.7,232.0 L273.4,234.5"/>
+  <path class="contact" d="M233.5,257.5 L229.2,260.0"/>
+  <path class="contact" d="M282.0,234.5 L277.7,237.0"/>
+  <path class="contact" d="M237.9,260.0 L233.5,262.5"/>
+  <path class="contact" d="M286.4,237.0 L282.0,239.5"/>
+  <path class="contact" d="M242.2,262.5 L237.9,265.0"/>
+  <path class="contact" d="M290.7,239.5 L286.4,242.0"/>
+  <path class="contact" d="M246.5,265.0 L242.2,267.5"/>
+  <path class="contact" d="M295.0,242.0 L290.7,244.5"/>
+  <path class="contact" d="M250.9,267.5 L246.5,270.0"/>
+  <path class="contact" d="M299.4,244.5 L295.0,247.0"/>
+  <path class="contact" d="M255.2,270.0 L250.9,272.5"/>
+  <path class="contact" d="M303.7,247.0 L299.4,249.5"/>
+  <path class="contact" d="M259.5,272.5 L255.2,275.0"/>
+  <path class="contact" d="M223.2,209.5 L227.5,212.0"/>
+  <path class="contact" d="M300.2,254.0 L304.6,256.5"/>
+  <path class="contact" d="M218.8,212.0 L223.2,214.5"/>
+  <path class="contact" d="M295.9,256.5 L300.2,259.0"/>
+  <path class="contact" d="M214.5,214.5 L218.8,217.0"/>
+  <path class="contact" d="M291.6,259.0 L295.9,261.5"/>
+  <path class="contact" d="M210.2,217.0 L214.5,219.5"/>
+  <path class="contact" d="M287.2,261.5 L291.6,264.0"/>
+  <path class="contact" d="M205.8,219.5 L210.2,222.0"/>
+  <path class="contact" d="M282.9,264.0 L287.2,266.5"/>
+  <path class="contact" d="M201.5,222.0 L205.8,224.5"/>
+  <path class="contact" d="M278.6,266.5 L282.9,269.0"/>
+  <path class="contact" d="M197.2,224.5 L201.5,227.0"/>
+  <path class="contact" d="M274.2,269.0 L278.6,271.5"/>
+  <path class="contact" d="M192.8,227.0 L197.2,229.5"/>
+  <path class="contact" d="M269.9,271.5 L274.2,274.0"/>
+  <path class="contact" d="M188.5,229.5 L192.8,232.0"/>
+  <path class="contact" d="M265.6,274.0 L269.9,276.5"/>
+  <polygon class="left package" points="191.1,228.0 263.9,270.0 263.9,276.0 191.1,234.0"/>
+  <polygon class="right package" points="303.7,247.0 263.9,270.0 263.9,276.0 303.7,253.0"/>
+  <polygon class="face package" points="230.9,205.0 303.7,247.0 263.9,270.0 191.1,228.0"/>
+  <polygon class="left metal lit" points="198.0,225.0 263.9,263.0 263.9,266.0 198.0,228.0"/>
+  <polygon class="right metal lit" points="296.8,244.0 263.9,263.0 263.9,266.0 296.8,247.0"/>
+  <polygon class="face metal lit" points="230.9,206.0 296.8,244.0 263.9,263.0 198.0,225.0"/>
+  <polygon class="bevel" points="230.9,209.0 291.6,244.0 263.9,260.0 203.2,225.0"/>
+  <ellipse class="mark" cx="230.9" cy="208.7" rx="1.9" ry="1.1"/>
+  <polygon class="microcell" points="238.7,220.1 250.0,226.6 243.1,230.6 231.8,224.1"/>
+  <polygon class="microcell" points="256.9,230.6 268.2,237.1 261.3,241.1 250.0,234.6"/>
+  <polygon class="microcell" points="275.1,241.1 286.4,247.6 279.4,251.6 268.2,245.1"/>
+  <polygon class="microcell" points="225.8,227.6 237.0,234.1 230.1,238.1 218.8,231.6"/>
+  <polygon class="microcell" points="243.9,238.1 255.2,244.6 248.3,248.6 237.0,242.1"/>
+  <polygon class="microcell" points="262.1,248.6 273.4,255.1 266.5,259.1 255.2,252.6"/>
+  <path class="accent" d="M210.2,228.5 L260.4,257.5"/>
+  <path class="etch" d="M213.6,203.7 L208.4,206.7"/>
+  <path class="etch" d="M218.0,206.2 L212.8,209.2"/>
+  <path class="etch" d="M311.5,260.2 L306.3,263.2"/>
+  <path class="etch" d="M315.8,262.7 L310.6,265.7"/>
+  <path class="etch" d="M320.1,265.2 L315.0,268.2"/>
+  <ellipse class="socket" cx="233.5" cy="272.5" rx="5.1" ry="3.0"/>
+  <ellipse class="via" cx="233.5" cy="272.3" rx="2.7" ry="1.6"/>
+  <path class="active-track" d="M233.5,272.5 L239.6,269.0 L205.0,249.0 L207.6,247.5" id="output-track"/>
+  <g class="motion" opacity="0">
+    <circle r="6.0" class="halo"/>
+    <circle r="2.8" class="packet"/>
+    <animateMotion dur="7s" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.697;0.805;1" repeatCount="indefinite">
+      <mpath href="#output-track" xlink:href="#output-track"/>
     </animateMotion>
-    <animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.117;0.151;0.383;0.417;1"/>
-  </circle>
-  <circle r="3.5" class="motion" opacity="0">
-    <animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.5;0.8;1">
-      <mpath href="#load-classes" xlink:href="#load-classes"/>
+    <animate attributeName="opacity" dur="7s" values="0;0;1;1;0;0" keyTimes="0;0.697;0.709;0.793;0.805;1" repeatCount="indefinite"/>
+  </g>
+  <path class="post-shadow" d="M233.5,192.5 L233.5,272.5"/>
+  <path class="post-core" d="M233.5,192.5 L233.5,272.5" id="lower-via"/>
+  <g class="motion" opacity="0">
+    <circle r="6.0" class="halo"/>
+    <circle r="2.8" class="packet"/>
+    <animateMotion dur="7s" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.523;0.697;1" repeatCount="indefinite">
+      <mpath href="#lower-via" xlink:href="#lower-via"/>
     </animateMotion>
-    <animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.5;0.534;0.766;0.8;1"/>
-  </circle>
+    <animate attributeName="opacity" dur="7s" values="0;0;1;1;0;0" keyTimes="0;0.523;0.535;0.685;0.697;1" repeatCount="indefinite"/>
+  </g>
+  <polygon class="left board" points="134.0,151.0 279.4,235.0 279.4,244.0 134.0,160.0"/>
+  <polygon class="right board" points="366.0,185.0 279.4,235.0 279.4,244.0 366.0,194.0"/>
+  <polygon class="face board" points="220.6,101.0 366.0,185.0 279.4,235.0 134.0,151.0"/>
+  <polygon class="bevel" points="220.6,105.0 359.1,185.0 279.4,231.0 140.9,151.0"/>
+  <ellipse class="screw" cx="220.6" cy="111.8" rx="3" ry="1.8"/>
+  <path class="engrave" d="M219.3,111.0 L221.8,112.4"/>
+  <ellipse class="screw" cx="347.0" cy="184.8" rx="3" ry="1.8"/>
+  <path class="engrave" d="M345.8,184.0 L348.2,185.4"/>
+  <ellipse class="screw" cx="279.4" cy="223.8" rx="3" ry="1.8"/>
+  <path class="engrave" d="M278.2,223.0 L280.7,224.4"/>
+  <ellipse class="screw" cx="153.0" cy="150.8" rx="3" ry="1.8"/>
+  <path class="engrave" d="M151.8,150.0 L154.2,151.4"/>
+  <path class="vent" d="M155.6,168.5 L158.2,170.0"/>
+  <path class="vent" d="M161.7,172.0 L164.3,173.5"/>
+  <path class="vent" d="M167.7,175.5 L170.3,177.0"/>
+  <path class="vent" d="M173.8,179.0 L176.4,180.5"/>
+  <path class="vent" d="M179.9,182.5 L182.5,184.0"/>
+  <path class="vent" d="M185.9,186.0 L188.5,187.5"/>
+  <path class="vent" d="M350.5,199.0 L347.9,200.5"/>
+  <path class="vent" d="M344.4,202.5 L341.8,204.0"/>
+  <path class="vent" d="M338.3,206.0 L335.7,207.5"/>
+  <path class="vent" d="M332.3,209.5 L329.7,211.0"/>
+  <path class="vent" d="M326.2,213.0 L323.6,214.5"/>
+  <polygon class="left board" points="184.2,148.0 283.8,205.5 283.8,209.5 184.2,152.0"/>
+  <polygon class="right board" points="327.9,180.0 283.8,205.5 283.8,209.5 327.9,184.0"/>
+  <polygon class="face board" points="228.3,122.5 327.9,180.0 283.8,205.5 184.2,148.0"/>
+  <ellipse class="screw" cx="228.3" cy="128.3" rx="3" ry="1.8"/>
+  <path class="engrave" d="M227.1,127.5 L229.6,128.9"/>
+  <ellipse class="screw" cx="317.5" cy="179.8" rx="3" ry="1.8"/>
+  <path class="engrave" d="M316.3,179.0 L318.8,180.4"/>
+  <ellipse class="screw" cx="283.8" cy="199.3" rx="3" ry="1.8"/>
+  <path class="engrave" d="M282.6,198.5 L285.0,199.9"/>
+  <ellipse class="screw" cx="194.6" cy="147.8" rx="3" ry="1.8"/>
+  <path class="engrave" d="M193.4,147.0 L195.8,148.4"/>
+  <path class="contact" d="M242.2,133.5 L237.9,136.0"/>
+  <path class="contact" d="M212.8,150.5 L208.4,153.0"/>
+  <path class="contact" d="M246.5,136.0 L242.2,138.5"/>
+  <path class="contact" d="M217.1,153.0 L212.8,155.5"/>
+  <path class="contact" d="M250.9,138.5 L246.5,141.0"/>
+  <path class="contact" d="M221.4,155.5 L217.1,158.0"/>
+  <path class="contact" d="M255.2,141.0 L250.9,143.5"/>
+  <path class="contact" d="M225.8,158.0 L221.4,160.5"/>
+  <path class="contact" d="M226.6,133.5 L230.9,136.0"/>
+  <path class="contact" d="M251.7,148.0 L256.1,150.5"/>
+  <path class="contact" d="M222.3,136.0 L226.6,138.5"/>
+  <path class="contact" d="M247.4,150.5 L251.7,153.0"/>
+  <path class="contact" d="M218.0,138.5 L222.3,141.0"/>
+  <path class="contact" d="M243.1,153.0 L247.4,155.5"/>
+  <path class="contact" d="M213.6,141.0 L218.0,143.5"/>
+  <path class="contact" d="M238.7,155.5 L243.1,158.0"/>
+  <path class="contact" d="M209.3,143.5 L213.6,146.0"/>
+  <path class="contact" d="M234.4,158.0 L238.7,160.5"/>
+  <polygon class="left package" points="209.3,143.5 230.1,155.5 230.1,161.5 209.3,149.5"/>
+  <polygon class="right package" points="255.2,141.0 230.1,155.5 230.1,161.5 255.2,147.0"/>
+  <polygon class="face package" points="234.4,129.0 255.2,141.0 230.1,155.5 209.3,143.5"/>
+  <polygon class="left metal" points="216.2,140.5 230.1,148.5 230.1,151.5 216.2,143.5"/>
+  <polygon class="right metal" points="248.3,138.0 230.1,148.5 230.1,151.5 248.3,141.0"/>
+  <polygon class="face metal" points="234.4,130.0 248.3,138.0 230.1,148.5 216.2,140.5"/>
+  <polygon class="bevel" points="234.4,133.0 243.1,138.0 230.1,145.5 221.4,140.5"/>
+  <ellipse class="mark" cx="234.4" cy="132.7" rx="1.9" ry="1.1"/>
+  <path class="contact" d="M267.3,148.0 L263.0,150.5"/>
+  <path class="contact" d="M237.9,165.0 L233.5,167.5"/>
+  <path class="contact" d="M271.7,150.5 L267.3,153.0"/>
+  <path class="contact" d="M242.2,167.5 L237.9,170.0"/>
+  <path class="contact" d="M276.0,153.0 L271.7,155.5"/>
+  <path class="contact" d="M246.5,170.0 L242.2,172.5"/>
+  <path class="contact" d="M280.3,155.5 L276.0,158.0"/>
+  <path class="contact" d="M250.9,172.5 L246.5,175.0"/>
+  <path class="contact" d="M251.7,148.0 L256.1,150.5"/>
+  <path class="contact" d="M276.8,162.5 L281.2,165.0"/>
+  <path class="contact" d="M247.4,150.5 L251.7,153.0"/>
+  <path class="contact" d="M272.5,165.0 L276.8,167.5"/>
+  <path class="contact" d="M243.1,153.0 L247.4,155.5"/>
+  <path class="contact" d="M268.2,167.5 L272.5,170.0"/>
+  <path class="contact" d="M238.7,155.5 L243.1,158.0"/>
+  <path class="contact" d="M263.9,170.0 L268.2,172.5"/>
+  <path class="contact" d="M234.4,158.0 L238.7,160.5"/>
+  <path class="contact" d="M259.5,172.5 L263.9,175.0"/>
+  <polygon class="left package" points="234.4,158.0 255.2,170.0 255.2,176.0 234.4,164.0"/>
+  <polygon class="right package" points="280.3,155.5 255.2,170.0 255.2,176.0 280.3,161.5"/>
+  <polygon class="face package" points="259.5,143.5 280.3,155.5 255.2,170.0 234.4,158.0"/>
+  <polygon class="left metal" points="241.3,155.0 255.2,163.0 255.2,166.0 241.3,158.0"/>
+  <polygon class="right metal" points="273.4,152.5 255.2,163.0 255.2,166.0 273.4,155.5"/>
+  <polygon class="face metal" points="259.5,144.5 273.4,152.5 255.2,163.0 241.3,155.0"/>
+  <polygon class="bevel" points="259.5,147.5 268.2,152.5 255.2,160.0 246.5,155.0"/>
+  <ellipse class="mark" cx="259.5" cy="147.2" rx="1.9" ry="1.1"/>
+  <path class="contact" d="M292.4,162.5 L288.1,165.0"/>
+  <path class="contact" d="M263.0,179.5 L258.7,182.0"/>
+  <path class="contact" d="M296.8,165.0 L292.4,167.5"/>
+  <path class="contact" d="M267.3,182.0 L263.0,184.5"/>
+  <path class="contact" d="M301.1,167.5 L296.8,170.0"/>
+  <path class="contact" d="M271.7,184.5 L267.3,187.0"/>
+  <path class="contact" d="M305.4,170.0 L301.1,172.5"/>
+  <path class="contact" d="M276.0,187.0 L271.7,189.5"/>
+  <path class="contact" d="M276.8,162.5 L281.2,165.0"/>
+  <path class="contact" d="M302.0,177.0 L306.3,179.5"/>
+  <path class="contact" d="M272.5,165.0 L276.8,167.5"/>
+  <path class="contact" d="M297.6,179.5 L302.0,182.0"/>
+  <path class="contact" d="M268.2,167.5 L272.5,170.0"/>
+  <path class="contact" d="M293.3,182.0 L297.6,184.5"/>
+  <path class="contact" d="M263.9,170.0 L268.2,172.5"/>
+  <path class="contact" d="M289.0,184.5 L293.3,187.0"/>
+  <path class="contact" d="M259.5,172.5 L263.9,175.0"/>
+  <path class="contact" d="M284.6,187.0 L289.0,189.5"/>
+  <polygon class="left package" points="259.5,172.5 280.3,184.5 280.3,190.5 259.5,178.5"/>
+  <polygon class="right package" points="305.4,170.0 280.3,184.5 280.3,190.5 305.4,176.0"/>
+  <polygon class="face package" points="284.6,158.0 305.4,170.0 280.3,184.5 259.5,172.5"/>
+  <polygon class="left metal" points="266.5,169.5 280.3,177.5 280.3,180.5 266.5,172.5"/>
+  <polygon class="right metal" points="298.5,167.0 280.3,177.5 280.3,180.5 298.5,170.0"/>
+  <polygon class="face metal" points="284.6,159.0 298.5,167.0 280.3,177.5 266.5,169.5"/>
+  <polygon class="bevel" points="284.6,162.0 293.3,167.0 280.3,174.5 271.7,169.5"/>
+  <ellipse class="mark" cx="284.6" cy="161.7" rx="1.9" ry="1.1"/>
+  <path class="contact" d="M321.0,184.6 L326.2,187.6"/>
+  <path class="contact" d="M317.5,186.6 L322.7,189.6"/>
+  <path class="contact" d="M314.1,188.6 L319.3,191.6"/>
+  <path class="contact" d="M310.6,190.6 L315.8,193.6"/>
+  <path class="contact" d="M307.2,192.6 L312.4,195.6"/>
+  <path class="contact" d="M303.7,194.6 L308.9,197.6"/>
+  <path class="contact" d="M300.2,196.6 L305.4,199.6"/>
+  <path class="contact" d="M296.8,198.6 L302.0,201.6"/>
+  <path class="contact" d="M293.3,200.6 L298.5,203.6"/>
+  <path class="contact" d="M289.8,202.6 L295.0,205.6"/>
+  <polygon class="solder" points="203.2,150.7 205.0,151.7 202.4,153.2 200.6,152.2"/>
+  <polygon class="solder" points="207.6,153.2 209.3,154.2 206.7,155.7 205.0,154.7"/>
+  <polygon class="solder" points="211.9,155.7 213.6,156.7 211.0,158.2 209.3,157.2"/>
+  <polygon class="solder" points="248.3,176.7 250.0,177.7 247.4,179.2 245.7,178.2"/>
+  <polygon class="solder" points="252.6,179.2 254.3,180.2 251.7,181.7 250.0,180.7"/>
+  <polygon class="solder" points="256.9,181.7 258.7,182.7 256.1,184.2 254.3,183.2"/>
+  <polygon class="solder" points="261.3,184.2 263.0,185.2 260.4,186.7 258.7,185.7"/>
+  <polygon class="solder" points="265.6,186.7 267.3,187.7 264.7,189.2 263.0,188.2"/>
+  <polygon class="solder" points="269.9,189.2 271.7,190.2 269.1,191.7 267.3,190.7"/>
+  <polygon class="solder" points="274.2,191.7 276.0,192.7 273.4,194.2 271.7,193.2"/>
+  <ellipse class="socket" cx="280.3" cy="213.5" rx="5.1" ry="3.0"/>
+  <ellipse class="via" cx="280.3" cy="213.3" rx="2.7" ry="1.6"/>
+  <ellipse class="socket" cx="233.5" cy="192.5" rx="5.1" ry="3.0"/>
+  <ellipse class="via" cx="233.5" cy="192.3" rx="2.7" ry="1.6"/>
+  <path class="active-track" d="M280.3,213.5 L289.0,208.5 L275.1,200.5 L278.6,198.5 L250.9,182.5 L233.5,192.5" id="work-track"/>
+  <g class="motion" opacity="0">
+    <circle r="6.0" class="halo"/>
+    <circle r="2.8" class="packet"/>
+    <animateMotion dur="7s" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.345;0.523;1" repeatCount="indefinite">
+      <mpath href="#work-track" xlink:href="#work-track"/>
+    </animateMotion>
+    <animate attributeName="opacity" dur="7s" values="0;0;1;1;0;0" keyTimes="0;0.345;0.357;0.511;0.523;1" repeatCount="indefinite"/>
+  </g>
+  <path class="post-shadow" d="M280.3,133.5 L280.3,213.5"/>
+  <path class="post-core" d="M280.3,133.5 L280.3,213.5" id="upper-via"/>
+  <g class="motion" opacity="0">
+    <circle r="6.0" class="halo"/>
+    <circle r="2.8" class="packet"/>
+    <animateMotion dur="7s" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.172;0.345;1" repeatCount="indefinite">
+      <mpath href="#upper-via" xlink:href="#upper-via"/>
+    </animateMotion>
+    <animate attributeName="opacity" dur="7s" values="0;0;1;1;0;0" keyTimes="0;0.172;0.184;0.333;0.345;1" repeatCount="indefinite"/>
+  </g>
+  <polygon class="left " points="134.0,71.0 279.4,155.0 279.4,164.0 134.0,80.0"/>
+  <polygon class="right " points="366.0,105.0 279.4,155.0 279.4,164.0 366.0,114.0"/>
+  <polygon class="face " points="220.6,21.0 366.0,105.0 279.4,155.0 134.0,71.0"/>
+  <polygon class="bevel" points="220.6,25.0 359.1,105.0 279.4,151.0 140.9,71.0"/>
+  <ellipse class="screw" cx="220.6" cy="31.8" rx="3" ry="1.8"/>
+  <path class="engrave" d="M219.3,31.0 L221.8,32.4"/>
+  <ellipse class="screw" cx="347.0" cy="104.8" rx="3" ry="1.8"/>
+  <path class="engrave" d="M345.8,104.0 L348.2,105.4"/>
+  <ellipse class="screw" cx="279.4" cy="143.8" rx="3" ry="1.8"/>
+  <path class="engrave" d="M278.2,143.0 L280.7,144.4"/>
+  <ellipse class="screw" cx="153.0" cy="70.8" rx="3" ry="1.8"/>
+  <path class="engrave" d="M151.8,70.0 L154.2,71.4"/>
+  <path class="vent" d="M155.6,88.5 L158.2,90.0"/>
+  <path class="vent" d="M161.7,92.0 L164.3,93.5"/>
+  <path class="vent" d="M167.7,95.5 L170.3,97.0"/>
+  <path class="vent" d="M173.8,99.0 L176.4,100.5"/>
+  <path class="vent" d="M179.9,102.5 L182.5,104.0"/>
+  <path class="vent" d="M185.9,106.0 L188.5,107.5"/>
+  <path class="vent" d="M350.5,119.0 L347.9,120.5"/>
+  <path class="vent" d="M344.4,122.5 L341.8,124.0"/>
+  <path class="vent" d="M338.3,126.0 L335.7,127.5"/>
+  <path class="vent" d="M332.3,129.5 L329.7,131.0"/>
+  <path class="vent" d="M326.2,133.0 L323.6,134.5"/>
+  <path class="contact" d="M238.7,49.5 L234.4,52.0"/>
+  <path class="contact" d="M194.6,75.0 L190.2,77.5"/>
+  <path class="contact" d="M243.1,52.0 L238.7,54.5"/>
+  <path class="contact" d="M198.9,77.5 L194.6,80.0"/>
+  <path class="contact" d="M247.4,54.5 L243.1,57.0"/>
+  <path class="contact" d="M203.2,80.0 L198.9,82.5"/>
+  <path class="contact" d="M251.7,57.0 L247.4,59.5"/>
+  <path class="contact" d="M207.6,82.5 L203.2,85.0"/>
+  <path class="contact" d="M256.1,59.5 L251.7,62.0"/>
+  <path class="contact" d="M211.9,85.0 L207.6,87.5"/>
+  <path class="contact" d="M260.4,62.0 L256.1,64.5"/>
+  <path class="contact" d="M216.2,87.5 L211.9,90.0"/>
+  <path class="contact" d="M264.7,64.5 L260.4,67.0"/>
+  <path class="contact" d="M220.6,90.0 L216.2,92.5"/>
+  <path class="contact" d="M269.1,67.0 L264.7,69.5"/>
+  <path class="contact" d="M224.9,92.5 L220.6,95.0"/>
+  <path class="contact" d="M273.4,69.5 L269.1,72.0"/>
+  <path class="contact" d="M229.2,95.0 L224.9,97.5"/>
+  <path class="contact" d="M277.7,72.0 L273.4,74.5"/>
+  <path class="contact" d="M233.5,97.5 L229.2,100.0"/>
+  <path class="contact" d="M282.0,74.5 L277.7,77.0"/>
+  <path class="contact" d="M237.9,100.0 L233.5,102.5"/>
+  <path class="contact" d="M286.4,77.0 L282.0,79.5"/>
+  <path class="contact" d="M242.2,102.5 L237.9,105.0"/>
+  <path class="contact" d="M290.7,79.5 L286.4,82.0"/>
+  <path class="contact" d="M246.5,105.0 L242.2,107.5"/>
+  <path class="contact" d="M295.0,82.0 L290.7,84.5"/>
+  <path class="contact" d="M250.9,107.5 L246.5,110.0"/>
+  <path class="contact" d="M299.4,84.5 L295.0,87.0"/>
+  <path class="contact" d="M255.2,110.0 L250.9,112.5"/>
+  <path class="contact" d="M303.7,87.0 L299.4,89.5"/>
+  <path class="contact" d="M259.5,112.5 L255.2,115.0"/>
+  <path class="contact" d="M223.2,49.5 L227.5,52.0"/>
+  <path class="contact" d="M300.2,94.0 L304.6,96.5"/>
+  <path class="contact" d="M218.8,52.0 L223.2,54.5"/>
+  <path class="contact" d="M295.9,96.5 L300.2,99.0"/>
+  <path class="contact" d="M214.5,54.5 L218.8,57.0"/>
+  <path class="contact" d="M291.6,99.0 L295.9,101.5"/>
+  <path class="contact" d="M210.2,57.0 L214.5,59.5"/>
+  <path class="contact" d="M287.2,101.5 L291.6,104.0"/>
+  <path class="contact" d="M205.8,59.5 L210.2,62.0"/>
+  <path class="contact" d="M282.9,104.0 L287.2,106.5"/>
+  <path class="contact" d="M201.5,62.0 L205.8,64.5"/>
+  <path class="contact" d="M278.6,106.5 L282.9,109.0"/>
+  <path class="contact" d="M197.2,64.5 L201.5,67.0"/>
+  <path class="contact" d="M274.2,109.0 L278.6,111.5"/>
+  <path class="contact" d="M192.8,67.0 L197.2,69.5"/>
+  <path class="contact" d="M269.9,111.5 L274.2,114.0"/>
+  <path class="contact" d="M188.5,69.5 L192.8,72.0"/>
+  <path class="contact" d="M265.6,114.0 L269.9,116.5"/>
+  <polygon class="left package" points="191.1,68.0 263.9,110.0 263.9,116.0 191.1,74.0"/>
+  <polygon class="right package" points="303.7,87.0 263.9,110.0 263.9,116.0 303.7,93.0"/>
+  <polygon class="face package" points="230.9,45.0 303.7,87.0 263.9,110.0 191.1,68.0"/>
+  <polygon class="left metal lit" points="198.0,65.0 263.9,103.0 263.9,106.0 198.0,68.0"/>
+  <polygon class="right metal lit" points="296.8,84.0 263.9,103.0 263.9,106.0 296.8,87.0"/>
+  <polygon class="face metal lit" points="230.9,46.0 296.8,84.0 263.9,103.0 198.0,65.0"/>
+  <polygon class="bevel" points="230.9,49.0 291.6,84.0 263.9,100.0 203.2,65.0"/>
+  <ellipse class="mark" cx="230.9" cy="48.7" rx="1.9" ry="1.1"/>
+  <polygon class="microcell" points="238.7,60.1 250.0,66.6 243.1,70.6 231.8,64.1"/>
+  <polygon class="microcell" points="256.9,70.6 268.2,77.1 261.3,81.1 250.0,74.6"/>
+  <polygon class="microcell" points="275.1,81.1 286.4,87.6 279.4,91.6 268.2,85.1"/>
+  <polygon class="microcell" points="225.8,67.6 237.0,74.1 230.1,78.1 218.8,71.6"/>
+  <polygon class="microcell" points="243.9,78.1 255.2,84.6 248.3,88.6 237.0,82.1"/>
+  <polygon class="microcell" points="262.1,88.6 273.4,95.1 266.5,99.1 255.2,92.6"/>
+  <path class="accent" d="M210.2,68.5 L260.4,97.5"/>
+  <path class="etch" d="M213.6,43.7 L208.4,46.7"/>
+  <path class="etch" d="M218.0,46.2 L212.8,49.2"/>
+  <path class="etch" d="M311.5,100.2 L306.3,103.2"/>
+  <path class="etch" d="M315.8,102.7 L310.6,105.7"/>
+  <path class="etch" d="M320.1,105.2 L315.0,108.2"/>
+  <ellipse class="socket" cx="280.3" cy="133.5" rx="5.1" ry="3.0"/>
+  <ellipse class="via" cx="280.3" cy="133.3" rx="2.7" ry="1.6"/>
+  <path class="active-track" d="M252.6,113.5 L249.1,115.5 L280.3,133.5" id="input-track"/>
+  <g class="motion" opacity="0">
+    <circle r="6.0" class="halo"/>
+    <circle r="2.8" class="packet"/>
+    <animateMotion dur="7s" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.085;0.172;1" repeatCount="indefinite">
+      <mpath href="#input-track" xlink:href="#input-track"/>
+    </animateMotion>
+    <animate attributeName="opacity" dur="7s" values="0;0;1;1;0;0" keyTimes="0;0.085;0.097;0.160;0.172;1" repeatCount="indefinite"/>
+  </g>
+  <path class="leader" d="M366.0,105.0 L389.0,118.3 L413.0,118.3"/>
+  <text class="label" x="425" y="124.3">Compile kernel</text>
+  <path class="leader" d="M366.0,185.0 L389.0,198.3 L413.0,198.3"/>
+  <text class="label focus" x="425" y="204.3">Disk cache</text>
+  <path class="leader" d="M366.0,265.0 L389.0,278.3 L413.0,278.3"/>
+  <text class="label" x="425" y="284.3">Reload kernel</text>
 </svg>
