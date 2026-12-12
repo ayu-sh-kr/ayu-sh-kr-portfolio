@@ -6,7 +6,7 @@ An order receipt can still be waiting in a mail queue after the shop’s app get
 
 Haraka is a Node.js SMTP server. Plugins can run at points such as recipient validation and message acceptance. Once the relay receives the full message, it writes it to the on-disk queue, syncs the file and its directory, and then replies with SMTP status `250`.
 
-![Haraka syncs the message to disk before returning SMTP 250. A delivery worker takes it from the queue and retries if the destination temporarily refuses it.](/news/assets/haraka-v4-durable-smtp-mail-suite/smtp-acceptance.svg)
+![A receipt enters Haraka’s SMTP listener and is synced to the disk queue before the relay returns 250. The delivery worker keeps the receipt queued after a temporary failure and relays it on the retry.](/news/assets/haraka-v4-durable-smtp-mail-suite/smtp-acceptance.svg)
 
 A delivery worker then contacts the recipient’s mail server. On a temporary failure, the message stays queued for another attempt. The first `250` means Haraka has taken responsibility for the message. A later success reply from the destination confirms that the next server accepted it.
 

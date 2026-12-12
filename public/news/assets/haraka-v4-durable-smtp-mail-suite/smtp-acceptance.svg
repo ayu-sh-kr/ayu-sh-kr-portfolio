@@ -1,54 +1,373 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="660" height="266" viewBox="0 0 660 266" role="img" aria-labelledby="title desc">
-  <title id="title">Two replies, two responsibilities</title>
-  <desc id="desc">An app submits a receipt. Haraka syncs the message to its queue before replying 250. A separate attempt sends it to the destination mail server.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="660" height="310" viewBox="0 0 660 310" role="img" aria-labelledby="title desc">
+  <title id="title">Haraka's durable SMTP relay</title>
+  <desc id="desc">A receipt enters the SMTP listener and is written to the disk queue. Only after the file and directory sync does the sender receive 250. A delivery worker sends the queued receipt to the destination. A temporary failure leaves it in the queue during backoff. The worker retries and completes delivery after the destination accepts it.</desc>
   <style>
-    text { text-anchor: middle; font-family: system-ui, sans-serif; fill: #eee; }
-    .title { font-size: 23px; }
-    .label { font-size: 20px; }
-    .sub { font-size: 16px; fill: #b8bab3; }
-    .cue { font-size: 17px; fill: #c7d99c; }
-    path, rect, circle { stroke-linejoin: round; stroke-linecap: round; }
-    .face { fill: #343638; stroke: #666965; }
-    .side { fill: #222326; stroke: #5b6058; }
-    .body { fill: #33363a; stroke: #a2a59e; }
-    .accent { fill: #445039; stroke: #b7cb8f; }
-    .trace { fill: none; stroke: #bdd093; stroke-width: 2; }
-    .quiet { fill: none; stroke: #747970; stroke-width: 1.5; }
+    .face,.left,.right { stroke:#666b67;stroke-width:.95;stroke-linejoin:round; }
+    .face { fill:url(#top); }
+    .left { fill:#2a2d2b; }
+    .right { fill:#222624; }
+    .rail-base.face { fill:#282b2a; }
+    .rail-base.right { fill:#202322; }
+    .base.face,.metal.face { fill:url(#metal); }
+    .relay.face { fill:#3a403b; }
+    .storage.face { fill:#40483d; }
+    .silicon.face,.glass { fill:#1d2120; }
+    .logic.face { fill:#4c5a43; }
+    .disk.face { fill:url(#disk); }
+    .bay { fill:#252a26;stroke:#7b8477;stroke-width:.85;stroke-linejoin:round; }
+    .glass { stroke:#848d84;stroke-width:.9; }
+    .key { fill:#91978e;fill-opacity:.77; }
+    .pilot { fill:#78806f; }
+    .pad { fill:#202522;stroke:#9ca394;stroke-width:.9; }
+    .seam,.vent,.etch,.keyline,.contact,.circuit,.track,.ingress-track,.egress-track,.leader,.stamp,.write-head { fill:none;stroke-linecap:round;stroke-linejoin:round; }
+    .seam { stroke:#59605a;stroke-width:.8; }
+    .vent,.etch { stroke:#90958c;stroke-width:.9; }
+    .keyline { stroke:#a4aca0;stroke-width:1; }
+    .contact { stroke:#a5aa93;stroke-width:1.15; }
+    .circuit { stroke:#acba94;stroke-width:1.35; }
+    .track { stroke:#a5b48e;stroke-width:1.5; }
+    .ingress-track,.egress-track { stroke:#8c9786;stroke-width:1.5; }
+    .screw { fill:#7c8379;stroke:#a6aea3;stroke-width:.6; }
+    .leader { stroke:#676e66;stroke-width:.85; }
+    .label { fill:#90988d;font:16px system-ui,sans-serif;letter-spacing:.1px; }
+    .status { fill:#c3d6a0;font:11px ui-monospace,monospace; }
+    .stamp { stroke:#dce9bc;stroke-width:.9; }
+    .write-head { stroke:#e3efc6;stroke-width:1.7; }
+    .queued-file { fill:#5d704c;stroke:#bbcea2;stroke-width:1;stroke-linejoin:round; }
+    .green { fill:#d3e5ad;stroke:#54664a;stroke-width:1; }
+    .amber { fill:#d7b98a;stroke:#735e44;stroke-width:1; }
+    @media (prefers-reduced-motion:reduce) { .motion { display:none; } }
   </style>
   <defs>
-    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M1 1 7 4 1 7" fill="none" stroke="#bdd093"/>
-    </marker>
+    <linearGradient id="top" x2=".4" y2="1"><stop stop-color="#414644"/><stop offset="1" stop-color="#303633"/></linearGradient>
+    <linearGradient id="metal" x2=".32" y2="1"><stop stop-color="#697069"/><stop offset="1" stop-color="#3e4540"/></linearGradient>
+    <linearGradient id="disk" x2=".37" y2="1"><stop stop-color="#616f56"/><stop offset="1" stop-color="#3f4b38"/></linearGradient>
+    <g id="mail-send">
+      <rect x="-6" y="-4" width="12" height="8" rx="1.3" fill="#e5edcf" stroke="#4c5b42" stroke-width="1"/>
+      <path d="M-5 -3L0 .5L5 -3" fill="none" stroke="#5f7050" stroke-width=".9"/>
+    </g>
+    <g id="reply-ok"><circle r="4.2" fill="#c7da9f" stroke="#344131" stroke-width="1"/><path d="M-2 0l1.3 1.2L2-1.4" fill="none" stroke="#46563c" stroke-width="1.1" stroke-linecap="round"/></g>
+    <g id="reply-defer"><circle r="4.2" fill="#d7b98a" stroke="#6b573c" stroke-width="1"/><path d="M-1.9 0h3.8" stroke="#6b573c" stroke-width="1.1" stroke-linecap="round"/></g>
   </defs>
-  <rect x="1" y="1" width="658" height="264" rx="14" fill="#1d1e20" stroke="#37393a"/>
-  <text class="title" x="330" y="38">Two replies, two responsibilities</text>
-  <path class="trace" marker-end="url(#arrow)" d="M161 102h128m81 0h133"/>
-  <path class="trace" marker-end="url(#arrow)" d="M288 126H164"/>
-  <text class="cue" x="224" y="93">SMTP</text>
-  <text class="cue" x="224" y="119">250 after sync</text>
-  <text class="cue" x="433" y="93">Delivery attempt</text>
-  <path class="trace" marker-end="url(#arrow)" d="M500 126H372"/>
-  <text class="cue" x="433" y="119">250 if accepted</text>
-  <g transform="translate(118 113)">
-    <path class="side" d="M-69 28 0 53 69 28v12L0 65-69 40Z"/>
-    <path class="face" d="M-69 28 0 3 69 28 0 53Z"/>
-    <rect class="body" x="-36" y="-23" width="72" height="44" rx="4"/><path class="quiet" d="M-35-21 0 3 35-21"/>
-    <text class="label" y="88">Application</text>
-    <text class="sub" y="108">Submits a receipt</text>
+  <rect x="1" y="1" width="658" height="308" rx="17" fill="#161618" stroke="#404044"/>
+  <ellipse cx="331" cy="278" rx="240" ry="16" fill="#101011" opacity=".59"/>
+  <polygon class="right rail-base" points="608.0,216.5 515.3,270.0 515.3,280.0 608.0,226.5"/>
+  <polygon class="right rail-base" points="515.3,270.0 144.7,270.0 144.7,280.0 515.3,280.0"/>
+  <polygon class="right rail-base" points="144.7,270.0 52.0,216.5 52.0,226.5 144.7,280.0"/>
+  <polygon class="face rail-base" points="126.5,173.5 533.5,173.5 608.0,216.5 515.3,270.0 144.7,270.0 52.0,216.5"/>
+  <path class="seam" d="M131.7,180.5 L528.3,180.5 L592.4,217.5"/>
+  <path class="seam" d="M71.1,218.5 L149.9,264.0 L510.1,264.0 L587.2,219.5"/>
+  <ellipse cx="127.4" cy="188.0" rx="2.5" ry="1.5" class="screw"/>
+  <path class="etch" d="M126.4,187.4 L128.3,188.6"/>
+  <ellipse cx="76.3" cy="216.5" rx="2.5" ry="1.5" class="screw"/>
+  <path class="etch" d="M75.3,215.9 L77.3,217.1"/>
+  <ellipse cx="155.9" cy="260.5" rx="2.5" ry="1.5" class="screw"/>
+  <path class="etch" d="M154.9,259.9 L156.9,261.1"/>
+  <ellipse cx="498.9" cy="260.5" rx="2.5" ry="1.5" class="screw"/>
+  <path class="etch" d="M497.9,259.9 L499.9,261.1"/>
+  <ellipse cx="582.9" cy="217.0" rx="2.5" ry="1.5" class="screw"/>
+  <path class="etch" d="M581.9,216.4 L583.9,217.6"/>
+  <path class="ingress-track" d="M211.4,218.5 L220.9,224.0 L266.8,197.5 L266.8,72.5 L275.4,77.5" id="incoming"/>
+  <path class="egress-track" d="M382.8,204.5 L389.8,208.5 L389.8,232.5 L432.2,208.0 L453.0,220.0" id="outbound"/>
+  <polygon class="left base" points="110.9,218.5 166.3,250.5 166.3,244.5 110.9,212.5"/>
+  <polygon class="right base" points="222.6,212.0 166.3,244.5 166.3,250.5 222.6,218.0"/>
+  <polygon class="face base" points="167.2,180.0 222.6,212.0 166.3,244.5 110.9,212.5"/>
+  <polygon class="left metal" points="146.4,210.0 175.0,226.5 175.0,218.5 146.4,202.0"/>
+  <polygon class="right metal" points="194.0,207.5 175.0,218.5 175.0,226.5 194.0,215.5"/>
+  <polygon class="face metal" points="165.5,191.0 194.0,207.5 175.0,218.5 146.4,202.0"/>
+  <polygon class="left metal" points="154.2,204.5 168.9,213.0 168.9,200.0 154.2,191.5"/>
+  <polygon class="right metal" points="178.4,194.5 168.9,200.0 168.9,213.0 178.4,207.5"/>
+  <polygon class="face metal" points="163.7,186.0 178.4,194.5 168.9,200.0 154.2,191.5"/>
+  <polygon class="left metal" points="132.5,182.0 178.4,208.5 178.4,167.5 132.5,141.0"/>
+  <polygon class="right metal" points="183.6,164.5 178.4,167.5 178.4,208.5 183.6,205.5"/>
+  <polygon class="face metal" points="137.7,138.0 183.6,164.5 178.4,167.5 132.5,141.0"/>
+  <polygon class="glass" points="136.7,179.6 173.9,201.1 173.9,169.1 136.7,147.6"/>
+  <path class="seam" d="M139.9,155.8 L169.4,172.8"/>
+  <path class="keyline" d="M140.8,162.2 L146.0,170.2 L140.8,172.2"/>
+  <path class="keyline" d="M148.6,177.8 L157.2,182.8"/>
+  <circle cx="153.8" cy="192.8" r="1.45" class="pilot"/>
+  <polygon class="left metal" points="122.2,216.0 157.7,236.5 157.7,233.5 122.2,213.0"/>
+  <polygon class="right metal" points="169.8,226.5 157.7,233.5 157.7,236.5 169.8,229.5"/>
+  <polygon class="face metal" points="134.3,206.0 169.8,226.5 157.7,233.5 122.2,213.0"/>
+  <polygon class="key" points="134.3,209.8 136.9,211.3 135.1,212.3 132.5,210.8"/>
+  <polygon class="key" points="129.9,212.3 132.5,213.8 130.8,214.8 128.2,213.3"/>
+  <polygon class="key" points="139.5,212.8 142.1,214.3 140.3,215.3 137.7,213.8"/>
+  <polygon class="key" points="135.1,215.3 137.7,216.8 136.0,217.8 133.4,216.3"/>
+  <polygon class="key" points="144.7,215.8 147.3,217.3 145.5,218.3 142.9,216.8"/>
+  <polygon class="key" points="140.3,218.3 142.9,219.8 141.2,220.8 138.6,219.3"/>
+  <polygon class="key" points="149.9,218.8 152.5,220.3 150.7,221.3 148.1,219.8"/>
+  <polygon class="key" points="145.5,221.3 148.1,222.8 146.4,223.8 143.8,222.3"/>
+  <polygon class="key" points="155.1,221.8 157.7,223.3 155.9,224.3 153.3,222.8"/>
+  <polygon class="key" points="150.7,224.3 153.3,225.8 151.6,226.8 149.0,225.3"/>
+  <polygon class="key" points="160.3,224.8 162.9,226.3 161.1,227.3 158.5,225.8"/>
+  <polygon class="key" points="155.9,227.3 158.5,228.8 156.8,229.8 154.2,228.3"/>
+  <ellipse cx="211.4" cy="218.5" rx="3.9" ry="2.3" class="pad"/>
+  <polygon class="left base" points="453.0,226.0 506.7,257.0 506.7,251.0 453.0,220.0"/>
+  <polygon class="right base" points="557.8,221.5 506.7,251.0 506.7,257.0 557.8,227.5"/>
+  <polygon class="face base" points="504.1,190.5 557.8,221.5 506.7,251.0 453.0,220.0"/>
+  <polygon class="left metal" points="455.6,220.5 504.9,249.0 504.9,192.0 455.6,163.5"/>
+  <polygon class="right metal" points="551.7,165.0 504.9,192.0 504.9,249.0 551.7,222.0"/>
+  <polygon class="face metal" points="502.3,136.5 551.7,165.0 504.9,192.0 455.6,163.5"/>
+  <polygon class="seam" points="502.3,140.3 544.8,164.8 504.9,187.8 462.5,163.3"/>
+  <polygon class="bay" points="459.7,212.1 499.6,235.1 499.6,228.1 459.7,205.1"/>
+  <path class="keyline" d="M463.1,210.7 L477.8,219.2"/>
+  <circle cx="495.2" cy="229.2" r="1.55" class="pilot"/>
+  <polygon class="bay" points="459.7,200.1 499.6,223.1 499.6,216.1 459.7,193.1"/>
+  <path class="keyline" d="M463.1,198.7 L477.8,207.2"/>
+  <circle cx="495.2" cy="217.2" r="1.55" class="pilot"/>
+  <polygon class="bay" points="459.7,188.1 499.6,211.1 499.6,204.1 459.7,181.1"/>
+  <path class="keyline" d="M463.1,186.7 L477.8,195.2"/>
+  <circle cx="495.2" cy="205.2" r="1.55" class="pilot"/>
+  <polygon class="glass" points="460.6,177.6 484.0,191.1 484.0,184.1 460.6,170.6"/>
+  <circle cx="495.2" cy="194.7" r="2.2" class="pilot"/>
+  <ellipse cx="453.0" cy="220.0" rx="3.9" ry="2.3" class="pad"/>
+  <polygon class="left relay" points="265.0,192.5 341.3,236.5 341.3,229.5 265.0,185.5"/>
+  <polygon class="right relay" points="395.0,198.5 341.3,229.5 341.3,236.5 395.0,205.5"/>
+  <polygon class="face relay" points="318.7,154.5 395.0,198.5 341.3,229.5 265.0,185.5"/>
+  <polygon class="seam" points="318.7,157.3 389.8,198.3 341.3,226.3 270.2,185.3"/>
+  <ellipse cx="318.7" cy="161.3" rx="2.5" ry="1.5" class="screw"/>
+  <path class="etch" d="M317.7,160.7 L319.7,161.9"/>
+  <ellipse cx="382.8" cy="198.3" rx="2.5" ry="1.5" class="screw"/>
+  <path class="etch" d="M381.8,197.7 L383.8,198.9"/>
+  <ellipse cx="341.3" cy="222.3" rx="2.5" ry="1.5" class="screw"/>
+  <path class="etch" d="M340.3,221.7 L342.3,222.9"/>
+  <ellipse cx="277.2" cy="185.3" rx="2.5" ry="1.5" class="screw"/>
+  <path class="etch" d="M276.2,184.7 L278.2,185.9"/>
+  <path class="vent" d="M275.4,195.3 L277.2,196.3"/>
+  <path class="vent" d="M279.8,197.8 L281.5,198.8"/>
+  <path class="vent" d="M284.1,200.3 L285.8,201.3"/>
+  <path class="vent" d="M288.4,202.8 L290.2,203.8"/>
+  <path class="contact" d="M331.7,167.3 L328.3,169.3"/>
+  <path class="contact" d="M301.4,184.8 L298.0,186.8"/>
+  <path class="contact" d="M336.1,169.8 L332.6,171.8"/>
+  <path class="contact" d="M305.8,187.3 L302.3,189.3"/>
+  <path class="contact" d="M340.4,172.3 L336.9,174.3"/>
+  <path class="contact" d="M310.1,189.8 L306.6,191.8"/>
+  <path class="contact" d="M344.7,174.8 L341.3,176.8"/>
+  <path class="contact" d="M314.4,192.3 L310.9,194.3"/>
+  <path class="contact" d="M349.1,177.3 L345.6,179.3"/>
+  <path class="contact" d="M318.7,194.8 L315.3,196.8"/>
+  <path class="contact" d="M353.4,179.8 L349.9,181.8"/>
+  <path class="contact" d="M323.1,197.3 L319.6,199.3"/>
+  <path class="contact" d="M357.7,182.3 L354.2,184.3"/>
+  <path class="contact" d="M327.4,199.8 L323.9,201.8"/>
+  <path class="contact" d="M362.0,184.8 L358.6,186.8"/>
+  <path class="contact" d="M331.7,202.3 L328.3,204.3"/>
+  <path class="contact" d="M366.4,187.3 L362.9,189.3"/>
+  <path class="contact" d="M336.1,204.8 L332.6,206.8"/>
+  <path class="contact" d="M370.7,189.8 L367.2,191.8"/>
+  <path class="contact" d="M340.4,207.3 L336.9,209.3"/>
+  <polygon class="left silicon" points="298.0,183.5 343.0,209.5 343.0,205.5 298.0,179.5"/>
+  <polygon class="right silicon" points="369.8,190.0 343.0,205.5 343.0,209.5 369.8,194.0"/>
+  <polygon class="face silicon" points="324.8,164.0 369.8,190.0 343.0,205.5 298.0,179.5"/>
+  <polygon class="left logic" points="303.2,179.5 343.0,202.5 343.0,200.5 303.2,177.5"/>
+  <polygon class="right logic" points="364.6,188.0 343.0,200.5 343.0,202.5 364.6,190.0"/>
+  <polygon class="face logic" points="324.8,165.0 364.6,188.0 343.0,200.5 303.2,177.5"/>
+  <polygon class="seam" points="324.8,166.8 361.2,187.8 343.0,198.3 306.6,177.3"/>
+  <path class="circuit" d="M323.1,173.0 L343.0,184.5 L334.3,189.5 L344.7,195.5"/>
+  <circle cx="344.7" cy="195.5" r="1.8" class="pilot"/>
+  <ellipse cx="308.3" cy="204.5" rx="3.9" ry="2.3" class="pad"/>
+  <ellipse cx="382.8" cy="204.5" rx="3.9" ry="2.3" class="pad"/>
+  <path class="etch" d="M369.0,195.5 L376.8,200.0"/>
+  <path class="etch" d="M362.9,199.0 L370.7,203.5"/>
+  <path class="etch" d="M356.8,202.5 L364.6,207.0"/>
+  <path class="etch" d="M350.8,206.0 L358.6,210.5"/>
+  <path class="etch" d="M344.7,209.5 L352.5,214.0"/>
+  <polygon class="left storage" points="265.0,144.5 341.3,188.5 341.3,181.5 265.0,137.5"/>
+  <polygon class="right storage" points="395.0,150.5 341.3,181.5 341.3,188.5 395.0,157.5"/>
+  <polygon class="face storage" points="318.7,106.5 395.0,150.5 341.3,181.5 265.0,137.5"/>
+  <polygon class="seam" points="318.7,109.3 389.8,150.3 341.3,178.3 270.2,137.3"/>
+  <ellipse cx="318.7" cy="113.3" rx="2.5" ry="1.5" class="screw"/>
+  <path class="etch" d="M317.7,112.7 L319.7,113.9"/>
+  <ellipse cx="382.8" cy="150.3" rx="2.5" ry="1.5" class="screw"/>
+  <path class="etch" d="M381.8,149.7 L383.8,150.9"/>
+  <ellipse cx="341.3" cy="174.3" rx="2.5" ry="1.5" class="screw"/>
+  <path class="etch" d="M340.3,173.7 L342.3,174.9"/>
+  <ellipse cx="277.2" cy="137.3" rx="2.5" ry="1.5" class="screw"/>
+  <path class="etch" d="M276.2,136.7 L278.2,137.9"/>
+  <path class="vent" d="M275.4,147.3 L277.2,148.3"/>
+  <path class="vent" d="M279.8,149.8 L281.5,150.8"/>
+  <path class="vent" d="M284.1,152.3 L285.8,153.3"/>
+  <path class="vent" d="M288.4,154.8 L290.2,155.8"/>
+  <polygon class="left metal" points="287.6,138.5 337.8,167.5 337.8,164.5 287.6,135.5"/>
+  <polygon class="right metal" points="370.7,145.5 337.8,164.5 337.8,167.5 370.7,148.5"/>
+  <polygon class="face metal" points="320.5,116.5 370.7,145.5 337.8,164.5 287.6,135.5"/>
+  <polygon class="left disk" points="293.6,136.0 336.9,161.0 336.9,156.0 293.6,131.0"/>
+  <polygon class="right disk" points="364.6,140.0 336.9,156.0 336.9,161.0 364.6,145.0"/>
+  <polygon class="face disk" points="321.3,115.0 364.6,140.0 336.9,156.0 293.6,131.0"/>
+  <polygon class="bay" points="321.3,118.8 357.7,139.8 336.9,151.8 300.6,130.8"/>
+  <path class="keyline" d="M322.2,124.2 L348.2,139.2"/>
+  <path class="keyline" d="M317.0,127.2 L339.5,140.2"/>
+  <path class="keyline" d="M311.8,130.2 L330.0,140.7"/>
+  <ellipse cx="330.9" cy="160.5" rx="3.9" ry="2.3" class="pad"/>
+  <ellipse cx="308.3" cy="156.5" rx="3.9" ry="2.3" class="pad"/>
+  <ellipse cx="341.3" cy="170.5" rx="3.9" ry="2.3" class="pad"/>
+  <path class="contact" d="M362.0,143.5 L365.5,145.5"/>
+  <path class="contact" d="M358.6,145.5 L362.0,147.5"/>
+  <path class="contact" d="M355.1,147.5 L358.6,149.5"/>
+  <path class="contact" d="M351.7,149.5 L355.1,151.5"/>
+  <path class="contact" d="M348.2,151.5 L351.7,153.5"/>
+  <path class="contact" d="M344.7,153.5 L348.2,155.5"/>
+  <path class="contact" d="M341.3,155.5 L344.7,157.5"/>
+  <polygon class="left relay" points="265.0,91.5 341.3,135.5 341.3,128.5 265.0,84.5"/>
+  <polygon class="right relay" points="395.0,97.5 341.3,128.5 341.3,135.5 395.0,104.5"/>
+  <polygon class="face relay" points="318.7,53.5 395.0,97.5 341.3,128.5 265.0,84.5"/>
+  <polygon class="seam" points="318.7,56.3 389.8,97.3 341.3,125.3 270.2,84.3"/>
+  <ellipse cx="318.7" cy="60.3" rx="2.5" ry="1.5" class="screw"/>
+  <path class="etch" d="M317.7,59.7 L319.7,60.9"/>
+  <ellipse cx="382.8" cy="97.3" rx="2.5" ry="1.5" class="screw"/>
+  <path class="etch" d="M381.8,96.7 L383.8,97.9"/>
+  <ellipse cx="341.3" cy="121.3" rx="2.5" ry="1.5" class="screw"/>
+  <path class="etch" d="M340.3,120.7 L342.3,121.9"/>
+  <ellipse cx="277.2" cy="84.3" rx="2.5" ry="1.5" class="screw"/>
+  <path class="etch" d="M276.2,83.7 L278.2,84.9"/>
+  <path class="vent" d="M275.4,94.3 L277.2,95.3"/>
+  <path class="vent" d="M279.8,96.8 L281.5,97.8"/>
+  <path class="vent" d="M284.1,99.3 L285.8,100.3"/>
+  <path class="vent" d="M288.4,101.8 L290.2,102.8"/>
+  <path class="contact" d="M332.6,65.8 L329.1,67.8"/>
+  <path class="contact" d="M303.2,82.8 L299.7,84.8"/>
+  <path class="contact" d="M336.9,68.3 L333.5,70.3"/>
+  <path class="contact" d="M307.5,85.3 L304.0,87.3"/>
+  <path class="contact" d="M341.3,70.8 L337.8,72.8"/>
+  <path class="contact" d="M311.8,87.8 L308.3,89.8"/>
+  <path class="contact" d="M345.6,73.3 L342.1,75.3"/>
+  <path class="contact" d="M316.1,90.3 L312.7,92.3"/>
+  <path class="contact" d="M349.9,75.8 L346.5,77.8"/>
+  <path class="contact" d="M320.5,92.8 L317.0,94.8"/>
+  <path class="contact" d="M354.2,78.3 L350.8,80.3"/>
+  <path class="contact" d="M324.8,95.3 L321.3,97.3"/>
+  <path class="contact" d="M358.6,80.8 L355.1,82.8"/>
+  <path class="contact" d="M329.1,97.8 L325.7,99.8"/>
+  <path class="contact" d="M362.9,83.3 L359.4,85.3"/>
+  <path class="contact" d="M333.5,100.3 L330.0,102.3"/>
+  <path class="contact" d="M367.2,85.8 L363.8,87.8"/>
+  <path class="contact" d="M337.8,102.8 L334.3,104.8"/>
+  <polygon class="left silicon" points="299.7,81.5 341.3,105.5 341.3,101.5 299.7,77.5"/>
+  <polygon class="right silicon" points="367.2,86.5 341.3,101.5 341.3,105.5 367.2,90.5"/>
+  <polygon class="face silicon" points="325.7,62.5 367.2,86.5 341.3,101.5 299.7,77.5"/>
+  <polygon class="left metal" points="304.9,77.5 341.3,98.5 341.3,96.5 304.9,75.5"/>
+  <polygon class="right metal" points="362.0,84.5 341.3,96.5 341.3,98.5 362.0,86.5"/>
+  <polygon class="face metal" points="325.7,63.5 362.0,84.5 341.3,96.5 304.9,75.5"/>
+  <polygon class="seam" points="325.7,65.3 358.6,84.3 341.3,94.3 308.3,75.3"/>
+  <path class="circuit" d="M325.7,69.5 L335.2,75.0 L330.9,77.5 L344.7,85.5 L339.5,88.5 L344.7,91.5"/>
+  <circle cx="344.7" cy="91.5" r="1.7" class="pilot"/>
+  <ellipse cx="275.4" cy="77.5" rx="3.9" ry="2.3" class="pad"/>
+  <ellipse cx="341.3" cy="117.5" rx="3.9" ry="2.3" class="pad"/>
+  <path class="track" d="M275.4,77.5 L296.2,89.5 L301.4,86.5 L348.2,113.5 L341.3,117.5 L341.3,170.5 L338.7,172.0 L324.8,164.0 L330.9,160.5" id="spool-write"/>
+  <path class="track" d="M330.9,160.5 L323.1,165.0 L308.3,156.5 L308.3,204.5 L335.2,220.0 L372.4,198.5 L382.8,204.5" id="dispatch"/>
+  <path class="leader" d="M392.4,99.0l12,6.9h8"/>
+  <text x="417.4" y="111.0" class="label">SMTP</text>
+  <path class="leader" d="M270.2,134.5l-14,-8.1h-10"/>
+  <text class="label" x="241.2" y="131.4" text-anchor="end">Disk queue</text>
+  <path class="leader" d="M336.9,234.0v11"/>
+  <text class="label" x="336.9" y="261.0" text-anchor="middle">Worker</text>
+  <g class="motion" opacity="0">
+    <use href="#mail-send"/>
+    <animateMotion dur="16s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.039;0.161;1">
+      <mpath href="#incoming" xlink:href="#incoming"/>
+    </animateMotion>
+      <animate attributeName="opacity" dur="16s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.039;0.051;0.149;0.161;1"/>
   </g>
-  <g transform="translate(330 113)">
-    <path class="side" d="M-69 28 0 53 69 28v12L0 65-69 40Z"/>
-    <path class="face" d="M-69 28 0 3 69 28 0 53Z"/>
-    <path class="accent" d="M-30-13 0-24 30-13v31L0 29-30 18Z"/><path class="trace" d="M-30-13 0-2l30-11M0-2v31"/>
-    <text class="label" y="88">Haraka</text>
-    <text class="sub" y="108">Syncs the queue</text>
+  <g class="motion" opacity="0">
+    <use href="#mail-send"/>
+    <animateMotion dur="16s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.161;0.257;1">
+      <mpath href="#spool-write" xlink:href="#spool-write"/>
+    </animateMotion>
+      <animate attributeName="opacity" dur="16s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.161;0.173;0.245;0.257;1"/>
   </g>
-  <g transform="translate(542 113)">
-    <path class="side" d="M-69 28 0 53 69 28v12L0 65-69 40Z"/>
-    <path class="face" d="M-69 28 0 3 69 28 0 53Z"/>
-    <rect class="body" x="-30" y="-27" width="60" height="49" rx="4"/><path class="quiet" d="M-21-13h42m-42 13h42m-42 13h42"/><circle cx="19" cy="13" r="3" fill="#bdd093"/>
-    <text class="label" y="88">Destination</text>
-    <text class="sub" y="108">Accepts delivery</text>
+  <g id="sync-sweep" class="motion" opacity="0">
+  <path class="write-head" d="M321.3,121.3 L351.7,138.8"/>
+      <animate attributeName="opacity" dur="16s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.257;0.267;0.305;0.315;1"/>
+    <animateTransform attributeName="transform" type="translate" dur="16s" repeatCount="indefinite" values="0 0;0 0;-15.6 9;-15.6 9" keyTimes="0;.257;.315;1"/>
   </g>
-  <text class="sub" x="330" y="248">A temporary delivery failure puts the next attempt back on the queue.</text>
+  <g class="motion" opacity="0" id="durable-queue-entry">
+  <polygon class="queued-file" points="323.9,125.9 343.0,136.9 331.7,143.4 312.7,132.4"/>
+  <path class="stamp" d="M323.9,125.5 L326.5,135.0 L343.0,136.5"/>
+  <circle cx="337.8" cy="149.7" r="2.3" class="green"/>
+      <animate attributeName="opacity" dur="16s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.315;0.327;0.926;0.951;1"/>
+  </g>
+  <g class="motion" opacity="0">
+    <use href="#reply-ok"/>
+    <animateMotion dur="16s" repeatCount="indefinite" calcMode="linear" keyPoints="1;1;0;0" keyTimes="0;0.334;0.448;1">
+      <mpath href="#incoming" xlink:href="#incoming"/>
+    </animateMotion>
+      <animate attributeName="opacity" dur="16s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.334;0.346;0.436;0.448;1"/>
+  </g>
+  <g class="motion" opacity="0" id="sender-accepted">
+  <text class="status" x="161.5" y="179.3">250</text>
+      <animate attributeName="opacity" dur="16s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.449;0.46;0.926;0.951;1"/>
+  </g>
+  <g class="motion" opacity="0">
+    <use href="#mail-send"/>
+    <animateMotion dur="16s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.456;0.532;1">
+      <mpath href="#dispatch" xlink:href="#dispatch"/>
+    </animateMotion>
+      <animate attributeName="opacity" dur="16s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.456;0.468;0.52;0.532;1"/>
+  </g>
+  <g class="motion" opacity="0">
+    <use href="#mail-send"/>
+    <animateMotion dur="16s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.532;0.61;1">
+      <mpath href="#outbound" xlink:href="#outbound"/>
+    </animateMotion>
+      <animate attributeName="opacity" dur="16s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.532;0.544;0.598;0.61;1"/>
+  </g>
+  <g class="motion" opacity="0" id="destination-deferred">
+  <circle cx="495.2" cy="194.7" r="3.1" class="amber"/>
+      <animate attributeName="opacity" dur="16s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.611;0.624;0.683;0.704;1"/>
+  </g>
+  <g class="motion" opacity="0">
+    <use href="#reply-defer"/>
+    <animateMotion dur="16s" repeatCount="indefinite" calcMode="linear" keyPoints="1;1;0;0" keyTimes="0;0.614;0.687;1">
+      <mpath href="#outbound" xlink:href="#outbound"/>
+    </animateMotion>
+      <animate attributeName="opacity" dur="16s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.614;0.626;0.675;0.687;1"/>
+  </g>
+  <g class="motion" opacity="0" id="worker-backoff">
+  <circle cx="344.7" cy="195.5" r="2.6" class="amber"/>
+      <animate attributeName="opacity" dur="16s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.687;0.7;0.726;0.742;1"/>
+  </g>
+  <g class="motion" opacity="0">
+  <circle cx="317.0" cy="180.3" r="1.5" class="amber"/>
+      <animate attributeName="opacity" dur="16s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.69;0.696;0.704;0.715;1"/>
+  </g>
+  <g class="motion" opacity="0">
+  <circle cx="323.1" cy="183.8" r="1.5" class="amber"/>
+      <animate attributeName="opacity" dur="16s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.702;0.708;0.716;0.727;1"/>
+  </g>
+  <g class="motion" opacity="0">
+  <circle cx="329.1" cy="187.3" r="1.5" class="amber"/>
+      <animate attributeName="opacity" dur="16s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.714;0.72;0.728;0.739;1"/>
+  </g>
+  <g class="motion" opacity="0">
+    <use href="#mail-send"/>
+    <animateMotion dur="16s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.731;0.776;1">
+      <mpath href="#dispatch" xlink:href="#dispatch"/>
+    </animateMotion>
+      <animate attributeName="opacity" dur="16s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.731;0.742;0.765;0.776;1"/>
+  </g>
+  <g class="motion" opacity="0">
+    <use href="#mail-send"/>
+    <animateMotion dur="16s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.776;0.846;1">
+      <mpath href="#outbound" xlink:href="#outbound"/>
+    </animateMotion>
+      <animate attributeName="opacity" dur="16s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.776;0.788;0.834;0.846;1"/>
+  </g>
+  <g class="motion" opacity="0" id="destination-accepted">
+  <circle cx="495.2" cy="194.7" r="3.2" class="green"/>
+  <circle cx="495.2" cy="205.2" r="2.4" class="green"/>
+      <animate attributeName="opacity" dur="16s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.848;0.86;0.949;0.979;1"/>
+  </g>
+  <g class="motion" opacity="0">
+    <use href="#reply-ok"/>
+    <animateMotion dur="16s" repeatCount="indefinite" calcMode="linear" keyPoints="1;1;0;0" keyTimes="0;0.85;0.924;1">
+      <mpath href="#outbound" xlink:href="#outbound"/>
+    </animateMotion>
+      <animate attributeName="opacity" dur="16s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.85;0.862;0.912;0.924;1"/>
+  </g>
+  <g class="motion" opacity="0" id="worker-complete">
+  <circle cx="344.7" cy="195.5" r="2.6" class="green"/>
+      <animate attributeName="opacity" dur="16s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.924;0.936;0.952;0.979;1"/>
+  </g>
 </svg>
