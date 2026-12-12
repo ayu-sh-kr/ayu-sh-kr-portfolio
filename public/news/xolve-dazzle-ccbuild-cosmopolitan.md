@@ -1,27 +1,30 @@
-# Xolve, Dazzle, ccbuild and Cosmopolitan: four changes from query to binary
+# Xolve, Dazzle, ccbuild and Cosmopolitan Libc
 
-When a report takes a second to return, the wait might be in the query or in starting the program that runs it. A slow rebuild is a different problem, and so is getting the finished tool to run on another operating system.
+Xolve’s sample sales query took about a second on its first run. Repeated in the same JVM, it took about 26 milliseconds. That gap matters for a scheduled report that starts a fresh process every time. Xolve’s prototype shows how much of the setup can be reused.
 
-Four projects touch those points this week. Xolve combines work inside a JVM query. Dazzle 0.4 changes what its compiler emits. ccbuild lets C++ describe its own build. Cosmopolitan Libc 5.0 changes what a portable C program can rely on once it runs.
+The other three projects change how developers build and ship a program. Dazzle 0.4 switches to C output, ccbuild lets C++ projects describe their build in C++, and Cosmopolitan Libc 5.0 updates the runtime inside a portable executable.
 
-## Xolve runs several query steps together
+![Four separate workflows. Xolve processes Parquet batches with a generated kernel. Dazzle emits C for a C compiler. ccbuild passes the target graph from build.cc to Ninja. Cosmopolitan packages native code to run on supported systems.](/news/assets/xolve-dazzle-ccbuild-cosmopolitan/four-execution-paths.svg)
 
-[Xolve](https://github.com/paulk-asert/xolve) is an early JVM execution engine that can sit beneath tools such as Spark SQL. In the project’s sales example, it skips Parquet row groups that cannot match, then filters the remaining rows, looks up a region and counts the matches. Xolve generates a **kernel**, a routine that performs those steps together for each batch. It can run that routine on the CPU or send suitable work to a GPU through TornadoVM.
+## Xolve reuses the code it generates for a query
 
-Generating that routine has a cost when a process starts. The [Xolve team’s CPU startup test](https://github.com/paulk-asert/xolve/blob/main/DESIGN.md#5zd-built-start-up-with-a-leyden-aot-cache-and-an-on-disk-kernel-cache) used JDK 25 on an Apple M4 Pro, with one million rows across four Parquet files. The JVM cache preserves startup work; a separate disk cache keeps the generated kernel so Groovy needn’t compile it again.
+Xolve is a prototype query engine that runs on the JVM. Spark SQL can keep planning the query and pass supported filtering and column calculations to Xolve. In the project’s sales examples, Xolve reads Parquet into Arrow batches, filters rows by price, and computes values such as revenue. It generates a **kernel**, a routine that can perform several of those steps in one pass through a batch. The CPU can run that routine, and TornadoVM can compile suitable kernels for a GPU.
 
-| CPU measurement | Neither cache | Both caches |
+Groovy compiles the generated routine on the first run. Xolve can save those compiled classes on disk so the next process can load them. A separate JVM cache, built with Project Leyden, saves work the JVM does to load and link classes. The project timed both together on an Apple M4 Pro with JDK 25, using a million rows in four Parquet files.
+
+| CPU startup measurement | Neither cache | Both caches |
 | --- | ---: | ---: |
+| Kernel compilation or loading | ~410 ms | 3–6 ms |
 | First query | ~1,010 ms | ~275 ms |
 | Whole benchmark process | ~1.27 s | ~0.47 s |
 
-That makes startup worth checking for a short-lived reporting job. A long-running service should measure repeat queries separately.
+With both caches in place, the fresh process still opens the data and runs the query. It can get to that work sooner because the JVM classes and the compiled query routine are ready to load.
 
-## Dazzle 0.4 emits C instead of C++
+## Dazzle 0.4 generates C
 
-[Dazzle 0.4](https://dazzle-lang.github.io/project/status/#what-04-brought) switches its generated output from C++ to C. Dazzle still checks references and decides where values live before handing the generated code to a C compiler. It can still call into C++ libraries through generated C wrappers. Time spent compiling the program and time spent running it are separate questions.
+Dazzle is a systems language that checks how references are used and decides where to allocate values. Version 0.4, released December 7, emits C after those checks and passes it to a compiler such as Clang or GCC. When a program uses a C++ library, Dazzle generates C wrappers for the calls across that boundary.
 
-The [project’s release benchmarks](https://dazzle-lang.github.io/project/benchmarks/) report median runtimes over 10 runs on a Ryzen 7 H 255, using Clang 19 for generated C and for the equivalent C++ programs.
+On Linux and Windows, the release includes the Tiny C Compiler for debug builds. The project reports about a quarter of a second to rebuild a one-function edit in its 4,000-line game. The runtime table covers a separate test. Dazzle’s December 8 benchmark timed whole programs on a Ryzen 7 H 255, built with Clang 19 at the same optimization level. The values are medians of ten runs.
 
 | Workload | Dazzle | C++ |
 | --- | ---: | ---: |
@@ -29,29 +32,27 @@ The [project’s release benchmarks](https://dazzle-lang.github.io/project/bench
 | Parallel N-body simulation | 260 ms | 266 ms |
 | Ray tracing | 466 ms | 454 ms |
 
-Word count gained more than the other two workloads; the ray tracer was slightly slower. The programs use their respective standard libraries, so the results reflect those choices as well as the compiler.
+Word count shows the largest runtime difference of the three. The N-body simulation and ray tracer finish within a few percent of their C++ counterparts.
 
-## ccbuild writes the build plan in C++
+## ccbuild turns a C++ file into a Ninja build plan
 
-[ccbuild](https://github.com/aniket-ray/ccbuild) puts targets, compiler flags and dependencies in a regular `build.cc` file. The CLI compiles that file into a cached runner. The runner constructs and validates the dependency graph, then hands the actual compile and link work to Ninja.
+With ccbuild, a project declares its targets, compiler options and dependencies in `build.cc`. The CLI compiles that file into a cached runner. Running it builds the dependency graph in memory, checks for duplicate targets and cycles, and hands the compile and link steps to Ninja.
 
-The [maintainer’s example](https://github.com/aniket-ray/ccbuild#3-build--run) describes one static library and one executable. Its clean build runs two compile steps, one archive step and one link step. Those counts help explain what Ninja gets to skip on a repeat build; they don’t tell you how long the build takes. The documented bootstrap still uses CMake on Linux or macOS.
+The maintainer’s example has a static library, `utils`, and an executable, `myapp`. A clean build compiles two source files, archives the library and links the executable. After an edit to `main.cc`, Ninja can reuse the unchanged library and rebuild the executable. ccbuild itself is bootstrapped with CMake on Linux or macOS and can then rebuild itself from its own `build.cc`.
 
-## Cosmopolitan Libc 5.0 makes portable C builds easier to keep working
+## Cosmopolitan Libc 5.0 improves SQLite file locking on Windows
 
-[Cosmopolitan Libc 5.0](https://github.com/jart/cosmopolitan/releases/tag/5.0.0) updates the toolchain and C runtime behind **Actually Portable Executables**. The format packages a native program so the same artifact can run on supported systems rather than shipping a separate build for each OS.
+Cosmopolitan’s C and C++ toolchain produces an **Actually Portable Executable**. A single file contains native code and the startup information needed to launch on supported systems, including Linux, macOS and Windows. Once it starts, Cosmopolitan supplies C library functions for the host it is running on.
 
-Version 5.0 adds C11 threads and improves Windows path handling and file locking. File locking is the one to check if a portable command-line tool embeds SQLite: launching on Windows is only the first step. Two processes opening the same database are a more useful test of the new behavior.
+Version 5.0 improves Windows path handling, adds C11 threads and implements `fcntl` file locking on Windows. That last change matters to a portable tool that embeds SQLite. If two processes open the same database, SQLite relies on file locks to coordinate access.
 
-![Four separate execution paths: Xolve fuses work on row batches; Dazzle emits C for a system compiler; ccbuild hands a C++ target graph to Ninja; Cosmopolitan packages native code for supported operating systems.](/news/assets/xolve-dazzle-ccbuild-cosmopolitan/four-execution-paths.svg)
+## What to measure in your workflow
 
-## Measure the part that makes you wait
-
-For a slow report, separate Xolve’s first answer from a warm query. For a Dazzle program, record the edit-to-build time separately from runtime. For ccbuild, check what Ninja rebuilds after one source edit and one header edit. For Cosmopolitan, run the same executable on the systems you ship to and exercise the behavior that matters there. Each check tells you whether the change helps where you actually need it.
+For a scheduled Xolve report, time from process launch to the first answer. For Dazzle and ccbuild, a one-file edit tells you more about everyday development than a clean build alone. Dazzle changes how that file gets compiled, while ccbuild helps determine what has to be rebuilt. Once the executable ships, check that the same operation works on each target system. For a Cosmopolitan tool that embeds SQLite, that includes opening the same database from two processes.
 
 ## Sources
 
-- [Xolve design and startup measurements](https://github.com/paulk-asert/xolve/blob/main/DESIGN.md)
-- [Dazzle 0.4 project notes and benchmarks](https://dazzle-lang.github.io/project/benchmarks/)
-- [ccbuild source, build example and architecture](https://github.com/aniket-ray/ccbuild)
+- [Xolve design and startup measurements](https://github.com/paulk-asert/xolve/blob/927a90d76698f74eaf11a4af5a453f2f3be6b9f2/DESIGN.md#5zd-built-start-up-with-a-leyden-aot-cache-and-an-on-disk-kernel-cache)
+- [Dazzle 0.4 project notes](https://dazzle-lang.github.io/project/status/#what-04-brought) and [benchmark results](https://dazzle-lang.github.io/project/benchmarks/#the-latest-run)
+- [ccbuild documentation and architecture](https://github.com/aniket-ray/ccbuild/tree/1e6f6fae427154088b4b542b1e83afabd47f2722#architecture)
 - [Cosmopolitan Libc 5.0 release notes](https://github.com/jart/cosmopolitan/releases/tag/5.0.0)
