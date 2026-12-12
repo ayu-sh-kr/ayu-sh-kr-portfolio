@@ -5,7 +5,8 @@ import {filterValues, matchesSelection, type EventFilterKey} from "./event-selec
 import {renderFilterDock} from "@app/components/navigation/filter-dock/filter-dock.ts";
 import {BaseElement, BindEvent, Component, HostListener, WindowListener} from "@ayu-sh-kr/dota-wrap/core";
 import {html, render, type TemplateResult} from "@ayu-sh-kr/dota-wrap/rendering";
-import {eventCopy, eventCountLabel, eventYearSelection, eventDockLabel, eventOptionRange, eventSelectionSummary, eventFilterKeys, eventHref} from "@app/data/events-content.ts";
+import {eventArchivePath, eventCopy, eventCountLabel, eventYearSelection, eventDockLabel, eventOptionRange, eventSelectionSummary, eventFilterKeys, eventHref, eventNavigationKeys} from "@app/data/events-content.ts";
+import {renderEventGuideLinks} from "../event-guide-links.ts";
 import {eventSchedule, eventTags} from "../event-schedule.ts";
 
 import {renderArchivePagination} from "@app/components/navigation/archive-pagination/archive-pagination.ts";
@@ -396,6 +397,9 @@ export class EventProgrammeComponent extends BaseElement {
     if (sort === "latest") results.reverse();
     if (sort === "added") results.sort((left, right) => Date.parse(right.addedAt) - Date.parse(left.addedAt));
     const visible = archiveSlice(results, page);
+    const moreUpcoming = eventNavigationKeys.some(key => raw.has(key))
+      ? []
+      : sessions.filter(event => !visible.includes(event));
     const months = applied.getAll("month");
     const thisMonth = months.length === 1 && months[0] === this.currentMonth;
     const scopeLabel = months.length ? months.join(eventCopy.listSeparator) : eventCopy.allDates;
@@ -425,6 +429,7 @@ export class EventProgrammeComponent extends BaseElement {
             ${active.length === months.length ? eventCopy.back : eventCopy.allDates}
           </a>` : ""}
           ${thisMonth ? "" : html`<a class="app-link app-link--text" href="${viewLink(raw, {month: null, dates: null})}">${eventCopy.thisMonth}</a>`}
+          <a class="app-link app-link--text" href="${eventArchivePath}">${eventCopy.archive.link}</a>
         </div>
         ${results.length > 1 ? html`<nav class="event-sort-choices" aria-label="${eventCopy.sort}">
           ${sortChoices.map(choice => html`
@@ -456,6 +461,12 @@ export class EventProgrammeComponent extends BaseElement {
           title: event.title, date: sort === "added" ? event.addedAt : event.start.slice(0, 10),
         })), target => viewLink(raw, {page: target === 1 ? null : String(target)}), eventCopy.pages, ["1", String(pages)])}
       </section>
+      ${moreUpcoming.length ? html`
+        <section class="layout-content layout-section layout-section-flush" aria-labelledby="more-upcoming-title">
+          <h2 class="news-label" id="more-upcoming-title">${eventCopy.moreUpcoming}</h2>
+          ${renderEventGuideLinks(moreUpcoming)}
+        </section>
+      ` : ""}
       ${renderFilterDock("event-filter-panel", eventDockLabel(active), results.length, active.length > 0,
         description, html`
         <div class="event-choice-groups">

@@ -136,6 +136,10 @@ it("opens on this month and preserves broad selections across sorted result page
     expect(month.querySelector("[data-filter-value][aria-pressed=true]")?.getAttribute("data-filter-value")).toBe("January 2030");
     expect(month.querySelectorAll("[data-event-choice]:checked")).toHaveLength(0);
     expect(month.querySelectorAll(".news-note-title")).toHaveLength(1);
+    expect(month.querySelector('a[href="/events/archive/"]')?.textContent).toBe("Past events");
+    const guideLinks = [...month.querySelectorAll('[aria-labelledby="more-upcoming-title"] a')];
+    expect(guideLinks.map(link => link.getAttribute("href")))
+      .toEqual(sessions.slice(1).map(event => `/events/${event.slug}/`));
     expect(month.querySelector("[data-event-sort]")).toBeNull();
     const all = visit(month.querySelector<HTMLAnchorElement>('a[href*="dates=all"]')!.href);
     expect(all.querySelectorAll(".news-note-title")).toHaveLength(15);

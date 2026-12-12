@@ -1,5 +1,7 @@
 import type {PortfolioEvent} from "../configs/events.config.ts";
 
+export const eventArchivePath = "/events/archive/";
+
 /** Shared programme labels and route descriptions for event publishing. */
 export const eventCopy = {
   hero: {
@@ -9,6 +11,13 @@ export const eventCopy = {
     summary: "Find technology conferences in progress and coming up. Explore the programme, check the dates and head to the organiser for attendance details.",
   },
   indexTitle: "Technology conferences and events",
+  moreUpcoming: "More upcoming events",
+  archive: {
+    link: "Past events",
+    title: "Technology event archive",
+    description: "Find schedules, recordings and guides from past technology conferences, meetups and online talks.",
+    empty: "Past events will appear here after they end.",
+  },
   allDates: "All dates",
   thisMonth: "This month",
   soonest: "Soonest",
