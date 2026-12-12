@@ -19,6 +19,11 @@
       "permanent": true
     },
     {
+      "source": "/news/qeep-go-deep-learning",
+      "destination": "/news/qeep-go-deep-learning/",
+      "permanent": true
+    },
+    {
       "source": "/news/wisp-coding-agent-session-handoff",
       "destination": "/news/wisp-coding-agent-session-handoff/",
       "permanent": true

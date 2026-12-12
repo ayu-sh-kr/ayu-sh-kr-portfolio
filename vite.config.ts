@@ -41,6 +41,7 @@ const showcaseRoutes = [
 ];
 const newsRoutes = [
   "/news/xolve-dazzle-ccbuild-cosmopolitan",
+  "/news/qeep-go-deep-learning",
   "/news/wisp-coding-agent-session-handoff",
   "/news/gemini-work-coding-eyewear",
   "/news/sculta-headless-3d-modeling",
