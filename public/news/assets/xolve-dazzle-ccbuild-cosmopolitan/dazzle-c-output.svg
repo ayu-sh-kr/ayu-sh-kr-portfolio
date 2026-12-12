@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="660" height="244" viewBox="0 0 660 244" role="img" aria-labelledby="title desc">
+  <title id="title">From Dazzle source to native code</title>
+  <desc id="desc">The Dazzle compiler checks references and chooses allocation placement. It emits a C file, which a C compiler turns into a native executable.</desc>
+  <style>
+    text { text-anchor: middle; fill: #e8e8e6; font: 23px system-ui, sans-serif; }
+    .heading { fill: #f7f7f6; font-size: 26px; letter-spacing: -.4px; }
+    .detail { fill: #bdc0bd; font-size: 19px; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .active-text { fill: #c7d99c; }
+    .top, .left, .right { stroke: #727478; stroke-width: 1.1; stroke-linejoin: round; }
+    .top { fill: #3a3c40; }
+    .left { fill: #292b2e; }
+    .right { fill: #303236; }
+    .top.on { fill: #49553b; stroke: #93a775; }
+    .left.on { fill: #323b2b; stroke: #81916d; }
+    .right.on { fill: #3d4931; stroke: #889972; }
+    .rail, .seam, .signal { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .rail { stroke: #a1a5a1; stroke-width: 1.8; }
+    .rail.active { stroke: #b5ca8c; }
+    .seam { stroke: #8b8f8c; stroke-width: 1.1; }
+    .signal { stroke: #c4d5a4; stroke-width: 1.6; }
+    .pin { fill: #c4d5a4; stroke: #343b2c; stroke-width: 1; }
+    .motion { fill: #e1efc0; stroke: #263120; stroke-width: 1.1; }
+    @media (prefers-reduced-motion: reduce) { .motion { display: none; } }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M1 1L7 4L1 7" fill="none" stroke="#bac3ad" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="658" height="242" rx="17" fill="#161618" stroke="#404044"/>
+  <text x="330" y="43" class="heading">From Dazzle source to native code</text>
+  <path class="rail active" d="M183.4,128.0 L229.0,154.3 L274.6,128.0" id="emit-c" marker-end="url(#arrow)"/>
+  <path class="rail active" d="M385.4,128.0 L431.0,154.3 L476.6,128.0" id="compile-c" marker-end="url(#arrow)"/>
+  <polygon class="left" points="72.6,128.0 128.0,160.0 128.0,168.0 72.6,136.0"/>
+  <polygon class="right" points="183.4,128.0 128.0,160.0 128.0,168.0 183.4,136.0"/>
+  <polygon class="top" points="128.0,96.0 183.4,128.0 128.0,160.0 72.6,128.0"/>
+  <polygon class="left" points="88.2,120.0 129.7,144.0 129.7,151.0 88.2,127.0"/>
+  <polygon class="right" points="167.8,122.0 129.7,144.0 129.7,151.0 167.8,129.0"/>
+  <polygon class="top" points="126.3,98.0 167.8,122.0 129.7,144.0 88.2,120.0"/>
+  <polygon class="left" points="88.2,114.0 129.7,138.0 129.7,143.0 88.2,119.0"/>
+  <polygon class="right" points="167.8,116.0 129.7,138.0 129.7,143.0 167.8,121.0"/>
+  <polygon class="top" points="126.3,92.0 167.8,116.0 129.7,138.0 88.2,114.0"/>
+  <path class="signal" d="M125.4,100.5 L149.7,114.5"/>
+  <path class="seam" d="M119.3,104.0 L147.9,120.5"/>
+  <path class="signal" d="M114.1,113.0 L114.1,120.0 L133.2,124.0"/>
+  <text x="128" y="194" class="label">Dazzle compiler</text>
+  <text x="128" y="218" class="detail">Checks references</text>
+  <polygon class="left on" points="274.6,128.0 330.0,160.0 330.0,168.0 274.6,136.0"/>
+  <polygon class="right on" points="385.4,128.0 330.0,160.0 330.0,168.0 385.4,136.0"/>
+  <polygon class="top on" points="330.0,96.0 385.4,128.0 330.0,160.0 274.6,128.0"/>
+  <polygon class="left on" points="290.2,120.0 331.7,144.0 331.7,151.0 290.2,127.0"/>
+  <polygon class="right on" points="369.8,122.0 331.7,144.0 331.7,151.0 369.8,129.0"/>
+  <polygon class="top on" points="328.3,98.0 369.8,122.0 331.7,144.0 290.2,120.0"/>
+  <polygon class="left on" points="290.2,114.0 331.7,138.0 331.7,143.0 290.2,119.0"/>
+  <polygon class="right on" points="369.8,116.0 331.7,138.0 331.7,143.0 369.8,121.0"/>
+  <polygon class="top on" points="328.3,92.0 369.8,116.0 331.7,138.0 290.2,114.0"/>
+  <path class="signal" d="M327.4,100.5 L351.7,114.5"/>
+  <path class="seam" d="M321.3,104.0 L349.9,120.5"/>
+  <path class="signal" d="M320.5,111.5 L309.2,111.0 L310.1,117.5"/>
+  <path class="signal" d="M334.3,119.5 L335.2,126.0 L323.9,125.5"/>
+  <text x="330" y="194" class="label active-text">Generated C</text>
+  <polygon class="left" points="476.6,128.0 532.0,160.0 532.0,168.0 476.6,136.0"/>
+  <polygon class="right" points="587.4,128.0 532.0,160.0 532.0,168.0 587.4,136.0"/>
+  <polygon class="top" points="532.0,96.0 587.4,128.0 532.0,160.0 476.6,128.0"/>
+  <polygon class="left" points="492.2,105.0 532.0,128.0 532.0,151.0 492.2,128.0"/>
+  <polygon class="right" points="571.8,105.0 532.0,128.0 532.0,151.0 571.8,128.0"/>
+  <polygon class="top" points="532.0,82.0 571.8,105.0 532.0,128.0 492.2,105.0"/>
+  <path class="seam" d="M532.0,86.0 L563.2,104.0 L532.0,122.0 L500.8,104.0 L532.0,86.0"/>
+  <path class="signal" d="M527.7,95.5 L528.5,102.0 L517.3,101.5"/>
+  <path class="signal" d="M527.7,106.5 L537.2,112.0"/>
+  <text x="532" y="194" class="label">Native program</text>
+  <text x="532" y="218" class="detail">Built by a C compiler</text>
+  <circle r="3.7" class="motion" opacity="0">
+    <animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.092;0.392;1">
+      <mpath href="#emit-c" xlink:href="#emit-c"/>
+    </animateMotion>
+    <animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.092;0.129;0.355;0.392;1"/>
+  </circle>
+  <circle r="3.7" class="motion" opacity="0">
+    <animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.508;0.808;1">
+      <mpath href="#compile-c" xlink:href="#compile-c"/>
+    </animateMotion>
+    <animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.508;0.545;0.771;0.808;1"/>
+  </circle>
+</svg>

@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="660" height="244" viewBox="0 0 660 244" role="img" aria-labelledby="title desc">
+  <title id="title">Reuse a kernel across JVM launches</title>
+  <desc id="desc">The first JVM compiles a query kernel with Groovy and saves its class files in a disk cache. A fresh JVM loads those classes for the same query.</desc>
+  <style>
+    text { text-anchor: middle; fill: #e8e8e6; font: 23px system-ui, sans-serif; }
+    .heading { fill: #f7f7f6; font-size: 26px; letter-spacing: -.4px; }
+    .detail { fill: #bdc0bd; font-size: 19px; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .active-text { fill: #c7d99c; }
+    .top, .left, .right { stroke: #727478; stroke-width: 1.1; stroke-linejoin: round; }
+    .top { fill: #3a3c40; }
+    .left { fill: #292b2e; }
+    .right { fill: #303236; }
+    .top.on { fill: #49553b; stroke: #93a775; }
+    .left.on { fill: #323b2b; stroke: #81916d; }
+    .right.on { fill: #3d4931; stroke: #889972; }
+    .rail, .seam, .signal { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .rail { stroke: #a1a5a1; stroke-width: 1.8; }
+    .rail.active { stroke: #b5ca8c; }
+    .seam { stroke: #8b8f8c; stroke-width: 1.1; }
+    .signal { stroke: #c4d5a4; stroke-width: 1.6; }
+    .pin { fill: #c4d5a4; stroke: #343b2c; stroke-width: 1; }
+    .motion { fill: #e1efc0; stroke: #263120; stroke-width: 1.1; }
+    @media (prefers-reduced-motion: reduce) { .motion { display: none; } }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M1 1L7 4L1 7" fill="none" stroke="#bac3ad" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="658" height="242" rx="17" fill="#161618" stroke="#404044"/>
+  <text x="330" y="43" class="heading">Reuse a kernel across JVM launches</text>
+  <path class="rail active" d="M183.4,128.0 L229.0,154.3 L274.6,128.0" id="save-kernel" marker-end="url(#arrow)"/>
+  <path class="rail active" d="M385.4,128.0 L431.0,154.3 L476.6,128.0" id="reload-kernel" marker-end="url(#arrow)"/>
+  <polygon class="left" points="72.6,128.0 128.0,160.0 128.0,168.0 72.6,136.0"/>
+  <polygon class="right" points="183.4,128.0 128.0,160.0 128.0,168.0 183.4,136.0"/>
+  <polygon class="top" points="128.0,96.0 183.4,128.0 128.0,160.0 72.6,128.0"/>
+  <polygon class="left" points="88.2,111.0 128.0,134.0 128.0,151.0 88.2,128.0"/>
+  <polygon class="right" points="167.8,111.0 128.0,134.0 128.0,151.0 167.8,128.0"/>
+  <polygon class="top" points="128.0,88.0 167.8,111.0 128.0,134.0 88.2,111.0"/>
+  <path class="seam" d="M128.0,94.0 L157.4,111.0 L128.0,128.0 L98.6,111.0 L128.0,94.0"/>
+  <path class="signal" d="M115.9,103.0 L128.0,110.0 L137.5,104.5 L147.1,110.0"/>
+  <path class="signal" d="M128.0,110.0 L118.5,115.5 L128.0,121.0"/>
+  <circle cx="115.9" cy="103.0" r="2.7" class="pin"/>
+  <circle cx="147.1" cy="110.0" r="2.7" class="pin"/>
+  <circle cx="128.0" cy="121.0" r="2.7" class="pin"/>
+  <path class="seam" d="M97.7,126.5 L100.3,128.0"/>
+  <path class="seam" d="M104.6,130.5 L107.2,132.0"/>
+  <path class="seam" d="M111.5,134.5 L114.1,136.0"/>
+  <path class="seam" d="M118.5,138.5 L121.1,140.0"/>
+  <text x="128" y="194" class="label">First JVM</text>
+  <text x="128" y="218" class="detail">Compiles kernel</text>
+  <polygon class="left on" points="274.6,128.0 330.0,160.0 330.0,168.0 274.6,136.0"/>
+  <polygon class="right on" points="385.4,128.0 330.0,160.0 330.0,168.0 385.4,136.0"/>
+  <polygon class="top on" points="330.0,96.0 385.4,128.0 330.0,160.0 274.6,128.0"/>
+  <polygon class="left on" points="291.9,118.0 330.0,140.0 330.0,150.0 291.9,128.0"/>
+  <polygon class="right on" points="368.1,118.0 330.0,140.0 330.0,150.0 368.1,128.0"/>
+  <polygon class="top on" points="330.0,96.0 368.1,118.0 330.0,140.0 291.9,118.0"/>
+  <polygon class="left on" points="291.9,105.0 330.0,127.0 330.0,140.0 291.9,118.0"/>
+  <polygon class="right on" points="368.1,105.0 330.0,127.0 330.0,140.0 368.1,118.0"/>
+  <polygon class="top on" points="330.0,83.0 368.1,105.0 330.0,127.0 291.9,105.0"/>
+  <path class="signal" d="M349.1,93.0 L312.7,114.0"/>
+  <path class="signal" d="M339.5,95.5 L344.7,98.5"/>
+  <path class="signal" d="M334.3,98.5 L339.5,101.5"/>
+  <path class="signal" d="M329.1,101.5 L334.3,104.5"/>
+  <path class="signal" d="M323.9,104.5 L329.1,107.5"/>
+  <path class="signal" d="M318.7,107.5 L323.9,110.5"/>
+  <path class="signal" d="M313.5,110.5 L318.7,113.5"/>
+  <text x="330" y="194" class="label active-text">Disk cache</text>
+  <text x="330" y="218" class="detail">Stores class files</text>
+  <polygon class="left" points="476.6,128.0 532.0,160.0 532.0,168.0 476.6,136.0"/>
+  <polygon class="right" points="587.4,128.0 532.0,160.0 532.0,168.0 587.4,136.0"/>
+  <polygon class="top" points="532.0,96.0 587.4,128.0 532.0,160.0 476.6,128.0"/>
+  <polygon class="left" points="492.2,111.0 532.0,134.0 532.0,151.0 492.2,128.0"/>
+  <polygon class="right" points="571.8,111.0 532.0,134.0 532.0,151.0 571.8,128.0"/>
+  <polygon class="top" points="532.0,88.0 571.8,111.0 532.0,134.0 492.2,111.0"/>
+  <path class="seam" d="M532.0,94.0 L561.4,111.0 L532.0,128.0 L502.6,111.0 L532.0,94.0"/>
+  <path class="signal" d="M519.9,103.0 L532.0,110.0 L541.5,104.5 L551.1,110.0"/>
+  <path class="signal" d="M532.0,110.0 L522.5,115.5 L532.0,121.0"/>
+  <circle cx="519.9" cy="103.0" r="2.7" class="pin"/>
+  <circle cx="551.1" cy="110.0" r="2.7" class="pin"/>
+  <circle cx="532.0" cy="121.0" r="2.7" class="pin"/>
+  <path class="seam" d="M501.7,126.5 L504.3,128.0"/>
+  <path class="seam" d="M508.6,130.5 L511.2,132.0"/>
+  <path class="seam" d="M515.5,134.5 L518.1,136.0"/>
+  <path class="seam" d="M522.5,138.5 L525.1,140.0"/>
+  <text x="532" y="194" class="label">Next JVM</text>
+  <text x="532" y="218" class="detail">Loads kernel</text>
+  <circle r="3.7" class="motion" opacity="0">
+    <animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.092;0.392;1">
+      <mpath href="#save-kernel" xlink:href="#save-kernel"/>
+    </animateMotion>
+    <animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.092;0.129;0.355;0.392;1"/>
+  </circle>
+  <circle r="3.7" class="motion" opacity="0">
+    <animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.508;0.808;1">
+      <mpath href="#reload-kernel" xlink:href="#reload-kernel"/>
+    </animateMotion>
+    <animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.508;0.545;0.771;0.808;1"/>
+  </circle>
+</svg>
