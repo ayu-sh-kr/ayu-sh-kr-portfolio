@@ -70,8 +70,8 @@ export const newsNotes: readonly NewsNote[] = [
   {
     slug: "qeep-go-deep-learning",
     date: "2026-12-11",
-    title: "Qeep trains neural networks in Go and saves the learned weights",
-    summary: "Follow Qeep’s Go training loop from an MNIST batch to a saved weight archive, and see what the second program needs to load it.",
+    title: "Qeep trains neural networks in Go and saves their weights",
+    summary: "See how Qeep trains an MNIST classifier in Go, reloads its saved weights for inference, and measures its accuracy.",
     kind: "shipped",
     document: "/news/qeep-go-deep-learning.md",
     keywords: ["Qeep", "Go deep learning", "automatic differentiation", "MNIST", "model weights"],

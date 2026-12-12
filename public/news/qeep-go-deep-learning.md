@@ -1,27 +1,44 @@
-# Qeep trains neural networks in Go and saves the learned weights
+# Qeep trains neural networks in Go and saves their weights
 
-If you train a handwritten-digit classifier in Go, what do you need to carry from the training job into the program that makes predictions? Qeep’s [December 10 release](https://github.com/sahandsafizadeh/qeep/releases/tag/v0.7.0) makes the split concrete: write the network in Go, train it, then save the learned weights to a file that another Go program can load. Version [0.7.1](https://github.com/sahandsafizadeh/qeep/releases/tag/v0.7.1) followed with documentation changes, and the maintainer [showed the project on Hacker News](https://news.ycombinator.com/item?id=50854032).
+A handwritten-digit classifier learns from thousands of labeled images before it can read a new one. With **Qeep 0.7.0**, a Go training job can save what the classifier learned to a `.qeep` file and hand it to the program that makes predictions.
 
-Qeep is an MIT-licensed deep-learning framework with multidimensional arrays called **tensors**, automatic differentiation, and a CUDA backend. Its digit-recognition example runs on the CPU by default, so you can read through the complete workflow without setting up a GPU.
+Qeep is an open-source deep learning framework with CPU and CUDA backends. Its MNIST example runs on the CPU and follows the whole handoff, from training a network to checking a fresh copy loaded from disk.
 
-## What happens during one training batch
+## How Qeep learns from an image batch
 
-The [MNIST example](https://github.com/sahandsafizadeh/qeep/blob/v0.7.1/examples/04-mnist/main.go) connects an input to fully connected layers, with normalization and dropout along the way. The last layer produces ten scores, one for each digit. Softmax turns those scores into a probability distribution. The example trains in batches of 64 and evaluates the reconstructed model on a separate test set.
+The example uses Qeep’s `stream` API to wire together fully connected layers, with batch normalization and dropout between them. The final layer produces a score for each of the ten digits. Softmax turns those scores into probabilities, and cross-entropy loss measures how far the predictions are from the labels.
 
-In Qeep’s [training implementation](https://github.com/sahandsafizadeh/qeep/blob/v0.7.1/model/model.go), one batch goes through three steps. The model computes predictions, the loss function measures the error against the known digits, and backpropagation calculates how changes to the weights would affect that error. That last calculation is what **automatic differentiation** handles. The optimizer uses the resulting gradients to update the weights before the next batch.
+Qeep records the operations that produced the loss. During **backpropagation**, it traces those operations backwards to calculate gradients, which show how each weight affects the error. The Adam optimizer uses those gradients to update the weights before the next batch. The example makes five passes through the training data, using batches of 64 and checking validation accuracy after each pass.
 
-## What you carry into a second program
+The handoff starts after the last pass. The trained values go into an archive, ready for a fresh copy of the same network.
 
-The example calls `SaveWeights` after training and writes `mnist_model.qeep`. Its evaluation function then builds the same network again, calls `LoadWeights`, and checks accuracy on the held-out images. That second construction matters: the archive provides the values the model learned, while the Go code still defines how its layers connect.
+![Isometric diagram of Qeep’s MNIST workflow. Labeled images enter the Go training loop, which saves a .qeep weight archive. A fresh copy of the same Go network loads the archive and makes predictions.](/news/assets/qeep-go-deep-learning/training-and-inference.svg)
 
-> Keep the model definition and the weights together when handing off a Qeep model.
+## From a weight archive to predictions
 
-The versioned code documents that loading assumes the same network structure and that a failed load may leave the model partially updated. A service that reloads weights can build and validate a fresh instance before swapping it in, leaving the previous model available if the new load fails.
+The training function calls `SaveWeights` to write `mnist_model.qeep`. The inference function calls the same `prepareModel` function to rebuild the layer graph, then `LoadWeights` to fill in its parameters. Finally, `Eval` checks the reloaded network against the held-out test images.
 
-The CPU example is the useful first check: can the same Go model definition train, save, and load without carrying the training loop into your prediction path? If that works for your model, you can decide whether the CUDA path is worth testing on your own workload. The [CUDA setup](https://github.com/sahandsafizadeh/qeep/blob/v0.7.1/README.md#running-on-gpu) requires a compatible GPU, the CUDA Toolkit, and cgo.
+A separate Go program can follow the same pattern. It builds the network, loads the archive at startup and calls `Predict` when an image arrives. The Go code defines how the layers connect, and the archive supplies their trained values.
+
+## What the maintainer’s examples report
+
+Qeep maintainer Sahand Safizadeh records the best scores alongside the example code. The settings below are the defaults in v0.7.1. Each epoch is one pass through the training data.
+
+| Workload | Default training setup | Score in the example |
+| --- | --- | --- |
+| MNIST digit recognition | CPU · 5 epochs · batch of 64 | 98% accuracy |
+| Breast cancer classification | CPU · 200 epochs · batch of 32 | 99% accuracy |
+| Iris classification | CPU · 50 epochs · batch of 16 | 100% accuracy |
+| Boston housing price prediction | CPU · 500 epochs · batch of 32 | 6.98 mean squared error |
+| CIFAR-10 image classification | CUDA · 10 epochs · batch of 128 | 50% expected accuracy |
+
+In his launch post, Safizadeh also reports writing **3,700 test scenarios** that run on CPU and CUDA. He estimates that testing took more than 75% of his time on the project.
+
+When the digit classifier is retrained, the prediction program can load the new archive the next time it starts. The same Go model definition connects the network you evaluated to the one that reads the next image.
 
 ## Sources
 
 - [Qeep v0.7.0 release notes](https://github.com/sahandsafizadeh/qeep/releases/tag/v0.7.0)
-- [Qeep v0.7.1 documentation and source](https://github.com/sahandsafizadeh/qeep/tree/v0.7.1)
-- [The maintainer’s Show HN post](https://news.ycombinator.com/item?id=50854032)
+- [Qeep’s training, weight loading and prediction implementation](https://github.com/sahandsafizadeh/qeep/blob/v0.7.1/model/model.go)
+- [MNIST](https://github.com/sahandsafizadeh/qeep/blob/v0.7.1/examples/04-mnist/main.go), [breast cancer](https://github.com/sahandsafizadeh/qeep/blob/v0.7.1/examples/02-breast-cancer/main.go), [Iris](https://github.com/sahandsafizadeh/qeep/blob/v0.7.1/examples/03-iris/main.go), [Boston housing](https://github.com/sahandsafizadeh/qeep/blob/v0.7.1/examples/01-boston-housing/main.go) and [CIFAR-10](https://github.com/sahandsafizadeh/qeep/blob/v0.7.1/examples/05-cifar-10/main.go) examples
+- [Sahand Safizadeh’s Qeep launch post](https://news.ycombinator.com/item?id=50854032)
