@@ -1,21 +1,26 @@
 # DevFest Yenagoa 2026: AI Breakout, Demos and Developer Talks
 
-At **DevFest Yenagoa**, the session to plan around is the **Build with AI** breakout and panel. GDG Yenagoa has added it to a Friday programme that also includes demos and talks across AI, cloud, security and software development.
+GDG Yenagoa has added a hands-on **Build with AI** session and a panel to this year’s DevFest after strong interest from attendees. Both are part of a day of developer talks and live demos at **Olotu Square on Friday, 18 December**.
 
-## Friday at Olotu Square
+## What’s on the programme
 
-| Yenagoa time (WAT) | Programme |
+The talks cover AI agents, cloud infrastructure, security and software development. The breakout gives attendees time to try building with AI themselves. The panel offers a chance to discuss what happens when those experiments become features that people use every day.
+
+Access to data is one example. An assistant that looks up a customer’s details needs permission to read them. Giving it the ability to correct an address brings a new decision for the developer. Which changes can the assistant make on its own, and which need the customer’s approval?
+
+## Speakers and facilitator
+
+| Speaker | Role |
 | --- | --- |
-| Dec 18, 09:00–15:30 | Conference, including the practical breakout and panel |
+| **Cedar Daniel** | Backend software engineer at Clouddley |
+| **Richard Eradiri** | Co-founder of AI Examiner |
+| **Yeboah Acquah** | Head of communications, public relations and advocacy at CAGAD |
+| **Tule Simon** | Senior mobile developer at Grey Finance |
 
-The organiser has confirmed the event hours and breakout format. Check the programme before travelling if you need the exact start of the breakout. The venue is on the **second floor of Flora Plaza**, beside Diete-Koki Hospital in Opolo.
+**Odusi Asieri**, manager of Bayelsa Tech Hub, joins as facilitator.
 
-## Speakers and what to look for
+## Time and venue
 
-The published lineup includes **Cedar Daniel**, a backend engineer at Clouddley; **Richard Eradiri**, co-founder of AI Examiner; **Yeboah Acquah**, who leads communications and advocacy at CAGAD; and **Tule Simon**, a senior mobile developer at Grey Finance. **Odusi Asieri** of Bayelsa Tech Hub is listed as a facilitator.
+DevFest runs from **09:00 to 15:30 in Yenagoa (WAT)**. Olotu Square is on the second floor of Flora Plaza, beside Diete-Koki Hospital on Opolo Market Road.
 
-If you’re comparing ways to add AI to an application, use the breakout for the implementation details: what goes into the model, what the surrounding application does and how the result is checked. The panel is a better place to ask where those decisions get harder once the application has real users.
-
-## How to attend
-
-[RSVP with GDG Yenagoa](https://gdg.community.dev/events/details/google-gdg-yenagoa-presents-devfest-yenagoa-2026/) and use the venue link on the organiser page for directions.
+[RSVP with GDG Yenagoa](https://gdg.community.dev/events/details/google-gdg-yenagoa-presents-devfest-yenagoa-2026/) for the programme and venue map.

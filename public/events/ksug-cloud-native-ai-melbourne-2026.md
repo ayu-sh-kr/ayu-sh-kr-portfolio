@@ -1,21 +1,21 @@
 # KSUG.AI: Approval and Undo for AI Agents
 
-An agent can prepare a change without being the one that makes it. That separation is the focus of **KSUG.AI’s December meetup**, offered online alongside its Sydney meetup. The evening looks at designing approval and undo into the agent workflow and at a separate application in security operations.
+An AI agent has prepared a change and is waiting for approval. What does the person reviewing it need to see before they click **Approve**? And if the change turns out to be wrong, can they undo it?
 
-## Tuesday livestream
+**KSUG.AI** opens its Tuesday, 15 December livestream with those questions. The second talk moves to a security operations centre, where an AI agent helps investigate alerts.
 
-| Sydney time (AEDT) | Programme |
-| --- | --- |
-| 18:00 | Online meetup begins |
-| After introductions | Ajain Vivek on approval gates, audit trails and undo |
-| Next session | Aditya D on a Kubernetes-based security-operations analyst |
+## How approval works
 
-**Ajain Vivek**, Brainfish co-founder and CTO, is covering the point where an agent hands a prepared action to a person. **Aditya D**, a cybersecurity researcher at the University of Sydney, is speaking about how an analyst can move from an alert to an investigation. The [official programme](https://www.meetup.com/ksug-in/events/317728028/) lists the session order without individual start times.
+**Ajain Vivek**, co-founder and CTO of Brainfish, will walk through three parts of an agent’s workflow. An approval step lets a person review the proposed action before it runs. An audit trail records what they approved and what the agent actually did. An undo option gives them a way to reverse a change.
 
-## What to look for
+The distinction matters when a task involves several steps. A reviewer may approve the whole task at once, but only some of those steps may succeed.
 
-If you’re building an approval screen, pay attention to what the person can see before approving. An audit trail answers a different question: what was actually approved and what happened afterward? Undo brings in a third decision: which changes can be reversed cleanly and which still need a person to step in?
+## From an alert to an investigation
 
-## How to attend
+**Aditya D**, a cybersecurity researcher at the University of Sydney, will present an AI analyst built on Kubernetes. His talk follows an alert through an automated investigation. A quiz wraps up the meetup.
 
-Open the [official online event listing](https://www.meetup.com/ksug-in/events/317728028/) for registration details. The organiser says the stream link is shared after registration. If you’re attending in person, use the [Sydney listing](https://www.meetup.com/en-au/ksug-au/events/316032371/), which lists a 17:30 AEDT doors time at Nutanix.
+## Joining the meetup
+
+The **livestream starts at 18:00 Sydney time (AEDT)**. [Register for the online event](https://www.meetup.com/ksug-in/events/317728028/) to receive the stream link.
+
+For the in-person meetup, [register separately with KSUG.AI Australia](https://www.meetup.com/en-au/ksug-au/events/316032371/). Doors open at **17:30 AEDT** at Nutanix in Sydney.

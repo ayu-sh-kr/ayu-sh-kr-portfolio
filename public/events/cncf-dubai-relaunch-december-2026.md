@@ -1,23 +1,25 @@
 # CNCF Dubai: Cloud Native Community Relaunch
 
-**Cloud Native Dubai** is restarting its chapter with an in-person evening on 17 December. The organisers have reserved two talk slots around Kubernetes, containers, cloud native infrastructure and AI. The relaunch also gives local practitioners a chance to shape what the chapter covers in 2027.
+After a few years away, **Cloud Native Dubai** is bringing back its local meetups. The chapter returns on **Thursday, 17 December**, with two short talks at the Nutanix offices in Jumeirah Lakes Towers.
 
-## Thursday in Jumeirah Lakes Towers
+The room holds **30 people**. [Free registration](https://ocgroups.dev/cncf/group/cloudnative-dxb/event/dbnxmwt) closes at **17:00 Dubai time on Wednesday, 16 December**.
+
+## Thursday evening at Nutanix
 
 | Dubai time (GST) | Programme |
 | --- | --- |
-| 17:45 | Registration and networking |
-| 18:15 | Chapter welcome |
-| 18:30 | First talk |
-| 19:15 | Second talk |
-| 20:00 | Closing remarks and networking |
+| 17:45 | Check-in and time to meet other attendees |
+| 18:15 | Welcome from the chapter organisers |
+| 18:30 | First talk, 20–30 minutes |
+| 19:15 | Second talk, 20–30 minutes |
+| 20:00 | Closing remarks, food and drinks |
 
-The meetup is on floor 37 of **JBC 4, Cluster N**, at the Nutanix offices. The chapter has published the two talk slots and will announce topics and speakers separately.
+## What comes next for the chapter
 
-## Who it’s useful for
+The organisers want to hear how local teams use Kubernetes, containers and AI in their day-to-day work. They’re planning a mix of in-person and online sessions for 2027, and the relaunch is a chance to suggest what those sessions should cover.
 
-If you run Kubernetes or shared infrastructure in Dubai, the networking block is a chance to meet people making similar operational decisions. Bring one issue you can describe briefly, such as who owns upgrades on a shared cluster or where platform support stops and application ownership begins. The organisers also invite practitioners to propose talks and demos for future meetups.
+If you have a demo or a story from running a system in production, you can also pitch a talk through the contact form on the event page.
 
-## How to attend
+## Getting there
 
-[Register for a free seat through Cloud Native Dubai](https://ocgroups.dev/cncf/group/cloudnative-dxb/event/dbnxmwt) by **17:00 GST on Wednesday, 16 December**. The organiser lists 30 places.
+The Nutanix offices are on **floor 37 of JBC 4, Cluster N**. The event page includes a map and directions to parking beside the neighbouring mosque. Allow a few minutes to check in at reception before heading upstairs.

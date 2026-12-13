@@ -1,21 +1,21 @@
 # Microsoft Reactor: Durable AI Agents with Dapr on AKS
 
-When a multi-step agent stops halfway through a task, restarting the process is the easy part. The harder question is what to do about work that already happened. In this **Microsoft Reactor** livestream, Diagrid shows how Dapr checkpoints a Microsoft Agent Framework workflow and then deploys it on Azure Kubernetes Service (AKS).
+An AI agent can spend several minutes gathering information and generating a response, only to lose that work when its process stops. Restarting the process brings the agent back online. How does it pick up where it left off?
 
-## Wednesday livestream
+On **Wednesday, 16 December**, Diagrid co-founders **Mark Fussell** and **Yaron Schneider** will demonstrate how to preserve an agent’s progress in a Microsoft Reactor livestream.
 
-| Organiser’s time (UTC) | Programme |
-| --- | --- |
-| Dec 16, 19:00–20:00 | English-language livestream and AKS demonstration |
+## How the agent remembers its progress
 
-The presenters are **Mark Fussell**, Diagrid co-founder, and **Yaron Schneider**, Diagrid CTO and co-founder. The session sits in Reactor’s Durable Execution on Azure series.
+The demo uses **Microsoft Agent Framework** to build the workflow and **Dapr** to save a record of each step. That record, called a checkpoint, lets the workflow recover its state after a restart.
 
-## What to watch during the demo
+For an agent that has already received a model response, recovering the saved result can avoid another call to the model. That saves both the time spent waiting for a reply and the cost of generating it again.
 
-A checkpoint gives the workflow somewhere to resume from after a restart. Watch for which steps are recorded, how the agent recovers its state, and where publish/subscribe messaging fits when one worker needs another to take over a piece of the task.
+## Running the workflow on Kubernetes
 
-You can also use the restart demo to ask a more specific question about your own workflow: if a step updated a record right before the process stopped, how would a retry avoid applying the same change twice? That’s the difference between getting the workflow running again and knowing what it already did.
+The presenters will also show how agents exchange messages. One agent publishes a message to a topic, and other agents that subscribe to that topic receive it. The sender can pass work along without having to know which instance of another agent is running.
 
-## How to attend
+Fussell and Schneider will then deploy the workflow to **Azure Kubernetes Service (AKS)**.
 
-[Register through Microsoft Reactor](https://developer.microsoft.com/en-us/reactor/events/27766/). The event page offers either Microsoft sign-in or email registration.
+## Watch the livestream
+
+The English-language session runs from **19:00 to 20:00 UTC**. [Register with Microsoft Reactor](https://developer.microsoft.com/en-us/reactor/events/27766/) using a Microsoft account or an email address.
