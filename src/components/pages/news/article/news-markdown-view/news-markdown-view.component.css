@@ -165,3 +165,77 @@
     transition: none;
   }
 }
+
+/* Source photographs, plots and video carry their credits inside the reading column. */
+.news-markdown-content .dispatch-figure {
+  margin: 1.5em auto 2em;
+}
+
+.news-markdown-content .dispatch-figure :is(img, video) {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border-radius: 0.65rem;
+  box-shadow: none;
+}
+
+.news-markdown-content .dispatch-figure figcaption {
+  margin-top: 0.65rem;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--muted-color);
+}
+
+/* Keep the exposure and its clock readable while linking to the complete composite. */
+.news-markdown-content .dispatch-figure .dispatch-zoom {
+  display: block;
+  max-width: 27rem;
+  margin-inline: auto;
+  aspect-ratio: 1 / 1.045;
+  overflow: hidden;
+  border-radius: 0.65rem;
+  cursor: zoom-in;
+}
+
+.news-markdown-content .dispatch-figure .dispatch-zoom img {
+  width: 200%;
+  max-width: none;
+  border-radius: 0;
+}
+
+.news-markdown-content .dispatch-epochs {
+  margin-block: 1.25rem 2rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.news-markdown-content .dispatch-epochs summary {
+  color: var(--blog-accent-deep);
+  cursor: pointer;
+  font-weight: 550;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.news-markdown-content .dispatch-epochs > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.75rem, 1fr));
+  gap: 1rem 0.75rem;
+  margin-block: 1rem;
+  text-align: center;
+}
+
+/* The original 1280 × 720 video frame contains four 200px square telescope views. */
+.news-markdown-content .dispatch-epochs [role="img"] {
+  display: block;
+  aspect-ratio: 1;
+  margin-bottom: 0.4rem;
+  background: var(--archive-frame) no-repeat 0 71.3% / 640% auto;
+}
+
+.news-markdown-content .dispatch-epochs small {
+  display: block;
+  font-size: 0.94rem;
+  color: var(--muted-color);
+}
