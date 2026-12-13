@@ -465,7 +465,7 @@ export class EventProgrammeComponent extends BaseElement {
           <span class="event-toolbar-label">${dateAction}</span>
         </a>
       </nav>
-      ${leadEvent ? html`<section class="layout-content layout-section-sm layout-section-flush" aria-label="${eventCopy.highlight}">
+      ${leadEvent ? html`<section class="layout-content layout-section-sm" aria-label="${eventCopy.highlight}">
         ${this.featuredCard(leadEvent)}
       </section>` : ""}
       <section class="layout-content layout-section layout-section-flush" aria-label="${eventCopy.calendar}">
