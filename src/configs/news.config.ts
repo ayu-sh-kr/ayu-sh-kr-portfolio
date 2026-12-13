@@ -68,6 +68,17 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "simanycity-openstreetmap-city-builder",
+    date: "2026-12-13",
+    title: "SimAnyCity turns OpenStreetMap into a playable city builder",
+    summary: "Play SimAnyCity on a real street map and see how OpenStreetMap geometry becomes a browser game with zoning, power and a city budget.",
+    kind: "shipped",
+    document: "/news/simanycity-openstreetmap-city-builder.md",
+    keywords: ["SimAnyCity", "OpenStreetMap city builder", "browser city-building game", "SimCity-style simulation"],
+    minutes: 3,
+    reference: {label: "Play SimAnyCity", href: "https://lusob.github.io/simanycity/sim.html"}
+  },
+  {
     slug: "haraka-v4-durable-smtp-mail-suite",
     date: "2026-12-12",
     title: "Haraka v4 saves queued mail before acknowledging it",

@@ -14,6 +14,11 @@
   ],
   "redirects": [
     {
+      "source": "/news/simanycity-openstreetmap-city-builder",
+      "destination": "/news/simanycity-openstreetmap-city-builder/",
+      "permanent": true
+    },
+    {
       "source": "/news/haraka-v4-durable-smtp-mail-suite",
       "destination": "/news/haraka-v4-durable-smtp-mail-suite/",
       "permanent": true
