@@ -456,6 +456,31 @@
       "permanent": true
     },
     {
+      "source": "/events/cloud-native-prague-34-2026",
+      "destination": "/events/cloud-native-prague-34-2026/",
+      "permanent": true
+    },
+    {
+      "source": "/events/ksug-cloud-native-ai-melbourne-2026",
+      "destination": "/events/ksug-cloud-native-ai-melbourne-2026/",
+      "permanent": true
+    },
+    {
+      "source": "/events/microsoft-reactor-dapr-aks-durable-agents-2026",
+      "destination": "/events/microsoft-reactor-dapr-aks-durable-agents-2026/",
+      "permanent": true
+    },
+    {
+      "source": "/events/cncf-dubai-relaunch-december-2026",
+      "destination": "/events/cncf-dubai-relaunch-december-2026/",
+      "permanent": true
+    },
+    {
+      "source": "/events/devfest-yenagoa-2026",
+      "destination": "/events/devfest-yenagoa-2026/",
+      "permanent": true
+    },
+    {
       "source": "/events/diagrid-aws-durable-execution-agents-2026",
       "destination": "/events/diagrid-aws-durable-execution-agents-2026/",
       "permanent": true
