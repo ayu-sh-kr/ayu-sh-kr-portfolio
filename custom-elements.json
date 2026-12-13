@@ -395,6 +395,39 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/navigation/segment-thumb/segment-thumb.component.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "SegmentThumbComponent",
+          "customElement": true,
+          "tagName": "segment-thumb",
+          "superclass": {
+            "name": "BaseElement"
+          },
+          "members": [],
+          "attributes": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "SegmentThumbComponent",
+          "declaration": {
+            "name": "SegmentThumbComponent"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "segment-thumb",
+          "declaration": {
+            "name": "SegmentThumbComponent"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/pages/blog/article/blog-article-header/blog-article-header.component.js",
       "declarations": [
         {
