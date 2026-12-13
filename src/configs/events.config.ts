@@ -746,19 +746,19 @@ export const events: PortfolioEvent[] = [
   {
     slug: "ksug-cloud-native-ai-melbourne-2026",
     addedAt: "2026-12-13T03:40:01Z",
-    title: "KSUG.AI Melbourne: Approval and Undo for AI Agents",
+    title: "KSUG.AI: Approval and Undo for AI Agents",
     format: "Online meetup",
     start: "2026-12-15T18:00:00+11:00",
-    // The organiser lists a start but no end; keep the guide on Melbourne's calendar day.
+    // The online listing gives only a start; expire the card at the end of the host's local day.
     end: "2026-12-16T00:00:00+11:00",
-    timeZone: "Australia/Melbourne",
-    venue: "Online · broadcast from AWS Melbourne, Australia",
-    summary: "Watch KSUG.AI’s Melbourne meetup online for a talk on human approvals, audit trails and undo, alongside a Kubernetes security-operations session.",
+    timeZone: "Australia/Sydney",
+    venue: "Online",
+    summary: "Join KSUG.AI online for talks on human approvals, audit trails and undo in AI agents, and on security operations with Kubernetes.",
     document: "/events/ksug-cloud-native-ai-melbourne-2026.md",
     minutes: 2,
     source: {label: "KSUG.AI programme and virtual registration details", href: "https://www.meetup.com/ksug-in/events/317728028/"},
     relatedSlugs: ["microsoft-reactor-dapr-aks-durable-agents-2026", "virtual-devfest-12-hour-2026", "github-agentic-sdlc-december-2026"],
-    keywords: ["KSUG AI Melbourne December 2026", "AI agent approval and undo", "Kubernetes meetup livestream"],
+    keywords: ["KSUG AI December 2026 livestream", "AI agent approval and undo", "Kubernetes meetup livestream"],
   },
   {
     slug: "microsoft-reactor-dapr-aks-durable-agents-2026",

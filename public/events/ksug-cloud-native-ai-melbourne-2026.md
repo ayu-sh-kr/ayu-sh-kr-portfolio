@@ -1,10 +1,10 @@
-# KSUG.AI Melbourne: Approval and Undo for AI Agents
+# KSUG.AI: Approval and Undo for AI Agents
 
-An agent can prepare a change without being the one that makes it. That separation is the focus of **KSUG.AI’s December meetup**, streamed online from AWS Melbourne. The evening looks at designing approval and undo into the agent workflow and at a separate application in security operations.
+An agent can prepare a change without being the one that makes it. That separation is the focus of **KSUG.AI’s December meetup**, offered online alongside its Sydney meetup. The evening looks at designing approval and undo into the agent workflow and at a separate application in security operations.
 
 ## Tuesday livestream
 
-| Melbourne time (AEDT) | Programme |
+| Sydney time (AEDT) | Programme |
 | --- | --- |
 | 18:00 | Online meetup begins |
 | After introductions | Ajain Vivek on approval gates, audit trails and undo |
@@ -18,4 +18,4 @@ If you’re building an approval screen, pay attention to what the person can se
 
 ## How to attend
 
-Use the [virtual registration link from KSUG.AI](https://ksug.ai/ai-15dec26). The organiser says the stream link is shared after registration.
+Open the [official online event listing](https://www.meetup.com/ksug-in/events/317728028/) for registration details. The organiser says the stream link is shared after registration. If you’re attending in person, use the [Sydney listing](https://www.meetup.com/en-au/ksug-au/events/316032371/), which lists a 17:30 AEDT doors time at Nutanix.
