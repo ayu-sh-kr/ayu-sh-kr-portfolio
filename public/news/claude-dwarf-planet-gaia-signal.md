@@ -8,7 +8,8 @@ In the 09:29 image, a faint dot sits between two short marks, well to the left o
 
 <figure class="dispatch-figure">
   <div class="dispatch-sky" role="group" aria-label="Compare three Pan-STARRS1 exposures in Universal Time">
-    <div class="dispatch-times" role="radiogroup" aria-label="Exposure time">
+    <div class="dispatch-times segmented-control" role="radiogroup" aria-label="Exposure time">
+      <segment-thumb aria-hidden="true"></segment-thumb>
       <input type="radio" name="panstarrs" id="sky-first" checked>
       <label for="sky-first">09:29</label>
       <input type="radio" name="panstarrs" id="sky-middle">

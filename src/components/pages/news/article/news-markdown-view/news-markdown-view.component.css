@@ -203,53 +203,31 @@
 }
 
 .news-markdown-content .dispatch-times {
-  position: relative;
-  box-sizing: border-box;
+  --segment-inset: var(--layout-space-1);
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   max-inline-size: 22rem;
-  padding: var(--layout-space-1);
-  border: 1px solid var(--border-color);
-  border-radius: var(--layout-radius-pill);
-  background: var(--surface-color);
+  gap: 0;
 }
 
-.news-markdown-content .dispatch-times input {
-  position: absolute;
-  clip-path: inset(50%);
-  inline-size: 1px;
-  block-size: 1px;
-}
-
-.news-markdown-content .dispatch-sky label {
+.news-markdown-content .dispatch-guide {
   display: flex;
   align-items: center;
-  justify-content: center;
   min-block-size: 2.5rem;
-  border-radius: var(--layout-radius-pill);
+  gap: var(--layout-space-2);
   color: var(--muted-color);
   cursor: pointer;
 }
 
-.news-markdown-content .dispatch-sky label:hover,
+.news-markdown-content .dispatch-guide:hover,
 .news-markdown-content .dispatch-guide:has(:checked) {
   color: var(--foreground-color);
 }
 
-.news-markdown-content .dispatch-times :checked + label {
-  background: var(--foreground-color);
-  color: var(--background-color);
-}
-
-.news-markdown-content .dispatch-times :focus-visible + label,
 .news-markdown-content .dispatch-guide input:focus-visible,
 .news-markdown-content .dispatch-epochs summary:focus-visible {
   outline: 2px solid var(--primary-color);
   outline-offset: 2px;
-}
-
-.news-markdown-content .dispatch-guide {
-  gap: var(--layout-space-2);
 }
 
 .news-markdown-content .dispatch-guide input {
@@ -462,11 +440,6 @@
 @media (forced-colors: active) {
   .news-markdown-content .dispatch-guide input {
     appearance: auto;
-  }
-
-  .news-markdown-content .dispatch-times :checked + label {
-    outline: 1px solid Highlight;
-    text-decoration: underline;
   }
 }
 
