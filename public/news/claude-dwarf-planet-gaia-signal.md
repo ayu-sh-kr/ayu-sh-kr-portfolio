@@ -4,7 +4,7 @@ How long does it take to discover a world after you’ve already photographed it
 
 For one small world beyond Neptune, it took about **sixteen years**. Then, in November 2026, it turned up in two searches at once. A PhD student in Toronto and a team at MIT had followed the same faint dot through years of telescope pictures. Neither knew the other was looking for it.
 
-There’s a reason it took so long. In a single picture, the light from that world can be all but lost in the grain of the image. You have to know which pictures to put together and what pattern to look for.
+NASA’s TESS space telescope had recorded the object’s light. In any one of its images, though, a random fluctuation in the background could look just as bright.
 
 This December, the student in Toronto described how he used Claude to trace that moving dot. A separate search with Gemini turned up two unusual readings in the light of a distant star. The person who found them wondered whether we’d caught a glimpse of another civilization.
 
@@ -12,7 +12,7 @@ What if we could spot those patterns while there’s still time to point another
 
 ## Part one. Two searches for a world beyond Neptune
 
-Both searches started with a different world. In October, astronomers at the Vera C. Rubin Observatory announced they’d found a dwarf planet candidate called 2026 ED138. Te Han and his colleagues at MIT went looking for it in older pictures from NASA’s TESS space telescope. Sure enough, [TESS had photographed it nearly seven years earlier](https://arxiv.org/abs/2610.40106).
+Both searches started with a different world. In October, astronomers at the Vera C. Rubin Observatory announced they’d found a dwarf planet candidate called 2026 ED138. Te Han and his colleagues at MIT went looking for it in older TESS images. Sure enough, [TESS had photographed it nearly seven years earlier](https://arxiv.org/abs/2610.40106).
 
 Nolan Koblischke, an astrophysics PhD student at the University of Toronto, read their paper. He usually studied galaxies. Now he had a question about our own solar system. If you could work backwards from a known object to find it in old pictures, could you start with the pictures and discover something new?
 
@@ -33,19 +33,21 @@ Before getting into how they searched, take a look at what both searches eventua
 
 That little movement is how you can tell something nearby from the much more distant stars behind it. But we have an enormous advantage here. Someone has already told us where to look.
 
-### How do you find a dot you can’t see?
+### How a faint signal emerges from the noise
 
 In early November, Koblischke opened his request to Claude with four words. “Please find Planet 9.”
 
 Planet Nine is the name given to a large planet some astronomers suspect might orbit the Sun far beyond Neptune. Koblischke gave Claude a second goal, too. Could it find a smaller world that might qualify as a dwarf planet, like Pluto?
 
-The pictures available to Claude came with a problem you’ve probably seen on your phone. Take a photo of a dark wall at night and zoom in. The wall looks speckled. Take another picture and some of those speckles change places. That variation is one kind of **noise**.
+In the Pan-STARRS sequence, you can follow the object from one frame to the next. In a single TESS exposure, even knowing where to look wouldn’t have been enough.
 
-Average a hundred pictures of the wall and much of the grain fades. A tiny light fixed to the wall keeps brightening the same spot. But what if the light comes from a firefly moving across the wall?
+Each pixel in the telescope’s detector records light from a small patch of sky. Even under steady illumination, the number of photons, or particles of light, reaching a pixel varies slightly from one exposure to the next. The detector introduces small variations of its own. Astronomers call these fluctuations **noise**.
 
-You’d have to slide each picture a little until the firefly lined up with itself.
+If a source stays in the same position, its light keeps falling on the same pixels. Random fluctuations tend to cancel out. When astronomers [average 100 comparable exposures](https://people.csail.mit.edu/fredo/comp-photo-book/02-fundamentals-06-noise-signal-to-noise-ratio-and-dynamic-range.html), the source retains its brightness while the noise falls to about a tenth of its original level, assuming the fluctuations are independent from one exposure to the next.
 
-Astronomers call this **shift and stack**. In the TESS pictures, the object was too faint to follow by eye. So the software Claude wrote tried one possible direction and speed, combined the pictures, then tried another.
+Over several weeks, the object beyond Neptune moved across the detector. Averaging the images as they were would spread its light into a faint streak.
+
+To compensate for that motion, astronomers use a technique called **shift and stack**. For each possible path, the software shifts the images to bring the object’s predicted positions into alignment. When the path matches the actual motion, the light combines into a distinct point.
 
 TESS can take more than a thousand pictures of a patch of sky in 27 days. Claude’s software tested up to **25,000 paths per patch**. Even if someone handed you the finished stacks, inspecting each for a single second would take nearly seven hours.
 
@@ -53,7 +55,7 @@ TESS can take more than a thousand pictures of a patch of sky in 27 days. Claude
 
 Computers have helped astronomers stack pictures for years. What caught my attention in [Koblischke’s account](https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data) was how Claude tested its own search.
 
-It chose a crowded stretch of the Milky Way. Removing the background stars could leave little smudges that lined up by chance. So Claude planted artificial moving objects in real pictures, tried different ways of removing the stars and checked how often it could recover the objects it had planted.
+It chose a crowded stretch of the Milky Way. Traces of starlight left behind after subtracting the background stars could line up by chance and resemble a moving object. So Claude planted artificial moving objects in real pictures, tried different ways of removing the stars and checked how often it could recover the objects it had planted.
 
 In under five hours, Koblischke says, the search turned up a promising dot in TESS images from December 2019.
 
@@ -79,7 +81,7 @@ The trail led forward to TESS pictures from 2022 and 2023, then back through oth
   <small>Look where the two short marks would meet. Each close-up centres on the moving object, so the stars around it change. The first three views are from Pan-STARRS1 and the last is from Subaru, as shown in Koblischke’s video above.</small>
 </details>
 
-> **Why does the trail double back?** Hold up a thumb and close one eye, then the other. Your thumb seems to jump against the wall. Earth gives us a different view of this world as we travel around the Sun each year. Astronomers call that apparent shift *parallax*.
+> **Why does the trail double back?** As Earth orbits the Sun, we see the object from a different angle each month. That changing viewpoint makes it appear to shift back and forth against the distant stars. Astronomers call this effect *parallax*.
 
 The last photograph in the video mattered most. Koblischke had enough positions and dates to estimate an orbit. He could say where the object should have been on December 3, 2019, before checking a picture the Subaru Telescope had taken that day.
 
@@ -107,9 +109,9 @@ The name in the paper was **TESS TNO-2**. TNO is short for *trans-Neptunian obje
   <figcaption>Te Han and colleagues, <a href="https://arxiv.org/pdf/2611.18452#page=7">Figure 2, TESS TNO-2 row</a>. Each panel combines NASA TESS images from a different observing period. Red marks a stronger signal.</figcaption>
 </figure>
 
-Why is the red patch always in the middle if the object moved? Each stack follows the object. You’re seeing the result of lining up the firefly.
+The red peak sits at the centre of all three panels, even though the object had moved across the sky between observations. Han’s team aligned each set of exposures along the object’s orbit. That central peak is what the search was designed to reveal.
 
-> **Reading the labels.** S19, S59 and S73 are three stretches of time when TESS watched this part of the sky. S/N means *signal to noise*. It tells you how strongly that red spot stands out from the grain around it.
+> **Reading the labels.** S19, S59 and S73 identify the three periods when TESS observed this region. S/N is the *signal-to-noise ratio*. A value of 10 means the signal is about ten times the typical fluctuation in the background.
 
 Both searches drew on the same TESS archive and the method in Han’s earlier paper. At MIT, the astronomers directed the search, with help from Claude and Codex on code and figures. In Toronto, Koblischke let Claude choose where to look and how to run the search. Each side had to decide for itself which dots to keep and which ones were noise. **Working independently, they traced the same object through all three sets of TESS pictures.**
 
@@ -138,7 +140,7 @@ With the world beyond Neptune, two searches had led to the same orbit. What woul
 
 ### What was unusual about the light?
 
-Picture the rainbow a prism makes on a wall. Now imagine measuring how bright every thin strip of that rainbow is. The resulting record is called a **spectrum**. Gaia’s instrument did this for a small range of infrared light, just beyond the red our eyes can see.
+Gaia’s spectrometer separated the star’s light into its component wavelengths and measured the brightness at each one. The resulting record is called a **spectrum**. This instrument covered a narrow band of infrared light, just beyond the red our eyes can see.
 
 A laser puts much of its light into an exceptionally narrow range of colour. If a distant beam happened to reach us, one place to look for it would be a thin, bright peak in a star’s spectrum.
 
