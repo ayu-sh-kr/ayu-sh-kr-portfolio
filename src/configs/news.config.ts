@@ -68,17 +68,6 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
-    slug: "claude-dwarf-planet-gaia-signal",
-    date: "2026-12-13",
-    title: "Claude’s dwarf planet candidate and Gaia’s 865.68 nm signal",
-    summary: "Compare three telescope images to follow a world beyond Neptune. How did AI help pick it out, and why are two spikes in Gaia’s data harder to explain?",
-    kind: "explainer",
-    document: "/news/claude-dwarf-planet-gaia-signal.md",
-    keywords: ["Claude dwarf planet candidate", "Planet Nine", "TESS TNO-2", "Gaia 865.68 nm signal", "Gemini Neon", "TYC 5808-328-1"],
-    minutes: 12,
-    reference: {label: "Te Han et al. on the TESS search beyond Neptune", href: "https://arxiv.org/abs/2611.18452"}
-  },
-  {
     slug: "haraka-v4-durable-smtp-mail-suite",
     date: "2026-12-12",
     title: "Haraka v4 saves queued mail before acknowledging it",

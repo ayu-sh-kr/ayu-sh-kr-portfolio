@@ -11,6 +11,7 @@ import { localIcons } from "./src/configs/local-icons.config.ts";
 
 const projectRoot = fileURLToPath(new URL(".", import.meta.url));
 const blogRoutes = [
+  "/blog/claude-dwarf-planet-gaia-signal",
   "/blog/hadwiger-covering-conjecture-3d",
   "/blog/ui-design-trends-skeuomorphism-isometric-glass",
   "/blog/reinforcement-learning-from-rlhf-to-rlsc",
@@ -40,7 +41,6 @@ const showcaseRoutes = [
   "/showcase/dota-rest",
 ];
 const newsRoutes = [
-  "/news/claude-dwarf-planet-gaia-signal",
   "/news/haraka-v4-durable-smtp-mail-suite",
   "/news/fardesk-claude-code-remote-sessions",
   "/news/xolve-dazzle-ccbuild-cosmopolitan",

@@ -14,11 +14,6 @@
   ],
   "redirects": [
     {
-      "source": "/news/claude-dwarf-planet-gaia-signal",
-      "destination": "/news/claude-dwarf-planet-gaia-signal/",
-      "permanent": true
-    },
-    {
       "source": "/news/haraka-v4-durable-smtp-mail-suite",
       "destination": "/news/haraka-v4-durable-smtp-mail-suite/",
       "permanent": true
@@ -76,6 +71,26 @@
     {
       "source": "/news/gelato-0-6-scoop-parallel-installs",
       "destination": "/news/gelato-0-6-scoop-parallel-installs/",
+      "permanent": true
+    },
+    {
+      "source": "/news/claude-dwarf-planet-gaia-signal",
+      "destination": "/blog/claude-dwarf-planet-gaia-signal/",
+      "permanent": true
+    },
+    {
+      "source": "/news/claude-dwarf-planet-gaia-signal/",
+      "destination": "/blog/claude-dwarf-planet-gaia-signal/",
+      "permanent": true
+    },
+    {
+      "source": "/news/claude-dwarf-planet-gaia-signal.md",
+      "destination": "/blogs/tutorial/claude-dwarf-planet-gaia-signal.md",
+      "permanent": true
+    },
+    {
+      "source": "/news/assets/claude-dwarf-planet-gaia-signal/:file",
+      "destination": "/blogs/tutorial/assets/claude-dwarf-planet-gaia-signal/:file",
       "permanent": true
     },
     {
@@ -203,6 +218,11 @@
     {
       "source": "/blog/eventbridge-scheduler-quirks",
       "destination": "/blog/eventbridge-scheduler-quirks/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/claude-dwarf-planet-gaia-signal",
+      "destination": "/blog/claude-dwarf-planet-gaia-signal/",
       "permanent": true
     },
     {
