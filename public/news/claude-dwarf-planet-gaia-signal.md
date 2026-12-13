@@ -1,83 +1,125 @@
 # Claude’s dwarf planet candidate and Gaia’s 865.68 nm signal
 
-The strongest evidence Nolan Koblischke had for a new world beyond Neptune came from a photograph taken seven years earlier. He could say where a faint dot should be **before he opened the image**.
+How long does it take to discover a world after you’ve already photographed it?
 
-Koblischke, an astrophysics PhD student at the University of Toronto, had asked Claude to find Planet Nine. That hypothetical planet remains elusive. What Claude helped him find was a dwarf planet candidate. He [described the search on December 8](https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data).
+For one small world beyond Neptune, it took about **sixteen years**. Telescopes had been picking up its light since 2010. Two separate searches finally put the sightings together in November 2026.
 
-Five days later, Cameron Buccellato [proposed a much stranger explanation](https://x.com/vibecadding/status/2131925470107357308) for a pattern he found with Google’s Gemini in another telescope archive. Could a civilization about 1,120 light-years away be using a laser to transmit power?
+To make that discovery, someone had to gather pictures taken years apart and recognise the same moving dot among thousands of stars. In many of those pictures, the dot was lost in the noise.
 
-Two spikes in the European Space Agency’s Gaia data prompted the laser hypothesis. Their cause is still unknown. I pulled the 42 observations behind the claim to see what happens when you combine them. The very thing that helped bring a distant world into view almost erases the feature that caught Buccellato’s eye.
+This December, two people described how they used AI to look for patterns in that noise. Claude helped one of them find a dwarf planet candidate. A search with Gemini led the other to ask whether a telescope had picked up light from another civilization.
 
-## How Claude found a dwarf planet candidate beyond Neptune
+What if we could spot those patterns while there’s still time to point another telescope at them?
 
-Imagine taking a thousand photos of the same patch of sky over a month. A distant object reflects a little sunlight into your camera each time. In any one picture, the random variations in brightness from one pixel to the next can easily exceed the contribution from the object.
+## Part one. The world hiding beyond Neptune
 
-Averaging the pictures helps. A pixel that happens to be unusually bright in one exposure might be unusually dark in the next. Given enough exposures, those fluctuations tend to cancel out. There’s a catch. By the time you take the last picture, the object has moved across the frame.
+In November, Nolan Koblischke, an astrophysics PhD student at the University of Toronto, gave Claude a short assignment. “Please find Planet 9.”
 
-Astronomers call the workaround **shift and stack**. Slide each picture just far enough to put the moving object back in the same place, then combine them. In this simulation, the circles show where to look in three of the 48 exposures. Try picking out the object in the bottom left before looking at the right.
+Planet Nine is a large planet some astronomers suspect might be orbiting the Sun far beyond Neptune. Nobody has confirmed that it exists. Koblischke gave Claude a second goal in case that search came up empty. Could it find a smaller world that might qualify as a dwarf planet, like Pluto?
 
-![Three grainy frames track a moving source. Stacking the same 48 simulated exposures along its path reveals a point of light.](/news/assets/claude-dwarf-planet-gaia-signal/shift-and-stack.svg)
+A team at MIT had recently traced a known object back through old telescope images. Koblischke wondered whether the same technique could turn up a world nobody knew to look for.
 
-The circles give away the hardest part of the search. Which way do you slide each picture, and by how much?
+### What would a planet look like in a photograph?
 
-NASA’s TESS space telescope can take over a thousand images of a field in 27 days. For each patch of sky, Claude’s software tried up to **25,000 possible paths**. Even spending one second inspecting each finished stack would take a person nearly seven hours for that patch alone. And that assumes someone has already gathered the images, lined them up and removed the background stars.
+Think of the pictures of Pluto that show mountains and broad plains of ice. Now take away the spacecraft that flew close enough to photograph them. From this far away, a world hundreds of kilometres across can leave us with a few slightly brighter pixels.
 
-Astronomers have long automated that arithmetic. In Koblischke’s experiment, Claude Fable 5.2 also designed and ran much of the search. Claude wrote the software, picked crowded fields in the Milky Way and tested ways of subtracting starlight. To see which method worked, it planted artificial objects in real exposures and tried to recover them.
+You’ve probably seen the problem in a photo taken on your phone at night. Zoom in on a dark wall and it looks speckled. Take another photo and some of the speckles change places. That variation is one kind of **noise**.
 
-Koblischke says the candidate emerged in under five hours. With that many paths to choose from, an unlucky arrangement of leftover starlight can look convincing too.
+If you took a hundred pictures of the wall and averaged them, much of that grain would fade. A tiny light on the wall would keep brightening the same spot in every picture. Eventually you could make it out.
 
-## The photograph Claude hadn’t used
+Now imagine a firefly moving across the wall. Where would you line up the pictures?
 
-The trail led from December 2019 TESS images to observations in 2022 and 2023, then back through ground-based surveys as far as 2010. Those positions gave Koblischke an orbit. Where would that orbit have put the object on December 3, 2019?
+That was the problem with the images from NASA’s TESS space telescope. Over the course of a month, a nearby world appears to move against the distant stars. Line up the stars and the little light you have from that world gets spread along its path.
 
-The Subaru Telescope in Hawaii had photographed the right patch of sky that day. Its image had played no part in calculating the orbit. There was the dot, right where the calculation put it.
+In the illustration below, the green dot is deliberately enlarged. Follow it through five pictures, then see what happens when you slide each picture until the dot lands in the same place.
 
-[Te Han’s team at MIT](https://arxiv.org/abs/2611.18452) independently found the same object, **TESS TNO-2**, about 57 times as far from the Sun as Earth. The two searches shared some telescope data. Subaru supplied a separate test.
+![Five green dots trace one object’s movement against the stars. Shifting the pictures to follow it brings all five dots together into one bright point.](/news/assets/claude-dwarf-planet-gaia-signal/shift-and-stack.svg)
 
-Koblischke estimates a diameter of 700 to 900 kilometres, depending on how reflective the surface is. Whether its own gravity has pulled it into a nearly round shape, a requirement for dwarf planet status, remains an open question.
+Astronomers call this **shift and stack**. The difficult part is that the real dot is too faint to follow by eye. You have to guess which way it moved and how fast, combine the pictures, then try another path.
 
-## What Gaia recorded at 865.68 nm
+### How Claude narrowed the search
 
-To see what caught Buccellato’s attention, picture a rainbow with a ruler laid along it. Gaia’s spectrometer spread starlight into its component colours and measured the brightness at each mark. Plot those measurements side by side and you get a **spectrum**. A narrow spike means extra light in a small slice of that spectrum. The star’s overall brightness could barely change.
+TESS can take more than a thousand pictures of one patch of sky in 27 days. The software Claude wrote tried up to 25,000 paths per patch. At one second per stack, you’d spend nearly seven hours reviewing a single patch. That’s after someone has gathered the pictures and done all the calculations.
 
-Buccellato says he used Gemini Neon in Antigravity as his main research tool. [His report](https://skydex.org/pr/975) describes a search through 16.39 million spectra from 628,969 stars. The trick here was to keep each visit separate and look for a narrow peak that came back at the same wavelength. One star in Aquarius, TYC 5808-328-1, stood out on November 14 and December 31, 2016, **46.8 days apart**.
+Computers have helped astronomers do this work for years. What caught my attention in [Koblischke’s December 8 account](https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data) was how Claude tested its own search.
 
-Why compare colours so precisely? As Gaia moves towards or away from a star, the wavelengths it measures shift slightly, much as a passing siren changes pitch. Astronomers correct for that motion so they can compare visits. On [Gaia’s published wavelength grid](https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_spectroscopy/ssec_dm_rvs_epoch_spectrum.html), both peaks reach their highest sample at 865.575 nanometres. Accounting for the star’s own motion puts the feature near **865.68 nm** in the star’s frame, just beyond visible red.
+It chose a crowded stretch of the Milky Way where bright stars made faint objects particularly hard to pick out. Removing the stars could leave little smudges behind. A few smudges in the right places could add up to a very convincing dot.
 
-I extracted that one sample from each visit in [ESA’s Gaia DR4 file](https://cdn.gea.esac.esa.int/Gaia/gdr4/Golden_sample/RvsEpochSpectrumGoldenSample/data/region=B313/sector_001/RvsEpochSpectrumGoldenSample_B313_001_005.parquet) (300 MB). The Gaia Data Processing and Analysis Consortium puts the star’s usual light level near 1 on this scale. The two readings came in at **1.249 and 1.352**. Give every visit equal weight and the average is **1.011**.
+So Claude planted artificial moving objects in real telescope pictures. Since it knew where it had put them, it could try different ways of removing the stars and see which ones let it find the objects again.
 
-![Relative brightness in 42 Gaia visits. The November and December 2016 readings rise about 25% and 35% above the reference level. Visit 37 also stands out.](/news/assets/claude-dwarf-planet-gaia-signal/gaia-visits.svg)
+Koblischke says the search took under five hours to turn up a promising dot in images from December 2019.
 
-That average is a useful answer to “What does this star usually look like?” It’s a poor answer to “Did anything unusual happen on a particular night?”
+### How could he tell if the dot was real?
 
-And what about visit 37? At 1.217 it looks like a plausible third hit. Move just one step to the right in the spectrum and it drops to 0.828. The two 2016 peaks stay elevated across neighbouring samples. You can see the difference in the [13 samples per visit in this CSV](/news/assets/claude-dwarf-planet-gaia-signal/gaia-42-visits.csv).
+The search picked up the dot again in TESS images from 2022 and 2023. Older pictures from telescopes on the ground extended the trail back to 2010. With enough positions and dates, Koblischke could work out a likely orbit around the Sun.
 
-![The November and December peaks extend across several adjacent wavelength samples. Visit 37 has a single high point followed by a dip.](/news/assets/claude-dwarf-planet-gaia-signal/gaia-neighbours.svg)
+That orbit gave him a prediction he could test. On December 3, 2019, the Subaru Telescope in Hawaii had photographed the area. That picture had played no part in calculating the orbit. Koblischke could mark where the dot ought to be before opening it.
 
-Even light of a single wavelength spreads over several samples as it passes through the instrument. That gives a search program a shape to look for. Visit 37 also had only two detectors contributing to the spectrum. Buccellato’s search required three.
+There it was.
 
-## Does the pattern point to an alien laser?
+[Te Han and his team at MIT](https://arxiv.org/abs/2611.18452) had independently picked up the same object. They called it **TESS TNO-2**. It was about 57 times as far from the Sun as Earth is.
 
-A laser concentrates light into a very narrow range of wavelengths. Buccellato also noticed that engineers on Earth can turn light near this wavelength into electricity very efficiently. [Fraunhofer researchers demonstrated that at 858 nm](https://www.ise.fraunhofer.de/en/press-media/press-releases/2021/record-efficiency-68-9-percent-for-gaas-thin-film-photovoltaic-cell.html) with a cell made of gallium arsenide. Perhaps someone was beaming power to a distant receiver.
+So, did Claude find Planet Nine? No. This world is much smaller, perhaps 700 to 900 kilometres across.
 
-But how many other colours would have suggested the same story? In [Varun Mathur’s follow-up calculation](https://github.com/macrogrants/skydex/blob/main/findings/followups/tyc-5808-328-1-gaia-dr4-865nm-transient/865nm-spikes-match-documented-rvs-artefacts.md), **all 961 wavelengths** on Gaia’s published grid fall within about 1% of the theoretical efficiency peak for that material at room temperature. A spike anywhere in the instrument’s range would have sounded like a remarkable match.
+A **dwarf planet** orbits the Sun and shares its neighbourhood with other objects. Its gravity must also be strong enough to pull it into a nearly round shape. That last part is why TESS TNO-2 remains a candidate. We can trace its path across years of pictures and still have no clear view of its shape.
 
-Buccellato also ran 100,000 simulations using a set of suspected particle hits. He put the chance of a match in wavelength and shape anywhere in his search at **0.38%**. He measured the gap between the peaks at just 0.0039 nm. How much does the result depend on what counts as a match?
+## Part two. Did Gaia see a laser from another civilization?
 
-Imagine dealing the observed spikes back out to stars at random. How often would at least one star end up with a pair as close in wavelength and as strong as this one?
+On November 14, 2016, the European Space Agency’s Gaia spacecraft scanned a star in Aquarius, about 1,120 light-years away. The instrument recorded a little extra light in one very narrow range of colour. On December 31, almost seven weeks later, it recorded something similar.
 
-[Craig Vander Galien’s AI-assisted analysis repeated that shuffle 50,000 times](https://github.com/macrogrants/skydex/blob/main/findings/followups/tyc-5808-328-1-gaia-dr4-865nm-transient/independent-check-significance.md) in a separate sample of 74,000 stars. He recovered both peaks but measured a gap of 0.0074 nm between their centres, with an uncertainty of 0.0109 nm. The uncertainty is larger than the gap itself, so the two peaks could still share a wavelength.
+Ten years later, on December 13, 2026, [Cameron Buccellato suggested](https://x.com/vibecadding/status/2131925470107357308) that the two readings might have come from a laser being used to send power across another solar system. He said he used Google’s Gemini Neon in Antigravity as his main tool to investigate the data.
 
-Under Vander Galien’s selection rules, a qualifying pair turned up in **3.11%** of shuffles. [Joshua Wolk showed how that rate changes](https://github.com/macrogrants/skydex/blob/main/findings/followups/tyc-5808-328-1-gaia-dr4-865nm-transient/pair-selection-audit.md) if a stronger pair can be a little farther apart.
+The two readings are there in the public data. Whether the extra light even came from that star is still an open question.
 
-> The shuffle tells us how often a search could turn up a coincidence. It can’t tell us the odds that someone built a laser.
+### What was unusual about the light?
 
-## How early detection could change the search
+Picture the rainbow a prism makes on a wall. Now imagine measuring how bright every thin strip of that rainbow is. The resulting record is called a **spectrum**. Gaia’s instrument did this for a small range of infrared light, just beyond the red our eyes can see.
 
-Buccellato has called on the Gaia team to check the six individual detector readings behind the two combined spectra. A cosmic ray striking one chip can leave a bright mark that [survives data cleaning](https://arxiv.org/abs/2612.05093). Light that lasted throughout the crossing should leave a consistent trace on all three. A repeat at another observatory would strengthen the case that the light came from the sky. Even then, we’d need evidence that distinguishes a laser from a natural source of light.
+A laser puts much of its light into an exceptionally narrow range of colour. If a distant beam happened to reach us, one place to look for it would be a thin, bright peak in a star’s spectrum.
 
-There’s a cost to finding these things years later. Han’s team recovered a different object, 2026 ED138, in images TESS had taken **6.8 years before its discovery**. An earlier search might have given astronomers years to refine its orbit.
+[Buccellato’s search](https://skydex.org/pr/975) covered more than 16 million spectra from nearly 629,000 stars. He was looking for a peak that came back at the same colour on a later visit.
 
-For a short-lived flash, even six weeks could matter. Imagine a future survey that can analyse each observation as it arrives. An AI assistant could pull up the star’s history and check other stars from the same scan for similar glitches. If a November spike still stood out, astronomers could tell a second observatory exactly which star and wavelength to watch in December. They’d have a chance to catch a repeat before anyone knew there would be one.
+As Gaia moved towards or away from the star, the colour it measured shifted slightly, much as a passing siren changes pitch. After correcting for motion, the two peaks from the star in Aquarius lined up remarkably closely.
 
-Koblischke was lucky. The second telescope had already taken the photograph he needed.
+We describe a colour by its **wavelength**, the distance between successive crests of a light wave. If we were travelling alongside the star, the peaks would fall near **865.68 nanometres**.
+
+I pulled all 42 observations of this star, TYC 5808-328-1, from [Gaia’s public archive](https://cdn.gea.esac.esa.int/Gaia/gdr4/Golden_sample/RvsEpochSpectrumGoldenSample/data/region=B313/sector_001/RvsEpochSpectrumGoldenSample_B313_001_005.parquet). Follow the green band down the chart. At that one colour, Gaia recorded about 25% more light than usual in November and 35% more in December. Only a tiny slice of the star’s light showed that jump.
+
+![Two peaks line up in the same narrow band of infrared light. The November reading is 25% above the reference level and December’s is 35% above. The average across 42 visits is just 1% above.](/news/assets/claude-dwarf-planet-gaia-signal/gaia-visits.svg)
+
+For the bottom line, I gave each visit equal weight. The two peaks all but disappear. At the same spot, the average is barely 1% above the usual level. The [readings for all 42 visits](/news/assets/claude-dwarf-planet-gaia-signal/gaia-42-visits.csv) are available as a CSV.
+
+Think back to the moving dot. That world kept reflecting sunlight, so each picture added a little more evidence. With a brief flash, every quiet visit you mix in makes the flash harder to see.
+
+### Why did he think someone was sending power?
+
+Imagine a spacecraft travelling in the dark. Instead of carrying all its energy with it, it could receive a laser beam and turn the light into electricity, much as a solar panel does with sunlight.
+
+We can already [convert laser light into electricity](https://www.ise.fraunhofer.de/en/press-media/press-releases/2021/record-efficiency-68-9-percent-for-gaas-thin-film-photovoltaic-cell.html) efficiently on Earth. Buccellato noticed that the colour he’d found was particularly well suited to a material used in those receivers, gallium arsenide. That coincidence helped persuade him.
+
+Then [Varun Mathur asked a useful question](https://github.com/macrogrants/skydex/blob/main/findings/followups/tyc-5808-328-1-gaia-dr4-865nm-transient/865nm-spikes-match-documented-rvs-artefacts.md). What if the peak had turned up somewhere else on the chart?
+
+By his calculation, **every wavelength in Gaia’s published spectrum** would work almost as well with that material. The resemblance to our technology tells us very little about who, if anyone, produced the light.
+
+### Did the extra light come from the star?
+
+Search enough stars and even an unlikely coincidence gets millions of chances to happen. [Craig Vander Galien recovered both peaks](https://github.com/macrogrants/skydex/blob/main/findings/followups/tyc-5808-328-1-gaia-dr4-865nm-transient/independent-check-significance.md), then tried shuffling peaks among stars in a separate sample. Sometimes two landed together by chance and looked as convincing as this pair.
+
+One way to investigate further is to take each observation apart. On both dates, the star’s light crossed three electronic detectors in succession. [Gaia combined their readings](https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_spectroscopy/ssec_dm_rvs_epoch_spectrum.html) into the record we can download. Here’s how two very different events could leave the same average.
+
+![In a simplified example, readings of 100, 190 and 100 average to 130. Three readings of 130 give the same average.](/news/assets/claude-dwarf-planet-gaia-signal/gaia-detectors.svg)
+
+A high-energy particle from space can strike one detector and [leave a bright mark](https://arxiv.org/abs/2612.05093). Light that lasted through the whole crossing should show up on all three. That’s why Buccellato has asked the Gaia team to examine the individual readings.
+
+Even if all three agreed, we’d still need to explain what produced the light. So far, the evidence gives us a reason to look again. It doesn’t establish that another civilization is there.
+
+### What if we had noticed in November?
+
+Nearly seven weeks separated those two readings. We can’t go back to 2016 and ask another observatory to watch that star. But the next time a telescope records something odd, we might have that chance.
+
+Imagine a future survey where an AI assistant can pull together years of observations the evening a strange reading arrives. It could compare the star with its neighbours, check whether the same detector had been misbehaving and flag the observation while there’s still time to follow up.
+
+If the first reading held up, an astronomer could call another observatory with the exact star and colour to watch for.
+
+Koblischke could afford to be sixteen years late. The world was still there, and another telescope had already taken the photograph he needed.
+
+For a flash of light, the difference between finding it in November and finding it ten years later is the chance to be watching in December.
