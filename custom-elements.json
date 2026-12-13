@@ -7966,6 +7966,39 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/pages/events/event-archive.page.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "EventArchivePage",
+          "customElement": true,
+          "tagName": "event-archive-page",
+          "superclass": {
+            "name": "DotaPageElement"
+          },
+          "members": [],
+          "attributes": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "EventArchivePage",
+          "declaration": {
+            "name": "EventArchivePage"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "event-archive-page",
+          "declaration": {
+            "name": "EventArchivePage"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/pages/events/event-article.page.js",
       "declarations": [
         {

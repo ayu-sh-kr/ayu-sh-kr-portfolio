@@ -210,39 +210,89 @@ event-programme [data-news-dock-label] {
 .event-selected-line > span { flex: none; }
 .event-selected-months { gap: var(--layout-space-2); }
 
-.event-calendar-toolbar, .event-sort-choices {
+.event-calendar-actions {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
   gap: var(--layout-space-2);
 }
-.event-calendar-toolbar {
-  justify-content: space-between;
-  row-gap: var(--layout-space-3);
-}
-.event-sort-choice {
+
+.event-toolbar-control {
   display: inline-flex;
+  justify-content: center;
   align-items: center;
-  gap: var(--layout-space-1);
+  gap: var(--layout-space-2);
+  min-inline-size: 2.75rem;
   min-block-size: 2.75rem;
-  padding-inline: var(--layout-space-2);
-  border-bottom: 2px solid transparent;
-  color: var(--muted-color);
-  font-size: var(--type-compact-size);
-  text-decoration: none;
-}
-.event-sort-choice[aria-current="true"] {
-  border-color: var(--primary-color);
+  padding-inline: var(--layout-space-3);
+  border: 1px solid var(--border-color);
+  border-radius: var(--layout-radius-pill);
   color: var(--foreground-color);
+  font-size: var(--type-compact-size);
   font-weight: var(--type-control-weight);
+  text-decoration: none;
+  cursor: pointer;
 }
+
+.event-toolbar-control dota-icon svg {
+  padding: 0.125rem;
+}
+
+.event-toolbar-control:hover,
+.event-sort-menu[open] > .event-toolbar-control,
+.event-sort-choice:hover {
+  background: var(--surface-hover-color);
+}
+
+.event-toolbar-control:focus-visible,
 .event-sort-choice:focus-visible {
   outline: 2px solid var(--primary-color);
   outline-offset: 2px;
 }
-@media (max-width: 30rem) {
-  .event-sort-choices { column-gap: 0; }
-  .event-sort-choice { padding-inline: 0.1875rem; }
+
+.event-sort-menu {
+  position: relative;
+}
+
+.event-sort-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.event-sort-choices {
+  position: absolute;
+  z-index: var(--layout-z-raised);
+  inset-block-start: calc(100% + var(--layout-space-2));
+  inset-inline-start: 0;
+  min-inline-size: max-content;
+  margin: 0;
+  padding: var(--layout-space-1);
+  border: 1px solid var(--border-color);
+  border-radius: var(--layout-radius-md);
+  background: var(--background-color);
+  box-shadow: var(--shadow-pop);
+  list-style: none;
+}
+
+.event-sort-choice {
+  display: flex;
+  align-items: center;
+  gap: var(--layout-space-2);
+  min-block-size: 2.75rem;
+  padding-inline: var(--layout-space-3);
+  border-radius: var(--layout-radius-sm);
+  color: var(--foreground-color);
+  font-size: var(--type-compact-size);
+  text-decoration: none;
+}
+
+.event-sort-choice[aria-current="true"] {
+  background: var(--primary-color-subtle);
+  color: var(--primary-color-strong);
+  font-weight: var(--type-control-weight);
+}
+
+@media (max-width: 40rem) {
+  .event-toolbar-control { padding-inline: 0; }
+  .event-toolbar-label { display: none; }
 }
 
 .blog-featured.event-highlight {

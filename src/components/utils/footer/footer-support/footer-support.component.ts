@@ -3,6 +3,8 @@ import { BaseElement, Component } from "@ayu-sh-kr/dota-wrap/core";
 import { OnEvent } from "@ayu-sh-kr/dota-wrap/event";
 import { portfolioContent } from "@app/data/portfolio-content.ts";
 
+const formatHours = new Intl.NumberFormat("en-IN");
+
 const easeOutCubic = (value: number): number => 1 - Math.pow(1 - value, 3);
 
 @Component({
@@ -74,7 +76,7 @@ export class FooterSupportComponent extends BaseElement {
 
   private renderHours(value: number): void {
     if (this.odometer) {
-      this.odometer.textContent = `≈ ${value.toLocaleString("en-IN")}`;
+      this.odometer.textContent = formatHours.format(value);
     }
   }
 
@@ -91,7 +93,7 @@ export class FooterSupportComponent extends BaseElement {
           </h2>
           <p class="footer-support-copy mt-6">
             <span class="footer-support-lede">${support.lede}</span> ${support.bodyBeforeHours}
-            <span class="footer-odometer">≈ 0</span> ${support.bodyAfterHours}
+            <span class="footer-odometer">${formatHours.format(support.hoursTarget)}</span> ${support.bodyAfterHours}
           </p>
         </div>
       </section>

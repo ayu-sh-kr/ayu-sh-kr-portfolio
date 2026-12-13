@@ -50,6 +50,7 @@ export class EventStoryComponent extends BaseElement {
   revealDocument(event: CustomEvent<MdRenderedDetail>): void {
     event.detail.container.querySelector("h1")?.remove();
     this.markdown.revealSkeleton();
+    this.querySelector("[data-markdown-skeleton-status]")?.remove();
     this.querySelector("[data-event-document]")?.setAttribute("aria-busy", "false");
     this.markdown.scheduleHashScroll();
   }
