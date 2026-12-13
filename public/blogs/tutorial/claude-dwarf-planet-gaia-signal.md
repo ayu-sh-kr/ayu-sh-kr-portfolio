@@ -52,7 +52,9 @@ The grainy background changes too. Even when a star shines steadily, the amount 
 
 The motion suggests we’re looking at an object in our solar system. An asteroid could move like this too. To narrow down what it might be and check whether anyone has seen it before, we need to predict where it will appear on another night.
 
-## Part one. Two searches for a world beyond Neptune
+<div class="astronomy-part blog-eyebrow">Part I</div>
+
+## Two searches for a world beyond Neptune
 
 In November 2026, two searches independently traced that dot to the same world beyond Neptune. One was led by a PhD student in Toronto working with Claude, the other by a team of astronomers at MIT. By then, the earliest picture of their dwarf planet candidate was **sixteen years old**.
 
@@ -97,16 +99,15 @@ About nine seconds into the video, the first dated photograph appears below the 
   <figcaption>Sky track and archive images from Pan-STARRS1 and Subaru. <a href="https://assets.claude.com/65040097c167a95bbee8c126debe898ffd59cbc6.mp4">Video by Nolan Koblischke, published by Anthropic</a>.</figcaption>
 </figure>
 
-<details class="astronomy-epochs">
-  <summary>Four photographs, 2010–2019</summary>
+<figure class="astronomy-epochs" aria-label="Four photographs, 2010–2019">
   <div style="--archive-frame: url('/blogs/tutorial/assets/claude-dwarf-planet-gaia-signal/path-poster.png')">
     <span><span role="img" aria-label="The 2010 Pan-STARRS1 image with a faint smudge at the guide marks" style="background-position-x: 91%"></span>17 Nov 2010</span>
     <span><span role="img" aria-label="The 2013 Pan-STARRS1 image, with the object just below the vertical mark" style="background-position-x: 70.5%"></span>18 Jan 2013</span>
     <span><span role="img" aria-label="The 2014 Pan-STARRS1 image with a bright star to the right of the object" style="background-position-x: 50%"></span>3 Dec 2014</span>
     <span><span role="img" aria-label="The 2019 Subaru image with a bright dot between the guide marks" style="background-position-x: 10.6%"></span>3 Dec 2019</span>
   </div>
-  <small>Look where the two short marks would meet. Each close-up centres on the moving object, so the stars around it change. The first three views are from Pan-STARRS1 and the last is from Subaru, as shown in Koblischke’s video above.</small>
-</details>
+  <figcaption>The short marks point to the same object in all four photographs. The stars around it change as it moves across the sky. The first three images are from Pan-STARRS1 and the last is from Subaru, all taken from Nolan Koblischke’s video above.</figcaption>
+</figure>
 
 > The trail doubles back because Earth is moving too. As we orbit the Sun, we see the object from a different angle each month. That makes it appear to shift back and forth against the distant stars, an effect astronomers call *parallax*.
 
@@ -165,7 +166,9 @@ Koblischke’s search for Planet Nine had led him to a much smaller world, about
 
 Why do astronomers still call it a *candidate*? Like Pluto, it orbits the Sun in a neighbourhood it shares with other bodies. The open question is whether its own gravity has pulled it into a nearly round shape. We can trace this world’s path across years of pictures and still have no clear view of its shape.
 
-## Part two. Did Gaia see a laser from another civilization?
+<div class="astronomy-part blog-eyebrow">Part II</div>
+
+## Did Gaia see a laser from another civilization?
 
 In the opening photographs, the star on the right gave us a fixed point. But even when a star stays in place, does its light stay the same?
 

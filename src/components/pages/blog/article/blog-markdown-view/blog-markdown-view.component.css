@@ -170,8 +170,18 @@ blog-markdown-view {
   }
 }
 
+.blog-markdown-content .astronomy-part {
+  margin-block: var(--layout-space-8) var(--layout-space-2);
+  break-after: avoid;
+}
+
+.blog-markdown-content .astronomy-part + h2 {
+  margin-block-start: 0;
+}
+
 /* Source photographs, plots and video share the reading column and its image radius. */
-.blog-markdown-content .astronomy-figure {
+.blog-markdown-content .astronomy-figure,
+.blog-markdown-content .astronomy-epochs {
   margin: var(--layout-space-6) 0;
 }
 
@@ -185,7 +195,7 @@ blog-markdown-view {
 }
 
 .blog-markdown-content .astronomy-figure figcaption,
-.blog-markdown-content .astronomy-epochs small {
+.blog-markdown-content .astronomy-epochs figcaption {
   display: block;
   margin-block-start: var(--layout-space-3);
   color: var(--muted-color);
@@ -228,8 +238,7 @@ blog-markdown-view {
   color: var(--foreground-color);
 }
 
-.blog-markdown-content .astronomy-guide input:focus-visible,
-.blog-markdown-content .astronomy-epochs summary:focus-visible {
+.blog-markdown-content .astronomy-guide input:focus-visible {
   outline: 2px solid var(--primary-color);
   outline-offset: 2px;
 }
@@ -381,49 +390,12 @@ blog-markdown-view {
   33.333333%, 100% { visibility: hidden; }
 }
 
-.blog-markdown-content .astronomy-epochs {
-  margin-block: var(--layout-space-5) var(--layout-space-6);
-  border-block: 1px solid var(--border-color);
-  font-size: var(--type-compact-size);
-  line-height: var(--type-compact-leading);
-}
-
-.blog-markdown-content .astronomy-epochs summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--layout-space-3);
-  padding-block: var(--layout-space-4);
-  font-size: var(--type-body-size);
-  font-weight: var(--type-card-title-weight);
-  letter-spacing: var(--type-card-title-tracking);
-  cursor: pointer;
-  list-style: none;
-}
-
-.blog-markdown-content .astronomy-epochs summary::-webkit-details-marker {
-  display: none;
-}
-
-.blog-markdown-content .astronomy-epochs summary::after {
-  content: "";
-  flex: none;
-  inline-size: 0.5rem;
-  block-size: 0.5rem;
-  margin-inline-end: var(--layout-space-1);
-  border-inline-end: 2px solid var(--primary-color);
-  border-block-end: 2px solid var(--primary-color);
-  transform: rotate(-45deg);
-}
-
-.blog-markdown-content .astronomy-epochs[open] summary::after {
-  transform: rotate(45deg);
-}
-
 .blog-markdown-content .astronomy-epochs > div {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--layout-space-3);
+  font-size: var(--type-compact-size);
+  line-height: var(--type-compact-leading);
   font-variant-numeric: tabular-nums;
   text-align: center;
 }
@@ -435,10 +407,6 @@ blog-markdown-view {
   margin-block-end: var(--layout-space-2);
   border-radius: var(--layout-radius-md);
   background: var(--archive-frame) no-repeat 0 71.3% / 640% auto;
-}
-
-.blog-markdown-content .astronomy-epochs small {
-  margin-block-end: var(--layout-space-4);
 }
 
 @media (forced-colors: active) {
