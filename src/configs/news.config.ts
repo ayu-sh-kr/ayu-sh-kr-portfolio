@@ -71,11 +71,11 @@ export const newsNotes: readonly NewsNote[] = [
     slug: "claude-dwarf-planet-gaia-signal",
     date: "2026-12-13",
     title: "Claude’s dwarf planet candidate and Gaia’s 865.68 nm signal",
-    summary: "How AI helped search years of telescope data for a world beyond Neptune, and why two peaks in starlight raised the possibility of an alien laser.",
+    summary: "Two independent searches found the same world beyond Neptune. Can AI help us catch a second glimpse of the unexplained light in Gaia’s archive?",
     kind: "explainer",
     document: "/news/claude-dwarf-planet-gaia-signal.md",
     keywords: ["Claude dwarf planet candidate", "Planet Nine", "TESS TNO-2", "Gaia 865.68 nm signal", "Gemini Neon", "TYC 5808-328-1"],
-    minutes: 8,
+    minutes: 11,
     reference: {label: "Te Han et al. on the TESS search beyond Neptune", href: "https://arxiv.org/abs/2611.18452"}
   },
   {
