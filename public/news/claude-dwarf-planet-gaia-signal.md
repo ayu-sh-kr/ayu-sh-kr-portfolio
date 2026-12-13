@@ -2,9 +2,9 @@
 
 Is that faint point of light a star, a planet or just noise? And if it’s a world orbiting the Sun, how do you know someone hasn’t already found it?
 
-One photograph gives us very little to go on. A distant planet can look just as small as a star. Fortunately, on December 3, 2014, a telescope in Hawaii photographed this patch of sky three times in 50 minutes.
+In a single photograph, a distant planet can look much like a star. On December 3, 2014, the Pan-STARRS1 telescope in Hawaii photographed the same patch of sky three times in 50 minutes.
 
-**Switch between the three times.** Use the bright point on the right as a reference and watch the fainter light to its left.
+In the 09:29 image, a faint dot sits between two short marks, well to the left of a bright star. As you switch to 09:45 and then 10:19, what happens to the gap between the dot and the star?
 
 <figure class="dispatch-figure">
   <div class="dispatch-sky" role="group" aria-label="Compare three Pan-STARRS1 exposures in Universal Time">
@@ -30,11 +30,11 @@ One photograph gives us very little to go on. A distant planet can look just as 
   <figcaption>Pan-STARRS1 exposures, shown in Universal Time. Images and guide marks from <a href="https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data">Nolan Koblischke for Anthropic</a>. <a href="/news/assets/claude-dwarf-planet-gaia-signal/panstarrs.gif" target="_blank" rel="noopener">View the full animation</a>.</figcaption>
 </figure>
 
-The bright point is a **star**. It barely shifts over those 50 minutes. Much of the grain around it changes from one exposure to the next. Some of that variation is **noise**. Even when the sky is steady, the amount of light reaching each pixel fluctuates, and the detector adds small variations of its own.
+The gap narrows. At 09:45 the dot has moved just past the marks. By 10:19 it’s closer still to the star, which has barely shifted in any of the three images.
 
-The softer light between the two short marks at 09:29 behaves differently. Sixteen minutes later, at 09:45, it’s just to their right. Over the next 34 minutes it travels farther in the same direction, closing the gap with the star.
+The grainy background changes too. Even when a star shines steadily, the amount of light reaching each pixel varies slightly from one exposure to the next. The detector adds small fluctuations of its own. Astronomers call these variations *noise*. A random fluctuation can look like a faint dot in one picture. It’s much less likely to reappear along a steady path in the next two.
 
-That steady drift suggests a moving object in our solar system. An asteroid could do that too. Before we can say what it is, or whether it’s new, we need to see if we can predict **where that dot will be on another night**.
+The motion suggests we’re looking at an object in our solar system. An asteroid could move like this too. To narrow down what it might be and check whether anyone has seen it before, we need to predict where it will appear on another night.
 
 ## Part one. Two searches for a world beyond Neptune
 
@@ -62,7 +62,7 @@ To compensate for that motion, astronomers use a technique called **shift and st
 
 TESS can take more than a thousand pictures of a patch of sky in 27 days. The software Claude wrote had to group the exposures by time, line them up and test up to **25,000 paths per patch**. Even with all that work done, a person spending just one second inspecting each of 25,000 stacks would need nearly seven hours for that patch alone.
 
-> **Why TESS had these pictures.** NASA built [TESS](https://science.nasa.gov/mission/tess/) to find planets around other stars. It watches the same stars repeatedly for the slight dip in brightness when a planet passes in front. Those repeated views also happen to record objects moving through our own solar system.
+> NASA built [TESS](https://science.nasa.gov/mission/tess/) to find planets around other stars. It watches the same stars repeatedly for a slight dip in brightness as a planet passes in front. Those repeated views also record objects moving through our own solar system.
 
 Computers have helped astronomers stack pictures for years. What caught my attention in [Koblischke’s account](https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data) was how Claude tested its own search.
 
@@ -74,7 +74,7 @@ In under five hours, Koblischke says, the search turned up a promising dot in TE
 
 The trail led forward to TESS pictures from 2022 and 2023, then back through other telescopes’ archives to 2010. You can follow it in Koblischke’s video.
 
-**Watch the upper right** as the view zooms in. Around nine seconds in, the first dated photograph appears. Follow the little loop of light as it works its way left. Each time a photograph appears below, the telescope caught the object at another point on its journey.
+About nine seconds into the video, the first dated photograph appears below the looping path in the upper right. As the trail extends to the left, each new photograph shows where a telescope caught the object on that date.
 
 <figure class="dispatch-figure">
   <video controls playsinline preload="none" width="1280" height="720" poster="/news/assets/claude-dwarf-planet-gaia-signal/path-poster.png" src="/news/assets/claude-dwarf-planet-gaia-signal/path.mp4" aria-label="The candidate’s apparent path across the Milky Way, with Pan-STARRS1 observations in 2010, 2013 and 2014 and a Subaru observation in 2019."></video>
@@ -92,11 +92,11 @@ The trail led forward to TESS pictures from 2022 and 2023, then back through oth
   <small>Look where the two short marks would meet. Each close-up centres on the moving object, so the stars around it change. The first three views are from Pan-STARRS1 and the last is from Subaru, as shown in Koblischke’s video above.</small>
 </details>
 
-> **Why does the trail double back?** As Earth orbits the Sun, we see the object from a different angle each month. That changing viewpoint makes it appear to shift back and forth against the distant stars. Astronomers call this effect *parallax*.
+> The trail doubles back because Earth is moving too. As we orbit the Sun, we see the object from a different angle each month. That makes it appear to shift back and forth against the distant stars, an effect astronomers call *parallax*.
 
 The last photograph in the video mattered most. Koblischke had enough positions and dates to estimate an orbit. He could say where the object should have been on December 3, 2019, before checking a picture the Subaru Telescope had taken that day.
 
-**Compare the two marked spots.** Find the bright star near the right edge of each picture. The smaller white dot where the two short marks would meet appears only in Subaru’s picture, just where the orbit put it.
+The same bright star appears near the right edge of both images below. Between the two short marks, though, the earlier image shows empty sky. In Subaru’s photograph, a small white dot sits exactly where Koblischke predicted it would be.
 
 <figure class="dispatch-figure">
   <img width="2048" height="1093" src="/news/assets/claude-dwarf-planet-gaia-signal/subaru.png" alt="At the marked position, the combined 2010–2014 Pan-STARRS1 image is empty. The December 2019 Subaru image shows a bright point.">
@@ -109,11 +109,9 @@ Why is the dot missing from the Pan-STARRS1 view when we could see it so clearly
 
 On November 16, a week after giving Claude its assignment, Koblischke came across [a new paper from Han’s team](https://arxiv.org/abs/2611.18452). They’d searched eight years of TESS images and found eleven objects beyond Neptune.
 
-He started reading down the list.
+Koblischke recognised the second object on their list. He and the MIT team had independently found the same world.
 
-**Number two was his.**
-
-The name in the paper was **TESS TNO-2**. TNO is short for *trans-Neptunian object*, something that orbits the Sun beyond Neptune. Here’s what the MIT team saw.
+Han’s team called it **TESS TNO-2**. The initials stand for *trans-Neptunian object*, a body that orbits the Sun beyond Neptune. The three images below show how it appeared in the MIT team’s analysis.
 
 <figure class="dispatch-figure">
   <img width="1200" height="536" src="/news/assets/claude-dwarf-planet-gaia-signal/han-tess.png" alt="MIT’s three TESS stacks from December 2019, 2022 and 2023 each show a red patch at the centre.">
@@ -122,9 +120,9 @@ The name in the paper was **TESS TNO-2**. TNO is short for *trans-Neptunian obje
 
 The red peak sits at the centre of all three panels, even though the object had moved across the sky between observations. Han’s team aligned each set of exposures along the object’s orbit. That central peak is what the search was designed to reveal.
 
-> **Reading the labels.** S19, S59 and S73 identify the three periods when TESS observed this region. S/N is the *signal-to-noise ratio*. A value of 10 means the signal is about ten times the typical fluctuation in the background.
+> The labels S19, S59 and S73 refer to the three periods when TESS observed this region. S/N stands for *signal-to-noise ratio*. A value of 10 means the signal is about ten times the typical fluctuation in the background.
 
-Both searches drew on the same TESS archive and the method in Han’s earlier paper. At MIT, the astronomers directed the search, with help from Claude and Codex on code and figures. In Toronto, Koblischke let Claude choose where to look and how to run the search. Each side had to decide for itself which dots to keep and which ones were noise. **Working independently, they traced the same object through all three sets of TESS pictures.**
+Both searches drew on the same TESS archive and the method in Han’s earlier paper. At MIT, the astronomers directed the search, with help from Claude and Codex on code and figures. In Toronto, Koblischke let Claude choose where to look and how to run the search. Both searches picked out the same object in all three sets of TESS pictures.
 
 When they compared notes, Koblischke had five observations from Subaru and the Isaac Newton Telescope that the MIT team hadn’t used. Putting their measurements together made the orbit estimate about **four times as precise**, Koblischke says. Han’s team invited him to join the paper as a co-author.
 
@@ -138,7 +136,7 @@ For the eleven objects that looked new, Han’s team checked where NASA’s Jet 
 
 That’s how a telescope can photograph a world in 2010 and leave it for someone to discover in 2026. The pictures were there. What was missing was the connection between them.
 
-**Find the blue 2 near the top.** The dots and crosses just below it mark actual sightings. Follow the blue curve out to the right to see how far the team expects this world to travel. The gold star is our Sun.
+The blue 2 near the top of the diagram marks TESS TNO-2. The dots and crosses clustered just below it show how little of its orbit we’ve actually seen. The long blue curve extending to the right shows the rest of its predicted path around the Sun, marked by the gold star.
 
 <figure class="dispatch-figure">
   <a href="/news/assets/claude-dwarf-planet-gaia-signal/han-orbits.png" target="_blank" rel="noopener" aria-label="Enlarge the MIT team’s orbital plot">
@@ -171,7 +169,7 @@ As Gaia moved towards or away from the star, the colour it measured shifted slig
 
 We describe a colour by its **wavelength**, the distance between successive crests of a light wave. If we were travelling alongside the star, the peaks would fall near **865.68 nanometres**.
 
-I pulled all 42 observations of this star, TYC 5808-328-1, from [Gaia’s public archive](https://cdn.gea.esac.esa.int/Gaia/gdr4/Golden_sample/RvsEpochSpectrumGoldenSample/data/region=B313/sector_001/RvsEpochSpectrumGoldenSample_B313_001_005.parquet). Follow the green band down the chart. At that one colour, Gaia recorded about 25% more light than usual in November and 35% more in December. Only a tiny slice of the star’s light showed that jump.
+I pulled all 42 observations of this star, TYC 5808-328-1, from [Gaia’s public archive](https://cdn.gea.esac.esa.int/Gaia/gdr4/Golden_sample/RvsEpochSpectrumGoldenSample/data/region=B313/sector_001/RvsEpochSpectrumGoldenSample_B313_001_005.parquet). The green band in the chart marks the wavelength where the two peaks line up. There, Gaia recorded about 25% more light than usual in November and 35% more in December. Only a tiny slice of the star’s light showed that jump.
 
 ![Two peaks line up in the same narrow band of infrared light. The November reading is 25% above the reference level and December’s is 35% above. The average across 42 visits is just 1% above.](/news/assets/claude-dwarf-planet-gaia-signal/gaia-visits.svg)
 
