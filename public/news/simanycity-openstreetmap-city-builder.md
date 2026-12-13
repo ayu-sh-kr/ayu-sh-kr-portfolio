@@ -1,35 +1,30 @@
-# SimAnyCity turns OpenStreetMap into a playable city builder
+# SimAnyCity builds city simulations from OpenStreetMap
 
-Drag a rectangle for new housing across an empty lot in Barcelona. The first few rows look fine. Then, halfway across the lot, the squares turn red. You can still see the street from there. How close does a house have to be?
+Barcelona’s Eixample district is easy to recognise from above. Long, straight streets divide it into blocks with the corners cut off. In **SimAnyCity**, those corners can help decide where the next apartment building goes.
 
-In **SimAnyCity**, the answer is three squares. This browser game builds a city from OpenStreetMap data, and one of the first things it does with Barcelona’s streets is count how many steps it takes to reach one.
+The browser-based city builder, [shared on Hacker News on 13 December](https://news.ycombinator.com/item?id=50876236), uses OpenStreetMap data to bring real neighbourhoods into a simulation. Players can take over a city with its streets and buildings already in place, then decide where to add housing and how to pay for public services.
 
-Open the [Barcelona map](https://lusob.github.io/simanycity/sim.html?city=barcelona&play=1) and choose Eixample from the place menu. As you try the residential zoning tool, watch what happens near a corner. A square that’s too far from the street you started on may be close enough to the one around the corner.
+The project includes a [map of Barcelona](https://lusob.github.io/simanycity/sim.html?city=barcelona&play=1) alongside other prepared cities. Its [custom map loader](https://github.com/lusob/simanycity/blob/main/live.js) can also fetch data for a location someone picks, so a neighbourhood can be part of the game even if the developer has never mapped it by hand.
 
-## How SimAnyCity measures a walk to the street
+## How a street corner shapes a block
 
-OpenStreetMap describes a road as a line that can bend, run diagonally or follow the curve of a coastline. The game needs a way to measure the distance to that line from every plot in the neighbourhood.
+A detail in the [simulation code](https://github.com/lusob/simanycity/blob/6fc775e8c10ed821d04524f66ae6137887eb22fc/sim.js) explains why the shape of a street matters. For a home to go up on an empty residential plot, the nearest road has to be within **three squares**. Measuring that distance takes a little work when the road runs at an angle.
 
-For a city like Barcelona, the browser loads the pieces of the map that cover your chosen area. Each piece, called a tile, contains features such as streets, building outlines, parks and water. If you pick a custom location, the game [requests that data from OpenStreetMap](https://github.com/lusob/simanycity/blob/main/live.js) as you wait.
+For Barcelona, the browser loads the map in small pieces called tiles. Each tile contains lines tracing the streets and outlines of features such as buildings and parks. The game lays a grid of 16-metre squares over the area, follows each street and marks every square it crosses.
 
-The [map loader](https://github.com/lusob/simanycity/blob/6fc775e8c10ed821d04524f66ae6137887eb22fc/sim.js) divides the land into **16-metre squares**. It follows each road along its length, marking the squares it crosses. A diagonal avenue still looks diagonal in the 3D view. On the grid underneath, it looks like a staircase.
+A diagonal stretch of road still looks smooth in the 3D view. On the grid underneath, it forms a staircase. From each step, the simulation counts outwards one square at a time, moving across or down the grid in either direction. It stops at three.
 
-Now picture every road square labelled zero. The game gives the squares immediately above, below and on either side a one. From there it works outwards to two, then three. Wherever two streets come into range, the shorter distance wins.
+That gives the browser a record of road access across the whole block. When a player marks out land for housing, the game can immediately highlight the squares beyond the reach of any street.
 
-That’s why the preview changes colour as you drag. The game has already worked out which squares have road access. The zoning tool just reads the numbers.
+## What happens inside the block
 
-## When will the houses go up?
+Two neighbouring plots can have the same road access and still develop months apart. Both need electricity, and there has to be demand for housing across the city. Once those conditions are in place, the simulation gives each plot a chance to develop. Higher land values improve the odds.
 
-Once you’ve marked out a residential area, let the clock run. Even along the same stretch of street, one plot can sit empty while houses go up next door. Each plot needs power and the city needs demand for housing. Even then, the simulation gives each plot a chance to develop, with better odds where land values are higher.
+Extending a street into the block brings more land within reach, but the city pays for that road every month. Raising taxes to cover the bill can soften the very demand that made the extra housing attractive.
 
-You can inspect an empty square to check its power and road access. If both are in place, take a look at the residential demand bar. A second road won’t help much if nobody wants to move in, and you’ll pay for its upkeep every month.
-
-Save the game and your browser keeps a local copy of the grid along with the city budget, tax rate and date. When you come back to Barcelona in the same browser, you can pick up where you left off.
-
-Try that first lot again. This time, start at the corner and drag inwards from both streets. If only a handful of squares in the middle turn red, you might leave the centre of the block open. You’ve just found out how much housing you can fit along the streets Barcelona already has.
+Back in Eixample, a clipped corner brings the road a little closer to the centre of the block. Where that bend puts a plot within three squares of the street, the city already has the access it needs. A small detail of Barcelona’s street plan can save its virtual mayor the cost of a new road.
 
 ## Sources
 
 - [SimAnyCity source and project notes](https://github.com/lusob/simanycity)
-- [SimAnyCity’s custom map loader](https://github.com/lusob/simanycity/blob/main/live.js)
 - [OpenStreetMap data licence and attribution](https://www.openstreetmap.org/copyright)
