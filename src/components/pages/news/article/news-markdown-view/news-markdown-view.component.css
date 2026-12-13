@@ -187,21 +187,156 @@
   color: var(--muted-color);
 }
 
-/* Keep the exposure and its clock readable while linking to the complete composite. */
-.news-markdown-content .dispatch-figure .dispatch-zoom {
-  display: block;
+/* Each exposure is the same 1024 × 1070 panel of the credited animation. */
+.news-markdown-content .dispatch-sky {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem 0.25rem;
   max-width: 27rem;
   margin-inline: auto;
-  aspect-ratio: 1 / 1.045;
-  overflow: hidden;
-  border-radius: 0.65rem;
-  cursor: zoom-in;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
 }
 
-.news-markdown-content .dispatch-figure .dispatch-zoom img {
-  width: 200%;
-  max-width: none;
+.news-markdown-content .dispatch-sky > input {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+}
+
+.news-markdown-content .dispatch-sky label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  cursor: pointer;
+  border-radius: 0.45rem;
+}
+
+.news-markdown-content .dispatch-sky > input + label {
+  border: 1px solid var(--blog-hairline, #8888);
+}
+
+.news-markdown-content .dispatch-sky > input:checked + label {
+  background: var(--blog-accent-deep);
+  color: var(--background-color, white);
+  border-color: transparent;
+  font-weight: 600;
+}
+
+.news-markdown-content .dispatch-sky > input:focus-visible + label {
+  outline: 2px solid var(--blog-accent-deep);
+  outline-offset: 2px;
+}
+
+.news-markdown-content .dispatch-guide {
+  grid-column: 1 / -1;
+  gap: 0.6rem;
+}
+
+.news-markdown-content .dispatch-guide input {
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: var(--blog-accent-deep);
+  cursor: pointer;
+}
+
+.news-markdown-content .dispatch-window {
+  grid-area: 1 / 1 / 2 / -1;
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.65rem;
+  background: #141412;
+  aspect-ratio: 1024 / 1070;
+}
+
+.news-markdown-content .dispatch-strip {
+  display: flex;
+  height: 100%;
+}
+
+.news-markdown-content .dispatch-figure .dispatch-strip img {
+  flex: none;
   border-radius: 0;
+}
+
+/* Place the optional rings at the measured centres in each exposure. */
+.news-markdown-content .dispatch-window > span {
+  display: none;
+  position: absolute;
+  top: 52.8%;
+  left: 20.6%;
+  transform: translate(-50%, -50%);
+  width: 13%;
+  aspect-ratio: 1;
+  border: 1.5px solid;
+  border-radius: 50%;
+  color: #ffe09e;
+}
+
+.news-markdown-content .dispatch-window > .dispatch-reference {
+  left: 73.5%;
+  top: 51.6%;
+  width: 19%;
+  color: #bce8ff;
+}
+
+.news-markdown-content .dispatch-guide:has(:checked) + .dispatch-window > span {
+  display: block;
+}
+
+.news-markdown-content .dispatch-window > span::after {
+  content: attr(data-label);
+  position: absolute;
+  top: calc(100% + 1rem);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 0.9rem;
+  font-weight: 550;
+  background: #131311e8;
+  border-radius: 0.3em;
+  padding: 0.2em 0.4em;
+}
+
+.news-markdown-content .dispatch-window > .dispatch-reference::after {
+  top: auto;
+  bottom: calc(100% + 1rem);
+}
+
+.news-markdown-content #sky-middle:checked ~ .dispatch-window .dispatch-strip {
+  transform: translateX(-100%);
+}
+
+.news-markdown-content #sky-last:checked ~ .dispatch-window .dispatch-strip {
+  transform: translateX(-200%);
+}
+
+.news-markdown-content #sky-middle:checked ~ .dispatch-window .dispatch-object {
+  left: 26%;
+}
+
+.news-markdown-content #sky-last:checked ~ .dispatch-window .dispatch-object {
+  left: 33.6%;
+}
+
+/* Motion starts only when the reader selects Loop. Any time stops it. */
+.news-markdown-content #sky-loop:checked ~ .dispatch-window .dispatch-strip {
+  animation: dispatch-frames 4.5s steps(3, end) infinite;
+}
+
+.news-markdown-content #sky-loop:checked ~ .dispatch-window .dispatch-object {
+  animation: dispatch-track 4.5s step-end infinite;
+}
+
+@keyframes dispatch-frames {
+  to { transform: translateX(-300%); }
+}
+
+@keyframes dispatch-track {
+  33.3333% { left: 26%; }
+  66.6667% { left: 33.6%; }
 }
 
 .news-markdown-content .dispatch-epochs {

@@ -1,37 +1,50 @@
 # Claude’s dwarf planet candidate and Gaia’s 865.68 nm signal
 
-How long does it take to discover a world after you’ve already photographed it?
+Is that faint point of light a star, a planet or just noise? And if it’s a world orbiting the Sun, how do you know someone hasn’t already found it?
 
-For one small world beyond Neptune, it took about **sixteen years**. Then, in November 2026, it turned up in two searches at once. A PhD student in Toronto and a team at MIT had followed the same faint dot through years of telescope pictures. Neither knew the other was looking for it.
+One photograph gives us very little to go on. A distant planet can look just as small as a star. Fortunately, on December 3, 2014, a telescope in Hawaii photographed this patch of sky three times in 50 minutes.
 
-NASA’s TESS space telescope had recorded the object’s light. In any one of its images, though, a random fluctuation in the background could look just as bright.
+**Switch between the three times.** Use the bright point on the right as a reference and watch the fainter light to its left.
 
-This December, the student in Toronto described how he used Claude to trace that moving dot. A separate search with Gemini turned up two unusual readings in the light of a distant star. The person who found them wondered whether we’d caught a glimpse of another civilization.
+<figure class="dispatch-figure">
+  <div class="dispatch-sky" role="group" aria-label="Compare three Pan-STARRS1 exposures in Universal Time">
+    <input type="radio" name="panstarrs" id="sky-first" checked>
+    <label for="sky-first">09:29</label>
+    <input type="radio" name="panstarrs" id="sky-middle">
+    <label for="sky-middle">09:45</label>
+    <input type="radio" name="panstarrs" id="sky-last">
+    <label for="sky-last">10:19</label>
+    <input type="radio" name="panstarrs" id="sky-loop">
+    <label for="sky-loop">Loop</label>
+    <label class="dispatch-guide"><input type="checkbox"> Show labels</label>
+    <div class="dispatch-window">
+      <div class="dispatch-strip">
+        <img width="1024" height="1070" src="/news/assets/claude-dwarf-planet-gaia-signal/panstarrs-0.png" alt="09:29. A faint point lies between the two ticks, to the left of a bright star.">
+        <img width="1024" height="1070" src="/news/assets/claude-dwarf-planet-gaia-signal/panstarrs-1.png" alt="09:45. The faint point has moved just to the right of the ticks.">
+        <img width="1024" height="1070" src="/news/assets/claude-dwarf-planet-gaia-signal/panstarrs-2.png" alt="10:19. The point is closer to the bright star. The star is in the same place in all three exposures.">
+      </div>
+      <span class="dispatch-reference" aria-hidden="true" data-label="Star"></span>
+      <span class="dispatch-object" aria-hidden="true" data-label="Moving object"></span>
+    </div>
+  </div>
+  <figcaption>Pan-STARRS1 exposures, shown in Universal Time. Images and guide marks from <a href="https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data">Nolan Koblischke for Anthropic</a>. <a href="/news/assets/claude-dwarf-planet-gaia-signal/panstarrs.gif" target="_blank" rel="noopener">View the full animation</a>.</figcaption>
+</figure>
 
-What if we could spot those patterns while there’s still time to point another telescope at them?
+The bright point is a **star**. It barely shifts over those 50 minutes. Much of the grain around it changes from one exposure to the next. Some of that variation is **noise**. Even when the sky is steady, the amount of light reaching each pixel fluctuates, and the detector adds small variations of its own.
+
+The softer light between the two short marks at 09:29 behaves differently. Sixteen minutes later, at 09:45, it’s just to their right. Over the next 34 minutes it travels farther in the same direction, closing the gap with the star.
+
+That steady drift suggests a moving object in our solar system. An asteroid could do that too. Before we can say what it is, or whether it’s new, we need to see if we can predict **where that dot will be on another night**.
 
 ## Part one. Two searches for a world beyond Neptune
 
-Both searches started with a different world. In October, astronomers at the Vera C. Rubin Observatory announced they’d found a dwarf planet candidate called 2026 ED138. Te Han and his colleagues at MIT went looking for it in older TESS images. Sure enough, [TESS had photographed it nearly seven years earlier](https://arxiv.org/abs/2610.40106).
+In November 2026, two searches independently traced that dot to the same world beyond Neptune. One was led by a PhD student in Toronto working with Claude, the other by a team of astronomers at MIT. By then, the earliest picture of their dwarf planet candidate was **sixteen years old**.
 
-Nolan Koblischke, an astrophysics PhD student at the University of Toronto, read their paper. He usually studied galaxies. Now he had a question about our own solar system. If you could work backwards from a known object to find it in old pictures, could you start with the pictures and discover something new?
+Both searches began with a different world. In October, astronomers at the Vera C. Rubin Observatory announced a dwarf planet candidate called 2026 ED138. Knowing its orbit, Te Han and his colleagues at MIT could work backwards to see where it should have been in older images from NASA’s TESS space telescope. [TESS had photographed it nearly seven years earlier](https://arxiv.org/abs/2610.40106).
+
+Nolan Koblischke, an astrophysics PhD student at the University of Toronto, read their paper. He usually studied galaxies. What interested him here was the possibility of running the search in reverse. Could you start with the pictures, with no orbit to guide you, and discover a new world?
 
 Han’s team was already trying to do exactly that.
-
-### Can you spot the moving dot?
-
-Before getting into how they searched, take a look at what both searches eventually found. These are three photographs taken by the Pan-STARRS1 telescope in Hawaii on December 3, 2014.
-
-**Where to look.** Find the bright white star on the right. Now look left, between the two short vertical marks. As the clock advances from 09:29 to 10:19, a softer dot slips to the right, a little closer to the star. Watch it through one more loop.
-
-<figure class="dispatch-figure">
-  <a class="dispatch-zoom" href="https://assets.claude.com/a3fe3ab239465365f0dd8896d8385530183aae86.gif" target="_blank" rel="noopener" aria-label="Open the complete Pan-STARRS1 animation with orbit and size comparisons">
-    <img src="/news/assets/claude-dwarf-planet-gaia-signal/panstarrs.gif" alt="In three exposures over 50 minutes, the faint object starts between two ticks and shifts right towards a brighter, stationary star.">
-  </a>
-  <figcaption>Three Pan-STARRS1 exposures over 50 minutes. Detail from <a href="https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data">Nolan Koblischke’s animation for Anthropic</a>. Tap the image for the full view.</figcaption>
-</figure>
-
-That little movement is how you can tell something nearby from the much more distant stars behind it. But we have an enormous advantage here. Someone has already told us where to look.
 
 ### How a faint signal emerges from the noise
 
@@ -39,17 +52,15 @@ In early November, Koblischke opened his request to Claude with four words. “P
 
 Planet Nine is the name given to a large planet some astronomers suspect might orbit the Sun far beyond Neptune. Koblischke gave Claude a second goal, too. Could it find a smaller world that might qualify as a dwarf planet, like Pluto?
 
-In the Pan-STARRS sequence, you can follow the object from one frame to the next. In a single TESS exposure, even knowing where to look wouldn’t have been enough.
+We had two advantages when we picked out the moving dot. We knew which patch of sky to watch, and Pan-STARRS1 picked up enough light to show the object in each exposure. In a single TESS image, that same object was lost in the noise.
 
-Each pixel in the telescope’s detector records light from a small patch of sky. Even under steady illumination, the number of photons, or particles of light, reaching a pixel varies slightly from one exposure to the next. The detector introduces small variations of its own. Astronomers call these fluctuations **noise**.
+For a star, there’s a straightforward way to see a little deeper. Align the pictures so the star falls in the same place each time, then average them. The star keeps its brightness while random fluctuations tend to cancel out. With [100 comparable exposures](https://people.csail.mit.edu/fredo/comp-photo-book/02-fundamentals-06-noise-signal-to-noise-ratio-and-dynamic-range.html), the noise falls to about a tenth of its original level if those fluctuations are independent.
 
-If a source stays in the same position, its light keeps falling on the same pixels. Random fluctuations tend to cancel out. When astronomers [average 100 comparable exposures](https://people.csail.mit.edu/fredo/comp-photo-book/02-fundamentals-06-noise-signal-to-noise-ratio-and-dynamic-range.html), the source retains its brightness while the noise falls to about a tenth of its original level, assuming the fluctuations are independent from one exposure to the next.
-
-Over several weeks, the object beyond Neptune moved across the detector. Averaging the images as they were would spread its light into a faint streak.
+The fainter dot on the left presents a problem. Even in 50 minutes, its light falls in three different places. Over several weeks, averaging the images this way would spread its light into a faint streak.
 
 To compensate for that motion, astronomers use a technique called **shift and stack**. For each possible path, the software shifts the images to bring the object’s predicted positions into alignment. When the path matches the actual motion, the light combines into a distinct point.
 
-TESS can take more than a thousand pictures of a patch of sky in 27 days. Claude’s software tested up to **25,000 paths per patch**. Even if someone handed you the finished stacks, inspecting each for a single second would take nearly seven hours.
+TESS can take more than a thousand pictures of a patch of sky in 27 days. The software Claude wrote had to group the exposures by time, line them up and test up to **25,000 paths per patch**. Even with all that work done, a person spending just one second inspecting each of 25,000 stacks would need nearly seven hours for that patch alone.
 
 > **Why TESS had these pictures.** NASA built [TESS](https://science.nasa.gov/mission/tess/) to find planets around other stars. It watches the same stars repeatedly for the slight dip in brightness when a planet passes in front. Those repeated views also happen to record objects moving through our own solar system.
 
@@ -92,7 +103,7 @@ The last photograph in the video mattered most. Koblischke had enough positions 
   <figcaption>Pan-STARRS1 on the left and Subaru’s Hyper Suprime-Cam on the right. <a href="https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data">Comparison by Nolan Koblischke for Anthropic</a>. The star colours in the Subaru view come from Pan-STARRS.</figcaption>
 </figure>
 
-If you spotted the dot in the 2014 animation, you might wonder why it’s missing from the earlier picture here. That first close-up followed the object. These two pictures stay fixed on the patch of sky it would reach in 2019.
+Why is the dot missing from the Pan-STARRS1 view when we could see it so clearly in 2014? The opening photographs show where the object was that morning. These two pictures show the patch of sky it would reach five years later.
 
 ### The second object on MIT’s list
 
@@ -117,6 +128,16 @@ Both searches drew on the same TESS archive and the method in Han’s earlier pa
 
 When they compared notes, Koblischke had five observations from Subaru and the Isaac Newton Telescope that the MIT team hadn’t used. Putting their measurements together made the orbit estimate about **four times as precise**, Koblischke says. Han’s team invited him to join the paper as a co-author.
 
+### Had anyone already found it?
+
+Remember 2026 ED138, the world that got both searches started? Han’s team found it again in their wider search. It was one of **314 known objects** they picked up, including the dwarf planets Eris and Haumea.
+
+Looking up a set of sky coordinates would tell you very little. Two worlds might cross the same patch of sky years apart. A catalogue of orbits lets you work out which one should have been there *on the night the photograph was taken*.
+
+For the eleven objects that looked new, Han’s team checked where NASA’s Jet Propulsion Laboratory predicted known objects would be on the dates TESS saw them. They also [compared the eleven paths with 9,423 catalogued orbits](https://arxiv.org/pdf/2611.18452#page=6). They found no match for the dot in our opening photographs, or for the other ten.
+
+That’s how a telescope can photograph a world in 2010 and leave it for someone to discover in 2026. The pictures were there. What was missing was the connection between them.
+
 **Find the blue 2 near the top.** The dots and crosses just below it mark actual sightings. Follow the blue curve out to the right to see how far the team expects this world to travel. The gold star is our Sun.
 
 <figure class="dispatch-figure">
@@ -132,11 +153,11 @@ Why do astronomers still call it a *candidate*? Like Pluto, it orbits the Sun in
 
 ## Part two. Did Gaia see a laser from another civilization?
 
-On November 14, 2016, the European Space Agency’s Gaia spacecraft scanned a star in Aquarius, about 1,120 light-years away. The instrument recorded a little extra light in one very narrow range of colour. On December 31, almost seven weeks later, it recorded something similar.
+In the opening photographs, the star on the right gave us a fixed point. But even when a star stays in place, does its light stay the same?
+
+On November 14, 2016, the European Space Agency’s Gaia spacecraft scanned a different star in Aquarius, about 1,120 light-years away. The instrument recorded a little extra light in one very narrow range of colour. On December 31, almost seven weeks later, it recorded something similar.
 
 Ten years later, on December 13, 2026, [Cameron Buccellato suggested](https://x.com/vibecadding/status/2131925470107357308) that the two readings might have come from a laser being used to send power across another solar system. He said he used Google’s Gemini Neon in Antigravity as his main tool to investigate the data.
-
-With the world beyond Neptune, two searches had led to the same orbit. What would it take to get that kind of confidence about two brief spikes in starlight?
 
 ### What was unusual about the light?
 
@@ -156,7 +177,7 @@ I pulled all 42 observations of this star, TYC 5808-328-1, from [Gaia’s public
 
 For the bottom line, I gave each visit equal weight. The two peaks all but disappear. At the same spot, the average is barely 1% above the usual level. The [readings for all 42 visits](/news/assets/claude-dwarf-planet-gaia-signal/gaia-42-visits.csv) are available as a CSV.
 
-Think back to the moving dot. That world kept reflecting sunlight, so each picture added a little more evidence. With a brief flash, every quiet visit you mix in makes the flash harder to see.
+Here the trick that helped reveal the moving world works against us. That world kept reflecting sunlight, so each picture aligned along its path added a little more evidence. For a brief spike, every quiet visit we mix in makes it harder to see.
 
 ### Why did he think someone was sending power?
 
@@ -188,6 +209,6 @@ Imagine a future survey where an AI assistant can pull together years of observa
 
 If the first reading held up, an astronomer could call another observatory with the exact star and colour to watch for.
 
-For Han and Koblischke, a photograph taken sixteen years earlier was still useful. They could follow the object forward in time and see where it went.
+A second look at the patch of sky we started with took just sixteen minutes. It gave us the first hint of motion. The third photograph told us the dot was still moving the same way.
 
 For a flash of light, the difference between finding it in November and finding it ten years later is the chance to be watching in December.
