@@ -74,6 +74,26 @@
       "permanent": true
     },
     {
+      "source": "/news/claude-dwarf-planet-gaia-signal",
+      "destination": "/blog/claude-dwarf-planet-gaia-signal/",
+      "permanent": true
+    },
+    {
+      "source": "/news/claude-dwarf-planet-gaia-signal/",
+      "destination": "/blog/claude-dwarf-planet-gaia-signal/",
+      "permanent": true
+    },
+    {
+      "source": "/news/claude-dwarf-planet-gaia-signal.md",
+      "destination": "/blogs/tutorial/claude-dwarf-planet-gaia-signal.md",
+      "permanent": true
+    },
+    {
+      "source": "/news/assets/claude-dwarf-planet-gaia-signal/:file",
+      "destination": "/blogs/tutorial/assets/claude-dwarf-planet-gaia-signal/:file",
+      "permanent": true
+    },
+    {
       "source": "/news/hadwiger-covering-conjecture-3d",
       "destination": "/blog/hadwiger-covering-conjecture-3d/",
       "permanent": true
@@ -96,6 +116,11 @@
     {
       "source": "/news/9",
       "destination": "/news/9/",
+      "permanent": true
+    },
+    {
+      "source": "/news/10",
+      "destination": "/news/10/",
       "permanent": true
     },
     {
@@ -193,6 +218,11 @@
     {
       "source": "/blog/eventbridge-scheduler-quirks",
       "destination": "/blog/eventbridge-scheduler-quirks/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/claude-dwarf-planet-gaia-signal",
+      "destination": "/blog/claude-dwarf-planet-gaia-signal/",
       "permanent": true
     },
     {

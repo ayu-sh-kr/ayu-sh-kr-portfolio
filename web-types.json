@@ -2622,7 +2622,7 @@
           "name": "pricing-switch",
           "source": {
             "file": "./src/components/pages/pricing/service-switch/pricing-switch/pricing-switch.component.ts",
-            "offset": 944
+            "offset": 737
           },
           "attributes": [],
           "js": {
@@ -2803,6 +2803,17 @@
                 }
               }
             ]
+          }
+        },
+        {
+          "name": "segment-thumb",
+          "source": {
+            "file": "./src/components/navigation/segment-thumb/segment-thumb.component.ts",
+            "offset": 324
+          },
+          "attributes": [],
+          "js": {
+            "properties": []
           }
         },
         {

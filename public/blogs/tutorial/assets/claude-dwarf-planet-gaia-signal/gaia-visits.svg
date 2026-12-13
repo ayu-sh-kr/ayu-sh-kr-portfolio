@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 469" width="600" height="782" role="img" aria-labelledby="title desc">
+<title id="title">Two peaks at the same colour</title>
+<desc id="desc">Measurements from ESA Gaia DR4. Thirteen adjacent wavelengths, shown at the same scale in all three rows. At the centre, values above the reference level are 25%, 35% and 1% respectively.</desc>
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", Inter, "Segoe UI", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+  path { stroke-linecap: round; stroke-linejoin: round; }
+</style>
+<rect x="1" y="1" width="358" height="467" rx="13" fill="#161618" stroke="#424246"/>
+<text x="180" y="31" text-anchor="middle" font-size="19" fill="#fafaf8" font-weight="550">Two peaks at the same colour</text>
+<text x="180" y="56" text-anchor="middle" font-size="15" fill="#d1d2d5" font-weight="400">The green band marks one wavelength.</text>
+<text x="21" y="91" text-anchor="start" font-size="16" fill="#fafaf8" font-weight="500">14 November 2016</text>
+<text x="338" y="91" text-anchor="end" font-size="18" fill="#c5e48e" font-weight="600">+25%</text>
+<rect x="17" y="102" width="326" height="83" rx="6" fill="#0c0d11" stroke="none"/>
+<rect x="172" y="102" width="16" height="83" rx="2" fill="#283126" stroke="none"/>
+<path d="M24 163H336" stroke="#84858c" stroke-width="1" fill="none" stroke-dasharray="4 4"/>
+<path d="M30 156.93L55 154.03L80 168.86L105 176.35L130 156.72L155 153.36L180 125.11L205 135.57L230 132.01L255 163.82L280 159.73L305 159.3L330 167.42" stroke="#c5e48e" stroke-width="2.25" fill="none"/>
+<circle cx="30" cy="156.93" r="2.6" fill="#c5e48e" opacity="1"/>
+<circle cx="55" cy="154.03" r="2.6" fill="#c5e48e" opacity="1"/>
+<circle cx="80" cy="168.86" r="2.6" fill="#c5e48e" opacity="1"/>
+<circle cx="105" cy="176.35" r="2.6" fill="#c5e48e" opacity="1"/>
+<circle cx="130" cy="156.72" r="2.6" fill="#c5e48e" opacity="1"/>
+<circle cx="155" cy="153.36" r="2.6" fill="#c5e48e" opacity="1"/>
+<circle cx="180" cy="125.11" r="5.1" fill="#c5e48e" opacity="1"/>
+<circle cx="205" cy="135.57" r="2.6" fill="#c5e48e" opacity="1"/>
+<circle cx="230" cy="132.01" r="2.6" fill="#c5e48e" opacity="1"/>
+<circle cx="255" cy="163.82" r="2.6" fill="#c5e48e" opacity="1"/>
+<circle cx="280" cy="159.73" r="2.6" fill="#c5e48e" opacity="1"/>
+<circle cx="305" cy="159.3" r="2.6" fill="#c5e48e" opacity="1"/>
+<circle cx="330" cy="167.42" r="2.6" fill="#c5e48e" opacity="1"/>
+<text x="21" y="213" text-anchor="start" font-size="16" fill="#fafaf8" font-weight="500">31 December 2016</text>
+<text x="338" y="213" text-anchor="end" font-size="18" fill="#c5e48e" font-weight="600">+35%</text>
+<rect x="17" y="224" width="326" height="83" rx="6" fill="#0c0d11" stroke="none"/>
+<rect x="172" y="224" width="16" height="83" rx="2" fill="#283126" stroke="none"/>
+<path d="M24 285H336" stroke="#84858c" stroke-width="1" fill="none" stroke-dasharray="4 4"/>
+<path d="M30 282.17L55 280.42L80 290.18L105 294.29L130 281.1L155 251.87L180 231.42L205 244.55L230 261.96L255 262.57L280 287.94L305 292.68L330 278.26" stroke="#c5e48e" stroke-width="2.25" fill="none"/>
+<circle cx="30" cy="282.17" r="2.6" fill="#c5e48e" opacity="1"/>
+<circle cx="55" cy="280.42" r="2.6" fill="#c5e48e" opacity="1"/>
+<circle cx="80" cy="290.18" r="2.6" fill="#c5e48e" opacity="1"/>
+<circle cx="105" cy="294.29" r="2.6" fill="#c5e48e" opacity="1"/>
+<circle cx="130" cy="281.1" r="2.6" fill="#c5e48e" opacity="1"/>
+<circle cx="155" cy="251.87" r="2.6" fill="#c5e48e" opacity="1"/>
+<circle cx="180" cy="231.42" r="5.1" fill="#c5e48e" opacity="1"/>
+<circle cx="205" cy="244.55" r="2.6" fill="#c5e48e" opacity="1"/>
+<circle cx="230" cy="261.96" r="2.6" fill="#c5e48e" opacity="1"/>
+<circle cx="255" cy="262.57" r="2.6" fill="#c5e48e" opacity="1"/>
+<circle cx="280" cy="287.94" r="2.6" fill="#c5e48e" opacity="1"/>
+<circle cx="305" cy="292.68" r="2.6" fill="#c5e48e" opacity="1"/>
+<circle cx="330" cy="278.26" r="2.6" fill="#c5e48e" opacity="1"/>
+<text x="21" y="335" text-anchor="start" font-size="16" fill="#fafaf8" font-weight="500">Average of all 42 visits</text>
+<text x="338" y="335" text-anchor="end" font-size="18" fill="#fafaf8" font-weight="600">+1%</text>
+<rect x="17" y="346" width="326" height="83" rx="6" fill="#0c0d11" stroke="none"/>
+<rect x="172" y="346" width="16" height="83" rx="2" fill="#283126" stroke="none"/>
+<path d="M24 407H336" stroke="#84858c" stroke-width="1" fill="none" stroke-dasharray="4 4"/>
+<path d="M30 406.66L55 405.45L80 405.87L105 406.05L130 404.78L155 407.14L180 405.37L205 408.96L230 405.08L255 407.95L280 408.33L305 406.89L330 407.96" stroke="#fafaf8" stroke-width="2.25" fill="none"/>
+<circle cx="30" cy="406.66" r="2.6" fill="#fafaf8" opacity="1"/>
+<circle cx="55" cy="405.45" r="2.6" fill="#fafaf8" opacity="1"/>
+<circle cx="80" cy="405.87" r="2.6" fill="#fafaf8" opacity="1"/>
+<circle cx="105" cy="406.05" r="2.6" fill="#fafaf8" opacity="1"/>
+<circle cx="130" cy="404.78" r="2.6" fill="#fafaf8" opacity="1"/>
+<circle cx="155" cy="407.14" r="2.6" fill="#fafaf8" opacity="1"/>
+<circle cx="180" cy="405.37" r="5.1" fill="#fafaf8" opacity="1"/>
+<circle cx="205" cy="408.96" r="2.6" fill="#fafaf8" opacity="1"/>
+<circle cx="230" cy="405.08" r="2.6" fill="#fafaf8" opacity="1"/>
+<circle cx="255" cy="407.95" r="2.6" fill="#fafaf8" opacity="1"/>
+<circle cx="280" cy="408.33" r="2.6" fill="#fafaf8" opacity="1"/>
+<circle cx="305" cy="406.89" r="2.6" fill="#fafaf8" opacity="1"/>
+<circle cx="330" cy="407.96" r="2.6" fill="#fafaf8" opacity="1"/>
+<text x="180" y="453" text-anchor="middle" font-size="15" fill="#d1d2d5" font-weight="400">The dashed line marks the usual level.</text>
+</svg>

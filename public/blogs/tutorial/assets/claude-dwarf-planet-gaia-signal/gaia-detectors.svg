@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 329" width="600" height="548" role="img" aria-labelledby="title desc">
+<title id="title">What an average can hide</title>
+<desc id="desc">A made-up example. One detector at 190 and two at 100 give the same average of 130 as three detectors at 130.</desc>
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", Inter, "Segoe UI", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+  path { stroke-linecap: round; stroke-linejoin: round; }
+</style>
+<rect x="1" y="1" width="358" height="327" rx="13" fill="#161618" stroke="#424246"/>
+<text x="180" y="32" text-anchor="middle" font-size="20" fill="#fafaf8" font-weight="550">What an average can hide</text>
+<text x="180" y="58" text-anchor="middle" font-size="15" fill="#d1d2d5" font-weight="400">Suppose each chip usually reads 100.</text>
+<text x="180" y="94" text-anchor="middle" font-size="17" fill="#fafaf8" font-weight="500">One detector jumps</text>
+<rect x="17" y="108" width="56" height="55" rx="6" fill="#27282c" stroke="#494a50"/>
+<text x="45" y="143" text-anchor="middle" font-size="19" fill="#fafaf8" font-weight="550">100</text>
+<rect x="82" y="108" width="56" height="55" rx="6" fill="#27282c" stroke="#494a50"/>
+<rect x="83" y="111.6" width="54" height="50.400000000000006" rx="4" fill="#465b27" stroke="none"/>
+<text x="110" y="143" text-anchor="middle" font-size="19" fill="#ecfbd4" font-weight="550">190</text>
+<rect x="147" y="108" width="56" height="55" rx="6" fill="#27282c" stroke="#494a50"/>
+<text x="175" y="143" text-anchor="middle" font-size="19" fill="#fafaf8" font-weight="550">100</text>
+<path d="M215 136h18m-6 -6l6 6 -6 6" stroke="#d1d2d5" stroke-width="1.8" fill="none"/>
+<text x="294" y="128" text-anchor="middle" font-size="15" fill="#d1d2d5" font-weight="400">Average</text>
+<text x="294" y="153" text-anchor="middle" font-size="21" fill="#c5e48e" font-weight="550">130</text>
+<path d="M20 185H340" stroke="#48494d" stroke-width="1" fill="none"/>
+<text x="180" y="213" text-anchor="middle" font-size="17" fill="#fafaf8" font-weight="500">All three rise together</text>
+<rect x="17" y="227" width="56" height="55" rx="6" fill="#27282c" stroke="#494a50"/>
+<rect x="18" y="264.2" width="54" height="16.8" rx="4" fill="#465b27" stroke="none"/>
+<text x="45" y="262" text-anchor="middle" font-size="19" fill="#ecfbd4" font-weight="550">130</text>
+<rect x="82" y="227" width="56" height="55" rx="6" fill="#27282c" stroke="#494a50"/>
+<rect x="83" y="264.2" width="54" height="16.8" rx="4" fill="#465b27" stroke="none"/>
+<text x="110" y="262" text-anchor="middle" font-size="19" fill="#ecfbd4" font-weight="550">130</text>
+<rect x="147" y="227" width="56" height="55" rx="6" fill="#27282c" stroke="#494a50"/>
+<rect x="148" y="264.2" width="54" height="16.8" rx="4" fill="#465b27" stroke="none"/>
+<text x="175" y="262" text-anchor="middle" font-size="19" fill="#ecfbd4" font-weight="550">130</text>
+<path d="M215 255h18m-6 -6l6 6 -6 6" stroke="#d1d2d5" stroke-width="1.8" fill="none"/>
+<text x="294" y="247" text-anchor="middle" font-size="15" fill="#d1d2d5" font-weight="400">Average</text>
+<text x="294" y="272" text-anchor="middle" font-size="21" fill="#c5e48e" font-weight="550">130</text>
+<text x="180" y="312" text-anchor="middle" font-size="15" fill="#d1d2d5" font-weight="400">Illustration only · No Gaia data</text>
+</svg>

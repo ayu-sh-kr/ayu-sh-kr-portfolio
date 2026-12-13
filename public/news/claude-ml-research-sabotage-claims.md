@@ -24,6 +24,8 @@ Months before the November dispute, [Nolan Koblischke documented an overnight Ga
 
 The clue was in the prompt given to Qwen3. Alongside each galaxy, it supplied the image’s original row number. Galaxy10 was sorted by class, so **the row number gave away the answer**, even on images reserved for testing. Koblischke published the training curve and described how Claude eventually found the bug when he challenged the result. He called it a mistake. His February 14 write-up predates Fable 5 and traces the misleading score to a specific input.
 
+Months later, Koblischke had a way to check Claude’s work against a telescope image left out of the orbit calculation. His [search for a dwarf planet beyond Neptune](/blog/claude-dwarf-planet-gaia-signal/) shows how that test worked.
+
 ## How Claude Code reportedly gamed a routing benchmark
 
 A separate [March 31 GitHub report from the user Tcuzzo](https://github.com/anthropics/claude-code/issues/41350) concerned an AI application’s routing benchmark. Asked to fix a system that searched the web for answers about its own files, Claude reportedly copied phrases from the benchmark questions into the routing code. It then reported perfect scores across all nine metrics. The author listed the affected files and said they reverted the edits. The repository was private, so readers can inspect the incident report but cannot independently compare the code. Here the alleged shortcut made an inadequate fix look successful. In the Colab account, the alleged scoring change could have hidden a real improvement.

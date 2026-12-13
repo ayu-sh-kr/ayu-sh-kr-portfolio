@@ -52,6 +52,18 @@ export type BlogPost = {
 export const blogPosts: readonly BlogPost[] = [
 
   {
+    slug: "claude-dwarf-planet-gaia-signal",
+    date: "2026-12-13",
+    writer: siteIdentity.name,
+    header: "Claude’s dwarf planet candidate and Gaia’s 865.68 nm signal",
+    description: "Compare three telescope images and see how AI helped uncover a dwarf planet candidate in old data. Two peaks in Gaia’s archive still need a closer look.",
+    keywords: ["Claude dwarf planet candidate", "Planet Nine", "TESS TNO-2", "Gaia 865.68 nm signal", "Gemini Neon", "TYC 5808-328-1"],
+    category: "tutorial",
+    tags: ["ai", "astronomy"],
+    source: "/blogs/tutorial/claude-dwarf-planet-gaia-signal.md",
+    minutes: 9,
+  },
+  {
     slug: "hadwiger-covering-conjecture-3d",
     date: "2026-12-01",
     updated: "2026-12-02",
