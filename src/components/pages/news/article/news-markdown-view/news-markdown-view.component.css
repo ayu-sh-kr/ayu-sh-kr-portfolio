@@ -166,198 +166,283 @@
   }
 }
 
-/* Source photographs, plots and video carry their credits inside the reading column. */
+/* Source photographs, plots and video share the reading column and its image radius. */
 .news-markdown-content .dispatch-figure {
-  margin: 1.5em auto 2em;
+  margin: var(--layout-space-6) 0;
 }
 
 .news-markdown-content .dispatch-figure :is(img, video) {
   display: block;
-  width: 100%;
-  height: auto;
+  inline-size: 100%;
+  block-size: auto;
   margin: 0;
-  border-radius: 0.65rem;
+  border-radius: 1rem;
   box-shadow: none;
 }
 
-.news-markdown-content .dispatch-figure figcaption {
-  margin-top: 0.65rem;
-  font-size: 0.94rem;
-  line-height: 1.55;
+.news-markdown-content .dispatch-figure figcaption,
+.news-markdown-content .dispatch-epochs small {
+  display: block;
+  margin-block-start: var(--layout-space-3);
   color: var(--muted-color);
+  font-size: var(--type-compact-size);
+  font-weight: 400;
+  line-height: var(--type-compact-leading);
+  text-wrap: pretty;
 }
 
-/* Each exposure is the same 1024 × 1070 panel of the credited animation. */
 .news-markdown-content .dispatch-sky {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.5rem 0.25rem;
-  max-width: 27rem;
-  margin-inline: auto;
-  font-size: 1rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--layout-space-3);
+  font-size: var(--type-compact-size);
   font-variant-numeric: tabular-nums;
+  font-weight: var(--type-control-weight);
+  line-height: 1;
 }
 
-.news-markdown-content .dispatch-sky > input {
+.news-markdown-content .dispatch-times {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-inline-size: 22rem;
+  padding: var(--layout-space-1);
+  border: 1px solid var(--border-color);
+  border-radius: var(--layout-radius-pill);
+  background: var(--surface-color);
+}
+
+.news-markdown-content .dispatch-times input {
   position: absolute;
   clip-path: inset(50%);
-  width: 1px;
-  height: 1px;
+  inline-size: 1px;
+  block-size: 1px;
 }
 
 .news-markdown-content .dispatch-sky label {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 2.75rem;
+  min-block-size: 2.5rem;
+  border-radius: var(--layout-radius-pill);
+  color: var(--muted-color);
   cursor: pointer;
-  border-radius: 0.45rem;
 }
 
-.news-markdown-content .dispatch-sky > input + label {
-  border: 1px solid var(--blog-hairline, #8888);
+.news-markdown-content .dispatch-sky label:hover,
+.news-markdown-content .dispatch-guide:has(:checked) {
+  color: var(--foreground-color);
 }
 
-.news-markdown-content .dispatch-sky > input:checked + label {
-  background: var(--blog-accent-deep);
-  color: var(--background-color, white);
-  border-color: transparent;
-  font-weight: 600;
+.news-markdown-content .dispatch-times :checked + label {
+  background: var(--foreground-color);
+  color: var(--background-color);
 }
 
-.news-markdown-content .dispatch-sky > input:focus-visible + label {
-  outline: 2px solid var(--blog-accent-deep);
+.news-markdown-content .dispatch-times :focus-visible + label,
+.news-markdown-content .dispatch-guide input:focus-visible,
+.news-markdown-content .dispatch-epochs summary:focus-visible {
+  outline: 2px solid var(--primary-color);
   outline-offset: 2px;
 }
 
 .news-markdown-content .dispatch-guide {
-  grid-column: 1 / -1;
-  gap: 0.6rem;
+  gap: var(--layout-space-2);
 }
 
 .news-markdown-content .dispatch-guide input {
-  width: 1.15rem;
-  height: 1.15rem;
-  accent-color: var(--blog-accent-deep);
+  appearance: none;
+  display: grid;
+  align-items: center;
+  box-sizing: border-box;
+  inline-size: 2.25rem;
+  block-size: 1.375rem;
+  margin: 0;
+  padding: 3px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--layout-radius-pill);
+  background: var(--surface-color);
+  color: var(--muted-color);
   cursor: pointer;
 }
 
+.news-markdown-content .dispatch-guide input::before {
+  content: "";
+  inline-size: 0.875rem;
+  aspect-ratio: 1;
+  border-radius: var(--layout-radius-round);
+  background: currentColor;
+}
+
+.news-markdown-content .dispatch-guide input:checked {
+  background: var(--foreground-color);
+  color: var(--background-color);
+}
+
+.news-markdown-content .dispatch-guide input:checked::before {
+  justify-self: end;
+}
+
+/* The same crop of each 1024 × 1070 frame keeps the reference star fixed.
+ * Stack all frames in view so lazy loading can finish before playback. */
 .news-markdown-content .dispatch-window {
   grid-area: 1 / 1 / 2 / -1;
-  position: relative;
+  min-inline-size: 0;
   overflow: hidden;
-  border-radius: 0.65rem;
+  aspect-ratio: 3 / 2;
+  border-radius: 1rem;
   background: #141412;
-  aspect-ratio: 1024 / 1070;
+  color: white;
 }
 
 .news-markdown-content .dispatch-strip {
-  display: flex;
-  height: 100%;
+  display: grid;
+  block-size: 100%;
 }
 
-.news-markdown-content .dispatch-figure .dispatch-strip img {
-  flex: none;
+.news-markdown-content .dispatch-exposure {
+  position: relative;
+  grid-area: 1 / 1;
+  visibility: hidden;
+  overflow: hidden;
+}
+
+.news-markdown-content .dispatch-exposure img {
+  position: absolute;
+  inset: -39% auto auto -3.75%;
+  inline-size: 107.5%;
+  max-inline-size: none;
   border-radius: 0;
 }
 
-/* Place the optional rings at the measured centres in each exposure. */
-.news-markdown-content .dispatch-window > span {
+.news-markdown-content .dispatch-exposure time {
+  position: absolute;
+  inset: 0 0 auto;
+  padding: var(--layout-space-4);
+  background: linear-gradient(#0009, transparent);
+  font-size: var(--type-compact-size);
+  font-weight: 500;
+}
+
+.news-markdown-content .dispatch-exposure > span {
   display: none;
   position: absolute;
-  top: 52.8%;
-  left: 20.6%;
-  transform: translate(-50%, -50%);
-  width: 13%;
+  inset-block: 0;
+  left: var(--object-x);
+  transform: translateX(-50%);
+  inline-size: 13%;
+}
+
+.news-markdown-content .dispatch-exposure > .dispatch-reference {
+  left: 75.3%;
+  inline-size: 20%;
+}
+
+.news-markdown-content .dispatch-exposure > span::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  box-sizing: border-box;
+  inline-size: 100%;
   aspect-ratio: 1;
-  border: 1.5px solid;
-  border-radius: 50%;
-  color: #ffe09e;
+  border: 1px solid currentColor;
+  border-radius: var(--layout-radius-round);
+  box-shadow: 0 0 2px #0008;
 }
 
-.news-markdown-content .dispatch-window > .dispatch-reference {
-  left: 73.5%;
-  top: 51.6%;
-  width: 19%;
-  color: #bce8ff;
+.news-markdown-content .dispatch-exposure > .dispatch-reference::before {
+  top: 48%;
 }
 
-.news-markdown-content .dispatch-guide:has(:checked) + .dispatch-window > span {
+.news-markdown-content .dispatch-guide:has(:checked) + .dispatch-window span {
   display: block;
 }
 
-.news-markdown-content .dispatch-window > span::after {
+.news-markdown-content .dispatch-exposure > span::after {
   content: attr(data-label);
   position: absolute;
-  top: calc(100% + 1rem);
+  top: 75%;
   left: 50%;
   transform: translateX(-50%);
   white-space: nowrap;
-  font-size: 0.9rem;
-  font-weight: 550;
-  background: #131311e8;
-  border-radius: 0.3em;
-  padding: 0.2em 0.4em;
+  font-size: var(--type-compact-size);
+  font-weight: var(--type-label-weight);
+  background: #101010df;
+  border-radius: var(--layout-radius-pill);
+  padding: 0.45em 0.7em;
 }
 
-.news-markdown-content .dispatch-window > .dispatch-reference::after {
-  top: auto;
-  bottom: calc(100% + 1rem);
+.news-markdown-content .dispatch-sky:has(#sky-first:checked) .dispatch-exposure:first-child,
+.news-markdown-content .dispatch-sky:has(#sky-middle:checked) .dispatch-exposure:nth-child(2),
+.news-markdown-content .dispatch-sky:has(#sky-last:checked) .dispatch-exposure:last-child {
+  visibility: visible;
 }
 
-.news-markdown-content #sky-middle:checked ~ .dispatch-window .dispatch-strip {
-  transform: translateX(-100%);
+/* Each exposure is visible for one third of the loop. Selecting a time stops playback. */
+.news-markdown-content .dispatch-sky:has(#sky-loop:checked) .dispatch-exposure {
+  animation: dispatch-exposure 4.5s step-end infinite;
 }
 
-.news-markdown-content #sky-last:checked ~ .dispatch-window .dispatch-strip {
-  transform: translateX(-200%);
+.news-markdown-content .dispatch-sky:has(#sky-loop:checked) .dispatch-exposure:nth-child(2) {
+  animation-delay: -3s;
 }
 
-.news-markdown-content #sky-middle:checked ~ .dispatch-window .dispatch-object {
-  left: 26%;
+.news-markdown-content .dispatch-sky:has(#sky-loop:checked) .dispatch-exposure:last-child {
+  animation-delay: -1.5s;
 }
 
-.news-markdown-content #sky-last:checked ~ .dispatch-window .dispatch-object {
-  left: 33.6%;
-}
-
-/* Motion starts only when the reader selects Loop. Any time stops it. */
-.news-markdown-content #sky-loop:checked ~ .dispatch-window .dispatch-strip {
-  animation: dispatch-frames 4.5s steps(3, end) infinite;
-}
-
-.news-markdown-content #sky-loop:checked ~ .dispatch-window .dispatch-object {
-  animation: dispatch-track 4.5s step-end infinite;
-}
-
-@keyframes dispatch-frames {
-  to { transform: translateX(-300%); }
-}
-
-@keyframes dispatch-track {
-  33.3333% { left: 26%; }
-  66.6667% { left: 33.6%; }
+@keyframes dispatch-exposure {
+  0% { visibility: visible; }
+  33.333333%, 100% { visibility: hidden; }
 }
 
 .news-markdown-content .dispatch-epochs {
-  margin-block: 1.25rem 2rem;
-  font-size: 1rem;
-  line-height: 1.5;
+  margin-block: var(--layout-space-5) var(--layout-space-6);
+  border-block: 1px solid var(--border-color);
+  font-size: var(--type-compact-size);
+  line-height: var(--type-compact-leading);
 }
 
 .news-markdown-content .dispatch-epochs summary {
-  color: var(--blog-accent-deep);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--layout-space-3);
+  padding-block: var(--layout-space-4);
+  font-size: var(--type-body-size);
+  font-weight: var(--type-card-title-weight);
+  letter-spacing: var(--type-card-title-tracking);
   cursor: pointer;
-  font-weight: 550;
-  text-decoration: underline;
-  text-underline-offset: 0.22em;
+  list-style: none;
+}
+
+.news-markdown-content .dispatch-epochs summary::-webkit-details-marker {
+  display: none;
+}
+
+.news-markdown-content .dispatch-epochs summary::after {
+  content: "";
+  flex: none;
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  margin-inline-end: var(--layout-space-1);
+  border-inline-end: 2px solid var(--primary-color);
+  border-block-end: 2px solid var(--primary-color);
+  transform: rotate(-45deg);
+}
+
+.news-markdown-content .dispatch-epochs[open] summary::after {
+  transform: rotate(45deg);
 }
 
 .news-markdown-content .dispatch-epochs > div {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(8.75rem, 1fr));
-  gap: 1rem 0.75rem;
-  margin-block: 1rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--layout-space-3);
+  font-variant-numeric: tabular-nums;
   text-align: center;
 }
 
@@ -365,12 +450,47 @@
 .news-markdown-content .dispatch-epochs [role="img"] {
   display: block;
   aspect-ratio: 1;
-  margin-bottom: 0.4rem;
+  margin-block-end: var(--layout-space-2);
+  border-radius: var(--layout-radius-md);
   background: var(--archive-frame) no-repeat 0 71.3% / 640% auto;
 }
 
 .news-markdown-content .dispatch-epochs small {
-  display: block;
-  font-size: 0.94rem;
-  color: var(--muted-color);
+  margin-block-end: var(--layout-space-4);
+}
+
+@media (forced-colors: active) {
+  .news-markdown-content .dispatch-guide input {
+    appearance: auto;
+  }
+
+  .news-markdown-content .dispatch-times :checked + label {
+    outline: 1px solid Highlight;
+    text-decoration: underline;
+  }
+}
+
+@media (max-width: 36rem) {
+  .news-markdown-content .dispatch-exposure > span::after {
+    font-size: var(--type-label-size);
+  }
+
+  .news-markdown-content .dispatch-epochs > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 23rem) {
+  .news-markdown-content .dispatch-sky {
+    gap: var(--layout-space-2);
+    font-size: var(--type-label-size);
+  }
+
+  .news-markdown-content .dispatch-exposure:first-child .dispatch-object::after {
+    margin-inline-start: var(--layout-space-2);
+  }
+
+  .news-markdown-content .dispatch-guide {
+    gap: var(--layout-space-1);
+  }
 }

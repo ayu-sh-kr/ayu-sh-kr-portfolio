@@ -8,23 +8,38 @@ In the 09:29 image, a faint dot sits between two short marks, well to the left o
 
 <figure class="dispatch-figure">
   <div class="dispatch-sky" role="group" aria-label="Compare three Pan-STARRS1 exposures in Universal Time">
-    <input type="radio" name="panstarrs" id="sky-first" checked>
-    <label for="sky-first">09:29</label>
-    <input type="radio" name="panstarrs" id="sky-middle">
-    <label for="sky-middle">09:45</label>
-    <input type="radio" name="panstarrs" id="sky-last">
-    <label for="sky-last">10:19</label>
-    <input type="radio" name="panstarrs" id="sky-loop">
-    <label for="sky-loop">Loop</label>
-    <label class="dispatch-guide"><input type="checkbox"> Show labels</label>
+    <div class="dispatch-times" role="radiogroup" aria-label="Exposure time">
+      <input type="radio" name="panstarrs" id="sky-first" checked>
+      <label for="sky-first">09:29</label>
+      <input type="radio" name="panstarrs" id="sky-middle">
+      <label for="sky-middle">09:45</label>
+      <input type="radio" name="panstarrs" id="sky-last">
+      <label for="sky-last">10:19</label>
+      <input type="radio" name="panstarrs" id="sky-loop">
+      <label for="sky-loop">Loop</label>
+    </div>
+    <label class="dispatch-guide">Labels<input type="checkbox" role="switch" aria-label="Show labels"></label>
     <div class="dispatch-window">
       <div class="dispatch-strip">
-        <img width="1024" height="1070" src="/news/assets/claude-dwarf-planet-gaia-signal/panstarrs-0.png" alt="09:29. A faint point lies between the two ticks, to the left of a bright star.">
-        <img width="1024" height="1070" src="/news/assets/claude-dwarf-planet-gaia-signal/panstarrs-1.png" alt="09:45. The faint point has moved just to the right of the ticks.">
-        <img width="1024" height="1070" src="/news/assets/claude-dwarf-planet-gaia-signal/panstarrs-2.png" alt="10:19. The point is closer to the bright star. The star is in the same place in all three exposures.">
+        <div class="dispatch-exposure" style="--object-x: 18.5%">
+          <img width="1024" height="1070" src="/news/assets/claude-dwarf-planet-gaia-signal/panstarrs-0.png" alt="09:29. A faint point lies between the two ticks, to the left of a bright star.">
+          <time datetime="2014-12-03T09:29:00Z">09:29 UT</time>
+          <span class="dispatch-reference" aria-hidden="true" data-label="Star"></span>
+          <span class="dispatch-object" aria-hidden="true" data-label="Moving object"></span>
+        </div>
+        <div class="dispatch-exposure" style="--object-x: 24%">
+          <img width="1024" height="1070" src="/news/assets/claude-dwarf-planet-gaia-signal/panstarrs-1.png" alt="09:45. The faint point has moved just to the right of the ticks.">
+          <time datetime="2014-12-03T09:45:00Z">09:45 UT</time>
+          <span class="dispatch-reference" aria-hidden="true" data-label="Star"></span>
+          <span class="dispatch-object" aria-hidden="true" data-label="Moving object"></span>
+        </div>
+        <div class="dispatch-exposure" style="--object-x: 32%">
+          <img width="1024" height="1070" src="/news/assets/claude-dwarf-planet-gaia-signal/panstarrs-2.png" alt="10:19. The point is closer to the bright star. The star is in the same place in all three exposures.">
+          <time datetime="2014-12-03T10:19:00Z">10:19 UT</time>
+          <span class="dispatch-reference" aria-hidden="true" data-label="Star"></span>
+          <span class="dispatch-object" aria-hidden="true" data-label="Moving object"></span>
+        </div>
       </div>
-      <span class="dispatch-reference" aria-hidden="true" data-label="Star"></span>
-      <span class="dispatch-object" aria-hidden="true" data-label="Moving object"></span>
     </div>
   </div>
   <figcaption>Pan-STARRS1 exposures, shown in Universal Time. Images and guide marks from <a href="https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data">Nolan Koblischke for Anthropic</a>. <a href="/news/assets/claude-dwarf-planet-gaia-signal/panstarrs.gif" target="_blank" rel="noopener">View the full animation</a>.</figcaption>
@@ -82,7 +97,7 @@ About nine seconds into the video, the first dated photograph appears below the 
 </figure>
 
 <details class="dispatch-epochs">
-  <summary>See the four photographs in date order</summary>
+  <summary>Four photographs, 2010–2019</summary>
   <div style="--archive-frame: url('/news/assets/claude-dwarf-planet-gaia-signal/path-poster.png')">
     <span><span role="img" aria-label="The 2010 Pan-STARRS1 image with a faint smudge at the guide marks" style="background-position-x: 91%"></span>17 Nov 2010</span>
     <span><span role="img" aria-label="The 2013 Pan-STARRS1 image, with the object just below the vertical mark" style="background-position-x: 70.5%"></span>18 Jan 2013</span>
