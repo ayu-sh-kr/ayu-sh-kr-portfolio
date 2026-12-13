@@ -1572,13 +1572,13 @@ export const newsNotes: readonly NewsNote[] = [
   {
     slug: "cloudflare-cf-cli-wrangler-migration",
     date: "2026-10-03",
-    title: "Cloudflare launches cf CLI: what changes for Wrangler?",
-    summary: "Cloudflare's cf CLI enters open beta. Explore its API coverage, TypeScript config, Vite defaults and Wrangler migration with 18 months of maintenance after beta.",
+    title: "Cloudflare cf CLI 1.0: what changes for Wrangler?",
+    summary: "What Cloudflare cf CLI 1.0 changes for Wrangler projects, and how its account mismatch check stops a prebuilt Worker from deploying to the wrong account.",
     kind: "infra",
     document: "/news/cloudflare-cf-cli-wrangler-migration.md",
-    keywords: ["Cloudflare cf CLI", "cf vs Wrangler", "Wrangler migration", "Wrangler maintenance support", "cloudflare.config.ts", "Cloudflare Vite plugin", "cf cli search"],
-    minutes: 4,
-    reference: {label: "Cloudflare — Introducing cf", href: "https://blog.cloudflare.com/cloudflare-cf-cli-launch/"},
+    keywords: ["Cloudflare cf CLI 1.0", "cf vs Wrangler", "Wrangler migration", "Cloudflare Worker deployment", "CLOUDFLARE_ACCOUNT_ID", "cloudflare.config.ts"],
+    minutes: 3,
+    reference: {label: "Cloudflare CLI 1.0 release notes", href: "https://developers.cloudflare.com/changelog/post/2026-12-08-general-availability/"},
   },
   {
     slug: "github-copilot-computer-use",
