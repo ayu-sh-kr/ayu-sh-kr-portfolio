@@ -14,6 +14,11 @@
   ],
   "redirects": [
     {
+      "source": "/news/claude-dwarf-planet-gaia-signal",
+      "destination": "/news/claude-dwarf-planet-gaia-signal/",
+      "permanent": true
+    },
+    {
       "source": "/news/haraka-v4-durable-smtp-mail-suite",
       "destination": "/news/haraka-v4-durable-smtp-mail-suite/",
       "permanent": true
@@ -96,6 +101,11 @@
     {
       "source": "/news/9",
       "destination": "/news/9/",
+      "permanent": true
+    },
+    {
+      "source": "/news/10",
+      "destination": "/news/10/",
       "permanent": true
     },
     {
