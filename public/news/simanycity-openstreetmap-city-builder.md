@@ -1,26 +1,32 @@
 # SimAnyCity turns OpenStreetMap into a playable city builder
 
-Start a city on a blank grid and you decide where the first road goes. Start in Barcelona and the streets are already there. **SimAnyCity**, a browser-based city builder shared on Show HN, uses OpenStreetMap geometry as its starting point. The decisions that follow, from zoning a block to paying for its services, belong to the game.
+Drag a rectangle for new housing across an empty lot in Barcelona. The first few rows look fine. Then, halfway across the lot, the squares turn red. You can still see the street from there. How close does a house have to be?
 
-The [playable Barcelona map](https://lusob.github.io/simanycity/sim.html?city=barcelona&play=1) gives you a quick way to see the difference. For a familiar starting point, choose Eixample from the place menu and look for a patch beside an existing street. The street can tell you where a new zone might fit. Whether it grows depends on a separate set of rules.
+In **SimAnyCity**, the answer is three squares. This browser game builds a city from OpenStreetMap data, and one of the first things it does with Barcelona’s streets is count how many steps it takes to reach one.
 
-## How a street becomes part of the game
+Open the [Barcelona map](https://lusob.github.io/simanycity/sim.html?city=barcelona&play=1) and choose Eixample from the place menu. As you try the residential zoning tool, watch what happens near a corner. A square that’s too far from the street you started on may be close enough to the one around the corner.
 
-For a bundled city, the browser finds the map tiles that overlap the area you selected and loads their compressed data. Those tiles contain geographic features such as road lines and the outlines of buildings, parks and water. A custom location takes a different path: the game requests OpenStreetMap data for the selected area while you wait, so loading it depends on the map service responding.
+## How SimAnyCity measures a walk to the street
 
-The [map loader and simulation source](https://github.com/lusob/simanycity/blob/6fc775e8c10ed821d04524f66ae6137887eb22fc/sim.js) show what happens next. The game lays a grid of **16-metre cells** over the chosen area. It walks the road lines to mark the cells they pass through and samples points inside each cell to work out how much of a shape, such as a park or a patch of water, falls there. That conversion is what lets the game look up whether a plot is beside a road without tracing a map feature every time a building needs access.
+OpenStreetMap describes a road as a line that can bend, run diagonally or follow the curve of a coastline. The game needs a way to measure the distance to that line from every plot in the neighbourhood.
 
-The grid is also a design choice. A diagonal street can still look diagonal in the 3D view, while construction and zoning work in squares. You inherit the broad shape of Barcelona without having to draw a new building around the exact outline of each real plot.
+For a city like Barcelona, the browser loads the pieces of the map that cover your chosen area. Each piece, called a tile, contains features such as streets, building outlines, parks and water. If you pick a custom location, the game [requests that data from OpenStreetMap](https://github.com/lusob/simanycity/blob/main/live.js) as you wait.
 
-## What makes the block grow
+The [map loader](https://github.com/lusob/simanycity/blob/6fc775e8c10ed821d04524f66ae6137887eb22fc/sim.js) divides the land into **16-metre squares**. It follows each road along its length, marking the squares it crosses. A diagonal avenue still looks diagonal in the 3D view. On the grid underneath, it looks like a staircase.
 
-Zone an empty patch for housing and its cells are marked for residential use. They can develop when they have power, are close enough to a road and there is residential demand. The simulation evaluates those conditions as game time advances. OpenStreetMap supplies the street; it does not supply the residents or say how much housing the city needs.
+Now picture every road square labelled zero. The game gives the squares immediately above, below and on either side a one. From there it works outwards to two, then three. Wherever two streets come into range, the shorter distance wins.
 
-That split matters when you change something. Adding a road or a power connection changes which cells can develop. Raising taxes changes the game's finances, and operating roads and services comes out of the budget. The code tracks those effects as game state, so a familiar street pattern can play out differently depending on what you build and how you pay for it.
+That’s why the preview changes colour as you drag. The game has already worked out which squares have road access. The zoning tool just reads the numbers.
 
-Your changes stay with the browser you save in. The save routine records the selected city, budget, taxes, time and grid state in local storage. It compresses repeated cell values into runs, so a row of identical cells can be stored as a value and a count rather than a long list.
+## When will the houses go up?
 
-Back in Barcelona, try zoning two empty patches: one beside a powered street and one farther away. The same zoning tool marks both as housing, but the disconnected patch must wait for access, even when there is housing demand. That is the interesting part of starting with a real city: the street layout gives you a different problem to solve before you place your first building.
+Once you’ve marked out a residential area, let the clock run. Even along the same stretch of street, one plot can sit empty while houses go up next door. Each plot needs power and the city needs demand for housing. Even then, the simulation gives each plot a chance to develop, with better odds where land values are higher.
+
+You can inspect an empty square to check its power and road access. If both are in place, take a look at the residential demand bar. A second road won’t help much if nobody wants to move in, and you’ll pay for its upkeep every month.
+
+Save the game and your browser keeps a local copy of the grid along with the city budget, tax rate and date. When you come back to Barcelona in the same browser, you can pick up where you left off.
+
+Try that first lot again. This time, start at the corner and drag inwards from both streets. If only a handful of squares in the middle turn red, you might leave the centre of the block open. You’ve just found out how much housing you can fit along the streets Barcelona already has.
 
 ## Sources
 
