@@ -14,6 +14,11 @@
   ],
   "redirects": [
     {
+      "source": "/news/sqldiffer-database-schema-diff-migration-sql",
+      "destination": "/news/sqldiffer-database-schema-diff-migration-sql/",
+      "permanent": true
+    },
+    {
       "source": "/news/simanycity-openstreetmap-city-builder",
       "destination": "/news/simanycity-openstreetmap-city-builder/",
       "permanent": true

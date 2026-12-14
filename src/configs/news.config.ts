@@ -68,6 +68,17 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "sqldiffer-database-schema-diff-migration-sql",
+    date: "2026-12-14",
+    title: "sqldiffer turns database schema drift into migration SQL",
+    summary: "See how sqldiffer 2.0 compares PostgreSQL schema snapshots, writes forward and reverse migration SQL, and flags destructive changes.",
+    kind: "infra",
+    document: "/news/sqldiffer-database-schema-diff-migration-sql.md",
+    keywords: ["sqldiffer 2.0", "database schema diff", "PostgreSQL schema drift", "migration SQL"],
+    minutes: 2.5,
+    reference: {label: "sqldiffer 2.0 release", href: "https://github.com/sumeetchhetri/sqldiffer/releases/tag/2.0"}
+  },
+  {
     slug: "simanycity-openstreetmap-city-builder",
     date: "2026-12-13",
     title: "SimAnyCity builds city simulations from OpenStreetMap",
