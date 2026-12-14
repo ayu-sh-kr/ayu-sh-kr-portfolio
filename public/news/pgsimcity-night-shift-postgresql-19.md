@@ -1,27 +1,35 @@
-# PGSimCity Night Shift turns PostgreSQL 19 changes into playable incidents
+# PGSimCity Night Shift puts you on call for PostgreSQL 19
 
-The trains still need to run. The database has just been upgraded, requests are taking three times as long, and the alert that used to track contention is quiet. In **PGSimCity Night Shift**, figuring out why the alert went quiet is part of getting the city through the night.
+The railway has sold **10,000 tickets** for the first train of the morning. The platform is empty. The query that checks tickets at the gate has rejected every passenger.
 
-[Shared on Show HN on December 13](https://news.ycombinator.com/item?id=50880252), Night Shift is a first-person browser game built on the original [PGSimCity](https://github.com/NikolayS/PGSimCity). Its default mission starts with a fictional **PostgreSQL 18-to-19 upgrade** and takes the player through five incidents, from choosing a spare replica to planning a table rewrite around a final lock.
+That’s one of five incidents in the opening mission of [PGSimCity Night Shift](https://nikolays.github.io/PGSimCity-NightShift/?pg19), a first-person browser game that puts you in charge of the railway’s database. You have until sunrise to move it from PostgreSQL 18 to 19 while stations across the city keep selling tickets.
 
-There’s a familiar idea here if you played [SimAnyCity, the OpenStreetMap city builder](/news/simanycity-openstreetmap-city-builder/). That game makes road access and electricity visible through what happens to a neighbourhood. Night Shift puts you on the other side of a working city: along the train route, looking at the database decisions that keep the ticketing system going. The two projects use cities to teach different systems.
+Nikolay Samokhvalov [shared the game on 13 December](https://news.ycombinator.com/item?id=50880252). He turned a handful of changes from the PostgreSQL 19 release notes into a night shift on the island he built for [PGSimCity](https://github.com/NikolayS/PGSimCity).
 
-## Why the pager goes quiet after the upgrade
+Our [earlier look at SimAnyCity](/news/simanycity-openstreetmap-city-builder/) followed the streets of Barcelona from above to see which homes had road access. In Night Shift, you walk between buildings to investigate each incident. Your first stop is Backend Row, where you inspect three spare servers and choose one to take over ticket sales.
 
-In [A Silent Pager](https://nikolays.github.io/PGSimCity-NightShift/?mission=2&pg19=&sql=), the old alert looks for `BufferContent`. A buffer holds a database page in memory, and concurrent sessions can wait for a lock on that page. PostgreSQL 19 [replaced the old wait-event name](https://www.postgresql.org/docs/19/release-19.html) with three names that distinguish lock modes: `BufferShared`, `BufferShareExclusive` and `BufferExclusive`.
+## Why the alert goes quiet after the upgrade
 
-The game asks you to look up those names in `pg_wait_events`, the catalog view that describes the waits PostgreSQL can report. That view tells you **what to measure**, not which sessions are waiting right now. Once you wire up the new names, you can use the mission’s simulated readings to investigate why requests are still slow.
+After the switch, requests take **three times as long**. Yet the dashboard shows zero waits for a lock that used to hold up queries.
 
-## Where the game runs real SQL
+When several queries try to update the same page of data in memory, each needs a lock so it can make its changes in turn. PostgreSQL 18 reported those waits under `BufferContent`. [PostgreSQL 19](https://www.postgresql.org/docs/19/release-19.html) moved them into a new `Buffer` category and split them by the kind of lock requested.
 
-The [browser workstation](https://github.com/NikolayS/PGSimCity-NightShift#the-browser-workstation) has two kinds of evidence. The mission consoles show the simulated railway workload and database readings. The SQL window runs a **real PostgreSQL 19 engine in the browser** through PGlite, which packages PostgreSQL as WebAssembly. When you submit an answer, a separate database worker checks the returned rows against fresh exercise data. The accepted result can then change what happens in the city.
+In [A Silent Pager](https://nikolays.github.io/PGSimCity-NightShift/?pg19&mission=2&sql), you query `pg_wait_events`, PostgreSQL’s directory of possible waits. The old rule still looks for a name that has disappeared. To get the alert working again, you need three names in its place — `BufferShared`, `BufferShareExclusive` and `BufferExclusive`.
 
-The project’s [lab notes](https://github.com/NikolayS/PGSimCity-NightShift/blob/main/POSTGRES-REVIEW.md) record what the creator checked with disposable PostgreSQL 18.7 and 19.0 clusters, including the wait-event change. The railway’s latency spike is a game input. The change in the wait names is something you can reproduce.
+The alert can now tell you what the queries are waiting for. To find out **where they’re queuing**, you follow a trace to a single page holding several busy counters. You replay the rush with three layouts, looking for one that spreads the writes across enough pages to cut the queue while staying within the railway’s disk budget.
 
-Back at the station, the quiet pager tells you that the alert stopped seeing the thing it was built to count. That’s a useful rehearsal for a real upgrade: **check what your dashboards count on the new version** before reading a sudden drop as a performance win.
+## How a single NULL stops a train
+
+Back at [the passenger gate](https://nikolays.github.io/PGSimCity-NightShift/?pg19&mission=3&sql), the railway checks each ticket against a list of blocked IDs. The list has two entries. One is a blocked ticket. The other is `NULL`, an unknown ID.
+
+The gate uses SQL’s [`NOT IN` operator](https://www.postgresql.org/docs/19/functions-subquery.html#FUNCTIONS-SUBQUERY-NOTIN). A ticket that matches the blocked ID fails the check. For every other ticket, the database can’t tell whether it matches the missing ID. The answer is unknown, and a `WHERE` clause only admits rows where the answer is true.
+
+You can try the fix in the game’s [SQL console](https://github.com/NikolayS/PGSimCity-NightShift#the-browser-workstation). The railway traffic is simulated, but **PGlite runs PostgreSQL 19 in your browser**. The game tests your query against five passenger lists, including one where every ticket is blocked.
+
+Add `WHERE id IS NOT NULL` to the query that reads the blocked list and the passenger count jumps from zero to **9,999**. The gate turns away just one passenger. The morning train can leave.
 
 ## Sources
 
-- [Play PGSimCity Night Shift](https://nikolays.github.io/PGSimCity-NightShift/?pg19)
-- [Night Shift source, missions and SQL challenges](https://github.com/NikolayS/PGSimCity-NightShift)
+- [PGSimCity Night Shift missions and SQL challenges](https://github.com/NikolayS/PGSimCity-NightShift)
+- [PostgreSQL 18 and 19 lab results for each incident](https://github.com/NikolayS/PGSimCity-NightShift/blob/main/POSTGRES-REVIEW.md)
 - [PostgreSQL 19 release notes](https://www.postgresql.org/docs/19/release-19.html)
