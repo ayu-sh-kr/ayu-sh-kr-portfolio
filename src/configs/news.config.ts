@@ -68,6 +68,28 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "workpiece-python-cad-assembly-videos",
+    date: "2026-12-14",
+    title: "Workpiece turns Python CAD models into assembly videos",
+    summary: "See how Workpiece builds editable CAD models from Python, checks how parts move into place, and turns the sequence into an assembly video.",
+    kind: "shipped",
+    document: "/news/workpiece-python-cad-assembly-videos.md",
+    keywords: ["Workpiece CAD", "Python CAD", "open-source parametric CAD", "assembly videos"],
+    minutes: 2.5,
+    reference: {label: "Workpiece’s three-machine demonstration", href: "https://workpiece.dev/blog/three-machines-in-an-evening"}
+  },
+  {
+    slug: "sqldiffer-database-schema-diff-migration-sql",
+    date: "2026-12-14",
+    title: "sqldiffer detects database schema drift before deployment",
+    summary: "The database schema comparison tool generates migration SQL from two snapshots. Version 2.0 adds warnings for data loss and drift checks in CI.",
+    kind: "infra",
+    document: "/news/sqldiffer-database-schema-diff-migration-sql.md",
+    keywords: ["database schema drift", "sqldiffer 2.0", "PostgreSQL schema diff", "database schema comparison", "schema drift detection in CI"],
+    minutes: 2.5,
+    reference: {label: "sqldiffer 2.0 release", href: "https://github.com/sumeetchhetri/sqldiffer/releases/tag/2.0"}
+  },
+  {
     slug: "simanycity-openstreetmap-city-builder",
     date: "2026-12-13",
     title: "SimAnyCity builds city simulations from OpenStreetMap",

@@ -41,6 +41,8 @@ const showcaseRoutes = [
   "/showcase/dota-rest",
 ];
 const newsRoutes = [
+  "/news/workpiece-python-cad-assembly-videos",
+  "/news/sqldiffer-database-schema-diff-migration-sql",
   "/news/simanycity-openstreetmap-city-builder",
   "/news/haraka-v4-durable-smtp-mail-suite",
   "/news/fardesk-claude-code-remote-sessions",
