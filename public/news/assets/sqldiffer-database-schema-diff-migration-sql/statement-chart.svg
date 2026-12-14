@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="498" viewBox="0 0 560 410" role="img" aria-labelledby="title desc">
+  <title id="title">Nine PostgreSQL statements by object and operation</title>
+  <desc id="desc">Orders has four ALTER statements including an index rename. Customer has three ALTER statements including one destructive column drop. The audit_tmp table has one destructive DROP. The open_orders view has one CREATE.</desc>
+  <style>
+    text { font: 21px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill:#d3d3d6; }
+    .object { font: 21px ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace; fill:#fafaf8; }
+    .heading { font-size:20px; font-weight:500; text-anchor:middle; }
+    .key { font-size:20px; }
+  </style>
+  <defs>
+    <rect id="unit" width="26" height="26" rx="5" fill="#bdce8a"/>
+    <pattern id="stripes" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#37373b"/>
+      <path d="M-2 2 2-2M0 8 8 0M6 10 10 6" stroke="#fafaf8" stroke-width="2.4"/>
+    </pattern>
+    <rect id="loss" width="26" height="26" rx="5" fill="url(#stripes)" stroke="#fafaf8" stroke-width="1.4"/>
+  </defs>
+  <rect x="1" y="1" width="558" height="408" rx="17" fill="#161618" stroke="#404044"/>
+  <path d="M20 62H540M20 118H540M20 174H540M20 230H540M20 286H540M20 338H540M182 18V338M345 18V338M453 18V338" stroke="#3e3e42"/>
+  <text x="24" y="41">Object</text>
+  <g text-anchor="middle">
+    <text class="heading" x="263" y="41">ALTER</text>
+    <text class="heading" x="399" y="41">CREATE</text>
+    <text class="heading" x="500" y="41">DROP</text>
+  </g>
+  <text class="object" x="24" y="97">orders</text>
+  <g transform="translate(199 77)">
+    <use href="#unit"/><use href="#unit" x="34"/><use href="#unit" x="68"/><use href="#unit" x="102"/>
+  </g>
+  <text class="object" x="24" y="153">customer</text>
+  <g transform="translate(199 133)">
+    <use href="#unit"/><use href="#unit" x="34"/><use href="#loss" x="68"/>
+  </g>
+  <text class="object" x="24" y="209">audit_tmp</text>
+  <use href="#loss" x="487" y="189"/>
+  <text class="object" x="24" y="265">open_orders</text>
+  <use href="#unit" x="386" y="245"/>
+  <text x="24" y="319">Total</text>
+  <g text-anchor="middle">
+    <text x="263" y="319">7</text>
+    <text x="399" y="319">1</text>
+    <text x="500" y="319">1</text>
+  </g>
+  <text class="key" x="24" y="381">Each block is one statement</text>
+  <use href="#loss" transform="translate(365 363) scale(.83)"/>
+  <text class="key" x="397" y="381">Destructive</text>
+</svg>

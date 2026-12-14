@@ -155,6 +155,40 @@
   border-block-end: 0;
 }
 
+/* Keep before and after values together when a column name needs its own line. */
+@media (max-width: 40rem) {
+  .news-note-prose .schema-comparison {
+    & :is(thead, tbody) {
+      display: block;
+    }
+
+    & tr {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    & :is(th, td) {
+      min-inline-size: 0;
+      padding: var(--layout-space-2);
+      overflow-wrap: anywhere;
+    }
+
+    & th:first-child {
+      grid-column: 1 / -1;
+      block-size: 0;
+      padding: 0;
+      border: 0;
+      overflow: hidden;
+    }
+
+    & td:first-child {
+      grid-column: 1 / -1;
+      padding-block-start: var(--layout-space-4);
+      border: 0;
+    }
+  }
+}
+
 .news-note-prose img {
   max-inline-size: 100%;
   border-radius: 1rem;
