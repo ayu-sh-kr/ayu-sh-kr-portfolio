@@ -52,7 +52,8 @@
   }
 
   & th:first-child {
-    inline-size: clamp(6rem, 36%, 11rem);
+    /* Fixed-layout tables can ignore a percentage inside clamp() and split both columns equally. */
+    inline-size: clamp(7rem, 31vw, 11rem);
   }
 
   & td:first-child {
