@@ -14,6 +14,11 @@
   ],
   "redirects": [
     {
+      "source": "/news/workpiece-python-cad-assembly-videos",
+      "destination": "/news/workpiece-python-cad-assembly-videos/",
+      "permanent": true
+    },
+    {
       "source": "/news/sqldiffer-database-schema-diff-migration-sql",
       "destination": "/news/sqldiffer-database-schema-diff-migration-sql/",
       "permanent": true

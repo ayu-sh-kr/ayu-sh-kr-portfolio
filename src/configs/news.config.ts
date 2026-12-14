@@ -68,6 +68,17 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "workpiece-python-cad-assembly-videos",
+    date: "2026-12-14",
+    title: "Workpiece turns Python CAD models into assembly videos",
+    summary: "See how Workpiece builds editable CAD models from Python, checks how parts move into place, and turns the sequence into an assembly video.",
+    kind: "shipped",
+    document: "/news/workpiece-python-cad-assembly-videos.md",
+    keywords: ["Workpiece CAD", "Python CAD", "open-source parametric CAD", "assembly videos"],
+    minutes: 2.5,
+    reference: {label: "Workpiece’s three-machine demonstration", href: "https://workpiece.dev/blog/three-machines-in-an-evening"}
+  },
+  {
     slug: "sqldiffer-database-schema-diff-migration-sql",
     date: "2026-12-14",
     title: "sqldiffer turns database schema drift into migration SQL",
