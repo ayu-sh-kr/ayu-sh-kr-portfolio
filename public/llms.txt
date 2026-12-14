@@ -104,6 +104,7 @@
 
 ## Recent Dispatch notes
 
+- [PGSimCity Night Shift puts you on call for PostgreSQL 19](https://www.ayu-sh-kr.com/news/pgsimcity-night-shift-postgresql-19/): In this browser game, you run a railway’s database through a PostgreSQL 19 upgrade, repair a broken alert and use real SQL to get passengers aboard. [Article Markdown](https://www.ayu-sh-kr.com/news/pgsimcity-night-shift-postgresql-19.md).
 - [Workpiece turns Python CAD models into assembly videos](https://www.ayu-sh-kr.com/news/workpiece-python-cad-assembly-videos/): See how Workpiece builds editable CAD models from Python, checks how parts move into place, and turns the sequence into an assembly video. [Article Markdown](https://www.ayu-sh-kr.com/news/workpiece-python-cad-assembly-videos.md).
 - [sqldiffer detects database schema drift before deployment](https://www.ayu-sh-kr.com/news/sqldiffer-database-schema-diff-migration-sql/): The database schema comparison tool generates migration SQL from two snapshots. Version 2.0 adds warnings for data loss and drift checks in CI. [Article Markdown](https://www.ayu-sh-kr.com/news/sqldiffer-database-schema-diff-migration-sql.md).
 - [SimAnyCity builds city simulations from OpenStreetMap](https://www.ayu-sh-kr.com/news/simanycity-openstreetmap-city-builder/): SimAnyCity uses OpenStreetMap data to simulate real neighbourhoods. In Barcelona, the shape of a street corner can influence where housing develops. [Article Markdown](https://www.ayu-sh-kr.com/news/simanycity-openstreetmap-city-builder.md).

@@ -14,6 +14,11 @@
   ],
   "redirects": [
     {
+      "source": "/news/pgsimcity-night-shift-postgresql-19",
+      "destination": "/news/pgsimcity-night-shift-postgresql-19/",
+      "permanent": true
+    },
+    {
       "source": "/news/workpiece-python-cad-assembly-videos",
       "destination": "/news/workpiece-python-cad-assembly-videos/",
       "permanent": true
