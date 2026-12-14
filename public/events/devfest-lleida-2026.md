@@ -1,22 +1,22 @@
 # DevFest Lleida 2026: Public AI Tech Talks and Student Demos
 
-**DevFest Lleida** uses two venues on **Friday, 18 December**. The morning tech talks are open to the public and can be watched online. The afternoon shifts to ILERNA for an in-person student programme. If you’re planning to attend, choose the session before heading to the address on the event card.
+On **Friday, 18 December**, GDG Lleida and Women Techmakers Lleida will open the 13th edition of DevFest Lleida with a live recording of **Creators Studio**. Doors open at 11:00 for breakfast. The [online broadcast](https://gdg.community.dev/events/details/google-gdg-lleida-presents-devfest-lleida-2026-intelligencia-artesanal-13a-edicion/) starts half an hour later.
 
-## Programme and venues
+## Friday’s schedule
 
-| Lleida time (CET) | Session | Access |
-| --- | --- | --- |
-| 11:00 | Morning doors open at Parc Agrobiotech Lleida, building 23A auditorium | Public |
-| 11:30 | GDG Lleida’s Creators Studio records its livestream about recent AI and Google developments | In person and online |
-| 13:00 | Morning session closes | |
-| 16:00–20:00 | Student programme at ILERNA, 33 Carrer la Palma | In person |
+| Lleida time (CET) | Programme |
+| --- | --- |
+| 11:00 | Doors open for breakfast at Parc Agrobiotech, building 23A auditorium |
+| 11:30 | Creators Studio tech talks begin in the auditorium and online |
+| 13:00 | Public session ends |
+| 16:00–20:00 | Student sessions in person at ILERNA, 33 Carrer la Palma |
 
-## What’s on the programme?
+The morning conversation covers recent developments in AI and news from Google. After the broadcast ends, the festival moves to **ILERNA** for four hours of in-person talks and demonstrations for students.
 
-The **Creators Studio** is the option for remote viewers. The organizers describe it as a tech-talk recording and livestream. If you want to follow the community’s discussion without travelling to Lleida, the 11:30 slot is the one to pick.
+## Student talks and demonstrations
 
-The student programme includes a **Google Summer of Code** introduction from Andreu Ibáñez, student robotics demos using Gemini and Hermes, and Miquel Gibert’s talk on Flutter in cars. These are listed within the afternoon block rather than as individually timed talks. The robotics and Flutter sessions make a useful pairing: one looks at how software responds to what a robot encounters, the other at what a user sees inside a vehicle.
+**Andreu Ibáñez**, a Google Summer of Code administrator, will introduce the programme and discuss Google Earth and Gemini. **Ares García** will present Artefacts, a local bootcamp for students interested in starting a technology business.
 
-## RSVP
+Students from Laboratoris TIC and GDG Lleida will demonstrate how they use **Gemini and Hermes in robotics**. **Miquel Gibert** will show where Flutter, a framework for building user interfaces, fits into Mercedes-Benz vehicles.
 
-Use the [GDG Lleida event page](https://gdg.community.dev/events/details/google-gdg-lleida-presents-devfest-lleida-2026-intelligencia-artesanal-13a-edicion/) to RSVP and check the morning stream details. The afternoon programme is listed separately for students at ILERNA.
+**Miguel Manjón** will explore where a technical background can take students beyond programming, including roles in sales.

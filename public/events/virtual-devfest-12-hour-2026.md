@@ -1,24 +1,30 @@
 # 12-Hour Virtual DevFest 2026: AI Code Review, Eventarc and Agent Workshops
 
-A twelve-hour livestream is easier to use as a menu than as a full-day commitment. Google Developer Community Online's **12-Hour Virtual DevFest** gives you a few clear starting points: code review in the morning, event-driven pipelines before midday, and hands-on agent workshops in the afternoon.
+How much of a code review can a team hand to an AI tool? At **Virtual DevFest**, Ivan Lapa will compare building a reviewer with adopting an existing one. Later that morning, Dominika Zajac will look at the repository itself and what an agent needs to work in it.
 
-## Wednesday livestream
+Google Developer Community Online will stream talks, interviews and workshops from **06:00 to 18:00 New York time on Wednesday, 16 December**. [Register for the broadcast and see the full programme](https://gdg.community.dev/events/details/google-google-developer-community-online-presents-12-hour-virtual-devfest/).
 
-| New York time (EST) | Session |
+## Selected sessions
+
+| New York (EST) | Speaker and topic |
 | --- | --- |
-| 06:00, Dec 16 | Livestream opens |
-| 08:15 | Ivan Lapa on choosing or building AI code review |
-| 11:00 | Calgan Aygun on connecting Eventarc to LLM workflows |
-| 11:45–12:45 | Qingyue (Annie) Wang’s live workshop on multimodal agent harnesses |
+| 06:10 | Yonatan Levin on shipping agent-written code without review |
+| 08:15 | Ivan Lapa on choosing or building a code review tool |
+| 09:20 | Dominika Zajac’s repository checklist |
+| 11:00 | Calgan Aygun on Eventarc and language models |
+| 11:45 | Qingyue (Annie) Wang’s live agent workshop |
 | 14:00 | Mikaeri Ohana and Estevam Candido on reusable Gemini skills |
-| 18:00 | Published end |
+| 16:20 | Akshata Mohantyl on evaluating AI pipelines over time |
+| 17:55 | Wrap-up |
 
-## Which sessions fit your work?
+## From a cloud event to an agent’s next step
 
-**Start with code review** if your team is deciding what to automate around pull requests. Ivan Lapa compares ready-made tools with building your own. **Dominika Zajac's 09:20 EST session** complements it with a checklist for preparing a repository for agents.
+Calgan Aygun’s talk starts with the event that sets a Google Cloud workflow in motion. **Eventarc** routes a notification to the service that handles it. Aygun will trace that path through to a language model.
 
-**Choose Eventarc and the harness workshop** if you're working on the backend. Calgan Aygun follows the event that starts an AI pipeline. Qingyue Wang then looks inside the harness, the part of the application that gives a model tools and manages how it works through a task. They're different layers, so you can pick one without needing the other.
+From **11:45 to 12:45 New York time**, Google software engineer **Qingyue Wang** will lead a hands-on session on what happens after the agent receives its input. Participants will map out how an agent handles different kinds of media, remembers earlier steps and chooses when to call a tool. They’ll also build a way to run and evaluate the workflow.
 
-## How to attend
+The workshop has a [separate RSVP for participants](https://gdg.community.dev/events/details/google-google-developer-community-online-presents-graph-engineering-and-harness-design-for-multimodal-agents/).
 
-[Register through Google Developer Community Online](https://gdg.community.dev/events/details/google-google-developer-community-online-presents-12-hour-virtual-devfest/). If you plan to build along with Qingyue Wang, [RSVP on her workshop page as well](https://gdg.community.dev/events/details/google-google-developer-community-online-presents-graph-engineering-and-harness-design-for-multimodal-agents/). The hour covers how an agent keeps state and chooses its next step when it handles different kinds of input.
+## Afternoon workshops and talks
+
+Ohana and Candido will show how to turn instructions people repeatedly type into a reusable Gemini skill. Mohantyl’s later talk looks at how to spot a gradual decline in the quality of a pipeline’s results by checking them over time.

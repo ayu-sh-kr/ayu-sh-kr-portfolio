@@ -1,21 +1,21 @@
 # CNCF k0s Year in Review: Kubernetes Upgrades and GPU Workloads
 
-If you run Kubernetes on a small fleet or at the edge, an upgrade affects more than the version number. You need to know which components change, how the control plane stays available and what happens to workloads as workers are updated. CNCF’s **k0s year-in-review** looks at those questions across k0s, k0smotron and k0sctl, then turns to GPU infrastructure.
+Upgrading a Kubernetes cluster involves two jobs. The services that manage the cluster need to stay available, and the machines running applications need to pick up the new software. CNCF’s year in review looks at how **k0s**, which packages Kubernetes into a single executable, handles both jobs.
 
 ## When to watch
 
-| Organizer time (PST), Thu 17 Dec | Access |
-| --- | --- |
-| 00:00–23:59 | 24-hour on-demand premiere through CNCF Online Programs |
+[Sign in to CNCF Online Programs](https://community2.cncf.io/events/details/cncf-cncf-online-programs-presents-cncf-on-demand-k0s-in-2026-project-updates-amp-the-ai-story/) to RSVP. The recording will be available on demand throughout **Thursday, 17 December, from 00:00 to 23:59 Pacific time (PST)**.
 
-## What the maintainers are covering
+The speakers are k0s maintainer **Tom Wieczorek**, project lead **Bharath Nallapeta** and developer advocate **Prithvi Raj**, all from Mirantis.
 
-**Control-plane changes.** k0s packages Kubernetes as a single binary. The agenda covers changes across versions **1.35–1.37**, including containerd 2.x and how new etcd members can start as learners. A learner can catch up with the existing cluster before it becomes a voting member. The session also lists resource patches for components k0s generates, which is relevant if you already customize those resources.
+## What changes during an upgrade
 
-**Worker upgrades.** The agenda includes k0smotron 2.x and in-place worker upgrades. If you operate several clusters, this is the part to watch for what needs to restart or be replaced and how that affects the upgrade plan.
+One change in **k0s 1.35 to 1.37** concerns etcd, the database that stores the state of a Kubernetes cluster. A majority of its voting members must agree before a change takes effect.
 
-**GPU capacity.** The maintainers will explain why k0s can run its controllers without a kubelet, the process that runs workloads on a Kubernetes node. They’ll also discuss CNCF Kubernetes AI Conformance results and where k0s appears in NVIDIA’s GPU tooling.
+When a new server joins, it needs time to copy the data. It can join as a [learner](https://etcd.io/docs/v3.4/learning/design-learner/) and get a vote once it catches up. That way, adding the server leaves the voting threshold unchanged while the copy is in progress.
 
-## How to attend
+On the machines that run applications, the focus is **in-place upgrades**. The team will cover how k0smotron 2.x can update an existing worker, along with changes to the k0sctl command-line tool and experimental support for Windows workers.
 
-[Log in to RSVP through CNCF](https://community2.cncf.io/events/details/cncf-cncf-online-programs-presents-cncf-on-demand-k0s-in-2026-project-updates-amp-the-ai-story/). The organizer lists this as an **on-demand premiere**, so you can choose when to watch within the published window.
+## Running AI workloads on GPUs
+
+The speakers will explain how k0s keeps the services that manage a cluster separate from the machines running GPU workloads. They’ll also share results from CNCF’s Kubernetes AI conformance tests and discuss NVIDIA’s [GPU Operator](https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/), which manages drivers and other software Kubernetes needs to use GPUs.

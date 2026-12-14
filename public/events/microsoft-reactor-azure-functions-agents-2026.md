@@ -1,19 +1,22 @@
 # Azure Functions for AI Agents: Spanish Microsoft Reactor Livestream
 
-An agent can decide that it needs an order status, but the order system still has to supply it. One way to give the agent that ability is to put the lookup in an **Azure Function** and let the agent call it when needed. **Ernesto Cardenas Cangahuala** is presenting a Spanish-language Microsoft Reactor session on creating and deploying capabilities like this.
+An AI assistant can write a piece of code in a chat. To save it under a name and retrieve it in another conversation, the assistant needs access to storage. **Azure Functions** lets a developer write the code for those two operations and make each one available as a tool the assistant can call.
 
-## When to watch
+## Live in Spanish on 15 December
 
-| Organizer time (UTC), Tue 15 Dec | Programme |
+**Ernesto Cardenas Cangahuala**, a cloud and DevOps architect at NTT DATA, will present *Azure Functions en el mundo agentico* on Microsoft Reactor. The livestream runs from **22:00 to 23:00 UTC on Tuesday, 15 December**.
+
+[Register with Microsoft Reactor](https://developer.microsoft.com/en-us/reactor/events/27785/) using an email address or a Microsoft account.
+
+## How an agent calls a function
+
+The session covers creating a capability, deploying it to Azure and making it available to an agent on demand. Azure runs the function when a request arrives and manages the servers behind it.
+
+Microsoft’s [code snippet example](https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-mcp-tool-trigger) illustrates how that handoff works. It uses the **Model Context Protocol (MCP)**, a standard way for an agent to discover tools and send them inputs.
+
+| Tool | What the function does |
 | --- | --- |
-| 22:00–23:00 | Azure Functions en el mundo agentico, live online in Spanish |
+| Save a snippet | Takes a name and the code, then writes the code to Azure Blob Storage. |
+| Get a snippet | Takes the name, reads the saved code and returns it to the agent. |
 
-## What to look for
-
-Azure Functions runs code in response to a trigger, such as an HTTP request. In the order example, the function would receive an order ID, query the system of record and return a small, structured result. The agent can then use the result to answer the user. Keeping the lookup in a function makes it possible to test the same input and output separately from the model.
-
-The session focuses on how to **create and deploy on-demand capabilities**. If you already maintain an API, look at the handoff between agent and function: what inputs the agent needs to supply, which permissions the function uses and how a failed call is reported. Those details matter more in production than whether the first demo call succeeds.
-
-## How to attend
-
-[Register through Microsoft Reactor](https://developer.microsoft.com/en-us/reactor/events/27785/) with a Microsoft account or an email address. The organizer lists one livestream window. The presentation is useful if you want to give an existing agent one well-defined capability without moving the rest of the application.
+The second call needs only the name. The agent can bring back the exact code the developer saved, even when the original conversation is no longer in view.
