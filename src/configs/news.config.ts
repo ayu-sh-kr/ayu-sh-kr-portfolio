@@ -81,11 +81,11 @@ export const newsNotes: readonly NewsNote[] = [
   {
     slug: "sqldiffer-database-schema-diff-migration-sql",
     date: "2026-12-14",
-    title: "sqldiffer turns database schema drift into migration SQL",
-    summary: "See how sqldiffer 2.0 compares PostgreSQL schema snapshots, writes forward and reverse migration SQL, and flags destructive changes.",
+    title: "sqldiffer detects database schema drift before deployment",
+    summary: "The database schema comparison tool generates migration SQL from two snapshots. Version 2.0 adds warnings for data loss and drift checks in CI.",
     kind: "infra",
     document: "/news/sqldiffer-database-schema-diff-migration-sql.md",
-    keywords: ["sqldiffer 2.0", "database schema diff", "PostgreSQL schema drift", "migration SQL"],
+    keywords: ["database schema drift", "sqldiffer 2.0", "PostgreSQL schema diff", "database schema comparison", "schema drift detection in CI"],
     minutes: 2.5,
     reference: {label: "sqldiffer 2.0 release", href: "https://github.com/sumeetchhetri/sqldiffer/releases/tag/2.0"}
   },

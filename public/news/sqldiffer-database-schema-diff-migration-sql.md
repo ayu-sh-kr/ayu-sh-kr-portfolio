@@ -1,29 +1,37 @@
-# sqldiffer turns database schema drift into migration SQL
+# sqldiffer detects database schema drift before deployment
 
-The migration log says development and production are up to date. Do both databases still have the same columns, indexes and constraints? A manual change can leave them out of step. That difference is **schema drift**.
+An email address that fits in a shop’s development database can be too long for production. Both databases have an email column. They may even show the same migration history if someone changed the limit by hand.
 
-[sqldiffer 2.0](https://github.com/sumeetchhetri/sqldiffer/releases/tag/2.0) compares the structures the databases report and writes the SQL to bring them back in line. In the project’s PostgreSQL example, the script adds a new `orders.status` column. It also removes a column and an entire table from production. Only one of those two statements starts with `DROP`.
+When a database’s structure diverges from what the team expects, that’s **schema drift**. Sumeet Chhetri’s **sqldiffer** finds differences like these and generates the SQL to bring two schemas into sync. Its latest release, **version 2.0**, also highlights changes that would erase data.
 
-## From two schema snapshots to one migration
+## How sqldiffer compares database schemas
 
-The first of sqldiffer’s two Go tools, **`schema_gen`**, reads each database’s catalog and saves the definitions of its tables, columns, indexes and other objects in a Protocol Buffers file. The snapshot contains **structure only**. The values in the rows stay in the database.
-
-The second tool, **`diff_gen`**, compares the snapshots offline. Both must come from the same database engine and use the same file format version. With the reverse option enabled, the comparison produces two scripts, one for each direction.
+Chhetri released [sqldiffer in 2019](https://github.com/sumeetchhetri/sqldiffer/releases/tag/1.0) as a pair of tools written in Go. One reads a database’s catalog and saves a snapshot of its tables, columns, indexes and constraints. The other compares two snapshots offline. It can produce a migration to make one database match the other and a rollback to restore the original structure.
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="/news/assets/sqldiffer-database-schema-diff-migration-sql/schema-comparison.svg#still">
   <img src="/news/assets/sqldiffer-database-schema-diff-migration-sql/schema-comparison.svg" width="680" height="474" loading="lazy" alt="Two database catalogs feed a comparison of their schema definitions. The differences produce a forward migration and a reverse script.">
 </picture>
 
-In the [quick start](https://github.com/sumeetchhetri/sqldiffer/blob/2.0/README.md#quick-start), `dev.pbf` describes the desired schema and `prod.pbf` describes the database to change. The order matters. This command writes `release.sql` to bring production in line with development and `release_r.sql` to restore the original structure.
+To **detect schema drift**, a team can compare production with a database rebuilt from the same migration history. Any difference between them is a change the migration log alone can’t explain.
 
-```sh
-diff_gen -f dev.pbf -d prod.pbf -t postgres -m shop_prod -n -r -o release
-```
+Before a deployment, the team can also compare production with the next release. That comparison includes planned changes and gives reviewers a preview of the migration.
 
-## What changes in the tables
+## What changed in sqldiffer 2.0
 
-The [PostgreSQL example](https://github.com/sumeetchhetri/sqldiffer/blob/2.0/README.md#reading-a-diff) shows how the column definitions in production would change after applying `release.sql`.
+[Version 2.0](https://github.com/sumeetchhetri/sqldiffer/releases/tag/2.0), released on December 12, summarises the proposed changes and marks destructive operations next to the SQL that would run. It also recognises when an index or constraint has a different name but the same definition, so it can rename the object in place.
+
+A new option lets a **continuous integration (CI)** job fail when the schemas differ. Reviewers get the proposed SQL without making any changes to production.
+
+sqldiffer supports PostgreSQL, MySQL, MariaDB, Oracle and SQL Server. Each comparison uses two snapshots from the same database engine.
+
+## A PostgreSQL schema diff for an online shop
+
+In the shop database used to demonstrate sqldiffer, production accepts email addresses up to 100 characters long. Development allows 200.
+
+The development database also has a view called `open_orders`, a saved query that lists orders with the status `new`. Production lacks the `status` column that the query reads.
+
+sqldiffer puts the new column ahead of the query that needs it. The table shows the four column changes it proposes for production.
 
 <div class="schema-comparison">
 
@@ -36,33 +44,19 @@ The [PostgreSQL example](https://github.com/sumeetchhetri/sqldiffer/blob/2.0/REA
 
 </div>
 
-The email change takes **two statements**. One increases the length limit and the other sets `NOT NULL`. The new `open_orders` view uses `status` to select new orders, so sqldiffer adds the column before creating the view.
+The change to `customer.email` takes two statements. One doubles the length limit. The other makes an email address mandatory.
 
-The index on `orders` also has a different name. Its definition matches on both sides, so sqldiffer renames `orders_cust` to `orders_customer_idx` in place. Adding a foreign key from `orders.customer_id` to `customer.id` completes the migration.
-
-## Where the migration removes data
-
-The script contains **nine statements**. Each block below represents one, grouped by the object it affects and the first word of the SQL. The striped blocks mark the two changes sqldiffer flags as destructive.
+The comparison produces **nine SQL statements** in all. Four change the orders table, including an index rename and a foreign key linking each order to a customer. The striped blocks below mark the two changes that remove data.
 
 ![Four ALTER statements affect orders and three affect customer. One customer ALTER removes a column. DROP removes the audit_tmp table, and CREATE adds the open_orders view.](/news/assets/sqldiffer-database-schema-diff-migration-sql/statement-chart.svg)
 
-Counting only statements that start with `DROP` would miss the change to `customer`. PostgreSQL removes a column by altering the table that owns it.
+Only one of those statements begins with `DROP`. It removes an entire table, `audit_tmp`. The other begins with `ALTER TABLE` and removes the `legacy_code` column from every customer record. A rollback can recreate the table and column, but the snapshots contain **none of the deleted values**.
 
-```sql
-ALTER TABLE customer
-  DROP COLUMN legacy_code;
-DROP TABLE audit_tmp;
-```
-
-The first removes every value in `legacy_code`. The second removes every row in `audit_tmp`. Both statements remain executable. The reverse script can recreate the column and table, but **neither snapshot contains the lost values**.
-
-The project’s [convergence tests](https://github.com/sumeetchhetri/sqldiffer/blob/2.0/docs/how-it-works.md#verified-by-convergence) offer a useful release check. Apply the migration to a disposable copy, take another snapshot and compare it with development. With `--exit-code`, a match returns `0`, remaining differences return `1` and an error returns `2`.
-
-A clean comparison confirms that the new `orders.status` column is in place. Before running the same script in production, the team still needs to decide which customer codes and audit records to keep and move those values somewhere safe.
+Back at the shop, raising the limit to 200 characters would let production accept the same long addresses as development. Making email mandatory is a separate decision. If any existing customer has a null email address, PostgreSQL will reject that change. Seeing both changes in the schema diff gives the team a chance to check those records before the deployment.
 
 ## Sources
 
-- [sqldiffer 2.0 release](https://github.com/sumeetchhetri/sqldiffer/releases/tag/2.0)
-- [PostgreSQL migration used for the table and chart](https://github.com/sumeetchhetri/sqldiffer/blob/2.0/README.md#reading-a-diff)
-- [How sqldiffer flags destructive changes and renames](https://github.com/sumeetchhetri/sqldiffer/blob/2.0/docs/reading-a-diff.md)
-- [Schema snapshots, statement order and convergence tests](https://github.com/sumeetchhetri/sqldiffer/blob/2.0/docs/how-it-works.md)
+- [sqldiffer 2.0 release and downloads](https://github.com/sumeetchhetri/sqldiffer/releases/tag/2.0)
+- [Changes between versions 1.0.4 and 2.0](https://github.com/sumeetchhetri/sqldiffer/compare/1.0.4...2.0)
+- [PostgreSQL example behind the table and chart](https://github.com/sumeetchhetri/sqldiffer/blob/2.0/README.md#reading-a-diff)
+- [Schema drift detection in CI](https://github.com/sumeetchhetri/sqldiffer/blob/2.0/docs/run-in-ci.md)
