@@ -1,25 +1,21 @@
 # Codex Bootcamp 201: Team Workflows
 
-On one developer's machine, “run the tests” means a familiar command, a local service and a test database that's already running. A teammate opening a fresh checkout can lose an afternoon discovering those assumptions. Giving Codex the same request exposes the same gaps. OpenAI Academy's intermediate bootcamp looks at which parts of that working knowledge belong in the repository and which actions still need a developer's approval.
+One developer knows which tests to run, where the setup instructions live and how to tell when a change is ready. How does a teammate get Codex to follow the same process in a fresh checkout?
 
-OpenAI Academy lists **Lisa Preissler** and **Piyush Bhandari**, both Builder Enablement Leads, as speakers for the 10 December session. The bootcamp is aimed at people who already use Codex for individual tasks and want teammates to be able to repeat a workflow across checkouts or projects.
+OpenAI Academy’s December edition of **Codex Bootcamp 201** took up that question in two live demos. **Lisa Preissler and Piyush Bhandari**, both Builder Enablement Leads at OpenAI, were the speakers for this intermediate session.
 
-## Original livestream
+## Replay and slides
 
-| Organizer time (GMT), Thu 10 Dec | Programme |
-| --- | --- |
-| 18:00–19:00 | Team Workflows livestream |
+The original livestream ran on **Thursday, 10 December, from 18:00 to 19:00 GMT**. Sign in to OpenAI Academy to [watch the December recording](https://academy.openai.com/public/videos/december-10-codex-bootcamp-201-2026-12-11). The [session page](https://academy.openai.com/public/clubs/builders-etkn1/events/codex-bootcamp-201-team-workflows-d1w8vdodq7) also has the slide deck under *Event Slides*.
 
-## What the team can share
+## What a team can share
 
-**Repository guidance and permissions.** Take a pull request that touches the database. The repository can tell Codex how to start the local test service, where migrations live and which checks reviewers expect. Sandbox and approval settings answer a different question about which actions it can carry out. Writing down a command gives the agent context. Deciding whether it may execute that command against a particular environment is a separate team decision.
+**Repository instructions** give Codex the background it needs each time it opens a project. That includes where to find the tests and which commands run them. A **skill** packages the steps for a particular job so that another developer can ask Codex to repeat it.
 
-**Tools and recurring work.** The Model Context Protocol (MCP) lets Codex connect to external tools. A reusable skill can capture the steps for a recurring job, such as checking a change against a release checklist. An automation can start recurring work on a schedule. For a first shared workflow, a good test is whether a second developer can use the same instructions and understand the resulting changes without asking the author to interpret them.
+That distinction matters when several projects use the same review process. A team can share the procedure for checking a change while each repository supplies its own build and test commands.
 
-**Working in parallel.** Git worktrees give separate jobs their own working files. One checkout can stay on a release fix while a longer refactor runs in another. Each change still comes back through review, where the team can inspect the diff and test the combined result. Try the same split on a familiar repository task before relying on it for a larger change.
+## Splitting the investigation and checking the result
 
-## Watch the recording
+The programme also covered **subagents**, which let Codex investigate separate parts of a problem in parallel. Each can return its findings for the main agent to bring together.
 
-[Watch the December 10 replay on OpenAI Academy](https://academy.openai.com/public/videos/december-10-codex-bootcamp-201-2026-12-11). The Academy asks viewers to sign in or join to play the video. Its event page also lists the December 10 slides.
-
-[OpenAI Academy programme and slides](https://academy.openai.com/public/clubs/builders-etkn1/events/codex-bootcamp-201-team-workflows-d1w8vdodq7) · [Git worktree reference](https://git-scm.com/docs/git-worktree)
+For longer jobs, [Goal Mode](https://developers.openai.com/cookbook/examples/codex/using_goals_in_codex) gives Codex an outcome to work towards. The team still needs a way to recognise success. For a bug fix, a test that reproduces the failure and then passes after the change gives the next reviewer a way to check the result independently.
