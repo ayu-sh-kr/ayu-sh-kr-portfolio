@@ -24,6 +24,8 @@ Extending a street into the block brings more land within reach, but the city pa
 
 Back in Eixample, a clipped corner brings the road a little closer to the centre of the block. Where that bend puts a plot within three squares of the street, the city already has the access it needs. A small detail of Barcelona’s street plan can save its virtual mayor the cost of a new road.
 
+For a different kind of city simulation, [PGSimCity Night Shift](/news/pgsimcity-night-shift-postgresql-19/) puts you on call for the PostgreSQL database behind a fictional railway.
+
 ## Sources
 
 - [SimAnyCity source and project notes](https://github.com/lusob/simanycity)

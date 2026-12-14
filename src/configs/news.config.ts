@@ -68,6 +68,17 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "pgsimcity-night-shift-postgresql-19",
+    date: "2026-12-14",
+    title: "PGSimCity Night Shift turns PostgreSQL 19 changes into playable incidents",
+    summary: "PGSimCity Night Shift turns PostgreSQL 19 changes into a browser game. Follow a broken contention alert and inspect real wait events with PGlite.",
+    kind: "shipped",
+    document: "/news/pgsimcity-night-shift-postgresql-19.md",
+    keywords: ["PGSimCity Night Shift", "PostgreSQL 19", "PostgreSQL wait events", "PGlite", "database incident game"],
+    minutes: 3,
+    reference: {label: "PGSimCity Night Shift", href: "https://nikolays.github.io/PGSimCity-NightShift/?pg19"}
+  },
+  {
     slug: "simanycity-openstreetmap-city-builder",
     date: "2026-12-13",
     title: "SimAnyCity builds city simulations from OpenStreetMap",

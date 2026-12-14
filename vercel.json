@@ -14,6 +14,11 @@
   ],
   "redirects": [
     {
+      "source": "/news/pgsimcity-night-shift-postgresql-19",
+      "destination": "/news/pgsimcity-night-shift-postgresql-19/",
+      "permanent": true
+    },
+    {
       "source": "/news/simanycity-openstreetmap-city-builder",
       "destination": "/news/simanycity-openstreetmap-city-builder/",
       "permanent": true

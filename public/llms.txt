@@ -104,6 +104,7 @@
 
 ## Recent Dispatch notes
 
+- [PGSimCity Night Shift turns PostgreSQL 19 changes into playable incidents](https://www.ayu-sh-kr.com/news/pgsimcity-night-shift-postgresql-19/): PGSimCity Night Shift turns PostgreSQL 19 changes into a browser game. Follow a broken contention alert and inspect real wait events with PGlite. [Article Markdown](https://www.ayu-sh-kr.com/news/pgsimcity-night-shift-postgresql-19.md).
 - [SimAnyCity builds city simulations from OpenStreetMap](https://www.ayu-sh-kr.com/news/simanycity-openstreetmap-city-builder/): SimAnyCity uses OpenStreetMap data to simulate real neighbourhoods. In Barcelona, the shape of a street corner can influence where housing develops. [Article Markdown](https://www.ayu-sh-kr.com/news/simanycity-openstreetmap-city-builder.md).
 - [Haraka v4 saves queued mail before acknowledging it](https://www.ayu-sh-kr.com/news/haraka-v4-durable-smtp-mail-suite/): Follow an SMTP message through Haraka v4’s durable queue, see what the separate mailbox suite adds, and compare the maintainers’ relay throughput. [Article Markdown](https://www.ayu-sh-kr.com/news/haraka-v4-durable-smtp-mail-suite.md).
 - [Fardesk brings Claude Code prompts to your phone](https://www.ayu-sh-kr.com/news/fardesk-claude-code-remote-sessions/): See how Fardesk uses Tailscale to send Claude Code updates and replies between your phone and the computer running the session. [Article Markdown](https://www.ayu-sh-kr.com/news/fardesk-claude-code-remote-sessions.md).
