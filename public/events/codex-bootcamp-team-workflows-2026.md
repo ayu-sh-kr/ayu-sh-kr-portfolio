@@ -2,14 +2,13 @@
 
 On one developer's machine, “run the tests” means a familiar command, a local service and a test database that's already running. A teammate opening a fresh checkout can lose an afternoon discovering those assumptions. Giving Codex the same request exposes the same gaps. OpenAI Academy's intermediate bootcamp looks at which parts of that working knowledge belong in the repository and which actions still need a developer's approval.
 
-**Lisa Preissler**, AI Deployment Manager at OpenAI, and **Tanner Wride**, a member of OpenAI's deployment team working with builders, present the hour together. The session is aimed at people who already use Codex for individual tasks and want teammates to be able to repeat a workflow across checkouts or projects.
+OpenAI Academy lists **Lisa Preissler** and **Piyush Bhandari**, both Builder Enablement Leads, as speakers for the 10 December session. The bootcamp is aimed at people who already use Codex for individual tasks and want teammates to be able to repeat a workflow across checkouts or projects.
 
-## Livestream times
+## Original livestream
 
-| Milestone | UTC | India |
-| --- | --- | --- |
-| Session starts | Thu 10 Dec, 18:00 | Thu 10 Dec, 23:30 IST |
-| Session ends | Thu 10 Dec, 19:00 | Fri 11 Dec, 00:30 IST |
+| Organizer time (GMT), Thu 10 Dec | Programme |
+| --- | --- |
+| 18:00–19:00 | Team Workflows livestream |
 
 ## What the team can share
 
@@ -17,6 +16,10 @@ On one developer's machine, “run the tests” means a familiar command, a loca
 
 **Tools and recurring work.** The Model Context Protocol (MCP) lets Codex connect to external tools. A reusable skill can capture the steps for a recurring job, such as checking a change against a release checklist. An automation can start recurring work on a schedule. For a first shared workflow, a good test is whether a second developer can use the same instructions and understand the resulting changes without asking the author to interpret them.
 
-**Working in parallel.** Git worktrees give separate jobs their own working files. One checkout can stay on a release fix while a longer refactor runs in another. Each change still comes back through review, where the team can inspect the diff and test the combined result. That makes a familiar, slightly awkward repository task a good example to bring to the session.
+**Working in parallel.** Git worktrees give separate jobs their own working files. One checkout can stay on a release fix while a longer refactor runs in another. Each change still comes back through review, where the team can inspect the diff and test the combined result. Try the same split on a familiar repository task before relying on it for a larger change.
 
-[OpenAI Academy programme and registration](https://academy.openai.com/public/clubs/builders-etkn1/events/codex-bootcamp-201-team-workflows-d1w8vdodq7) · [Git worktree reference](https://git-scm.com/docs/git-worktree)
+## Watch the recording
+
+[Watch the December 10 replay on OpenAI Academy](https://academy.openai.com/public/videos/december-10-codex-bootcamp-201-2026-12-11). The Academy asks viewers to sign in or join to play the video. Its event page also lists the December 10 slides.
+
+[OpenAI Academy programme and slides](https://academy.openai.com/public/clubs/builders-etkn1/events/codex-bootcamp-201-team-workflows-d1w8vdodq7) · [Git worktree reference](https://git-scm.com/docs/git-worktree)

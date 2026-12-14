@@ -4,9 +4,9 @@ When several dashboards share a database, a heavy query from one team can slow d
 
 ## Meetup schedule
 
-| India (IST), Thu 10 Dec | UTC | Programme |
-| --- | --- | --- |
-| 15:00–16:30 | 09:30–11:00 | Online APAC year-in-review meetup |
+| Organizer time (IST), Thu 10 Dec | Programme |
+| --- | --- |
+| 15:00–16:30 | Online APAC year-in-review meetup |
 
 The organiser listed a single discussion window. The announced line-up included Apache Pinot contributors and engineers working with the database at **Amar Ujala, Zenarate, Meesho, Blinkit, Flipkart, MiQ and StarTree**.
 
@@ -18,4 +18,8 @@ The organiser listed a single discussion window. The announced line-up included 
 
 **What happens when agents start asking the questions?** A dashboard usually runs the same queries each time it loads. An agent can use one result to decide which query to run next, so one user request can produce several database calls. That makes it useful to measure query volume alongside the time users wait for an answer.
 
-[StarTree’s Apache Pinot meetup listing](https://www.meetup.com/apache-pinot-bengaluru-by-startree/events/317400077/)
+## Where to watch the replays
+
+The Apache Pinot community published [separate APAC and US recordings with links to individual talks](https://pinot.apache.org/blog/2026/12/11/Year-in-Review-2026/). Choose the two-hour APAC recording for the event covered here. Start with **Dhanesh Dhakrey** if you want to see how Amar Ujala moved newsroom analytics into editors’ daily work, or **Akshay Upadhyay** if you want Blinkit’s walkthrough of why two replicas could return different results after a restart.
+
+[Original APAC meetup listing](https://www.meetup.com/apache-pinot-bengaluru-by-startree/events/317400077/)

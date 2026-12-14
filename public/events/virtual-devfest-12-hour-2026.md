@@ -9,7 +9,7 @@ A twelve-hour livestream is easier to use as a menu than as a full-day commitmen
 | 06:00, Dec 16 | Livestream opens |
 | 08:15 | Ivan Lapa on choosing or building AI code review |
 | 11:00 | Calgan Aygun on connecting Eventarc to LLM workflows |
-| 11:45 | Qingyue (Annie) Wang's live workshop on multimodal agent harnesses |
+| 11:45–12:45 | Qingyue (Annie) Wang’s live workshop on multimodal agent harnesses |
 | 14:00 | Mikaeri Ohana and Estevam Candido on reusable Gemini skills |
 | 18:00 | Published end |
 
@@ -21,4 +21,4 @@ A twelve-hour livestream is easier to use as a menu than as a full-day commitmen
 
 ## How to attend
 
-[Register through Google Developer Community Online](https://gdg.community.dev/events/details/google-google-developer-community-online-presents-12-hour-virtual-devfest/). The full agenda distinguishes talks from live workshops and links to individual workshop pages. Check the workshop link in advance if you intend to build along.
+[Register through Google Developer Community Online](https://gdg.community.dev/events/details/google-google-developer-community-online-presents-12-hour-virtual-devfest/). If you plan to build along with Qingyue Wang, [RSVP on her workshop page as well](https://gdg.community.dev/events/details/google-google-developer-community-online-presents-graph-engineering-and-harness-design-for-multimodal-agents/). The hour covers how an agent keeps state and chooses its next step when it handles different kinds of input.
