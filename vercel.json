@@ -19,6 +19,11 @@
       "permanent": true
     },
     {
+      "source": "/news/nxa-rust-coding-agent",
+      "destination": "/news/nxa-rust-coding-agent/",
+      "permanent": true
+    },
+    {
       "source": "/news/pgsimcity-night-shift-postgresql-19",
       "destination": "/news/pgsimcity-night-shift-postgresql-19/",
       "permanent": true

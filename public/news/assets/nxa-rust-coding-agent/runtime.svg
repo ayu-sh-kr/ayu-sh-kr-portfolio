@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 462" width="660" height="462" id="still" role="img" aria-labelledby="title desc">
+  <title id="title">How Nxa handles a project search</title>
+  <desc id="desc">The terminal and web clients connect to a common Rust runtime. A terminal request goes to the model. The runtime checks the proposed search, passes it to the file tools and sends matches back to the model before displaying the answer.</desc>
+  <style>
+    text { font: 16px system-ui, sans-serif; fill: #d0d0cd; }
+    .title { font-size: 20px; fill: #fafaf8; }
+    .caption { font-size: 15px; fill: #afafac; }
+    .edge { stroke: #929298; stroke-width: 1; stroke-linejoin: round; }
+    .line { fill: none; stroke: #8b8b88; stroke-linecap: round; stroke-linejoin: round; }
+    .trace { fill: none; stroke: #afafac; stroke-width: 2; stroke-linecap: round; }
+    .active { fill: none; stroke: #c0da7c; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 23 100; }
+    .motion { opacity: 0; animation: travel 8s linear infinite; }
+    @keyframes travel {
+      0% { opacity: 0; stroke-dashoffset: 23; }
+      1%, 8% { opacity: 1; }
+      9%, 100% { opacity: 0; stroke-dashoffset: -100; }
+    }
+    .read { animation: search 8s ease-in-out infinite; }
+    @keyframes search {
+      0%, 42%, 63%, 100% { opacity: 0; }
+      46%, 58% { opacity: 1; }
+    }
+    svg:target .motion { display: none; }
+    svg:target .read { animation: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .motion { display: none; }
+      .read { animation: none; }
+    }
+  </style>
+  <defs>
+    <!-- The diamond footprint has 36-unit half axes, projected at 30 degrees. -->
+    <g id="socket" class="edge">
+      <path fill="#323236" d="M-62.4 0 0 36V44L-62.4 8Z"/>
+      <path fill="#202023" d="M62.4 0 0 36V44L62.4 8Z"/>
+      <path fill="#48484c" d="M0-36 62.4 0 0 36-62.4 0Z"/>
+    </g>
+    <g id="screen" class="edge">
+      <path fill="#b7b7b9" d="M-37-71-30-75 44-32 37-28Z"/>
+      <path fill="#3e3e41" d="M37-28 44-32V22L37 26Z"/>
+      <path fill="#232326" d="M-37-71 37-28V26L-37-17Z"/>
+      <path fill="#101011" stroke="#545457" d="M-32-63 32-26V18L-32-19Z"/>
+    </g>
+    <g id="server" class="edge">
+      <path fill="#3e3e41" d="M-44 0 0 25.4V36.4L-44 11Z"/>
+      <path fill="#222225" d="M44 0 0 25.4V36.4L44 11Z"/>
+      <path fill="#6e6e73" d="M0-25.4 44 0 0 25.4-44 0Z"/>
+      <path d="M-36 10-14 22.7" stroke="#151517" stroke-width="3"/>
+      <path d="M8 26 13 23M17 21 22 18" stroke="#d9e2bd" stroke-width="2"/>
+    </g>
+    <g id="sheet" class="edge">
+      <path fill="#545457" d="M-46 0 0 26.6 46 0V5L0 31.6-46 5Z"/>
+      <path fill="#e8e8e6" d="M-46 0 0-26.6 46 0 0 26.6Z"/>
+      <path fill="none" stroke="#545457" stroke-width="2" d="M-23-5-1 8M-14-10 14 6M-5-15 23 1"/>
+    </g>
+    <g id="pins" stroke="#bcbcc0" stroke-width="3">
+      <path d="M-40 5l-8 4.6M-33 9l-8 4.6M-26 13l-8 4.6M-19 17l-8 4.6M-12 21l-8 4.6"/>
+    </g>
+  </defs>
+
+  <rect x="1" y="1" width="658" height="460" rx="18" fill="#161618" stroke="#3e3e41"/>
+  <text x="330" y="37" class="title" text-anchor="middle">One runtime for a project search</text>
+  <g class="edge">
+    <path fill="#323235" d="M47.7 245 330 408V419L47.7 256Z"/>
+    <path fill="#202023" d="M330 408 612.3 245V256L330 419Z"/>
+    <path fill="#252528" d="M330 82 612.3 245 330 408 47.7 245Z"/>
+    <path stroke="#48484c" fill="none" d="M330 92 595 245 330 398 65 245Z"/>
+  </g>
+  <!-- Every request and response travels between the same socket edges. -->
+  <path class="trace" d="M222.6 183 437.4 307M437.4 183 222.6 307"/>
+  <g class="active">
+    <path class="motion" pathLength="100" d="M251 199.4 293 223.6"/>
+    <path class="motion" style="animation-delay: .9s" pathLength="100" d="M293 266.4 251 290.6"/>
+    <path class="motion" style="animation-delay: 1.9s" pathLength="100" d="M251 290.6 293 266.4"/>
+    <path class="motion" style="animation-delay: 2.8s" pathLength="100" d="M367 266.4 409 290.6"/>
+    <path class="motion" style="animation-delay: 4s" pathLength="100" d="M409 290.6 367 266.4"/>
+    <path class="motion" style="animation-delay: 4.9s" pathLength="100" d="M293 266.4 251 290.6"/>
+    <path class="motion" style="animation-delay: 5.9s" pathLength="100" d="M251 290.6 293 266.4"/>
+    <path class="motion" style="animation-delay: 6.8s" pathLength="100" d="M293 223.6 251 199.4"/>
+  </g>
+  <g transform="translate(222.6 175)">
+    <use href="#socket"/>
+    <use href="#screen"/>
+    <path fill="none" stroke="#c0da7c" stroke-width="3" d="M-23-48-15-37-23-36M-10-28 4-20"/>
+    <path stroke="#8b8b88" stroke-width="3" d="M-35-7 6 17M-41-3 0 21"/>
+  </g>
+  <g transform="translate(437.4 175)">
+    <use href="#socket"/>
+    <use href="#screen" transform="scale(-1 1)"/>
+    <g transform="matrix(1 -.577 0 1 0 -44)">
+      <path fill="#88888e" d="M-32 0H32V9H-32Z"/>
+      <path fill="none" stroke="#161618" stroke-width="3" stroke-linecap="round" d="M-27 4.5h.1M-21 4.5h.1M-15 4.5h.1"/>
+      <path fill="#545457" d="M-27 14h15v25h-15Z"/>
+      <path stroke="#afafac" stroke-width="3" d="M-7 17H22M-7 24H13M-7 31H25"/>
+    </g>
+  </g>
+
+  <g transform="translate(330 235)">
+    <use href="#socket" transform="scale(1.25)"/>
+    <use href="#pins"/><use href="#pins" transform="scale(-1 1)"/>
+    <use href="#pins" transform="scale(1 -1)"/><use href="#pins" transform="scale(-1)"/>
+    <g class="edge">
+      <path fill="#27272a" d="M-48-15 0 12.7 48-15V0L0 27.7-48 0Z"/>
+      <path fill="#161618" d="M0 12.7 48-15V0L0 27.7Z"/>
+      <path fill="#c9c9ca" d="M0-42.7 48-15 0 12.7-48-15Z"/>
+      <path fill="#303034" d="M0-35 34.6-15 0 5-34.6-15Z"/>
+    </g>
+    <path fill="none" stroke="#c0da7c" stroke-linecap="round" stroke-width="4" d="M-13-14-3-8 14-22"/>
+  </g>
+  <g transform="translate(222.6 299)">
+    <use href="#socket"/>
+    <use href="#server" y="-11"/><use href="#server" y="-26"/><use href="#server" y="-41"/>
+    <path fill="none" stroke="#e8e8e6" stroke-width="2" d="M-19-41 0-52 19-41 0-30ZM-19-41H19M0-52V-30"/>
+  </g>
+  <g transform="translate(437.4 299)">
+    <use href="#socket"/>
+    <use href="#sheet" y="-5"/><use href="#sheet" y="-14"/><use href="#sheet" y="-23"/>
+    <path class="read" stroke="#92a951" stroke-width="6" d="M-14-33 14-17"/>
+  </g>
+  <g class="line">
+    <path d="M110 121H150L181 139M550 121H510L479 139M330 150V188M125 328H158L181 311M535 328H502L479 311"/>
+  </g>
+  <g fill="#bdce8a">
+    <circle cx="181" cy="139" r="3"/><circle cx="479" cy="139" r="3"/><circle cx="330" cy="188" r="3"/>
+    <circle cx="181" cy="311" r="3"/><circle cx="479" cy="311" r="3"/>
+  </g>
+  <text x="100" y="126" text-anchor="end">Terminal</text>
+  <text x="560" y="126">Web app</text>
+  <text x="330" y="140" text-anchor="middle">Rust runtime</text>
+  <text x="115" y="333" text-anchor="end">Model</text>
+  <text x="545" y="333">File tools</text>
+  <text x="330" y="445" class="caption" text-anchor="middle">The runtime checks each tool call before it reaches the project.</text>
+</svg>

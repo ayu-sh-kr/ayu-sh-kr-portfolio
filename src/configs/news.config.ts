@@ -79,6 +79,17 @@ export const newsNotes: readonly NewsNote[] = [
     reference: {label: "Pomar 0.1.0 release", href: "https://github.com/bbodi/pomarlang/releases/tag/v0.1.0"}
   },
   {
+    slug: "nxa-rust-coding-agent",
+    date: "2026-12-15",
+    title: "Nxa ships its Rust AI coding agent in a 1.4 MB Mac download",
+    summary: "Nxa’s new beta lets developers switch between local tools and Docker without losing project history. The Mac download fits on a 1.44 MB floppy disk.",
+    kind: "shipped",
+    document: "/news/nxa-rust-coding-agent.md",
+    keywords: ["Nxa Rust coding agent", "open-source AI coding agent", "Nano eXecution Agent", "Nxa Docker support", "SWE-bench Verified", "1.44 MB floppy disk"],
+    minutes: 3.5,
+    reference: {label: "Nxa 0.4.2-beta.3 release notes and downloads", href: "https://github.com/immane/nxa/releases/tag/v0.4.2-beta.3"}
+  },
+  {
     slug: "pgsimcity-night-shift-postgresql-19",
     date: "2026-12-14",
     title: "PGSimCity Night Shift puts you on call for PostgreSQL 19",
