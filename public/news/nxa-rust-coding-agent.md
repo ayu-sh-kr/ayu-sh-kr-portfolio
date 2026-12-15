@@ -1,14 +1,12 @@
-# Nxa ships its Rust AI coding agent in a 1.4 MB Mac download
+# Nxa AI coding agent keeps chat history when switching to Docker
 
-The developers of [Nxa](https://github.com/immane/nxa) have released a new beta of the open-source Rust coding agent for macOS, Linux and Windows. The **1.4 MB Apple Silicon download** bundles a desktop app, terminal client, web interface and local server in a disk image small enough to fit on a 1.44 MB floppy.
+Developers using [Nxa](https://github.com/immane/nxa) can now start investigating a failing test on their machine, switch to a Docker container with the project’s dependencies installed and pick up the same conversation.
 
-With [Nxa 0.4.2-beta.3](https://github.com/immane/nxa/releases/tag/v0.4.2-beta.3), developers can now switch between running tools locally and running them in Docker without losing their project list or saved conversations.
+The change arrives in [Nxa 0.4.2-beta.3](https://github.com/immane/nxa/releases/tag/v0.4.2-beta.3). Nxa, short for Nano eXecution Agent, is an open-source AI coding agent written in Rust. It can search a repository, edit files and run tests. Developers can connect a local model through Ollama or use a hosted service such as OpenAI or Anthropic.
 
-Nxa, short for Nano eXecution Agent, can search a repository, edit files and run tests. The language model comes separately. Developers can connect a local model through Ollama or use a hosted service such as OpenAI or Anthropic.
+## How Nxa switches between local tools and Docker
 
-## What changes for projects running in Docker
-
-Until this release, Nxa treated container execution as a separate mode. Now a developer investigating a failing test locally can switch to a container with the project’s dependencies installed and reopen the same conversation. Nxa restores the history without rerunning earlier commands.
+Earlier versions treated Docker as a separate mode. The new beta uses a single project list for both environments. Switching [restarts the service](https://github.com/immane/nxa/blob/v0.4.2-beta.3/docs/releases/v0.4.2-beta.3.md#switching-without-losing-work) and restores saved conversations without rerunning earlier commands. Nxa blocks the switch while a task is running or a message is queued.
 
 **Plan mode** runs in a separate read-only container, so the agent can inspect code while another session edits it. In **Build mode**, sessions working on the same project can share a container and run commands concurrently.
 
@@ -16,9 +14,9 @@ Local execution remains the default. Docker support is experimental, and the con
 
 A [December 15 update](https://github.com/immane/nxa/blob/main/docs/releases/v0.4.2-beta.3.md#updated-packages) also enabled parallel edits by default for eligible local Build sessions in the web and desktop apps. Nxa assigns each helper a separate set of files and checks that it stays within that set.
 
-## How Nxa keeps the Mac download under 1.44 MB
+## How Nxa fits a Rust coding agent into a 1.4 MB Mac download
 
-Nxa packages several commands in one Rust executable. A small Swift launcher opens the web interface using WebKit, the browser engine macOS already provides.
+The **1.4 MB Apple Silicon download** bundles the desktop app, terminal client, web interface and local server in a disk image small enough to fit on a 1.44 MB floppy disk. Nxa packages several commands in one Rust executable. A small Swift launcher opens the web interface using WebKit, the browser engine macOS already provides.
 
 The Rust compiler uses LLVM, which can shrink a program by turning repeated instructions into calls to a shared function. In [Nxa’s packaging tests](https://github.com/immane/nxa/blob/main/docs/measurements.md#macos-desktop-package-size), leaving those instructions in place gave the compressor more repetition to work with. The executable grew by 336,288 bytes, while the compressed disk image shrank by **91,916 bytes**.
 
@@ -37,7 +35,7 @@ When the model asks to search for a failing test, the runtime checks the session
 
 In [100 warm launches](https://github.com/immane/nxa/blob/main/docs/measurements.md#tail-re-measurement) on an Apple M4 Mac with 16 GiB of memory, the project recorded a median of **33.12 ms** from starting the terminal to seeing typed characters appear. The timing excludes model responses.
 
-## Nxa’s SWE-bench results
+## Nxa’s results on 30 SWE-bench Verified tasks
 
 In November, while Nxa was in alpha, the maintainers ran [30 selected SWE-bench Verified tasks](https://github.com/immane/nxa/blob/main/docs/research/agent-benchmarks.md#thirty-medium-task-dynamic-concurrency-campaign) from seven repositories. Each task pairs a real bug report with tests that check the proposed fix. Both rounds used DeepSeek V4.1 Flash through OpenCode Go.
 
