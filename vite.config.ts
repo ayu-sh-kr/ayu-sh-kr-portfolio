@@ -41,6 +41,7 @@ const showcaseRoutes = [
   "/showcase/dota-rest",
 ];
 const newsRoutes = [
+  "/news/nxa-rust-coding-agent",
   "/news/pgsimcity-night-shift-postgresql-19",
   "/news/workpiece-python-cad-assembly-videos",
   "/news/sqldiffer-database-schema-diff-migration-sql",
