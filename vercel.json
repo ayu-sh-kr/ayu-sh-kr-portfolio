@@ -536,6 +536,26 @@
       "permanent": true
     },
     {
+      "source": "/events/github-copilot-day-december-2026",
+      "destination": "/events/github-copilot-day-december-2026/",
+      "permanent": true
+    },
+    {
+      "source": "/events/microsoft-reactor-azure-functions-agents-2026",
+      "destination": "/events/microsoft-reactor-azure-functions-agents-2026/",
+      "permanent": true
+    },
+    {
+      "source": "/events/cncf-k0s-year-in-review-2026",
+      "destination": "/events/cncf-k0s-year-in-review-2026/",
+      "permanent": true
+    },
+    {
+      "source": "/events/devfest-lleida-2026",
+      "destination": "/events/devfest-lleida-2026/",
+      "permanent": true
+    },
+    {
       "source": "/events/diagrid-aws-durable-execution-agents-2026",
       "destination": "/events/diagrid-aws-durable-execution-agents-2026/",
       "permanent": true

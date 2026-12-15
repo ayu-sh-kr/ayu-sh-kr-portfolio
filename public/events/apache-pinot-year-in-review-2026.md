@@ -1,21 +1,29 @@
 # Apache Pinot 2026 Year in Review: APAC Meetup
 
-When several dashboards share a database, a heavy query from one team can slow down a chart another team uses all day. That was one of the questions on the agenda at **StarTree’s Apache Pinot year-in-review meetup**. Pinot serves analytical queries over large datasets with low latency, so deciding which workloads can share capacity is part of keeping those charts responsive.
+At Blinkit, engineers ran the same query against three copies of a table after a restart. Two showed no duplicate keys. The third showed **493**. Akshay Upadhyay traced the difference to a missing snapshot during Apache Pinot’s APAC year in review.
 
-## Meetup schedule
+The online meetup brought together teams using **Apache Pinot**, a database designed to answer analytical queries as new data arrives. Their talks ranged from tracking readership in a newsroom to investigating a drop in orders during a sale.
 
-| India (IST), Thu 10 Dec | UTC | Programme |
-| --- | --- | --- |
-| 15:00–16:30 | 09:30–11:00 | Online APAC year-in-review meetup |
+## Watch the APAC recording
 
-The organiser listed a single discussion window. The announced line-up included Apache Pinot contributors and engineers working with the database at **Amar Ujala, Zenarate, Meesho, Blinkit, Flipkart, MiQ and StarTree**.
+StarTree’s Apache Pinot Bengaluru group [scheduled the meetup](https://www.meetup.com/apache-pinot-bengaluru-by-startree/events/317400077/) for **Thursday, 10 December, from 15:00 to 16:30 India time**. The [two-hour APAC replay](https://www.youtube.com/watch?v=zyuX6UOejmA) includes the audience discussion. The [Apache Pinot recap](https://pinot.apache.org/blog/2026/12/11/Year-in-Review-2026/) links to individual talks in both the APAC and US recordings.
 
-## Three questions on the agenda
+## Talks in the APAC replay
 
-**Which workloads need their own capacity?** Tenant isolation keeps one team’s queries from slowing down everyone else’s. The production track put capacity planning alongside tenant isolation. As several applications begin querying the same cluster, teams need to know when a busy workload merits its own capacity to protect response times.
+| Team | Speaker and topic |
+| --- | --- |
+| Amar Ujala | Dhanesh Dhakrey on live readership reports |
+| Zenarate | Yashwant Keswani on coaching dashboards |
+| Meesho | Sundaresan A Udayasankar on investigating sale-day orders |
+| Blinkit | Akshay Upadhyay on conflicting query results |
+| MiQ | Bikash Singh on calculating campaign metrics on demand |
 
-**Which data needs to be served quickly?** Apache Iceberg and Delta Lake organise tables stored in a data lake. Pinot serves queries from applications that need quick responses. A dashboard might need today’s order counts to load immediately, while a monthly report can take longer to scan years of records. The meetup put those two access patterns in the same architecture discussion.
+## What editors and analysts could see
 
-**What happens when agents start asking the questions?** A dashboard usually runs the same queries each time it loads. An agent can use one result to decide which query to run next, so one user request can produce several database calls. That makes it useful to measure query volume alongside the time users wait for an answer.
+**Amar Ujala** editors used to wait 15 to 20 hours for some reports. Dhakrey said they now see which stories are drawing readers within minutes. The publisher also uses that activity to adjust the order of stories in its feed.
 
-[StarTree’s Apache Pinot meetup listing](https://www.meetup.com/apache-pinot-bengaluru-by-startree/events/317400077/)
+At **Meesho**, a summary could show a fall in orders. Finding where shoppers dropped out sometimes required a breakdown the team hadn’t prepared. Keeping the original events in Pinot let analysts ask that follow-up question using the reporting tool they already knew.
+
+## Why Blinkit’s replicas disagreed
+
+The affected copy had missed a snapshot but saved a cutoff time that told Pinot it could skip older data during recovery. After the restart, Pinot skipped records it needed to rebuild the table’s state. Blinkit contributed a fix that holds the cutoff back so the missing data can be recovered.
