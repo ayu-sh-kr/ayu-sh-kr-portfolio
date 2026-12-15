@@ -68,6 +68,17 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "openai-skydive-vs-freefall",
+    date: "2026-12-15",
+    title: "OpenAI launches Skydive for Mac, and Freefall follows within hours",
+    summary: "One minute of Skydive costs 50 credits at Default speed after your allowance runs out. Freefall can handle some commands without calling a model.",
+    kind: "shipped",
+    document: "/news/openai-skydive-vs-freefall.md",
+    keywords: ["OpenAI Skydive", "Freefall open-source alternative", "Skydive pricing", "ChatGPT macOS computer use", "GPT-6.3 Astra", "Claude Fable 5.2", "TypeSafe Jev", "OSWorld 2.1"],
+    minutes: 4,
+    reference: {label: "OpenAI’s Skydive launch and performance results", href: "https://openai.com/index/meet-skydive/"}
+  },
+  {
     slug: "pomarlang-fast-native-builds",
     date: "2026-12-15",
     title: "Pomar programming language debuts with explicit mutation checks",

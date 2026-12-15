@@ -108,6 +108,7 @@
 
 ## Recent Dispatch notes
 
+- [OpenAI launches Skydive for Mac, and Freefall follows within hours](https://www.ayu-sh-kr.com/news/openai-skydive-vs-freefall/): One minute of Skydive costs 50 credits at Default speed after your allowance runs out. Freefall can handle some commands without calling a model. [Article Markdown](https://www.ayu-sh-kr.com/news/openai-skydive-vs-freefall.md).
 - [Pomar programming language debuts with explicit mutation checks](https://www.ayu-sh-kr.com/news/pomarlang-fast-native-builds/): Pomar 0.1 uses the mut keyword to show where a function can change data in place. Its native compiler checks both the declaration and the call. [Article Markdown](https://www.ayu-sh-kr.com/news/pomarlang-fast-native-builds.md).
 - [Nxa AI coding agent keeps chat history when switching to Docker](https://www.ayu-sh-kr.com/news/nxa-rust-coding-agent/): Nxa’s open-source Rust coding agent now shares one project list across local and Docker sessions. The beta is available for macOS, Linux and Windows. [Article Markdown](https://www.ayu-sh-kr.com/news/nxa-rust-coding-agent.md).
 - [PGSimCity Night Shift puts you on call for PostgreSQL 19](https://www.ayu-sh-kr.com/news/pgsimcity-night-shift-postgresql-19/): In this browser game, you run a railway’s database through a PostgreSQL 19 upgrade, repair a broken alert and use real SQL to get passengers aboard. [Article Markdown](https://www.ayu-sh-kr.com/news/pgsimcity-night-shift-postgresql-19.md).
