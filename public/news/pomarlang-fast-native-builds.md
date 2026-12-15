@@ -1,10 +1,12 @@
-# Pomar 0.1 launches with compiler checks for in-place changes
+# Pomar programming language debuts with explicit mutation checks
 
-Pomar, a new open-source systems programming language, made its [public debut on December 13](https://github.com/bbodi/pomarlang/releases/tag/v0.1.0). Version 0.1.0 ships for Linux, macOS and Windows with a native compiler, standard library, formatter, test runner and language server for editors.
+[Pomar 0.1.0](https://github.com/bbodi/pomarlang/releases/tag/v0.1.0), the first public release of a new open-source systems programming language, arrived on December 13 for Linux, macOS and Windows. It includes a native compiler, a standard library, a formatter, a test runner and a language server for editors.
 
-Pomar gives developers a way to answer a familiar question in code review. Can a function rearrange the array you just passed to it? In Pomar, a function that needs write access to the array has to say so in its signature. The caller has to mark that access with **`mut`**, and the compiler checks that the two agree.
+One of Pomar’s rules answers a question that often comes up in code review. Can a function change the array you just passed to it?
 
-## Why Pomar uses `mut` twice
+In Pomar, a function that needs write access declares it in its signature. The caller also has to [mark the argument with `mut`](https://github.com/bbodi/pomarlang/blob/v0.1.0/doc/guide.md#pointers-and-call-site-marks). That makes it possible to spot an in-place change without opening the function’s source code.
+
+## Why Pomar uses the `mut` keyword twice
 
 In this adaptation of [Pomar’s introductory example](https://github.com/bbodi/pomarlang/blob/v0.1.0/README.md#pomarlang), a program sorts four scores and prints the lowest one, `64`.
 
@@ -27,15 +29,17 @@ Now suppose you want the first score recorded, regardless of rank. **If you dele
   ></dota-accordion>
 </div>
 
-## What the compiler checks before a native build
+## How the Pomar compiler checks for write access
 
-We tested the example with Pomar 0.1.0. Running `pomar check scores.pmr` caught the edit before we built an executable. Keeping the sort and removing just its `mut` produced a different error. This time the compiler pointed straight to the call that needed write access.
+The compiler can also catch a missing marker. Leave `let mut scores` in place but remove the `mut` before `scores.sort()`, and Pomar flags the call that needs write access.
 
-These checks run alongside type and ownership checks as Pomar works through each function. For debug builds, it can divide the functions among several threads and generate machine code in parallel with [tinygen](https://github.com/bbodi/tinygen). For optimized builds, it generates C and hands that work to a C compiler.
+Developers can save the example as `scores.pmr` and run `pomar check scores.pmr` to see the error without building an executable.
 
-In the [project’s benchmark](https://github.com/bbodi/pomarlang/blob/v0.1.0/README.md#speed) on a 24-core Linux machine, Pomar spent 14.3 milliseconds checking types, ownership and lint rules across 50,000 lines of generated code. The full debug build, including linking, took about **48 milliseconds**. The optimized build took about **4.5 seconds**.
+Pomar checks each function before generating native code. For debug builds, it can split the functions across threads and generate machine code in parallel with [tinygen](https://github.com/bbodi/tinygen). For optimized builds, it generates C and passes it to a C compiler.
 
-The same rules held in both builds of the scores program. With `let scores` in place, restoring the sort required making the array writable again. A reviewer could see that change in the declaration and at the call itself.
+In the [project’s benchmark](https://github.com/bbodi/pomarlang/blob/v0.1.0/README.md#speed) on a 24-core Linux machine, Pomar spent 14.3 milliseconds checking types, ownership and lint rules across 50,000 lines of generated code. The project reports **about 48 milliseconds** for the full debug build, including linking, and **4.5 seconds** for the optimized build.
+
+Back in the scores program, changing the declaration to `let scores` protects the original order. A later edit that restores the sort also has to restore write access, making both changes visible in the code review.
 
 ## Sources
 
