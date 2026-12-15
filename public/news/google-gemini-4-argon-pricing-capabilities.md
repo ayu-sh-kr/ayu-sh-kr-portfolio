@@ -1,6 +1,8 @@
 # Google announces Gemini 4 Argon: capabilities, pricing and access
 
-**Google has announced Gemini 4 Argon**, its new model for coding, professional research and cybersecurity defense. The September 30 announcement comes with launch prices, but access is limited for now: trusted cybersecurity partners are getting it first, with paid API customers and Google AI Ultra subscribers planned to follow.
+**At its September 30 announcement**, Google introduced Gemini 4 Argon for coding, professional research and cybersecurity defense. Trusted cybersecurity partners received access first, ahead of wider availability in October.
+
+> **December 15 update:** Argon leaves Google AI Studio, and [Gemini Developer API requests for Argon now route to Carbon](https://aistudio.google.com/docs/deprecations#gemini-4-models) at Carbon rates. Google Cloud has a separate retirement date, covered in the [Gemini 4 model comparison](/news/gemini-4-argon-carbon-hydrogen-comparison/).
 
 The release centers on work that takes many steps to finish. Fixing a bug, for example, can mean finding its cause, changing several files and checking that the change holds up. Google's pitch is that Argon can keep reasoning through that kind of extended task.
 
@@ -22,16 +24,16 @@ That distinction matters when judging Google's claims: the task, tools and evalu
 
 ## API pricing and what a request costs
 
-Google announced introductory rates of **$2 per million input tokens and $10 per million output tokens**. After the introductory period, they rise to **$4 and $20**. The announcement does not give an end date. Cached input receives a 95% discount, making its introductory rate **$0.10 per million tokens**.
+Google announced introductory rates of **$2 per million input tokens and $10 per million output tokens**. Google also announced later rates of **$4 and $20**. Cached input receives a 95% discount, making its introductory rate **$0.10 per million tokens**.
 
 For a simple calculation, 100,000 uncached input tokens plus 20,000 billable output tokens would cost **$0.40 initially**, or **$0.80 at the later rates**. This illustrates token charges only; it assumes no additional tool or storage fees.
 
 > A lower token price does not guarantee a cheaper finished task.
 
-Longer generations and repeated attempts can increase the total. At the introductory output rate, one million billable output tokens alone would cost $10. Google's general [API pricing page](https://ai.google.dev/gemini-api/docs/pricing) did not yet list Argon when checked on October 1, so its detailed thinking-token, tool and cache-storage billing rules should be checked when API access opens.
+Longer generations and repeated attempts can increase the total. At the introductory output rate, one million billable output tokens alone would cost $10. Google's general [API pricing page](https://ai.google.dev/gemini-api/docs/pricing) did not yet list Argon when checked on October 1. For Developer API requests using the old model ID, the current reference is [Carbon’s pricing](https://aistudio.google.com/docs/pricing#gemini-4-carbon).
 
 ## Who gets access first?
 
 The [Fairwind Program](https://deepmind.google/fairwind-program/) prioritizes governments, critical infrastructure operators and other trusted defenders. Selected partners can use Argon directly or through CodeMender, Google's agent for investigating and patching software vulnerabilities. Applications are vetted, and access cannot be resold or shared outside the permitted teams.
 
-For everyone else, the next milestone is wider availability. Argon's announcement brings promising capabilities and clear headline prices; public access will make it possible to judge how consistently it finishes real work, and what that work actually costs.
+Argon became more widely available on October 13. The launch results above describe Argon at that point in its release; for new work on the Developer API, use Carbon’s current pricing and test the tasks you originally evaluated on Argon.
