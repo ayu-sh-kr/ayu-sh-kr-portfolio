@@ -1,6 +1,6 @@
 # Gemini 4 expands the frontier-model shortlist
 
-Google's **Gemini 4** lineup gives developers a stronger alternative alongside Claude and GPT. Carbon's independent results put it alongside leading Claude and GPT models, while Argon and Hydrogen extend Google's offer beyond demanding reasoning. For developers, the question becomes where each option fits in the work they already do.
+Google's **Gemini 4** lineup gives developers a stronger alternative alongside Claude and GPT. Carbon's independent results put it alongside leading Claude and GPT models, while Argon and Hydrogen extended the original lineup beyond demanding reasoning. For developers, the question becomes where each option fits in the work they already do.
 
 The lineup arrived in stages: Argon reached broader availability on October 13 and Carbon on November 10, each after 13 days of restricted access through Google's Fairwind cybersecurity programme. Hydrogen followed on November 12. Google [positions Argon for most software and knowledge work, and Carbon for harder, multi-step problems](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/).
 
@@ -24,7 +24,7 @@ Carbon leads these peers on automation and terminal work; Opus and Astra score h
 
 ## Different flavours of frontier work
 
-Cross-tool work also involves different demands within the same task. Google's lineup addresses that range: **Argon for general-purpose work, Carbon for deeper investigation, Hydrogen for faster execution**.
+Cross-tool work also involves different demands within the same task. At launch, Google's lineup addressed that range: **Argon for general-purpose work, Carbon for deeper investigation, Hydrogen for faster execution**.
 
 ![An animated isometric task tray connects to Carbon, Argon and Hydrogen workstations and a shared review bench. Light packets show input, processing and reviewed output. The scene is illustrative.](/news/assets/gemini-4-argon-carbon-hydrogen-comparison/workflow.svg)
 
@@ -34,11 +34,11 @@ Hydrogen's [four thinking levels and Orchestrator integration](https://blog.goog
 
 ## Cost and availability shape the choice
 
-That division also affects the bill. [Standard Developer API prices](https://aistudio.google.com/docs/pricing) for Argon and Carbon are $2 per million input tokens and $10 per million output tokens, rising to $4/$20 on December 1. Hydrogen costs $1.50/$7.50. Output includes thinking tokens. As with the [Opus 5.5 pricing changes](/news/claude-opus-5-5-cost-coding/), the useful comparison is the cost of completing a task, including retries.
+That division also affects the bill. [Standard Developer API prices](https://aistudio.google.com/docs/pricing) for Argon and Carbon started at $2 per million input tokens and $10 per million output tokens, rising to $4/$20 on December 1. Hydrogen was priced at $1.50/$7.50 in the original comparison. Output includes thinking tokens. As with the [Opus 5.5 pricing changes](/news/claude-opus-5-5-cost-coding/), the useful comparison is the cost of completing a task, including retries.
 
-Keeping those models in a longer-lived workflow introduces another choice: support duration. For standard generally available versions, [Google Cloud's Agent Platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions) commits to Argon availability until October 13, 2027 or later. Carbon and Hydrogen are short-term models with no retirement date announced on November 15. Once retirement is scheduled, Cloud gives **at least 45 days' notice**.
+From **December 15, 2026**, [Google’s Gemini Developer API](https://aistudio.google.com/docs/deprecations#gemini-4-models) routes requests for `gemini-4-argon` to `gemini-4-carbon` at Carbon rates, and Argon is no longer selectable in Google AI Studio. If your application still uses the old model ID, test your usual requests against Carbon and make the model change explicit in your configuration.
 
-The separate [Gemini Developer API schedule](https://aistudio.google.com/docs/deprecations) lists no shutdown date for any of the three and promises advance notice without that stated minimum. These are developer-platform terms, not Gemini app commitments.
+[Google Cloud’s separate model schedule](https://docs.cloud.google.com/gemini/platform/models/model-versions) lists October 13, 2027 or later as the retirement date for standard Argon. Both platforms use the same model ID, so check which endpoint your application calls before planning a migration.
 
 ## More choice where it matters
 
