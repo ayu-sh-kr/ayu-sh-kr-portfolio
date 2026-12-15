@@ -32,14 +32,12 @@ return http::Response.text(
 )
 ```
 
-<details>
-<summary class="cursor-pointer"><strong>Check your answer</strong></summary>
-
-The last response is **`hit #2`**. The health check returns `ok` before it reaches the counter. The [atomic counter](https://github.com/bbodi/pomarlang/blob/v0.1.0/std/thread.pmr#L144-L145) adds one and returns the previous value, so adding one to the result gives the new count.
-
-Move the increment above the health check and all three requests count. The last response becomes **`hit #3`**.
-
-</details>
+<div>
+  <dota-accordion
+    header="Check your answer"
+    description="The last response is “hit #2”. The health check returns “ok” before it reaches the counter. The call to add(1) returns the previous value, so adding one gives the new count.&#10;&#10;Move the increment above the health check and all three requests count. The last response becomes “hit #3”."
+  ></dota-accordion>
+</div>
 
 ## Why even a short reply needs memory
 
@@ -47,7 +45,7 @@ Both responses pass `mut allocator`. In Pomar, the caller has to mark a writable
 
 The server uses `#alloc` when it creates a pool. Drawing from memory it already has requires no such marker. That’s why `fmt` can build a fresh string with just `mut allocator`.
 
-The shared counter works differently. Its [atomic operations](https://github.com/bbodi/pomarlang/blob/v0.1.0/std/thread.pmr#L18-L22) let several threads update it without losing a hit. Pomar allows those operations through a shared reference, which is why `hits.add(1)` has no `mut`.
+The [shared counter](https://github.com/bbodi/pomarlang/blob/v0.1.0/std/thread.pmr#L144-L145) works differently. Its [atomic operations](https://github.com/bbodi/pomarlang/blob/v0.1.0/std/thread.pmr#L18-L22) let several threads update it without losing a hit. Pomar allows those operations through a shared reference, which is why `hits.add(1)` has no `mut`.
 
 With Pomar and a C compiler installed, run `pomar run examples/06_http_server.pmr` from the project directory. Send the three requests to `127.0.0.1:8080` in order. The original greeting prints the method, path and hit number together, making it easy to check your prediction.
 
