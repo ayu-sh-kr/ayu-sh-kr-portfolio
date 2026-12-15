@@ -68,6 +68,17 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "nxa-rust-coding-agent",
+    date: "2026-12-15",
+    title: "How Nxa fits a Rust coding agent on a 1.44 MB floppy disk",
+    summary: "Nxa shares one Rust runtime across the terminal, browser and desktop. Its SWE-bench runs show how a session limit can stop a fix midway.",
+    kind: "shipped",
+    document: "/news/nxa-rust-coding-agent.md",
+    keywords: ["Nxa Rust coding agent", "Nano eXecution Agent", "SWE-bench Verified", "Rust binary size", "coding agent architecture", "DeepSeek V4.1 Flash"],
+    minutes: 5.5,
+    reference: {label: "Nxa 0.4.2-beta.3 release notes and downloads", href: "https://github.com/immane/nxa/releases/tag/v0.4.2-beta.3"}
+  },
+  {
     slug: "pgsimcity-night-shift-postgresql-19",
     date: "2026-12-14",
     title: "PGSimCity Night Shift puts you on call for PostgreSQL 19",
