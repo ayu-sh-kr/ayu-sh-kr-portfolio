@@ -14,6 +14,11 @@
   ],
   "redirects": [
     {
+      "source": "/news/pomarlang-fast-native-builds",
+      "destination": "/news/pomarlang-fast-native-builds/",
+      "permanent": true
+    },
+    {
       "source": "/news/nxa-rust-coding-agent",
       "destination": "/news/nxa-rust-coding-agent/",
       "permanent": true

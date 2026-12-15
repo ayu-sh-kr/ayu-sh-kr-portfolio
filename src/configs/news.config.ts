@@ -68,13 +68,24 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "pomarlang-fast-native-builds",
+    date: "2026-12-15",
+    title: "Pomar programming language debuts with explicit mutation checks",
+    summary: "Pomar 0.1 uses the mut keyword to show where a function can change data in place. Its native compiler checks both the declaration and the call.",
+    kind: "shipped",
+    document: "/news/pomarlang-fast-native-builds.md",
+    keywords: ["Pomar programming language", "pomarlang", "Pomar 0.1.0", "systems programming language", "mut keyword", "compile-time mutation checks", "native compiler"],
+    minutes: 2,
+    reference: {label: "Pomar 0.1.0 release", href: "https://github.com/bbodi/pomarlang/releases/tag/v0.1.0"}
+  },
+  {
     slug: "nxa-rust-coding-agent",
     date: "2026-12-15",
-    title: "Nxa ships its Rust AI coding agent in a 1.4 MB Mac download",
-    summary: "Nxa’s new beta lets developers switch between local tools and Docker without losing project history. The Mac download fits on a 1.44 MB floppy disk.",
+    title: "Nxa AI coding agent keeps chat history when switching to Docker",
+    summary: "Nxa’s open-source Rust coding agent now shares one project list across local and Docker sessions. The beta is available for macOS, Linux and Windows.",
     kind: "shipped",
     document: "/news/nxa-rust-coding-agent.md",
-    keywords: ["Nxa Rust coding agent", "open-source AI coding agent", "Nano eXecution Agent", "Nxa Docker support", "SWE-bench Verified", "1.44 MB floppy disk"],
+    keywords: ["Nxa AI coding agent", "Nano eXecution Agent", "Rust coding agent", "Docker code execution", "Nxa 0.4.2-beta.3", "Ollama", "SWE-bench Verified"],
     minutes: 3.5,
     reference: {label: "Nxa 0.4.2-beta.3 release notes and downloads", href: "https://github.com/immane/nxa/releases/tag/v0.4.2-beta.3"}
   },

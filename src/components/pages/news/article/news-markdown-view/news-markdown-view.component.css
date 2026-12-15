@@ -189,6 +189,11 @@
   }
 }
 
+.news-note-prose .dota-faq-accordion-answer {
+  margin: 0;
+  white-space: pre-line;
+}
+
 .news-note-prose img {
   max-inline-size: 100%;
   border-radius: 1rem;
