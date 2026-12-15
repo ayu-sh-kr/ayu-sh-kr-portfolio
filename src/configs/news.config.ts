@@ -70,11 +70,11 @@ export const newsNotes: readonly NewsNote[] = [
   {
     slug: "pomarlang-fast-native-builds",
     date: "2026-12-15",
-    title: "Pomar 0.1 debuts with fast native builds and explicit memory control",
-    summary: "Pomar’s first release pairs a fast native compiler with explicit memory management. Its HTTP server shows what a health check does to a shared counter.",
+    title: "Pomar 0.1 launches with compiler checks for in-place changes",
+    summary: "Pomar’s first release requires developers to mark calls that change an array in place. The compiler also catches variables left writable after an edit.",
     kind: "shipped",
     document: "/news/pomarlang-fast-native-builds.md",
-    keywords: ["Pomar 0.1", "pomarlang", "systems programming language", "native debug builds", "tinygen", "explicit memory management"],
+    keywords: ["Pomar 0.1", "pomarlang", "systems programming language", "mutability", "Pomar compiler", "native builds"],
     minutes: 2,
     reference: {label: "Pomar 0.1.0 release", href: "https://github.com/bbodi/pomarlang/releases/tag/v0.1.0"}
   },

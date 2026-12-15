@@ -1,57 +1,45 @@
-# Pomar 0.1 debuts with fast native builds and explicit memory control
+# Pomar 0.1 launches with compiler checks for in-place changes
 
-The [first public release](https://github.com/bbodi/pomarlang/releases/tag/v0.1.0) of Pomar, a new open-source systems programming language, landed on December 13. In a [launch post on Hacker News](https://news.ycombinator.com/item?id=50891170) the next day, its creator reported that Pomar compiled and linked 50,000 lines of generated code in **about 48 milliseconds** for a native debug build.
+Pomar, a new open-source systems programming language, made its [public debut on December 13](https://github.com/bbodi/pomarlang/releases/tag/v0.1.0). Version 0.1.0 ships for Linux, macOS and Windows with a native compiler, standard library, formatter, test runner and language server for editors.
 
-Version 0.1.0 ships for Linux, macOS and Windows with a standard library, formatter, test runner and language server for editors.
+Pomar gives developers a way to answer a familiar question in code review. Can a function rearrange the array you just passed to it? In Pomar, a function that needs write access to the array has to say so in its signature. The caller has to mark that access with **`mut`**, and the compiler checks that the two agree.
 
-## Where the 48 milliseconds went
+## Why Pomar uses `mut` twice
 
-On the project’s [24-core Linux test machine](https://github.com/bbodi/pomarlang/blob/v0.1.0/README.md#speed), parsing and checking the program took 28.5 ms. Generating machine code took 9.6 ms, and the linker spent roughly 10 ms combining the pieces into an executable.
-
-For debug builds, Pomar splits functions across workers that generate native code in parallel with [tinygen](https://github.com/bbodi/tinygen). For release builds, it generates C and lets a C compiler optimize the program. The same code took **about 4.5 seconds** to build with `--release`.
-
-## Does a health check count as a hit?
-
-One of the [example programs](https://github.com/bbodi/pomarlang/blob/v0.1.0/examples/06_http_server.pmr) is an HTTP server that counts requests. Start the counter at zero and send `GET /`, `GET /health`, then `GET /` again.
-
-Here’s the part of the handler that builds the response, with the greeting shortened. **What hit number does the last request return?**
+In this adaptation of [Pomar’s introductory example](https://github.com/bbodi/pomarlang/blob/v0.1.0/README.md#pomarlang), a program sorts four scores and prints the lowest one, `64`.
 
 ```pomar
-if req.path == "/health" {
-  return http::Response.text(
-    mut allocator, 200, "ok\n"
-  )
+fn main() {
+    let mut scores = [4]int[72, 95, 81, 64]
+    mut scores.sort()
+    println(scores[0])
 }
-
-let n = state.hits.add(1) + 1
-let body = fmt(
-  mut allocator, "hit #${n}\n"
-)
-return http::Response.text(
-  mut allocator, 200, body
-)
 ```
+
+The first `mut` makes the array writable. The second marks the call that rearranges it. Reading the first score on the next line needs no marker.
+
+Now suppose you want the first score recorded, regardless of rank. **If you delete only the sort line, will the program print `72`?**
 
 <div>
   <dota-accordion
     header="Check your answer"
-    description="The last response is “hit #2”. The health check returns “ok” before it reaches the counter. The call to add(1) returns the previous value, so adding one gives the new count.&#10;&#10;Move the increment above the health check and all three requests count. The last response becomes “hit #3”."
+    description="No. Pomar rejects a local variable marked writable if nothing ever changes it. Once you remove the sort, the compiler points back to the declaration. Change “let mut scores” to “let scores” and the program prints 72."
   ></dota-accordion>
 </div>
 
-## Why even a short reply needs memory
+## What the compiler checks before a native build
 
-Both responses pass `mut allocator`. In Pomar, the caller has to mark a writable argument at the point of use. Here the HTTP library can draw memory from a pool set aside for the request. Even for `ok`, the library [copies the response body and builds the headers](https://github.com/bbodi/pomarlang/blob/v0.1.0/std/http.pmr#L101-L117). Once the server sends the reply, it [reclaims the pool in one go](https://github.com/bbodi/pomarlang/blob/v0.1.0/std/http.pmr#L1150-L1155).
+We tested the example with Pomar 0.1.0. Running `pomar check scores.pmr` caught the edit before we built an executable. Keeping the sort and removing just its `mut` produced a different error. This time the compiler pointed straight to the call that needed write access.
 
-The server uses `#alloc` when it creates a pool. Drawing from memory it already has requires no such marker. That’s why `fmt` can build a fresh string with just `mut allocator`.
+These checks run alongside type and ownership checks as Pomar works through each function. For debug builds, it can divide the functions among several threads and generate machine code in parallel with [tinygen](https://github.com/bbodi/tinygen). For optimized builds, it generates C and hands that work to a C compiler.
 
-The [shared counter](https://github.com/bbodi/pomarlang/blob/v0.1.0/std/thread.pmr#L144-L145) works differently. Its [atomic operations](https://github.com/bbodi/pomarlang/blob/v0.1.0/std/thread.pmr#L18-L22) let several threads update it without losing a hit. Pomar allows those operations through a shared reference, which is why `hits.add(1)` has no `mut`.
+In the [project’s benchmark](https://github.com/bbodi/pomarlang/blob/v0.1.0/README.md#speed) on a 24-core Linux machine, Pomar spent 14.3 milliseconds checking types, ownership and lint rules across 50,000 lines of generated code. The full debug build, including linking, took about **48 milliseconds**. The optimized build took about **4.5 seconds**.
 
-With Pomar and a C compiler installed, run `pomar run examples/06_http_server.pmr` from the project directory. Send the three requests to `127.0.0.1:8080` in order. The original greeting prints the method, path and hit number together, making it easy to check your prediction.
+The same rules held in both builds of the scores program. With `let scores` in place, restoring the sort required making the array writable again. A reviewer could see that change in the declaration and at the call itself.
 
 ## Sources
 
 - [Pomar 0.1.0 release and downloads](https://github.com/bbodi/pomarlang/releases/tag/v0.1.0)
 - [The creator’s launch post on Hacker News](https://news.ycombinator.com/item?id=50891170)
-- [Pomar’s guide to mutation, ownership and memory](https://github.com/bbodi/pomarlang/blob/v0.1.0/doc/guide.md)
-- [Compiler architecture](https://github.com/bbodi/pomarlang/blob/v0.1.0/doc/architecture.md) and [benchmark generator](https://github.com/bbodi/pomarlang/blob/v0.1.0/bench/gen.py)
+- [Pomar’s guide to bindings and mutation](https://github.com/bbodi/pomarlang/blob/v0.1.0/doc/guide.md#bindings-and-mutation)
+- [Compiler architecture and build stages](https://github.com/bbodi/pomarlang/blob/v0.1.0/doc/architecture.md)
