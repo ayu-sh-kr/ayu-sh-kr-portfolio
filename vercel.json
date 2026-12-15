@@ -14,6 +14,11 @@
   ],
   "redirects": [
     {
+      "source": "/news/pomarlang-fast-native-builds",
+      "destination": "/news/pomarlang-fast-native-builds/",
+      "permanent": true
+    },
+    {
       "source": "/news/pgsimcity-night-shift-postgresql-19",
       "destination": "/news/pgsimcity-night-shift-postgresql-19/",
       "permanent": true
@@ -141,6 +146,11 @@
     {
       "source": "/news/10",
       "destination": "/news/10/",
+      "permanent": true
+    },
+    {
+      "source": "/news/11",
+      "destination": "/news/11/",
       "permanent": true
     },
     {

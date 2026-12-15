@@ -68,6 +68,17 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "pomarlang-fast-native-builds",
+    date: "2026-12-15",
+    title: "Pomar 0.1 keeps native debug builds fast and mutations visible",
+    summary: "The open-source systems language marks allocations and mutations in the code and uses a separate compiler path for fast native debug builds.",
+    kind: "shipped",
+    document: "/news/pomarlang-fast-native-builds.md",
+    keywords: ["Pomar", "pomarlang", "systems programming language", "native debug builds", "tinygen", "linear ownership"],
+    minutes: 2,
+    reference: {label: "Pomar 0.1.0 release", href: "https://github.com/bbodi/pomarlang/releases/tag/v0.1.0"}
+  },
+  {
     slug: "pgsimcity-night-shift-postgresql-19",
     date: "2026-12-14",
     title: "PGSimCity Night Shift puts you on call for PostgreSQL 19",
