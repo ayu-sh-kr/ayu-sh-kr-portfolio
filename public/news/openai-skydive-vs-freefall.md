@@ -1,36 +1,79 @@
-# OpenAI launches Skydive for Mac, and Freefall follows within hours
+# OpenAI Skydive vs. Freefall and 5 more open-source alternatives
 
-Ask [OpenAI’s new Skydive](https://openai.com/index/meet-skydive/) how to hide part of a photo and it can circle the layer mask button in the editor you already have open. You can try it yourself or ask Skydive to click it for you.
+Ask [OpenAI’s Skydive](https://openai.com/index/meet-skydive/) how to hide part of a photo and it can circle the layer mask button in your editor. You can try it yourself or ask Skydive to click it for you.
 
-What caught my attention was the pause that comes next. While you study the photo and decide which part to keep, **Skydive keeps using the same weekly allowance as Codex** if you leave it listening.
+What caught my attention was the pause that comes next. While you study the photo and decide which part to keep, **Skydive keeps drawing on the allowance you share with Codex** if you leave it listening.
 
-OpenAI launched Skydive on December 14 in the ChatGPT app for macOS. Within hours, Walid Boulanouar had published the first version of [Freefall](https://github.com/walidboulanouar/freefall), an open-source alternative. Both accept spoken and typed instructions and can operate apps for you. Freefall also lets you choose the models. Its continuous voice mode is still in preview.
+OpenAI launched Skydive in ChatGPT for Mac on December 14. Within hours, Walid Boulanouar had published [Freefall](https://github.com/walidboulanouar/freefall), an open-source alternative that lets you choose the model. Its continuous voice mode is still in preview.
 
-## How Skydive gets from a spoken request to a click
+When Bilal Dhouib shared a roundup of six alternatives on X, Boulanouar invited the developers to work together and share computing resources.
 
-Earlier versions of ChatGPT’s computer use took a screenshot, chose an action and requested another screenshot to see what changed. Opening a menu meant another round trip before the model could read its contents.
+## Skydive alternatives for Mac, Windows and Linux
 
-Skydive streams the desktop continuously, even while the pointer is moving. Your voice reaches the model as audio tokens, the units it uses to process sound. By the time you finish describing an edit, Skydive can already have the right menu open. Move the mouse yourself and you take priority. Press Escape twice to end the session.
+[Opensky](https://github.com/saadkamal/opensky) has downloads for macOS, Windows and Linux. [localdive](https://github.com/EschatiaLabs/localdive) supports the same three systems and can run offline. Freefall has also added [Windows and Linux previews](https://github.com/walidboulanouar/freefall/releases) alongside its Mac app.
 
-OpenAI measured how quickly GPT-6.1 Terra could respond to new information on screen with a click. Against the same model on ChatGPT’s existing Fast tier, Skydive responded **17 times faster on Default** and **26 times faster on Fastest**.
+Freefall led the six projects in GitHub stars on December 16, with about 1,400 forks.
 
-A photo editor still needs time to render a preview. On [OSWorld 2.1](https://osworld-v2.xlang.ai/), which tests complete tasks in desktop applications, OpenAI reports a drop from **11 minutes to about two minutes per task**, with similar accuracy.
+<div class="schema-comparison">
 
-## How did Freefall appear on day one?
+| Project | Where it fits | Stars |
+| --- | --- | ---: |
+| [Freefall](https://github.com/walidboulanouar/freefall) | Work in one Mac app while it acts in another | 7.7k |
+| [Opensky](https://github.com/saadkamal/opensky) | Switch between local voice commands and live screen sharing | 991 |
+| [localdive](https://github.com/EschatiaLabs/localdive) | Run the full voice session offline | 179 |
+| [OpenDive](https://github.com/zicojiao/opendive) | Keep a Gemini Live conversation open on a Mac | 66 |
+| [Open Skydive](https://github.com/Rikinshah787/open-skydive) | Check where a click will land on a Mac | 12 |
+| [Altitude](https://github.com/carbongotfound/altitude) | Use an existing Claude Code or Codex login on a Mac | 1 |
 
-[Boulanouar says](https://x.com/WalidBou07/status/2132636600739778992) he used Skydive itself to study how it worked and had a first version of Freefall in 30 minutes, with help from GPT-6.3 Astra and Claude Fable 5.2.
+</div>
 
-Freefall’s [first commit](https://github.com/walidboulanouar/freefall/commit/ae012495b08032e9015e38b905879032d6688723), timestamped 4:03 p.m. Pacific on December 14, already handled mouse and keyboard input. The [native Mac app](https://github.com/walidboulanouar/freefall/commit/e03099e62eb7ab5ac993e9f5c3008b65a540245b) followed 45 minutes later.
+For a computer with **8 GB of RAM**, localdive offers a small CPU configuration. It reads the buttons and fields the app exposes to the operating system, then scores a short list of possible actions. If a control has no useful label, a vision model called Deixis can locate it on screen. When confidence falls below the threshold, localdive asks you to choose.
 
-Apple’s ScreenCaptureKit already supplies the screen images. Freefall sends changed frames and partial speech transcripts to existing models. That’s enough to recreate the interaction without needing OpenAI’s source code or the infrastructure it built to process live video.
+On a Mac, Altitude takes a different approach. It transcribes speech locally with Whisper and hands the task to a coding agent. In [the developer’s demo](https://github.com/carbongotfound/altitude#altitude), Claude Code reads a receipt and fills in an expense form. You can also connect a local model through Ollama.
 
-Freefall’s **planner** writes one command per line. It can click a text field while the model is still composing the next line. A separate decision model, such as [TypeSafe’s Jev](/news/jev-typesafe-system-one-model/), can answer narrower questions. Has the dialog closed? Does the next action need confirmation?
+## Why Freefall appeared on launch day
 
-Freefall’s [early timing result](https://github.com/walidboulanouar/freefall/tree/98e1c3279f3461b33b78219e845ab64a439cf6e6#why-it-feels-fast) covers a single run on one screenshot. OpenAI’s Decisions API returned five judgments in 736 milliseconds. The Responses API took 2.6 seconds to begin returning text. Freefall has yet to publish a comparable OSWorld run.
+[Boulanouar says](https://x.com/WalidBou07/status/2132636600739778992) he used Skydive to study its own behaviour and had a first version of Freefall in 30 minutes, with help from GPT-6.3 Astra and Claude Fable 5.2. The [first commit](https://github.com/walidboulanouar/freefall/commit/ae012495b08032e9015e38b905879032d6688723) already handled mouse and keyboard input. The [native Mac app](https://github.com/walidboulanouar/freefall/commit/e03099e62eb7ab5ac993e9f5c3008b65a540245b) followed 45 minutes later.
 
-## Skydive pricing and the cost of leaving it on
+Apple’s ScreenCaptureKit lets developers capture changes on screen. Freefall pairs those images with partial speech transcripts and sends them to a model of your choice. That makes it possible to recreate the interaction without access to OpenAI’s source code.
 
-At launch, Skydive is available to Business Premium users worldwide and Pro users outside the UK, Switzerland and the European Economic Area. [OpenAI’s estimates](https://openai.com/index/meet-skydive/) assume you spend your entire shared ChatGPT and Codex allowance on Skydive.
+Freefall calls this model the **planner**. It writes one command per line, so Freefall can click into a text field while the planner is still composing the next line. A separate decision model such as [TypeSafe’s Jev](/news/jev-typesafe-system-one-model/) can check whether a dialog has closed or a step needs confirmation.
+
+## How quickly can a desktop agent find the right button?
+
+Earlier versions of ChatGPT’s computer use asked for a fresh screenshot after each action. Skydive streams the desktop continuously and processes your voice as you speak. By the time you finish describing an edit, it can already have the right menu open.
+
+OpenAI timed how quickly GPT-6.1 Terra could click in response to a change on screen. Against the same model in ChatGPT’s earlier Fast mode, Skydive responded **17 times faster on Default** and **26 times faster on Fastest**. On [OSWorld 2.1](https://osworld-v2.xlang.ai/), which measures complete desktop tasks, OpenAI reported that time per task fell from **11 minutes to about two** with similar accuracy.
+
+Opensky’s maintainer, Saad Kamal, asked a more specific question. Given a screenshot, could a local model point to the right control? His [test on an M3 Max Mac](https://github.com/saadkamal/opensky/blob/48574ba7476c26e45785fad331808167420194ac/docs/latency.md#pointing-at-controls) used seven targets, including a checkbox and a stop button.
+
+<div class="schema-comparison">
+
+| Model in Ollama | On target | Median time |
+| --- | ---: | ---: |
+| Qwen3-VL 2B | 7/7 | 1.14 s |
+| Gemma 3 4B | 1/7 | 1.58 s |
+| Qwen3-VL 8B | 7/7 | 4.94 s |
+
+</div>
+
+I’d try the smaller Qwen model first. Both versions found every target, and the 2B model saved nearly four seconds per request at the median.
+
+In [Open Skydive’s chessboard test](https://github.com/Rikinshah787/open-skydive/blob/d868942b985eaa4103e0a89615aacfa5c9f60238/docs/benchmarks.md#click-accuracy-on-a-chess-board), Gemini Live pointed to the right square 32 times in 64 attempts. When it first located a few labels on the same screen, that rose to **58 of 64**. The extra check took about 1.8 seconds per new screen.
+
+## What early users found
+
+Skydive placed [tenth on Product Hunt’s December 15 leaderboard](https://www.producthunt.com/leaderboard/daily/2026/12/15). Among the [1,400-plus comments on Hacker News](https://news.ycombinator.com/item?id=50895017), one exchange captured why people disagree about the speed of voice control.
+
+One reader could get through familiar tasks faster with a keyboard. Another described a system’s services and security requirements to Skydive. It drew most of the diagram in tldraw, and they finished it together in a few minutes.
+
+A [Windows user testing Opensky](https://github.com/saadkamal/opensky/issues/4) found a problem with handing control back. Their gamepad stick drifted slightly between commands. Opensky assumed they had taken over and paused. Kamal also found that Windows gamepad buttons were registering as typing. After [his fix](https://github.com/saadkamal/opensky/commit/8611c6c8b2fb87e4f40b29ebd13a5d8b548c2cf9), the user reported fewer interruptions, though some clicks still paused when the pointer drifted off target.
+
+Freefall’s [0.2.0 tests](https://github.com/walidboulanouar/freefall/blob/818960335a6a40b18035f57f6173a510d3bdac7c/BENCHMARKS.md#end-of-speech) caught another everyday problem. With a fan audible after a recorded scroll command, Freefall kept listening past the three-second cutoff in all 30 replays. Once the developers accounted for steady background noise, Freefall detected the end of the command in all 30 replays. The median delay was 820 milliseconds.
+
+## Skydive pricing vs. Freefall’s token costs
+
+Skydive launched for Business Premium users worldwide and Pro users outside the UK, Switzerland and the European Economic Area. [OpenAI’s weekly estimates](https://openai.com/index/meet-skydive/) assume you spend the full ChatGPT and Codex allowance on Skydive.
 
 <div class="schema-comparison">
 
@@ -42,26 +85,21 @@ At launch, Skydive is available to Business Premium users worldwide and Pro user
 
 </div>
 
-On Pro 100, an hour each weekday would use up the week’s allocation. Pro 500 also offers Fastest, which brings its 25 hours down to about **2.7 hours**.
+On Pro 100, an hour each weekday uses the week’s allocation. Switching Pro 500 to Fastest brings its 25 hours down to about **2.7 hours**. After that, OpenAI bills purchased credits by the second, at 50 credits per minute on Default or 500 on Fastest.
 
-Once you switch to purchased credits, OpenAI bills by the second. A minute costs 50 credits on Default or 500 on Fastest.
+> At [OpenAI’s published rates](https://help.openai.com/en/articles/12642688-chatgpt-rate-card-plus-and-pro-plans), 50 credits buy one minute of Skydive on Default or 250,000 uncached input tokens on GPT-6.3 Astra at Standard speed.
 
-> On OpenAI’s Pro rate card, 50 credits buy one minute of Skydive on Default or 250,000 uncached input tokens on GPT-6.3 Astra at Standard speed.
+With Freefall, you can run a planner locally through Ollama or pay for individual model calls. At standard API prices, [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) and [Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview) both charge $8 per million input tokens and $40 per million output tokens.
 
-[OpenAI lists](https://help.openai.com/en/articles/12642688-chatgpt-rate-card-plus-and-pro-plans) Astra at 200 credits per million uncached input tokens. That gives us a way to price the minute even though OpenAI doesn’t publish Skydive’s token count.
+A request with 10,000 uncached input tokens and 1,000 output tokens would cost **12 cents**. Ten such requests cost $1.20 before speech processing and separate checks. [Jev](https://help.typesafe.ai/articles/5187202169-how-much-does-jev-cost) charges $0.042 per million input tokens, with output included.
 
-## What Freefall sends to a paid model
+Back in the photo editor, I’d spend a minute of Skydive learning how the layer mask works. Once I’m inspecting the edges, I might zoom in a dozen times. Freefall [turns a typed “zoom in” into a keyboard shortcut](https://github.com/walidboulanouar/freefall/blob/98e1c3279f3461b33b78219e845ab64a439cf6e6/src/freefall/instant.py) without calling the planner.
 
-Freefall is MIT-licensed. You can run a local planner through Ollama or connect one through the OpenAI or Anthropic API. At standard API rates, [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) and [Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview) each charge $8 per million input tokens and $40 per million output tokens.
-
-A planner request with 10,000 uncached input tokens and 1,000 output tokens would cost **12 cents** with either model. Ten such requests would bring the planner bill to **$1.20**. Extra screen images and retries raise the total. Voice processing and separate checks can add to it. [Jev](https://help.typesafe.ai/articles/5187202169-how-much-does-jev-cost) charges $0.042 per million input tokens, with output included.
-
-My favourite detail is in [Freefall’s command parser](https://github.com/walidboulanouar/freefall/blob/98e1c3279f3461b33b78219e845ab64a439cf6e6/src/freefall/instant.py). Type “zoom in” and Freefall sends a keyboard shortcut. Type “scroll down” followed by “a little more” within 15 seconds and it repeats half the previous scroll distance. All three instructions use **zero planner tokens**.
-
-I’d happily spend a minute of Skydive learning how a layer mask works. Once I’m inspecting the edges of the photo, I might zoom in and out a dozen times. That’s the part of Freefall I’d like to see in Skydive. The computer already knows the shortcut. Why spend any of my weekly allowance on it?
+I’d like Skydive to do the same. Let the Mac handle familiar shortcuts locally and save the allowance for the next edit I need help with.
 
 ## Sources
 
-- [OpenAI’s launch demos, availability and OSWorld results](https://openai.com/index/meet-skydive/)
-- [Freefall’s architecture, model options and Live preview](https://github.com/walidboulanouar/freefall)
-- [Neowin’s December 15 report on Freefall’s launch](https://www.neowin.net/news/openais-skydive-reverse-engineers-itself-to-create-a-free-open-source-alternative/)
+- [OpenAI’s launch demos and performance results](https://openai.com/index/meet-skydive/)
+- [Neowin’s reporting on Freefall’s first release](https://www.neowin.net/news/openais-skydive-reverse-engineers-itself-to-create-a-free-open-source-alternative/)
+- [Opensky’s recorded trials and original screenshots](https://github.com/saadkamal/opensky/tree/48574ba7476c26e45785fad331808167420194ac/docs/benchmarks)
+- [Freefall’s published test results](https://github.com/walidboulanouar/freefall/blob/818960335a6a40b18035f57f6173a510d3bdac7c/BENCHMARKS.md)
