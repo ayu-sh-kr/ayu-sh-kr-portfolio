@@ -81,12 +81,12 @@ export const newsNotes: readonly NewsNote[] = [
   {
     slug: "openai-skydive-vs-freefall",
     date: "2026-12-15",
-    title: "OpenAI launches Skydive for Mac, and Freefall follows within hours",
-    summary: "One minute of Skydive costs 50 credits at Default speed after your allowance runs out. Freefall can handle some commands without calling a model.",
+    title: "OpenAI Skydive vs. Freefall and 5 more open-source alternatives",
+    summary: "Compare Skydive’s pricing and speed with six open-source desktop agents. Opensky and localdive bring voice control to Windows and Linux, with options to run offline.",
     kind: "shipped",
     document: "/news/openai-skydive-vs-freefall.md",
-    keywords: ["OpenAI Skydive", "Freefall open-source alternative", "Skydive pricing", "ChatGPT macOS computer use", "GPT-6.3 Astra", "Claude Fable 5.2", "TypeSafe Jev", "OSWorld 2.1"],
-    minutes: 4,
+    keywords: ["OpenAI Skydive alternatives", "Skydive vs Freefall", "Skydive pricing", "Opensky voice control", "localdive", "offline desktop agents", "Windows and Linux computer use"],
+    minutes: 5.5,
     reference: {label: "OpenAI’s Skydive launch and performance results", href: "https://openai.com/index/meet-skydive/"}
   },
   {
