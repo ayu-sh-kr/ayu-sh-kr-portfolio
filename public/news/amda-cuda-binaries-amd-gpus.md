@@ -1,35 +1,37 @@
 # AMDA runs selected CUDA binaries on AMD GPUs without ROCm
 
-AMDA, a Rust runtime introduced on December 15, runs selected Linux applications built for NVIDIA’s CUDA on AMD GPUs without recompiling them. Its 10.04 MiB compressed core package talks directly to the Linux GPU driver. The maintainer has demonstrated llama.cpp on an AMD Instinct MI300X, and Radeon owners have begun testing their own hardware.
+AMDA’s maintainer ran the CUDA build of llama.cpp on an AMD Instinct MI300X without changing the executable or installing ROCm, AMD’s GPU computing stack. Introduced on December 15, the Rust runtime fits in a 10.04 MiB compressed package. On Hacker News, the maintainer invited Radeon owners to try it on their own machines.
 
-## Which CUDA programs can AMDA run?
+## Which CUDA binaries can AMDA run?
 
-AMDA implements calls that applications make to CUDA libraries such as cuBLAS for matrix multiplication. It can also translate supported PTX, the intermediate instructions packaged with some CUDA binaries, into AMD GPU code. A program that ships its own kernels only as NVIDIA machine code falls outside that translation path.
+AMDA supplies libraries that answer familiar CUDA calls, including cuBLAS requests for matrix multiplication. It can also translate supported PTX, the intermediate code some CUDA applications carry, into instructions an AMD GPU can execute. That translator requires PTX. It cannot translate a kernel distributed solely as NVIDIA machine code.
 
-## How does AMDA compare with ROCm in llama.cpp?
+## AMDA vs ROCm in llama.cpp
 
-The maintainer tested CUDA and ROCm builds from the same llama.cpp revision on one MI300X. The figures below are average tokens per second over five runs with 4-bit Qwen2.5-Instruct models.
+On the MI300X, the maintainer compared CUDA and ROCm builds of the same llama.cpp revision using two 4-bit Qwen2.5-Instruct models. Each rate below is a five-run average in **tokens per second**. Prompt processing measures how fast the model reads the input. Generation measures how fast it writes the reply.
 
-<div class="schema-comparison">
+<div class="benchmark-table">
 
-| Model | Workload | AMDA (tokens/s) | ROCm (tokens/s) |
-| --- | --- | ---: | ---: |
-| 0.5B | Process 512 prompt tokens | 54,708 | 57,232 |
-| 0.5B | Generate 128 tokens | 1,007 | 788 |
-| 7B | Process 512 prompt tokens | 14,970 | 12,586 |
-| 7B | Generate 128 tokens | 335 | 302 |
+| Model and workload | AMDA | ROCm |
+| :--- | ---: | ---: |
+| 0.5B · Read 512 tokens | 54,708 | 57,232 |
+| 0.5B · Generate 128 tokens | 1,007 | 788 |
+| 7B · Read 512 tokens | 14,970 | 12,586 |
+| 7B · Generate 128 tokens | 335 | 302 |
 
 </div>
 
-AMDA generated tokens about 28% faster on the smaller model and 11% faster on the larger one. Prompt processing favored ROCm on the smaller model and AMDA on the larger one.
+In the maintainer’s runs, AMDA generated text 28% faster on the smaller model and 11% faster on the larger one. For prompt processing, ROCm led on the 0.5B model and AMDA led on the 7B model.
 
-## What have Radeon owners reported?
+## What happened on Radeon GPUs?
 
-On Hacker News, one reader offered to test their GPUs, then filed a report of failures on two Radeon chips, `gfx1102` and `gfx1103`. A separate tester with a Radeon 8060S on Strix Halo got AMDA’s demo and Mini-LLM example running after a local fix. Two tests still failed on that machine.
+A reader who volunteered on Hacker News later reported test failures on two Radeon chips, `gfx1102` and `gfx1103`. On a Radeon 8060S in a Strix Halo system, another tester got AMDA’s demo and Mini-LLM example running after a local fix. Two tests still failed on that machine.
+
+The open question for Radeon owners is whether the same llama.cpp build will run on their chip. The maintainer’s MI300X results give them a reference point once it does.
 
 ## Sources
 
-- [AMDA announcement on Hacker News](https://news.ycombinator.com/item?id=50906026)
+- [AMDA launch and hardware discussion on Hacker News](https://news.ycombinator.com/item?id=50906026)
 - [AMDA runtime architecture](https://github.com/cleett/amda/blob/07527272ec1c7def112ba6f48b68ff63b2c64332/docs/ARCHITECTURE.md)
 - [Maintainer’s MI300X hardware and llama.cpp benchmark report](https://github.com/cleett/amda/blob/07527272ec1c7def112ba6f48b68ff63b2c64332/docs/hardware_reports/gfx942-20261215-m88.md)
 - [Radeon gfx1102 and gfx1103 hardware report](https://github.com/cleett/amda/issues/2)
