@@ -68,6 +68,17 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "ocelot-systems-language-concurrency",
+    date: "2026-12-16",
+    title: "Ocelot brings compile-time concurrency checks to a new systems language",
+    summary: "Ocelot workers pass jobs through typed channels. Its compiler can flag a worker joined twice, while its runtime manages memory with an Immix garbage collector.",
+    kind: "shipped",
+    document: "/news/ocelot-systems-language-concurrency.md",
+    keywords: ["Ocelot programming language", "systems programming", "typed channels", "compile-time concurrency checks", "Immix garbage collector"],
+    minutes: 1.5,
+    reference: {label: "Ocelot compiler and concurrency example", href: "https://github.com/ocelotlang/ocelot#concurrency"}
+  },
+  {
     slug: "openai-skydive-vs-freefall",
     date: "2026-12-15",
     title: "OpenAI launches Skydive for Mac, and Freefall follows within hours",

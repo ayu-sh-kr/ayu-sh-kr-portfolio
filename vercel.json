@@ -14,6 +14,11 @@
   ],
   "redirects": [
     {
+      "source": "/news/ocelot-systems-language-concurrency",
+      "destination": "/news/ocelot-systems-language-concurrency/",
+      "permanent": true
+    },
+    {
       "source": "/news/openai-skydive-vs-freefall",
       "destination": "/news/openai-skydive-vs-freefall/",
       "permanent": true
