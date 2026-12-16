@@ -108,6 +108,7 @@
 
 ## Recent Dispatch notes
 
+- [AMDA runs selected CUDA binaries on AMD GPUs without ROCm](https://www.ayu-sh-kr.com/news/amda-cuda-binaries-amd-gpus/): AMDA’s 10 MiB core package lets supported CUDA programs run on Linux through AMD’s GPU driver. Its maintainer tested the approach with llama.cpp on an Instinct MI300X. [Article Markdown](https://www.ayu-sh-kr.com/news/amda-cuda-binaries-amd-gpus.md).
 - [Ocelot takes on concurrency in a new open-source systems language](https://www.ayu-sh-kr.com/news/ocelot-systems-language-concurrency/): Ocelot builds typed channels into the language. Its compiler can flag conflicting writes in parallel loops and trace deadlocks in groups of communicating processes. [Article Markdown](https://www.ayu-sh-kr.com/news/ocelot-systems-language-concurrency.md).
 - [OpenAI launches Skydive for Mac, and Freefall follows within hours](https://www.ayu-sh-kr.com/news/openai-skydive-vs-freefall/): One minute of Skydive costs 50 credits at Default speed after your allowance runs out. Freefall can handle some commands without calling a model. [Article Markdown](https://www.ayu-sh-kr.com/news/openai-skydive-vs-freefall.md).
 - [Pomar programming language debuts with explicit mutation checks](https://www.ayu-sh-kr.com/news/pomarlang-fast-native-builds/): Pomar 0.1 uses the mut keyword to show where a function can change data in place. Its native compiler checks both the declaration and the call. [Article Markdown](https://www.ayu-sh-kr.com/news/pomarlang-fast-native-builds.md).
