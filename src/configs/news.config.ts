@@ -68,6 +68,17 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "amda-cuda-binaries-amd-gpus",
+    date: "2026-12-16",
+    title: "AMDA runs selected CUDA binaries on AMD GPUs without ROCm",
+    summary: "AMDA’s maintainer benchmarked llama.cpp on the AMD MI300X without ROCm. Radeon owners reported test failures and a working Mini-LLM demo on Strix Halo.",
+    kind: "infra",
+    document: "/news/amda-cuda-binaries-amd-gpus.md",
+    keywords: ["AMDA", "CUDA binaries on AMD GPUs", "AMDA vs ROCm", "llama.cpp benchmark", "AMD Instinct MI300X", "Radeon Strix Halo"],
+    minutes: 1.5,
+    reference: {label: "AMDA runtime and compatibility libraries", href: "https://github.com/cleett/amda"}
+  },
+  {
     slug: "ocelot-systems-language-concurrency",
     date: "2026-12-16",
     title: "Ocelot takes on concurrency in a new open-source systems language",

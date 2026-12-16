@@ -41,6 +41,7 @@ const showcaseRoutes = [
   "/showcase/dota-rest",
 ];
 const newsRoutes = [
+  "/news/amda-cuda-binaries-amd-gpus",
   "/news/ocelot-systems-language-concurrency",
   "/news/openai-skydive-vs-freefall",
   "/news/pomarlang-fast-native-builds",

@@ -155,6 +155,17 @@
   border-block-end: 0;
 }
 
+.news-note-prose .benchmark-table :is(th, td) {
+  min-inline-size: 0;
+  padding: var(--layout-space-2);
+}
+
+.news-note-prose .benchmark-table :is(th, td):not(:first-child) {
+  text-align: end;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
 /* Keep before and after values together when a column name needs its own line. */
 @media (max-width: 40rem) {
   .news-note-prose .schema-comparison {

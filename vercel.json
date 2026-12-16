@@ -14,6 +14,11 @@
   ],
   "redirects": [
     {
+      "source": "/news/amda-cuda-binaries-amd-gpus",
+      "destination": "/news/amda-cuda-binaries-amd-gpus/",
+      "permanent": true
+    },
+    {
       "source": "/news/ocelot-systems-language-concurrency",
       "destination": "/news/ocelot-systems-language-concurrency/",
       "permanent": true
