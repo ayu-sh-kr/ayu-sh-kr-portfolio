@@ -1,14 +1,18 @@
 # AMDA runs selected CUDA binaries on AMD GPUs without ROCm
 
-AMDA’s maintainer ran the CUDA build of llama.cpp on an AMD Instinct MI300X without changing the executable or installing ROCm, AMD’s GPU computing stack. Introduced on December 15, the Rust runtime fits in a 10.04 MiB compressed package. On Hacker News, the maintainer invited Radeon owners to try it on their own machines.
+AMDA’s maintainer ran the CUDA build of llama.cpp on an AMD Instinct MI300X without changing the executable or installing ROCm, AMD’s GPU computing stack. Introduced on December 15, the Rust runtime fits in a **10.04 MiB** compressed package. On Hacker News, the maintainer invited Radeon owners to try it on their own machines.
 
 ## Which CUDA binaries can AMDA run?
 
-AMDA supplies libraries that answer familiar CUDA calls, including cuBLAS requests for matrix multiplication. It can also translate supported PTX, the intermediate code some CUDA applications carry, into instructions an AMD GPU can execute. That translator requires PTX. It cannot translate a kernel distributed solely as NVIDIA machine code.
+AMDA handles supported cuBLAS calls with its own GPU routines. For code embedded in the application, AMDA can translate supported PTX instructions for the AMD chip. Kernels shipped only as NVIDIA machine code fall outside that translation path.
+
+> **PTX** (Parallel Thread Execution) is an intermediate instruction set. A CUDA application can carry its GPU code in this form for translation to a particular GPU.
+>
+> **cuBLAS** is NVIDIA’s linear algebra library for GPUs. An application can call it to multiply two matrices without supplying its own multiplication kernel.
 
 ## AMDA vs ROCm in llama.cpp
 
-On the MI300X, the maintainer compared CUDA and ROCm builds of the same llama.cpp revision using two 4-bit Qwen2.5-Instruct models. Each rate below is a five-run average in **tokens per second**. Prompt processing measures how fast the model reads the input. Generation measures how fast it writes the reply.
+On the MI300X, the maintainer compared CUDA and ROCm builds of the same llama.cpp revision using two 4-bit Qwen2.5-Instruct models. Each rate below is a five-run average in **tokens per second**. **Prompt processing** measures how fast the model reads the input. **Generation** measures how fast it writes the reply.
 
 <div class="benchmark-table">
 
