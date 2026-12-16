@@ -1,18 +1,19 @@
-# Ocelot brings compile-time concurrency checks to a new systems language
+# Ocelot takes on concurrency in a new open-source systems language
 
-The worker example for Ocelot, a new systems programming language, has two nearly identical lines just before it prints the result. One waits for worker `a` to finish. The other waits for worker `b`. Copy the first line over the second and Ocelot’s compiler catches the mistake before either worker starts.
+Ocelot, an open-source systems language by Navid Momtahen, appeared on Hacker News on December 15. Concurrency is part of its design from the start. Tasks exchange messages through typed channels, and the compiler can examine how groups of tasks communicate to find cases where they could leave one another waiting indefinitely.
 
-The [Pomar 0.1 release](/news/pomarlang-fast-native-builds/) brought another compiler check to systems programming this week, asking callers to mark data a function can change. Ocelot focuses on how concurrent tasks share work. Its runtime uses an **Immix garbage collector** to reclaim memory automatically.
+Ocelot follows this week’s [Pomar 0.1 release](/news/pomarlang-fast-native-builds/). Pomar makes it explicit when a function can change its caller’s data. Ocelot looks at what happens when several tasks are running at once. Its compiler checks parallel loops for conflicting writes, including cases where multiple iterations try to update the same array element.
 
-## Two workers, eight jobs
+The compiler is itself written in Ocelot and generates C. An **Immix garbage collector** handles memory reclamation at runtime.
 
-In the project’s example, the main function sends the numbers zero through seven down a **typed channel**, a queue that carries 32-bit integers. Two workers each take one number at a time, square it and send the result back through a second channel. Only the main function adds up the squares, so the workers can finish in any order without competing to update a shared total.
+## How Ocelot checks for deadlocks
 
-Both queues have a fixed capacity. If one fills up, the next sender waits for space. When the main function closes the jobs channel, the workers can finish what’s left in the queue and exit.
+An Ocelot channel specifies what type of message it can carry and how many messages it can hold. When a channel fills, the sender waits for a receiver to make room. That keeps a fast producer from building an ever-growing queue, though it also means that one task’s progress can depend on another’s.
 
-Starting a worker with `spawn` returns a handle called a *future*. Calling `join()` waits for that worker to finish and consumes its handle. That last detail is what lets the compiler catch a duplicated line. If both calls say `a.join()`, the second one points to a handle the first has already used. With one join for each worker, the main function knows both have finished when it prints the total.
+Ocelot lets developers describe a group of communicating processes and the states each can enter. The compiler explores that model before the program runs. If it finds a deadlock, it reports the sequence of steps that led there, giving the developer a way to follow the failure even when it is hard to reproduce.
 
 ## Sources
 
-- [Ocelot compiler and worker example](https://github.com/ocelotlang/ocelot#concurrency)
+- [Ocelot announcement on Hacker News](https://news.ycombinator.com/item?id=50910147)
+- [Ocelot compiler](https://github.com/ocelotlang/ocelot)
 - [Ocelot language specification](https://github.com/ocelotlang/ocelot/blob/master/docs/OCELOT_SPECIFICATION.adoc)

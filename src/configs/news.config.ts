@@ -70,13 +70,13 @@ export const newsNotes: readonly NewsNote[] = [
   {
     slug: "ocelot-systems-language-concurrency",
     date: "2026-12-16",
-    title: "Ocelot brings compile-time concurrency checks to a new systems language",
-    summary: "Ocelot workers pass jobs through typed channels. Its compiler can flag a worker joined twice, while its runtime manages memory with an Immix garbage collector.",
+    title: "Ocelot takes on concurrency in a new open-source systems language",
+    summary: "Ocelot builds typed channels into the language. Its compiler can flag conflicting writes in parallel loops and trace deadlocks in groups of communicating processes.",
     kind: "shipped",
     document: "/news/ocelot-systems-language-concurrency.md",
     keywords: ["Ocelot programming language", "systems programming", "typed channels", "compile-time concurrency checks", "Immix garbage collector"],
     minutes: 1.5,
-    reference: {label: "Ocelot compiler and concurrency example", href: "https://github.com/ocelotlang/ocelot#concurrency"}
+    reference: {label: "Ocelot compiler and language documentation", href: "https://github.com/ocelotlang/ocelot"}
   },
   {
     slug: "openai-skydive-vs-freefall",
