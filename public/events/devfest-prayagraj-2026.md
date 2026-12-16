@@ -1,29 +1,25 @@
 # DevFest Prayagraj 2026
 
-At DevFest Prayagraj, the main decision comes after lunch. Two labs start at 14:00. In one, participants build tools a Gemini model can call. In the other, they connect an Android application to Firebase and organise the state that drives its screens. A shared morning of talks gives web, cloud and mobile developers time to explore both directions before picking a room.
+At DevFest Prayagraj, three sessions start together at **13:30**: run PyTorch inference on TPUs, work through an AI/ML lab, or join a Flutter session on maps and open-source mobile development. The keynote and six lightning talks come first, so you can keep the morning together and choose your own track after midday.
 
-The conference runs on **Saturday, 19 December** at the **North Central Zone Cultural Centre in Civil Lines, Prayagraj**. Badge collection starts at 09:00. The main-stage talks all take place before lunch, so you can hear the four morning topics whichever lab you choose.
+The conference takes place on **Saturday, 19 December** at the **North Central Zone Cultural Centre in Civil Lines, Prayagraj**. The organiser’s detailed agenda puts badge collection at **10:00** and the end of the programme at **17:30**.
 
-## Saturday's timeline
+## Saturday’s timeline
 
-| Time (IST) | What's on | Where |
-| --- | --- | --- |
-| 09:00–10:30 | Registration and opening ceremonies. Ankit Kumar Verma and the GDG team give the opening keynote at 10:00. | Atrium, then main stage |
-| 10:30 and 11:10 | Web and open source, followed by AI and cloud | Main stage |
-| 11:40 and 12:20 | Android and mobile, followed by machine learning | Main stage |
-| 13:00 | Lunch | Lawn |
-| 14:00 | Gemini CLI and MCP integration, or Firebase and Android tooling | AI Lab or Build Studio |
-| 15:30 | AI and cloud fireside discussion | Cloud Room |
-| 16:30–18:00 | Project demos and community recognition, then the 17:30 closing ceremony and tea | Main stage, then atrium |
+| Prayagraj time | What’s on |
+| --- | --- |
+| 10:00 | Badge collection and check-in |
+| 11:00 | Welcome and keynote in the auditorium |
+| 11:15–13:15 | Six lightning talks in the auditorium |
+| 13:30–14:30 | Parallel sessions on PyTorch on TPUs, AI/ML, and Flutter maps |
+| 14:30–15:30 | Lunch and expo, including Startup Alley and the Portfolio Desk |
+| 16:00–17:00 | Parallel sessions on AI automation, AI inside apps, and low-code development |
+| 16:30–17:30 | Wrap-up listed in the auditorium; overlaps the late sessions on the published agenda |
 
-## Who's on the programme
+## Which session fits your work?
 
-**Namrata More** brings a payments perspective as a product manager at OneCard and a Google Developer Expert in payments. **Vrijraj Singh**, a tech lead with GDG Jalandhar, specialises in Firebase and web development. **Nitin Tiwari**, lead data scientist at Zelar, represents machine learning. The organiser lists these speakers separately from the morning time slots.
+**Nitin Tiwari** leads the TorchTP lab, where the focus is running a PyTorch model on TPU hardware. **Saurabh Mishra** leads a separate practical AI/ML workshop, while **Zaid Sayyed** covers Flutter, maps and mobile open source in the auditorium. The three run at the same time, so choose by the problem you want to work on.
 
-## Which lab fits your project?
+Later, **Shruti Tiwari** covers AI for everyday workflows, **Srushti Raybhoge** looks at putting AI inside an app, and **Namrata More** leads the advanced low-code session. If you’re choosing between the later sessions, look at the work you’d take home: an automated task, an app with an AI feature, or a prototype built with less code.
 
-The AI Lab pairs Gemini's command-line interface with the Model Context Protocol (MCP). Think of a tool that looks up a build result. The model needs to know what it can ask for, what input the tool expects and how to use the response. Building that connection is the focus of the lab.
-
-In the Build Studio, the question is what a user should see while backend data changes. Firebase supplies the backend services, while Jetpack Compose uses application state to draw the Android screen. If your app has ever shown stale data after a save, this is the more relevant room.
-
-[GDG Prayagraj agenda, speakers and registration](https://devfest.gdgprayagraj.com/agenda)
+[GDG Prayagraj’s agenda and registration](https://devfest.gdgprayagraj.com/agenda)
