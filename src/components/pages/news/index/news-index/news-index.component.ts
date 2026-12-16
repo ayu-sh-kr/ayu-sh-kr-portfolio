@@ -226,7 +226,15 @@ export class NewsIndexComponent extends BaseElement {
         this.revealObserver?.unobserve(entry.target);
       });
     }, {threshold: 0.15});
-    notes.forEach((note) => this.revealObserver?.observe(note));
+    notes.forEach((note) => {
+      // Make above-the-fold articles readable without waiting for the observer.
+      const bounds = note.getBoundingClientRect();
+      if (bounds.top < window.innerHeight && bounds.bottom > 0) {
+        note.classList.add("is-visible");
+      } else {
+        this.revealObserver?.observe(note);
+      }
+    });
   }
 
   /** Marks the month currently crossing the reading band inside the dock. */
