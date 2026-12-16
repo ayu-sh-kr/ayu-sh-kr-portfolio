@@ -1,19 +1,11 @@
 # Microsoft Reactor: Build a Workplace App with Fabric
 
-A dashboard can tell a team what changed. The next step is deciding what someone should do about it and giving them a place to act. In **From Insight to Action**, Microsoft Reactor takes a workplace problem through those decisions to a working Microsoft Fabric app.
+A report can flag a problem at work. Acting on it often means opening another tool. On **Friday, 18 December**, **Heidi Hasting** and **Martin Catherall** will build a Microsoft Fabric app live on Reactor to show how a team can take that next step where its data already lives.
 
-The English-language livestream runs on **Friday, 18 December, 01:00–02:00 UTC**. It’s part of [AI @Work: Let’s Build Something](https://reactor.microsoft.com/en-us/reactor/series/s-1732/), Microsoft Reactor’s series of workplace AI and data sessions.
+Hasting is a data engineering manager at Avanade, and Catherall is a data specialist at BiTQ. Both are Microsoft MVPs. In *From Insight to Action*, they’ll start with a problem at work, explain which data helps answer it and show how those decisions shape the finished app.
 
-## What to watch for
+## Where Fabric fits
 
-**Heidi Hasting**, a data engineering manager at Avanade, and **Martin Catherall**, a data specialist at BiTQ, present the build. Both are Microsoft MVPs. The session starts with the workplace problem, then follows how data informs the app and how the presenters turn that insight into something usable.
+Fabric Apps gives developers a way to build an interface around data their team already uses. An app can read from a Fabric warehouse and save a user’s changes through an API. Developers describe the app’s data in TypeScript, and Fabric can generate the database schema and the GraphQL API. Microsoft’s [Fabric Apps overview](https://learn.microsoft.com/fabric/apps/overview) explains how those pieces fit together.
 
-The useful questions come between those steps: Which information belongs on screen at the point of decision? What should someone be able to do next? Those are good things to watch for if you already maintain a report and are considering an app around it. They’re also a way to judge the design separately from the tools used to build it.
-
-| UTC | Programme |
-| --- | --- |
-| 01:00–02:00 | Live build with Heidi Hasting and Martin Catherall |
-
-## How to join
-
-[Register on Microsoft Reactor](https://reactor.microsoft.com/en-us/reactor/events/27723/) with a Microsoft account or an email address. If you already have a regular report in mind, bring one example of a decision it prompts. That gives you a concrete way to compare the demo with your own workflow.
+The one-hour session is part of Reactor’s [AI @Work series](https://reactor.microsoft.com/en-us/reactor/series/s-1732/). It streams in English from **01:00 to 02:00 UTC** on Friday, or **06:30 to 07:30 in India**. [Register with Microsoft Reactor](https://reactor.microsoft.com/en-us/reactor/events/27723/) using a Microsoft account or an email address.

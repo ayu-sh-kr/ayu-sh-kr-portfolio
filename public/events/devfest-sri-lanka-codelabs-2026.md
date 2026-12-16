@@ -1,20 +1,27 @@
 # DevFest Sri Lanka 2026: Codelabs Day in Colombo
 
-A prototype behaves differently once it has to stay running. **DevFest Sri Lanka’s Codelabs Day** takes that problem into the lab with a session on keeping Gemini agents running on Google Kubernetes Engine. Other tracks cover voice interfaces, Firebase and no-code prototyping.
+At **10:00 on Saturday, 19 December**, the first two workshops at DevFest Sri Lanka tackle different problems with AI agents. In Hall A, Kaveesha Gimhana will show how to get a Gemini agent running again after a failure. In Hall B, Isuru Alagiyawanna will look at how several agents work together.
 
-The labs run **Saturday, 19 December, 09:00–17:00 Colombo time**, at **IIT School of Computing, 10 Trelawney Place, Colombo**. Bring a laptop for the hands-on sessions.
+Those sessions open a programme of **nine hands-on labs** at the **IIT School of Computing, 10 Trelawney Place, Colombo**. GDG Sri Lanka lists the event from **09:00 to 17:00 local time**. The scheduled labs run from **10:00 to 16:30**. Attendees should bring a laptop.
 
-## Pick a lab
+## Saturday’s lab schedule
 
-| Track | A session to look for |
-| --- | --- |
-| Cloud | **Kaveesha Gimhana** works with Gemini agents on GKE and uses Argo CD to reconcile deployment state. |
-| AI | **Suresh Peiris** uses voice and WebMCP, which lets websites expose actions to agents. |
-| Builder | **Ammar Ahamed** takes an idea through validation and into a working no-code app. |
-| Women Techmakers | **Piumi Sulochana** builds a serverless app with Firebase. |
+| Start | Room and track | Instructor and topic |
+| --- | --- | --- |
+| 10:00 | A · Cloud | **Kaveesha Gimhana** on recovering Gemini agents with Argo CD on Google Kubernetes Engine |
+| 10:00 | B · AI | **Isuru Alagiyawanna** on coordinating multiple agents |
+| 11:30 | A · Cloud | **Chamod Shehanka** on securing agents on Kubernetes |
+| 11:30 | B · AI | **Suresh Peiris** on booking a seat by voice with WebMCP, which lets websites offer actions to agents |
+| 13:30 | C · Builder | **Ammar Ahamed** on turning an idea into a working no-code app in an hour |
+| 13:30 | D · Women Techmakers | **Udara Thewarahannadige** on building robots with Gemini |
+| 14:30 | C · Builder | **Nishakya Ranasinghe** on taking an idea to market with AI |
+| 15:00 | D · Women Techmakers | **Piumi Sulochana** on building a serverless app with Firebase |
+| 15:30 | C · Builder | **Thulana Vinnath** on the tools that support an AI model on Google Cloud |
 
-If you already have an agent prototype, Gimhana’s lab is the closest fit for deployment and recovery. If your work is closer to the frontend, Peiris’s lab takes a different path: making an action on a website available through a voice interface.
+The morning labs last 90 minutes each. After the **13:00–13:30 break**, the Builder and Women Techmakers tracks run in parallel. The [festival schedule](https://devfest.lk/schedule) includes individual session times and calendar links.
 
-## Attendance and tickets
+## Attending Codelabs Day
 
-The [GDG Sri Lanka programme](https://gdg.community.dev/events/details/google-gdg-sri-lanka-presents-devfest-sri-lanka-2026-codelabs-day/) lists the sessions by track. You can request a codelab invitation through [DevFest Sri Lanka](https://devfest.lk/); the organiser also lists [conference bundles](https://devfest.lk/tickets) that guarantee codelab entry. The main conference is on **3 January 2027**, separate from the December lab day.
+The [invitation form](https://devfest.lk/reg) asks attendees to rank the tracks. Successful applicants confirm by email to receive a QR pass. The [Conference + Codelabs and Conference + Merch + Codelabs passes](https://devfest.lk/tickets) also include a place for the lab day.
+
+Colombo hosts the second round of the **AI Kasthiram buildathon** that day. The main conference follows on **Sunday, 3 January 2027**, at Monarch Imperial. [GDG Sri Lanka’s event listing](https://gdg.community.dev/events/details/google-gdg-sri-lanka-presents-devfest-sri-lanka-2026-codelabs-day/) covers both dates.
