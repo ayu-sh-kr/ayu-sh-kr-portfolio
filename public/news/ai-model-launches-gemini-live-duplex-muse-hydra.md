@@ -46,7 +46,7 @@ Google’s [Gemini Decision 2](https://blog.google/innovation-and-ai/models-and-
 
 The team behind [Tucano 3](https://huggingface.co/blog/Polygl0t/tucano3) published 12 Portuguese language models in four sizes on Hugging Face, along with the training data, code, logs and evaluations. Each size comes in a base version, one tuned to follow instructions and one for reasoning.
 
-[Gradium’s Phonon Small](https://huggingface.co/blog/phonon-small) is a family of three English text-to-speech models that run offline. The smallest fits nine voices and an audio decoder into an **11.5 MB** download.
+[Gradium’s Phonon Small](https://huggingface.co/blog/phonon-small) is a family of three English text-to-speech models that run offline. The smallest includes nine voices and an audio decoder. It’s **11.5 MB** with 8-bit weights or **21.9 MB** at full precision.
 
 The voices in [Cloudy’s Caramel-2 demo](/news/caramel-2-local-text-to-speech/) also run locally. In a phone call, a mother cuts her son off mid-sentence. Cloudy generated their lines separately and brought the mother’s voice in a third of a second early.
 
@@ -59,7 +59,7 @@ On a live call, Duplex has to make that timing decision while the other person i
 | Gemini Live 1 | Gemini app, AI Studio and Gemini API |
 | Gemini Live Duplex 1 | Preview in AI Studio and the Live Interactions API |
 | Meta Muse Image 2 and Muse Video 2 | Muse app and Meta Model API |
-| Lyria 4 | Flow Music, Gemini app, AI Studio and Gemini API |
+| Lyria 4 | Flow Music, AI Studio and the Gemini API; early preview in the Gemini app for eligible Google AI Ultra subscribers |
 | Perplexity Hydra 1 Flash | MIT-licensed weights on Hugging Face |
 | Guardian 1 Decider | Perplexity Decisions and Batch APIs |
 | Gemini Decision 2 | Google’s Decisions API |
