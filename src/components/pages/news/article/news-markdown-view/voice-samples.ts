@@ -19,6 +19,10 @@ export function enhanceVoiceSamples(root: ParentNode): void {
         button.setAttribute("aria-label", `${playing ? "Pause" : "Play"} the ${tone.toLowerCase()} reading`);
         button.toggleAttribute("data-playing", playing);
       };
+      const reflectProgress = () => {
+        const fraction = !audio.ended && audio.duration > 0 ? audio.currentTime / audio.duration : 0;
+        button.style.setProperty("--voice-progress", `${Math.min(1, fraction) * 100}%`);
+      };
       const restoreLink = () => {
         if (!button.isConnected) return;
         const hadFocus = document.activeElement === button;
@@ -39,6 +43,8 @@ export function enhanceVoiceSamples(root: ParentNode): void {
         });
       });
       for (const event of ["play", "pause", "ended"]) audio.addEventListener(event, reflectPlayback);
+      audio.addEventListener("timeupdate", reflectProgress);
+      audio.addEventListener("ended", reflectProgress);
       audio.addEventListener("error", restoreLink, {once: true});
       reflectPlayback();
       link.replaceWith(button);

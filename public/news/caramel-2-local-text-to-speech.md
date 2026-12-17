@@ -11,11 +11,11 @@ Cloudy gave one voice the same five words twice. The happy take lasts less than 
 <figure class="voice-samples">
   <figcaption>“I can’t believe you remembered.”</figcaption>
   <div class="voice-sample">
-    <a class="voice-sample-control" href="https://cloudy.so/caramel/remembered-happy.mp3" aria-label="Play the happy reading"><span class="voice-sample-icon" aria-hidden="true"></span><span class="voice-sample-name">Happy</span><span class="voice-sample-duration">1.8 s</span></a>
+    <a class="voice-sample-control" href="https://cloudy.so/caramel/remembered-happy.mp3" aria-label="Play the happy reading"><span class="voice-sample-icon" aria-hidden="true"></span><span class="voice-sample-name">Happy</span><span class="voice-sample-wave" style="--waveform: url('/news/assets/caramel-2-local-text-to-speech/happy.svg')" aria-hidden="true"></span><span class="voice-sample-duration">1.8 s</span></a>
     <audio preload="none" src="https://cloudy.so/caramel/remembered-happy.mp3"></audio>
   </div>
   <div class="voice-sample">
-    <a class="voice-sample-control" href="https://cloudy.so/caramel/remembered-serious.mp3" aria-label="Play the serious reading"><span class="voice-sample-icon" aria-hidden="true"></span><span class="voice-sample-name">Serious</span><span class="voice-sample-duration">3.0 s</span></a>
+    <a class="voice-sample-control" href="https://cloudy.so/caramel/remembered-serious.mp3" aria-label="Play the serious reading"><span class="voice-sample-icon" aria-hidden="true"></span><span class="voice-sample-name">Serious</span><span class="voice-sample-wave" style="--waveform: url('/news/assets/caramel-2-local-text-to-speech/serious.svg')" aria-hidden="true"></span><span class="voice-sample-duration">3.0 s</span></a>
     <audio preload="none" src="https://cloudy.so/caramel/remembered-serious.mp3"></audio>
   </div>
 </figure>
