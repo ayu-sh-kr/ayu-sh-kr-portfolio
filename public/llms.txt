@@ -114,6 +114,7 @@
 
 ## Recent Dispatch notes
 
+- [OpenSpans 1.0 lets teams strip prompts from AI agent traces](https://www.ayu-sh-kr.com/news/openspans-ai-agent-traces/): The open-source router can keep a full trace in Amazon S3 and send timing and token counts to Datadog. Teams set the rules for each destination in YAML. [Article Markdown](https://www.ayu-sh-kr.com/news/openspans-ai-agent-traces.md).
 - [Caramel-2 adds an unscripted laugh to a scripted phone call](https://www.ayu-sh-kr.com/news/caramel-2-local-text-to-speech/): Cloudy’s Caramel-2 is an open-source text-to-speech model for Apple Silicon. It voices both sides of the demo call, including a laugh at 0:37. [Article Markdown](https://www.ayu-sh-kr.com/news/caramel-2-local-text-to-speech.md).
 - [AMDA runs selected CUDA binaries on AMD GPUs without ROCm](https://www.ayu-sh-kr.com/news/amda-cuda-binaries-amd-gpus/): AMDA’s maintainer benchmarked llama.cpp on the AMD MI300X without ROCm. Radeon owners reported test failures and a working Mini-LLM demo on Strix Halo. [Article Markdown](https://www.ayu-sh-kr.com/news/amda-cuda-binaries-amd-gpus.md).
 - [Ocelot takes on concurrency in a new open-source systems language](https://www.ayu-sh-kr.com/news/ocelot-systems-language-concurrency/): Ocelot builds typed channels into the language. Its compiler can flag conflicting writes in parallel loops and trace deadlocks in groups of communicating processes. [Article Markdown](https://www.ayu-sh-kr.com/news/ocelot-systems-language-concurrency.md).

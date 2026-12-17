@@ -68,6 +68,17 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "openspans-ai-agent-traces",
+    date: "2026-12-17",
+    title: "OpenSpans 1.0 lets teams strip prompts from AI agent traces",
+    summary: "The open-source router can keep a full trace in Amazon S3 and send timing and token counts to Datadog. Teams set the rules for each destination in YAML.",
+    kind: "infra",
+    document: "/news/openspans-ai-agent-traces.md",
+    keywords: ["OpenSpans", "AI agent tracing", "OpenTelemetry trace routing", "prompt redaction", "Datadog"],
+    minutes: 1.5,
+    reference: {label: "OpenSpans on GitHub", href: "https://github.com/openspans/openspans"},
+  },
+  {
     slug: "caramel-2-local-text-to-speech",
     date: "2026-12-16",
     title: "Caramel-2 adds an unscripted laugh to a scripted phone call",
