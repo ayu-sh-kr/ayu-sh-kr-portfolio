@@ -70,8 +70,8 @@ export const newsNotes: readonly NewsNote[] = [
   {
     slug: "ai-model-launches-gemini-live-duplex-muse-hydra",
     date: "2026-12-17",
-    title: "AI model launches: Gemini Live Duplex, Meta Muse 2 and Perplexity Hydra",
-    summary: "Google’s Gemini Live Duplex listens while it speaks, Meta’s Muse 2 makes images and video with sound, and Perplexity releases Hydra’s research weights. Plus three Hugging Face finds.",
+    title: "Google previews Gemini Live Duplex as Meta and Perplexity release Muse 2 and Hydra",
+    summary: "Gemini Live Duplex follows a sketch as it takes shape. Meta’s Muse Video 2 adds synchronized sound, and Perplexity’s Hydra divides research among agents.",
     kind: "shipped",
     document: "/news/ai-model-launches-gemini-live-duplex-muse-hydra.md",
     keywords: ["Gemini Live Duplex 1", "Muse Image 2 and Muse Video 2", "Perplexity Hydra 1 Flash", "Phonon Small text to speech", "Tucano 3 Portuguese models"],
