@@ -68,6 +68,17 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "caramel-2-local-text-to-speech",
+    date: "2026-12-16",
+    title: "Caramel-2 adds an unscripted laugh to a scripted phone call",
+    summary: "Cloudy’s Caramel-2 is an open-source text-to-speech model for Apple Silicon. It voices both sides of the demo call, including a laugh at 0:37.",
+    kind: "shipped",
+    document: "/news/caramel-2-local-text-to-speech.md",
+    keywords: ["Caramel-2 phone call demo", "Cloudy text-to-speech", "offline text-to-speech for Mac", "Caramel-2 Windows port"],
+    minutes: 2,
+    reference: {label: "Listen to Cloudy’s Caramel-2 samples", href: "https://cloudy.so/caramel"},
+  },
+  {
     slug: "amda-cuda-binaries-amd-gpus",
     date: "2026-12-16",
     title: "AMDA runs selected CUDA binaries on AMD GPUs without ROCm",

@@ -14,6 +14,11 @@
   ],
   "redirects": [
     {
+      "source": "/news/caramel-2-local-text-to-speech",
+      "destination": "/news/caramel-2-local-text-to-speech/",
+      "permanent": true
+    },
+    {
       "source": "/news/amda-cuda-binaries-amd-gpus",
       "destination": "/news/amda-cuda-binaries-amd-gpus/",
       "permanent": true
