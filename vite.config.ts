@@ -41,6 +41,7 @@ const showcaseRoutes = [
   "/showcase/dota-rest",
 ];
 const newsRoutes = [
+  "/news/openspans-ai-agent-traces",
   "/news/caramel-2-local-text-to-speech",
   "/news/amda-cuda-binaries-amd-gpus",
   "/news/ocelot-systems-language-concurrency",
