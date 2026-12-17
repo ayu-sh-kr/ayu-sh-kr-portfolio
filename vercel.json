@@ -14,6 +14,11 @@
   ],
   "redirects": [
     {
+      "source": "/news/ai-model-launches-gemini-live-duplex-muse-hydra",
+      "destination": "/news/ai-model-launches-gemini-live-duplex-muse-hydra/",
+      "permanent": true
+    },
+    {
       "source": "/news/caramel-2-local-text-to-speech",
       "destination": "/news/caramel-2-local-text-to-speech/",
       "permanent": true
