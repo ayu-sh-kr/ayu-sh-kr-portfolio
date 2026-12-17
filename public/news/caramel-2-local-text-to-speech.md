@@ -1,22 +1,22 @@
-# Caramel-2 turns written dialogue into human-sounding speech on a Mac
+# Caramel-2 adds an unscripted laugh to a scripted phone call
 
-When Naklecha shared a preview of Caramel-2, one listener asked which voice was the AI. Cloudy says it generated every voice in the launch video. On December 15, the team released the code and weights behind it. **Caramel-2 is a text-to-speech model**. Someone writes both sides of the exchange, and the model supplies the voices, down to a hesitation or a breath between words.
+Thirty-seven seconds into Cloudy’s demo, a son laughs as he tells his mother he never got to break the news himself. The script has him say “I didn’t” twice. The laugh came from **Caramel-2**, the text-to-speech model Cloudy released on December 15. It plays both parts in the call and runs offline on a Mac with Apple Silicon.
 
-## What makes the voices sound conversational?
+Even the mother cutting across her son has a story. Cloudy generated their lines separately, then started her announcement about the twins roughly a third of a second before he finished speaking. The timing was an edit. How the son sounded as he stumbled over his words was up to the model. [Watch Cloudy’s phone-call demo](https://cloudy.so/caramel).
 
-One pair of clips on [Cloudy’s demo page](https://cloudy.so/caramel) uses the same five words twice. In a happy tone, “I can’t believe you remembered” takes 1.8 seconds. In a serious tone, it takes 3 seconds. The words stay the same, but the extra beat changes how the listener might take the remark.
+## Two English voices and six ways to read a line
 
-The 1.1-billion-parameter model runs locally on Apple Silicon and has two English voices. A writer can type a repeated word or mark where a speaker should pause. The pause also shapes how the speaker resumes. Cloudy says the model can add a breath or laugh on its own. By default, the software generates four takes and picks one using cues that include voice consistency and pace. Cloudy also handpicked the clips on the launch page.
+Cloudy’s earlier experiment, **Caramel-1**, learned entirely from recorded speech. Two copies could take turns talking, though the exchanges often wandered into nonsense. With Caramel-2, a writer supplies the dialogue, chooses one of two English voices and can steer the delivery with a tone or a pause.
 
-The earlier model had a different job. November’s **Caramel-1** learned from speech recordings and could exchange audio with another copy of itself, though its creator said the dialogue often made little sense. Caramel-2 gives the writer control over what each speaker says.
+Cloudy gives one voice the line “I can’t believe you remembered.” The happy reading takes 1.8 seconds. Set the tone to serious and the same five words stretch to three seconds. By default, the software generates four takes of each line and picks one. The team chose the recordings on its demo page.
 
-## What have people actually tried?
+## From the preview to a Windows test
 
-The December 13 preview drew both praise and jokes. Zhizheng Wu said the clip sounded human. Krish Sharma wondered whether it could say “yeah no worries” while sounding worried. Seungheon Oh asked whether it could listen while speaking. Those replies were reactions to a recording, before the weights came out.
+When Naklecha shared the preview on December 13, one listener asked which voice was AI. Another, Krish Sharma, wanted to hear it say “yeah no worries” when there were clearly several worries. Once Cloudy published the weights, developers could give it lines of their own.
 
-After release, GitHub contributor **sdz-1997** proposed a Windows port and reported running the same weights on an **RTX 5070 Ti**. They generated five lines across both voices and four tones. Whisper, a speech recognition model, transcribed every word correctly. The contributor’s test shows that the released weights produced intelligible speech on a second platform. Whisper checked the words. It took no account of how believable the voices sounded.
+On Windows 11, GitHub contributor **sdz-1997** ran a proposed port on an RTX 5070 Ti. They tried five lines across both voices and four tones, and reported that Whisper transcribed every word correctly. Cloudy’s longer test, covering 90 passages per voice, put the overall word error rate at 3.6%. Strings of letters and numbers proved harder at 10.2%.
 
-Cloudy’s own results explain why that distinction matters. Across 90 passages per voice, the team measured a **3.6% word error rate**. On strings of numbers and letters it reached **10.2%**. The team describes Caramel as state of the art based on its own listening and says it has yet to compare it side by side with other models. For a reader curious about the human-sounding claim, the paired recordings offer the clearest place to start. Listen to what happens to the same sentence when the speaker has another second to say it.
+Sharma’s joke gets at something a transcription score misses. A voice can get every word of “yeah no worries” right. Whether anyone believes the reassurance depends on how it says them.
 
 ## Sources
 
