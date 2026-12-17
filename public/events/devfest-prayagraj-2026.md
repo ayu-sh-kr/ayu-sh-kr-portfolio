@@ -4,6 +4,8 @@ Six lightning talks bring everyone into the auditorium on the morning of **Satur
 
 The conference runs from **10:00 to 17:30** at the **North Central Zone Cultural Centre**, on CSP Singh Marg in Civil Lines, Prayagraj. Badge collection opens at 10:00. Startup demos and a live band open the expo floor around the same time.
 
+[GDG Prayagraj announced that late-bird tickets sold out](https://in.linkedin.com/company/gdg-prayagraj). Check [KonfHub](https://konfhub.com/devfest-prayagraj) for any remaining registration.
+
 ## Saturday’s programme
 
 | Prayagraj time | Programme |
@@ -23,4 +25,4 @@ The conference runs from **10:00 to 17:30** at the **North Central Zone Cultural
 | Lab 2 | **Saurabh Mishra** leads a practical machine-learning workshop. | **Shruti Tiwari** covers automating everyday work with AI. |
 | Auditorium | **Zaid Sayyed** covers Flutter, maps and open-source mobile development. | **Namrata More** leads an advanced workshop on building apps with low-code and no-code tools. |
 
-For the workshops, bring a charged laptop and its charger. Admission includes lunch and refreshments. [Registration](https://konfhub.com/devfest-prayagraj) is through KonfHub. GDG Prayagraj has the [full agenda](https://devfest.gdgprayagraj.com/agenda), [directions to the venue](https://devfest.gdgprayagraj.com/venue) and [attendee details](https://devfest.gdgprayagraj.com/faq).
+For the workshops, bring a charged laptop and its charger. Admission includes lunch and refreshments. GDG Prayagraj has the [full agenda](https://devfest.gdgprayagraj.com/agenda), [directions to the venue](https://devfest.gdgprayagraj.com/venue) and [attendee details](https://devfest.gdgprayagraj.com/faq).
