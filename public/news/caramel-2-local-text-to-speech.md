@@ -9,9 +9,17 @@ Cloudy released **Caramel-2** on December 15. It’s a text-to-speech model that
 Cloudy gave one voice the same five words twice. The happy take lasts less than two seconds. With the tone set to serious, the speaker takes a full three.
 
 <figure class="voice-samples">
-  <figcaption>“I can’t believe you remembered.”</figcaption>
+  <figcaption>
+    <span class="voice-sample-transcript">“I can’t believe you remembered.”</span>
+    <span class="voice-sample-caption-actions">
+      <a class="voice-sample-credit" href="https://cloudy.so/caramel#tone">Cloudy’s demo <span aria-hidden="true">↗</span></a>
+      <button class="voice-sample-compare" type="button" hidden>Play both</button>
+    </span>
+  </figcaption>
   <div class="voice-sample">
-    <a class="voice-sample-control" href="https://cloudy.so/caramel/remembered-happy.mp3" aria-label="Play the happy reading"><span class="voice-sample-icon" aria-hidden="true"></span><span class="voice-sample-name">Happy</span>
+    <a class="voice-sample-control" href="https://cloudy.so/caramel/remembered-happy.mp3" aria-label="Play the happy reading"><span class="voice-sample-icon" aria-hidden="true"></span>
+      <span class="voice-sample-label"><span class="voice-sample-name">Happy</span><span class="voice-sample-duration">1.8 s</span></span>
+      <span class="voice-sample-track" aria-hidden="true"><span class="voice-sample-take" style="width: 55%">
       <svg class="voice-sample-wave" viewBox="0 0 144 32" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
         <path d="M2 13.8v4.4"/><path d="M6 13.8v4.4"/><path d="M10 14.7v2.6"/><path d="M14 12.8v6.4"/>
         <path d="M18 13.3v5.4"/><path d="M22 8.3v15.4"/><path d="M26 14.2v3.6"/><path d="M30 12.8v6.4"/>
@@ -23,11 +31,14 @@ Cloudy gave one voice the same five words twice. The happy take lasts less than 
         <path d="M114 3.1v25.8"/><path d="M118 11.8v8.4"/><path d="M122 13.9v4.2"/><path d="M126 15.5v1.0"/>
         <path d="M130 15.5v1.0"/><path d="M134 15.5v1.0"/><path d="M138 15.5v1.0"/><path d="M142 15.5v1.0"/>
       </svg>
-      <span class="voice-sample-duration">1.8 s</span></a>
+      </span></span>
+    </a>
     <audio preload="none" src="https://cloudy.so/caramel/remembered-happy.mp3"></audio>
   </div>
   <div class="voice-sample">
-    <a class="voice-sample-control" href="https://cloudy.so/caramel/remembered-serious.mp3" aria-label="Play the serious reading"><span class="voice-sample-icon" aria-hidden="true"></span><span class="voice-sample-name">Serious</span>
+    <a class="voice-sample-control" href="https://cloudy.so/caramel/remembered-serious.mp3" aria-label="Play the serious reading"><span class="voice-sample-icon" aria-hidden="true"></span>
+      <span class="voice-sample-label"><span class="voice-sample-name">Serious</span><span class="voice-sample-duration">3.0 s</span></span>
+      <span class="voice-sample-track" aria-hidden="true"><span class="voice-sample-take" style="width: 95%">
       <svg class="voice-sample-wave" viewBox="0 0 144 32" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
         <path d="M2 10.0v12.0"/><path d="M6 10.8v10.4"/><path d="M10 11.5v9.0"/><path d="M14 13.9v4.2"/>
         <path d="M18 15.5v1.0"/><path d="M22 15.5v1.0"/><path d="M26 15.5v1.0"/><path d="M30 15.5v1.0"/>
@@ -39,12 +50,14 @@ Cloudy gave one voice the same five words twice. The happy take lasts less than 
         <path d="M114 3.0v26.0"/><path d="M118 4.2v23.6"/><path d="M122 4.5v23.0"/><path d="M126 12.1v7.8"/>
         <path d="M130 15.5v1.0"/><path d="M134 15.5v1.0"/><path d="M138 15.5v1.0"/><path d="M142 15.5v1.0"/>
       </svg>
-      <span class="voice-sample-duration">3.0 s</span></a>
+      </span></span>
+    </a>
     <audio preload="none" src="https://cloudy.so/caramel/remembered-serious.mp3"></audio>
   </div>
+  <div class="voice-sample-ruler" aria-hidden="true"><span>0 s</span><span>1 s</span><span>2 s</span><span>3 s</span></div>
 </figure>
 
-The recordings are [Cloudy’s selections from its audio demo](https://cloudy.so/caramel#tone). By default, the software generates four takes of a line and picks one. A writer can also repeat a word or mark a pause in the script. The voice can add a breath or a laugh as it speaks.
+Cloudy chose both recordings for the demo. By default, the software generates four takes of a line and picks one. A writer can also repeat a word or mark a pause in the script. The voice can add a breath or a laugh as it speaks.
 
 ## What listeners heard and one developer tested
 

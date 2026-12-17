@@ -19,6 +19,7 @@ export function enhanceVoiceSamples(root: ParentNode): IntersectionObserver | un
   }, {threshold: 0.15});
 
   for (const group of groups) {
+    enablePairedPlayback(group);
     if (observer) observer.observe(group);
     else group.setAttribute("data-in-view", "");
     for (const link of group.querySelectorAll<HTMLAnchorElement>("a.voice-sample-control")) {
@@ -34,16 +35,30 @@ export function enhanceVoiceSamples(root: ParentNode): IntersectionObserver | un
       const bars = button.querySelectorAll<SVGPathElement>(".voice-sample-wave path");
       bars.forEach((bar, index) => bar.style.setProperty("--bar-index", String(index)));
 
+      let frame = 0;
+      let playedBars = -1;
+      const reflectProgress = () => {
+        const fraction = !audio.ended && audio.duration > 0 ? Math.min(1, audio.currentTime / audio.duration) : 0;
+        button.toggleAttribute("data-positioned", fraction > 0);
+        button.style.setProperty("--playhead", `${fraction * 100}%`);
+        const count = Math.ceil(fraction * bars.length);
+        if (count !== playedBars) {
+          bars.forEach((bar, index) => bar.toggleAttribute("data-played", index < count));
+          playedBars = count;
+        }
+      };
+      const advancePlayhead = () => {
+        reflectProgress();
+        if (!audio.paused && !audio.ended && button.isConnected) frame = requestAnimationFrame(advancePlayhead);
+      };
+
       const reflectPlayback = () => {
+        cancelAnimationFrame(frame);
         const playing = !audio.paused && !audio.ended;
         button.setAttribute("aria-label", `${playing ? "Pause" : "Play"} the ${tone.toLowerCase()} reading`);
         button.toggleAttribute("data-playing", playing);
         if (playing) button.setAttribute("data-interacted", "");
-      };
-      const reflectProgress = () => {
-        const fraction = !audio.ended && audio.duration > 0 ? audio.currentTime / audio.duration : 0;
-        const count = Math.ceil(Math.min(1, fraction) * bars.length);
-        bars.forEach((bar, index) => bar.toggleAttribute("data-played", index < count));
+        if (playing) advancePlayhead();
       };
       const restoreLink = () => {
         if (!button.isConnected) return;
@@ -73,4 +88,61 @@ export function enhanceVoiceSamples(root: ParentNode): IntersectionObserver | un
     }
   }
   return observer;
+}
+
+/** Plays the samples once in reading order. Choosing a row returns control to that row. */
+function enablePairedPlayback(group: HTMLElement): void {
+  const compare = group.querySelector<HTMLButtonElement>(".voice-sample-compare[hidden]:not([data-ready])");
+  const clips = Array.from(group.querySelectorAll<HTMLAudioElement>("audio"));
+  if (!compare || clips.length < 2) return;
+
+  let current: HTMLAudioElement | undefined;
+  const finish = () => {
+    current = undefined;
+    compare.removeAttribute("data-active");
+    compare.textContent = "Play both";
+  };
+
+  const start = (audio: HTMLAudioElement) => {
+    current = audio;
+    audio.currentTime = 0;
+    void audio.play().catch(() => {
+      if (current === audio && audio.paused) finish();
+    });
+  };
+
+  clips.forEach((clip, index) => {
+    clip.addEventListener("ended", () => {
+      if (current !== clip) return;
+      const next = clips[index + 1];
+      if (next && group.isConnected) start(next);
+      else finish();
+    });
+    clip.addEventListener("error", () => {
+      finish();
+      compare.hidden = true;
+    });
+    clip.addEventListener("pause", () => {
+      if (current === clip && clip.paused && !clip.ended) finish();
+    });
+  });
+
+  group.addEventListener("click", event => {
+    if (current && event.target instanceof Element && event.target.closest(".voice-sample-control")) finish();
+  }, true);
+
+  compare.addEventListener("click", () => {
+    if (current) {
+      current.pause();
+      finish();
+      return;
+    }
+    for (const clip of clips) clip.pause();
+    compare.setAttribute("data-active", "");
+    compare.textContent = "Stop";
+    start(clips[0]);
+  });
+
+  compare.setAttribute("data-ready", "");
+  compare.hidden = false;
 }
