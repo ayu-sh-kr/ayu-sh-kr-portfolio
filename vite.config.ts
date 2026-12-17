@@ -42,6 +42,7 @@ const showcaseRoutes = [
 ];
 const newsRoutes = [
   "/news/openspans-ai-agent-traces",
+  "/news/ai-model-launches-gemini-live-duplex-muse-hydra",
   "/news/caramel-2-local-text-to-speech",
   "/news/amda-cuda-binaries-amd-gpus",
   "/news/ocelot-systems-language-concurrency",

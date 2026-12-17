@@ -12,6 +12,8 @@ A **connector** lets Muse use an account you choose to link, such as email or a 
 
 For the train trip, that means the agent could check the time against a connected calendar and look for routes. Meta says Muse can keep working after you close the app and will ask before consequential actions such as sending an email or making a purchase. The practical question for EU users is which services work in their market and what access each one needs. Connecting a calendar is different from giving an agent permission to send something.
 
+On December 16, Meta added [Muse Image 2 and Muse Video 2](/news/ai-model-launches-gemini-live-duplex-muse-hydra/) to the app. A still image can now serve as the starting point for a video clip with synchronized dialogue and sound effects.
+
 ## What Velox does after a query is planned
 
 Say a retailer wants to know how many orders it received this month in each country. A query engine decides which table to scan, which dates to keep and how to group the rows. The execution layer then has to do the work: read the relevant data, apply the filter and count the orders in each group.

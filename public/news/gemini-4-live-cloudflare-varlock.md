@@ -10,6 +10,8 @@ Gemini also answers sooner when someone does ask a question. In [Google’s laun
 
 **Gemini 4 Live Translate** handles conversations between people speaking different languages. Google says the wait for the first translated words fell from over three seconds to under two. Echo reduction helps keep the model from translating its own voice when someone listens on speaker. The rollout brings faster translation to more than 70 languages in the Google Translate app and to [speech translation in Google Meet](https://support.google.com/meet/answer/16221730) for eligible subscribers.
 
+On December 16, Google followed up with [Gemini Live 1 and Gemini Live Duplex 1](/news/ai-model-launches-gemini-live-duplex-muse-hydra/). The Duplex preview can follow a scene as it changes and revise a spoken answer mid-sentence.
+
 ## Cloudflare brings in Varlock for environment variables and secrets
 
 A missing API key can slip through a deploy if the only list of required settings is an outdated `.env.example`. [Varlock’s `.env.schema`](https://varlock.dev/guides/schema/) puts those rules in a file the team can commit. For example, the schema can require a valid service URL and declare that an API key must be present and treated as sensitive. A teammate or coding agent can read the rules without opening the vault that holds the key.
