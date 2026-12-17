@@ -215,3 +215,79 @@
     transition: none;
   }
 }
+
+/* A shared transcript keeps focus on the difference between the two takes. */
+.voice-samples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: var(--layout-space-3);
+  margin: var(--layout-space-6) 0;
+  border-block: 1px solid var(--blog-hairline);
+  padding-block: var(--layout-space-5);
+}
+
+.voice-samples figcaption {
+  grid-column: 1 / -1;
+  margin: 0 0 var(--layout-space-2);
+  color: var(--blog-ink);
+  font: inherit;
+  font-style: italic;
+  text-align: start;
+}
+
+.voice-samples .voice-sample-control {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--layout-space-3);
+  width: 100%;
+  min-height: 3.25rem;
+  padding: var(--layout-space-2) var(--layout-space-3);
+  border: 1px solid var(--blog-hairline);
+  border-radius: .75rem;
+  background: var(--blog-tint);
+  color: var(--blog-ink);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.voice-samples .voice-sample-control:is(:hover, [data-playing]) {
+  border-color: var(--blog-accent-deep);
+}
+
+.voice-sample-control:focus-visible {
+  outline: 2px solid var(--blog-accent-deep);
+  outline-offset: 3px;
+}
+
+.voice-sample-icon {
+  display: grid;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: 50%;
+  background: var(--blog-accent-deep);
+  color: var(--background-color);
+}
+
+.voice-sample-icon::before {
+  content: "";
+  inline-size: .7rem;
+  block-size: .8rem;
+  background: currentColor;
+  clip-path: polygon(15% 0, 100% 50%, 15% 100%);
+}
+
+.voice-sample-control[data-playing] .voice-sample-icon::before {
+  clip-path: polygon(0 0, 36% 0, 36% 100%, 64% 100%, 64% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.voice-sample-duration {
+  margin-inline-start: auto;
+  color: var(--blog-ink-soft);
+  font: 400 .8125rem var(--font-mono);
+  white-space: nowrap;
+}

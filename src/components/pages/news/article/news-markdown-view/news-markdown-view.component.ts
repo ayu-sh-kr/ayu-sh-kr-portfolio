@@ -3,6 +3,7 @@ import {type ApplicationEvent, OnEvent} from "@ayu-sh-kr/dota-wrap/event";
 import {html, trustedHTML} from "@ayu-sh-kr/dota-wrap/rendering";
 import {MD_RENDERED_EVENT, type MdRenderedDetail} from "@ayu-sh-kr/dota-md";
 import {DOTA_FAQ_ACCORDION_CLASS, DOTA_FAQ_ACCORDION_CONFIG} from "@app/components/utils/faq/dota-faq-accordion.ts";
+import {enhanceVoiceSamples} from "./voice-samples.ts";
 import {newsContent} from "@app/data/news-content.ts";
 import {publishAnalyticsEvent} from "@app/utils/analytics.utils.ts";
 import {Toast} from "@app/service/toast.service.ts";
@@ -37,6 +38,7 @@ export class NewsMarkdownViewComponent extends BaseElement {
   beforeViewInit(): void {
     const hasHydratedContent = this.hasAttribute("data-dh-c") && this.querySelector(".news-markdown-content") !== null;
     this.markdownLifecycle.captureInitialContent();
+    if (hasHydratedContent && !import.meta.env.SSR) enhanceVoiceSamples(this);
     if (!hasHydratedContent) {
       this.markdownLifecycle.startSkeletonTimeout();
     }
@@ -117,6 +119,7 @@ export class NewsMarkdownViewComponent extends BaseElement {
     const {container} = event.detail;
     this.markdownLifecycle.revealSkeleton();
     container.querySelector("h1")?.remove();
+    if (!import.meta.env.SSR) enhanceVoiceSamples(container);
     for (const accordion of container.querySelectorAll("dota-accordion:not([config])")) {
       accordion.setAttribute("classname", DOTA_FAQ_ACCORDION_CLASS);
       accordion.setAttribute("config", DOTA_FAQ_ACCORDION_CONFIG);

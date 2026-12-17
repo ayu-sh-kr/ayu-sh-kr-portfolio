@@ -1,34 +1,34 @@
 # Caramel-2 adds an unscripted laugh to a scripted phone call
 
-Thirty-seven seconds into Cloudy’s demo, a son laughs as he tells his mother he never got to break the news himself. The script has him say “I didn’t” twice. The laugh came from **Caramel-2**, the text-to-speech model Cloudy released on December 15. It plays both parts in the call and runs offline on a Mac with Apple Silicon.
+Thirty-seven seconds into a phone call, a son tries to tell his mother he never got to share the news himself. He starts again halfway through the sentence and laughs. Cloudy wrote “I didn’t” into the script twice. The laugh was Caramel-2’s own addition.
 
-Even the mother cutting across her son has a story. Cloudy generated their lines separately, then started her announcement about the twins roughly a third of a second before he finished speaking. The timing was an edit. How the son sounded as he stumbled over his words was up to the model. [Watch Cloudy’s phone-call demo](https://cloudy.so/caramel).
+## How Caramel-2 reads dialogue
 
-## Two English voices and six ways to read a line
+Cloudy released **Caramel-2** on December 15. It’s a text-to-speech model that runs offline on Apple Silicon. A writer supplies the lines, picks one of two English voices and chooses how each line should sound. Its predecessor, Caramel-1, learned from recordings of people talking. Two copies could carry on an exchange, though even its creator found much of the dialogue hard to follow.
 
-Cloudy’s earlier experiment, **Caramel-1**, learned entirely from recorded speech. Two copies could take turns talking, though the exchanges often wandered into nonsense. With Caramel-2, a writer supplies the dialogue, chooses one of two English voices and can steer the delivery with a tone or a pause.
+Cloudy gave one voice the same five words twice. The happy take lasts less than two seconds. With the tone set to serious, the speaker takes a full three.
 
-Cloudy gives one voice the line **“I can’t believe you remembered.”** In the happy take, the words come out in 1.8 seconds. The serious reading stretches the same sentence to three.
-
-<figure>
-  <figcaption>Happy · 1.8 seconds</figcaption>
-  <audio controls preload="none" aria-label="Happy reading of I can’t believe you remembered" src="https://cloudy.so/caramel/remembered-happy.mp3" style="max-width: 100%"></audio>
+<figure class="voice-samples">
+  <figcaption>“I can’t believe you remembered.”</figcaption>
+  <div class="voice-sample">
+    <a class="voice-sample-control" href="https://cloudy.so/caramel/remembered-happy.mp3" aria-label="Play the happy reading"><span class="voice-sample-icon" aria-hidden="true"></span><span class="voice-sample-name">Happy</span><span class="voice-sample-duration">1.8 s</span></a>
+    <audio preload="none" src="https://cloudy.so/caramel/remembered-happy.mp3"></audio>
+  </div>
+  <div class="voice-sample">
+    <a class="voice-sample-control" href="https://cloudy.so/caramel/remembered-serious.mp3" aria-label="Play the serious reading"><span class="voice-sample-icon" aria-hidden="true"></span><span class="voice-sample-name">Serious</span><span class="voice-sample-duration">3.0 s</span></a>
+    <audio preload="none" src="https://cloudy.so/caramel/remembered-serious.mp3"></audio>
+  </div>
 </figure>
 
-<figure>
-  <figcaption>Serious · 3 seconds</figcaption>
-  <audio controls preload="none" aria-label="Serious reading of I can’t believe you remembered" src="https://cloudy.so/caramel/remembered-serious.mp3" style="max-width: 100%"></audio>
-</figure>
+The recordings are [Cloudy’s selections from its audio demo](https://cloudy.so/caramel#tone). By default, the software generates four takes of a line and picks one. A writer can also repeat a word or mark a pause in the script. The voice can add a breath or a laugh as it speaks.
 
-By default, the software generates four takes of each line and picks one. Cloudy selected both recordings for its [Caramel-2 audio demo](https://cloudy.so/caramel#tone).
+## What listeners heard and one developer tested
 
-## From the preview to a Windows test
+When Naklecha posted the preview, one listener asked which voice was AI. Another, Krish Sharma, wondered whether it could say “yeah no worries” while sounding worried. After the release, developers began reporting what they heard on their own machines.
 
-When Naklecha shared the preview on December 13, one listener asked which voice was AI. Another, Krish Sharma, wanted to hear it say “yeah no worries” when there were clearly several worries. Once Cloudy published the weights, developers could give it lines of their own.
+GitHub contributor **sdz-1997** ran the model on Windows 11 with an RTX 5070 Ti. They tried five lines across both voices and four tones and reported that Whisper, a speech recognizer, transcribed every word correctly. In Cloudy’s own test of 90 passages per voice, the overall word error rate was 3.6%. On strings of letters and numbers, it rose to 10.2%.
 
-On Windows 11, GitHub contributor **sdz-1997** ran a proposed port on an RTX 5070 Ti. They tried five lines across both voices and four tones, and reported that Whisper transcribed every word correctly. Cloudy’s longer test, covering 90 passages per voice, put the overall word error rate at 3.6%. Strings of letters and numbers proved harder at 10.2%.
-
-Sharma’s joke gets at something a transcription score misses. A voice can get every word of “yeah no worries” right. Whether anyone believes the reassurance depends on how it says them.
+Those tests measure how faithfully Caramel reads a script. The [family phone call](https://cloudy.so/caramel) shows how much happens around the words. Cloudy generated the mother’s and son’s lines separately and brought her voice in a third of a second early to interrupt him. An editor decided when she would cut in. The small laugh as he tried to finish his sentence came from the model.
 
 ## Sources
 
