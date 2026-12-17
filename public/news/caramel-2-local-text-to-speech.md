@@ -8,7 +8,19 @@ Even the mother cutting across her son has a story. Cloudy generated their lines
 
 Cloudy’s earlier experiment, **Caramel-1**, learned entirely from recorded speech. Two copies could take turns talking, though the exchanges often wandered into nonsense. With Caramel-2, a writer supplies the dialogue, chooses one of two English voices and can steer the delivery with a tone or a pause.
 
-Cloudy gives one voice the line “I can’t believe you remembered.” The happy reading takes 1.8 seconds. Set the tone to serious and the same five words stretch to three seconds. By default, the software generates four takes of each line and picks one. The team chose the recordings on its demo page.
+Cloudy gives one voice the line **“I can’t believe you remembered.”** In the happy take, the words come out in 1.8 seconds. The serious reading stretches the same sentence to three.
+
+<figure>
+  <figcaption>Happy · 1.8 seconds</figcaption>
+  <audio controls preload="none" aria-label="Happy reading of I can’t believe you remembered" src="https://cloudy.so/caramel/remembered-happy.mp3" style="max-width: 100%"></audio>
+</figure>
+
+<figure>
+  <figcaption>Serious · 3 seconds</figcaption>
+  <audio controls preload="none" aria-label="Serious reading of I can’t believe you remembered" src="https://cloudy.so/caramel/remembered-serious.mp3" style="max-width: 100%"></audio>
+</figure>
+
+By default, the software generates four takes of each line and picks one. Cloudy selected both recordings for its [Caramel-2 audio demo](https://cloudy.so/caramel#tone).
 
 ## From the preview to a Windows test
 
