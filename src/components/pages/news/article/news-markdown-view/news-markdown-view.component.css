@@ -299,12 +299,44 @@
   clip-path: polygon(0 0, 36% 0, 36% 100%, 64% 100%, 64% 0, 100% 0, 100% 100%, 0 100%);
 }
 
-.voice-sample-wave {
+.voice-samples .voice-sample-wave {
   display: block;
-  block-size: 1.75rem;
-  background: linear-gradient(to right, var(--blog-accent-deep) var(--voice-progress, 0%), var(--blog-ink-soft) 0);
-  -webkit-mask: var(--waveform) center / 100% 100% no-repeat;
-  mask: var(--waveform) center / 100% 100% no-repeat;
+  inline-size: 100%;
+  block-size: 2rem;
+  overflow: visible;
+  color: var(--blog-ink-soft, currentColor);
+}
+
+.voice-sample-wave path[data-played] {
+  stroke: var(--blog-accent-deep, currentColor);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .voice-sample-wave path {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .voice-samples[data-in-view] .voice-sample-control:not([data-interacted]) .voice-sample-wave path {
+    animation: voice-bar-arrive 560ms ease-out both;
+    animation-delay: calc(var(--bar-index, 0) * 12ms);
+  }
+
+  .voice-samples[data-in-view] [data-playing] .voice-sample-wave path {
+    animation: voice-bar-pulse 540ms ease-in-out infinite alternate;
+    animation-delay: calc(var(--bar-index, 0) * -83ms);
+  }
+
+  @keyframes voice-bar-arrive {
+    from { transform: scaleY(.45); }
+    65% { transform: scaleY(1.12); }
+    to { transform: scaleY(1); }
+  }
+
+  @keyframes voice-bar-pulse {
+    from { transform: scaleY(.55); }
+    to { transform: scaleY(1.15); }
+  }
 }
 
 .voice-sample-duration {

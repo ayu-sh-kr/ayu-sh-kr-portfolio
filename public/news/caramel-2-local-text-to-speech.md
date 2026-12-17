@@ -11,11 +11,35 @@ Cloudy gave one voice the same five words twice. The happy take lasts less than 
 <figure class="voice-samples">
   <figcaption>“I can’t believe you remembered.”</figcaption>
   <div class="voice-sample">
-    <a class="voice-sample-control" href="https://cloudy.so/caramel/remembered-happy.mp3" aria-label="Play the happy reading"><span class="voice-sample-icon" aria-hidden="true"></span><span class="voice-sample-name">Happy</span><span class="voice-sample-wave" style="--waveform: url('/news/assets/caramel-2-local-text-to-speech/happy.svg')" aria-hidden="true"></span><span class="voice-sample-duration">1.8 s</span></a>
+    <a class="voice-sample-control" href="https://cloudy.so/caramel/remembered-happy.mp3" aria-label="Play the happy reading"><span class="voice-sample-icon" aria-hidden="true"></span><span class="voice-sample-name">Happy</span>
+      <svg class="voice-sample-wave" viewBox="0 0 144 32" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
+        <path d="M2 13.8v4.4"/><path d="M6 13.8v4.4"/><path d="M10 14.7v2.6"/><path d="M14 12.8v6.4"/>
+        <path d="M18 13.3v5.4"/><path d="M22 8.3v15.4"/><path d="M26 14.2v3.6"/><path d="M30 12.8v6.4"/>
+        <path d="M34 2.8v26.4"/><path d="M38 14.2v3.6"/><path d="M42 15.5v1.0"/><path d="M46 10.4v11.2"/>
+        <path d="M50 7.0v18.0"/><path d="M54 4.9v22.2"/><path d="M58 2.8v26.4"/><path d="M62 2.1v27.8"/>
+        <path d="M66 2.1v27.8"/><path d="M70 6.8v18.4"/><path d="M74 3.3v25.4"/><path d="M78 4.9v22.2"/>
+        <path d="M82 5.5v21.0"/><path d="M86 11.5v9.0"/><path d="M90 10.4v11.2"/><path d="M94 10.3v11.4"/>
+        <path d="M98 11.8v8.4"/><path d="M102 15.5v1.0"/><path d="M106 13.3v5.4"/><path d="M110 14.9v2.2"/>
+        <path d="M114 3.1v25.8"/><path d="M118 11.8v8.4"/><path d="M122 13.9v4.2"/><path d="M126 15.5v1.0"/>
+        <path d="M130 15.5v1.0"/><path d="M134 15.5v1.0"/><path d="M138 15.5v1.0"/><path d="M142 15.5v1.0"/>
+      </svg>
+      <span class="voice-sample-duration">1.8 s</span></a>
     <audio preload="none" src="https://cloudy.so/caramel/remembered-happy.mp3"></audio>
   </div>
   <div class="voice-sample">
-    <a class="voice-sample-control" href="https://cloudy.so/caramel/remembered-serious.mp3" aria-label="Play the serious reading"><span class="voice-sample-icon" aria-hidden="true"></span><span class="voice-sample-name">Serious</span><span class="voice-sample-wave" style="--waveform: url('/news/assets/caramel-2-local-text-to-speech/serious.svg')" aria-hidden="true"></span><span class="voice-sample-duration">3.0 s</span></a>
+    <a class="voice-sample-control" href="https://cloudy.so/caramel/remembered-serious.mp3" aria-label="Play the serious reading"><span class="voice-sample-icon" aria-hidden="true"></span><span class="voice-sample-name">Serious</span>
+      <svg class="voice-sample-wave" viewBox="0 0 144 32" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
+        <path d="M2 10.0v12.0"/><path d="M6 10.8v10.4"/><path d="M10 11.5v9.0"/><path d="M14 13.9v4.2"/>
+        <path d="M18 15.5v1.0"/><path d="M22 15.5v1.0"/><path d="M26 15.5v1.0"/><path d="M30 15.5v1.0"/>
+        <path d="M34 15.5v1.0"/><path d="M38 15.5v1.0"/><path d="M42 15.5v1.0"/><path d="M46 15.5v1.0"/>
+        <path d="M50 15.5v1.0"/><path d="M54 4.4v23.2"/><path d="M58 11.7v8.6"/><path d="M62 14.7v2.6"/>
+        <path d="M66 5.4v21.2"/><path d="M70 10.5v11.0"/><path d="M74 9.4v13.2"/><path d="M78 4.2v23.6"/>
+        <path d="M82 4.5v23.0"/><path d="M86 14.6v2.8"/><path d="M90 3.3v25.4"/><path d="M94 11.8v8.4"/>
+        <path d="M98 4.4v23.2"/><path d="M102 3.3v25.4"/><path d="M106 2.3v27.4"/><path d="M110 2.4v27.2"/>
+        <path d="M114 3.0v26.0"/><path d="M118 4.2v23.6"/><path d="M122 4.5v23.0"/><path d="M126 12.1v7.8"/>
+        <path d="M130 15.5v1.0"/><path d="M134 15.5v1.0"/><path d="M138 15.5v1.0"/><path d="M142 15.5v1.0"/>
+      </svg>
+      <span class="voice-sample-duration">3.0 s</span></a>
     <audio preload="none" src="https://cloudy.so/caramel/remembered-serious.mp3"></audio>
   </div>
 </figure>

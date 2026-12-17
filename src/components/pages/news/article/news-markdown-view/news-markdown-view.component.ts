@@ -24,6 +24,7 @@ import {MarkdownLifecycleUtils} from "@app/utils/markdown-lifecycle.utils.ts";
 export class NewsMarkdownViewComponent extends BaseElement {
   readonly markdownLifecycle = new MarkdownLifecycleUtils(this);
 
+  private voiceSampleObserver?: IntersectionObserver;
   private migrationObserver?: IntersectionObserver;
   private migrationToastId?: string;
   private migrationHandled = false;
@@ -38,7 +39,7 @@ export class NewsMarkdownViewComponent extends BaseElement {
   beforeViewInit(): void {
     const hasHydratedContent = this.hasAttribute("data-dh-c") && this.querySelector(".news-markdown-content") !== null;
     this.markdownLifecycle.captureInitialContent();
-    if (hasHydratedContent && !import.meta.env.SSR) enhanceVoiceSamples(this);
+    if (hasHydratedContent && !import.meta.env.SSR) this.observeVoiceSamples(this);
     if (!hasHydratedContent) {
       this.markdownLifecycle.startSkeletonTimeout();
     }
@@ -119,7 +120,7 @@ export class NewsMarkdownViewComponent extends BaseElement {
     const {container} = event.detail;
     this.markdownLifecycle.revealSkeleton();
     container.querySelector("h1")?.remove();
-    if (!import.meta.env.SSR) enhanceVoiceSamples(container);
+    if (!import.meta.env.SSR) this.observeVoiceSamples(container);
     for (const accordion of container.querySelectorAll("dota-accordion:not([config])")) {
       accordion.setAttribute("classname", DOTA_FAQ_ACCORDION_CLASS);
       accordion.setAttribute("config", DOTA_FAQ_ACCORDION_CONFIG);
@@ -129,8 +130,16 @@ export class NewsMarkdownViewComponent extends BaseElement {
     this.markdownLifecycle.scheduleHashScroll();
   }
 
+  /** Rebinds viewport animation when hydration or navigation replaces the article body. */
+  private observeVoiceSamples(root: ParentNode): void {
+    this.voiceSampleObserver?.disconnect();
+    this.voiceSampleObserver = enhanceVoiceSamples(root);
+  }
+
   /** Cancels pending Markdown work when navigation removes the note. */
   override disconnectedCallback(): void {
+    this.voiceSampleObserver?.disconnect();
+    this.voiceSampleObserver = undefined;
     this.migrationObserver?.disconnect();
     this.migrationObserver = undefined;
     if (this.migrationToastId) {
