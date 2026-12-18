@@ -1,8 +1,8 @@
-# Fardesk brings Claude Code prompts to your phone
+# How Fardesk lets you answer Claude Code prompts from an iPhone
 
 Claude Code is working through a change when it asks which test to run. You’ve already stepped away from your desk, so the session waits for an answer. **Fardesk** shows the question on an iPhone or iPad and sends your reply back to the computer running the session.
 
-## How your phone reaches Claude Code
+## What runs on the iPhone and what stays on the host?
 
 A background service called `fardeskd` runs on the Mac or Linux host. It reads local transcripts for conversation history and listens for Claude Code hooks, which tell it when a session is working, waiting for input or asking for permission. The app connects to that service over Tailscale and receives session updates as they happen. The running process and checkout stay on the host.
 
@@ -15,6 +15,8 @@ If you started Claude Code in a terminal, Fardesk can show its transcript and st
 Pairing gives the app a revocable token tied to its Tailscale device. The daemon runs under your user account on the host. You can pair the app directly with each computer or use an always-on computer as a hub for several hosts. Optional push alerts have a separate connection from the session traffic. The app’s demo mode lets you browse sample sessions before pairing.
 
 When Claude Code is waiting on a test choice, you can answer from your phone while the host stays awake and connected. The test then runs in the same checkout where the work started. For work that needs to move to another computer, [Wisp’s session handoff](/news/wisp-coding-agent-session-handoff/) picks up the session history and uncommitted edits on the new machine.
+
+For a first test, pair one computer and ask Claude Code to run a familiar test in a sample project. When the question appears on your phone, check which machine and project it belongs to. Reply there, then look for the result in the original session. That round trip checks both directions of the connection.
 
 ## Sources
 

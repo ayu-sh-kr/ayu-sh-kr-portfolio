@@ -1,10 +1,12 @@
-# Caramel-2 adds an unscripted laugh to a scripted phone call
+# Caramel-2 brings offline text-to-speech to Apple Silicon
 
 Thirty-seven seconds into a phone call, a son tries to tell his mother he never got to share the news himself. He starts again halfway through the sentence and laughs. Cloudy wrote “I didn’t” into the script twice. The laugh was Caramel-2’s own addition.
 
-## How Caramel-2 reads dialogue
+## How Caramel-2 voices scripted dialogue on a Mac
 
 Cloudy released **Caramel-2** on December 15. It’s a text-to-speech model that runs offline on Apple Silicon. A writer supplies the lines, picks one of two English voices and chooses how each line should sound. Its predecessor, Caramel-1, learned from recordings of people talking. Two copies could carry on an exchange, though even its creator found much of the dialogue hard to follow.
+
+Listen for how long the speaker holds the last word in each sample. If you’re fitting a line into a fixed gap in a video, changing the tone alone can put the next speaker’s cue out of time.
 
 Cloudy gave one voice the same five words twice. The happy take lasts less than two seconds. With the tone set to serious, the speaker takes a full three.
 
