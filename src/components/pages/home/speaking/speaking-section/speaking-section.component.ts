@@ -222,26 +222,29 @@ export class PortfolioSpeakingComponent extends BaseElement {
       <section id="speaking" class="layout-section" aria-labelledby="speaking-title">
         <div id="sp-head-wrap">
           <div id="sp-head-stage">
-            <div id="sp-head-inner">
-              <p class="motion-eyebrow mb-5">${speaking.eyebrow}</p>
-              <h2 id="speaking-title" class="sp-lead">
-                <span class="sp-fill">${speaking.headline}</span>
-              </h2>
-              <p class="sp-sub">${speaking.summary}</p>
-              <ul class="sp-proof">
-                ${speaking.formats.map((format) => html`<li>${format}</li>`)}
-              </ul>
+            <div id="sp-head-inner" class="layout-page">
+              <div>
+                <p class="motion-eyebrow mb-5">${speaking.eyebrow}</p>
+                <h2 id="speaking-title" class="sp-lead">
+                  <span class="sp-fill">${speaking.headline}</span>
+                </h2>
+              </div>
+              <div>
+                <p class="sp-sub">${speaking.summary}</p>
+                <ul class="sp-proof">
+                  ${speaking.formats.map((format) => html`<li>${format}</li>`)}
+                </ul>
+              </div>
             </div>
           </div>
         </div>
 
         <div class="speaking-content layout-page">
-          <div class="sp-topics">
+          <div class="sp-topics layout-grid-2">
             ${speaking.topics.map(
               (topic) => html`
                 <a class="topic motion-reveal" href="${speaking.topicLink.href}" data-tilt>
-                  <span class="topic-number">${topic.number}</span>
-                  <h3>${topic.title}</h3>
+                  <h3><span class="topic-number">${topic.number}</span> ${topic.title}</h3>
                   <p class="text-sm leading-6 text-(--muted-color)">${topic.body}</p>
                   <div class="mt-1 flex flex-wrap gap-2">
                     ${topic.chips.map((chip) => html`<span class="motion-chip">${chip}</span>`)}
@@ -253,9 +256,11 @@ export class PortfolioSpeakingComponent extends BaseElement {
           </div>
 
           <div class="sp-invite motion-reveal">
-            <h3 class="motion-title sp-invite-title">${speaking.invite.title}</h3>
-            <p class="mx-auto mt-4 max-w-xl leading-7 text-(--muted-color)">${speaking.invite.body}</p>
-            <div class="mt-8 flex flex-wrap justify-center gap-3">
+            <div class="layout-stack layout-stack-xs">
+              <h3 class="motion-title sp-invite-title">${speaking.invite.title}</h3>
+              <p class="leading-7 text-(--muted-color)">${speaking.invite.body}</p>
+            </div>
+            <div>
               <a
                 class="app-link app-link--button app-link--accent"
                 href="${speaking.invite.primaryCta.href}"

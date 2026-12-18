@@ -2,13 +2,40 @@ portfolio-services {
   display: block;
 }
 
-.service-row {
-  min-height: 22rem;
+portfolio-services .service-row {
+  display: grid;
+  align-items: baseline;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--layout-space-4);
   padding: var(--layout-pad-card);
   border: 1px solid var(--border-color);
   border-radius: var(--layout-radius-lg);
+  background: var(--surface-color);
 }
 
-.service-grid {
-  margin-block-start: var(--layout-space-8);
+portfolio-services .service-grid {
+  margin-block: var(--layout-space-7) var(--layout-space-5);
+}
+
+portfolio-services .app-link {
+  display: inline-block;
+  padding-block: var(--layout-space-3);
+}
+
+@media (min-width: 60rem) {
+  portfolio-services .service-heading {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--layout-space-5);
+    align-items: end;
+  }
+  portfolio-services .service-heading .motion-eyebrow {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 26rem) {
+  portfolio-services .service-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
