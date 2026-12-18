@@ -10,6 +10,8 @@ AMDA handles supported cuBLAS calls with its own GPU routines. For code embedded
 >
 > **cuBLAS** is NVIDIA’s linear algebra library for GPUs. An application can call it to multiply two matrices without supplying its own multiplication kernel.
 
+For example, a program might use a supported cuBLAS routine for matrix multiplication and then call a custom kernel available only as NVIDIA machine code. The first operation could work while the second blocks the entire job. Check the kernels your workload actually calls before comparing speeds.
+
 ## AMDA vs ROCm in llama.cpp
 
 On the MI300X, the maintainer compared CUDA and ROCm builds of the same llama.cpp revision using two 4-bit Qwen2.5-Instruct models. Each rate below is a five-run average in **tokens per second**. **Prompt processing** measures how fast the model reads the input. **Generation** measures how fast it writes the reply.

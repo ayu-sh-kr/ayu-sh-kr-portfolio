@@ -1,10 +1,10 @@
-# Workpiece turns Python CAD models into assembly videos
+# How Workpiece checks assembly paths in Python CAD models
 
-A sofa can fit perfectly in your living room and still get stuck in the doorway. Tobias Jacob ran into the same problem on a much smaller scale. In an early design for a model steam engine, a metal pin fit the joint it was meant to hold together. The surrounding parts left **no way to slide it in**.
+A 4 mm pin fits the joint in Tobias Jacob’s model steam engine. Try to install it after the surrounding parts are in place and the guide blocks the way. The fix is to **turn the crank 60°** before sliding the pin in.
 
 **Workpiece** is Jacob’s open-source tool for designing machines in 3D. It checks whether each part can move into place past the ones already installed, then turns those movements into a step-by-step assembly video.
 
-## Inside the steam engine
+## Why the assembled CAD model hides the problem
 
 One advantage of **computer-aided design (CAD)** is that you can slice through a machine on screen to see how the parts meet. In the cutaway below, follow the long arm from the left to the sliding block in the middle. The pin joins the two so the arm can pivot as the block slides back and forth.
 
@@ -14,7 +14,7 @@ One advantage of **computer-aided design (CAD)** is that you can slice through a
 
 The block slides inside a housing called a guide. In the [published design](https://github.com/geop-cad/Workpiece/blob/9115289d4f971796badcdafa37be43b5dbadf3a9/examples/steam_engine/frame_parts.py#L93-L106), a slot in the top lets the arm drop in. A second opening, **4.5 mm across**, gives the pin a way in from the side.
 
-## How the pin gets through
+## How rotating the crank clears the pin’s path
 
 The opening stays put while the joint moves. The engine’s [assembly instructions](https://github.com/geop-cad/Workpiece/blob/9115289d4f971796badcdafa37be43b5dbadf3a9/examples/steam_engine/assembly.py#L170-L173) call for turning the crank to **60°**. That lines up the holes so the 4 mm pin can slide through. In this close-up, the green pin follows that path through the guide.
 
