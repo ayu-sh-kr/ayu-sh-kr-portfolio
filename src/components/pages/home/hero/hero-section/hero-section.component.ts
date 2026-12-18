@@ -1,44 +1,35 @@
-import {TemplateResult, html} from "@ayu-sh-kr/dota-wrap/rendering";
 import { BaseElement, Component } from "@ayu-sh-kr/dota-wrap/core";
-import { portfolioContent } from "@app/data/portfolio-content.ts";
+import { html, type TemplateResult } from "@ayu-sh-kr/dota-wrap/rendering";
+import { portfolioContent, siteIdentity } from "@app/data/portfolio-content.ts";
 
+/** Shares case-study URLs with Selected work so both entry points stay in sync. */
 @Component({
   selector: "portfolio-hero",
   shadow: false,
 })
 export class PortfolioHeroComponent extends BaseElement {
-  constructor() {
-    super();
-  }
-
+  /** The contact row follows the introduction in reading order on both layouts. */
   render(): TemplateResult {
-    const { hero } = portfolioContent;
+    const { hero, work } = portfolioContent;
 
     return html`
-      <div id="hero-wrap" class="layout-hero-pin-wrap layout-hero-pin-wrap--long">
-        <section class="layout-hero-pin-stage hero-stage" aria-labelledby="hero-title">
-          <div id="hero-inner" class="layout-content layout-stack layout-stack-lg text-center">
-            <p class="motion-eyebrow">${hero.eyebrow}</p>
-            <h1 id="hero-title" class="motion-display layout-center">
-              ${hero.titleBeforeAccent} <span class="text-(--primary-color)">${hero.accent}</span>
-            </h1>
-            <p
-              class="layout-center layout-measure text-[length:var(--type-lede-size)] leading-[var(--type-lede-leading)] text-(--muted-color)"
-            >
-              ${hero.summary}
-            </p>
-            <div class="layout-row layout-row-tight justify-center">
-              <a class="app-link app-link--button app-link--ink" href="${hero.primaryCta.href}"
-                >${hero.primaryCta.label}</a
-              >
-              <a class="app-link app-link--button app-link--ghost" href="${hero.secondaryCta.href}"
-                >${hero.secondaryCta.label}</a
-              >
-            </div>
-          </div>
-          <scroll-hint></scroll-hint>
-        </section>
-      </div>
+      <section class="home-intro" aria-labelledby="hero-title">
+        <img
+          src="/images/ayush-seated.webp"
+          alt="Illustration of ${siteIdentity.fullName}"
+          width="600"
+          height="750"
+          fetchpriority="high"
+        />
+        <div>
+          <h1 id="hero-title">${hero.greeting} <span>${hero.name}</span></h1>
+          <p>
+            ${hero.introduction} <a href="${work.sacrena.href}">${work.sacrena.title}’s</a>
+            ${hero.connection} <a href="${work.dota.href}">${work.dota.title}</a>, ${hero.closing}
+          </p>
+        </div>
+        <portfolio-contact data-analytics-section="home_contact"></portfolio-contact>
+      </section>
     `;
   }
 }

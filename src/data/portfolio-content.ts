@@ -11,29 +11,11 @@ export const siteIdentity = {
 
 export const portfolioContent = {
   seo: {
-    title: `${siteIdentity.fullName} — Tech & Product Builder | Websites, Apps & AI`,
-    description:
-      "Ayush Kumar Jaiswal designs and builds websites, product dashboards, event forms, Meta app integrations, AI features, and the systems behind them.",
-    keywords: [
-      "Ayush",
-      siteIdentity.name,
-      siteIdentity.fullName,
-      "Tech Consultant",
-      "Product Builder",
-      "Website Developer",
-      "Dashboard Developer",
-      "Event Registration Forms",
-      "Meta App Integration",
-      "Web Application Developer",
-      "Kotlin",
-      "Spring Boot",
-      "AWS",
-      "PostgreSQL",
-      "Redis",
-      "Freelance Technology Consultant",
-    ],
-    ogTitle: `${siteIdentity.fullName} (Ayush Kumar) — Tech & Product Builder`,
-    ogDescription: "Websites, dashboards, event flows, Meta integrations, AI features, and the technology that makes them work.",
+    title: `${siteIdentity.fullName} — Backend Engineer`,
+    description: "Ayush Kumar Jaiswal builds backend systems and maintains Dota Wrap. Explore his work on Sacrena, open-source projects and writing about software.",
+    keywords: [siteIdentity.fullName, siteIdentity.name, siteIdentity.brand, "Backend engineer", "Kotlin", "Spring Boot", "AWS", "Dota Wrap"],
+    ogTitle: `${siteIdentity.fullName} — Backend Engineer`,
+    ogDescription: "Selected projects, open-source work and writing by Ayush.",
   } satisfies PageSeoContent,
   nav: {
     logo: siteIdentity.brand,
@@ -46,13 +28,11 @@ export const portfolioContent = {
     ],
   },
   hero: {
-    eyebrow: "Web · product · platforms · AI",
-    titleBeforeAccent: "Technology that helps ideas",
-    accent: "move.",
-    summary:
-      "I design and build the technology around a real need: brand websites, dashboards, event registration flows, Meta app integrations, AI features, and the platforms behind them.",
-    primaryCta: { label: "View selected work", href: "#work-wrap" },
-    secondaryCta: { label: "Contact me", href: "#contact" },
+    greeting: "Hi, I’m",
+    name: "Ayush.",
+    introduction: "I’m a backend engineer. I built",
+    connection: "APIs and maintain",
+    closing: "the library behind this site.",
   },
   error: {
     seo: {
