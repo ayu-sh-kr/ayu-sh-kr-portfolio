@@ -4,7 +4,7 @@ A quick “yeah” in the middle of a conversation usually means the speaker sho
 
 Google’s [Gemini Live Duplex 1](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/) can keep talking through a brief acknowledgment and pause for a correction. This is **full-duplex audio** at work. The model listens while it speaks and can follow a live camera feed throughout the exchange.
 
-Google released the preview on December 16, the same day Meta introduced **Muse Image 2** and **Muse Video 2**. Perplexity published the weights for **Hydra 1 Flash** along with the software that lets several copies of the model research a question together.
+Google released the preview on December 16, the same day Meta introduced **Muse Image 2** and **Muse Video 2**. Perplexity published the weights for **Hydra 1 Flash** along with the software that lets several copies of the model research a question together. On December 17, Mistral released previews of **Mistral 5 Nano** and **Mistral 5 Flash**.
 
 ## How Gemini Live Duplex 1 differs from Gemini Live 1
 
@@ -31,6 +31,12 @@ In one of [Perplexity’s multi-agent research experiments](https://www.perplexi
 The four agents were all running [Hydra 1 Flash](https://huggingface.co/perplexity-ai/hydra-1-flash), a model Perplexity trained on top of GLM-5.3-Flash. Each has its own conversation history, but they share files and a message board. Perplexity had asked just one of them to coordinate the work. The others began handing out assignments too.
 
 On Perplexity’s WANDR web research benchmark, a single agent scored **65.5%** and a team of four scored **80.6%**. Both ran at the high reasoning setting. Perplexity put the estimated time per task at 97 minutes for one agent and 69 minutes for four. Eight agents scored higher again, at a higher total cost.
+
+## Mistral puts Nano and Flash to work on its own code
+
+To [test its two new models](https://mistral.ai/news/mistral-5/), Mistral turned 200 pull requests its engineers had already merged into coding tasks. The company kept those changes out of the training data. On that test, [Mistral 5 Flash](https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview) solved **77% of the tasks**, up from **60%** for Mistral Large 4 in October.
+
+The smaller [Mistral 5 Nano](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview) also beat Large 4 on the same test, according to Mistral. Nano runs on a single NVIDIA H100 or H200 GPU. Mistral lists eight H100s or four H200s for Flash.
 
 ## Decision models for email, video and tables
 
@@ -61,6 +67,7 @@ On a live call, Duplex has to make that timing decision while the other person i
 | Meta Muse Image 2 and Muse Video 2 | Muse app and Meta Model API |
 | Lyria 4 | Flow Music, AI Studio and the Gemini API; early preview in the Gemini app for eligible Google AI Ultra subscribers |
 | Perplexity Hydra 1 Flash | MIT-licensed weights on Hugging Face |
+| Mistral 5 Nano and Flash | Preview on Mistral’s API; weights on Hugging Face under Mistral’s open-weight license |
 | Guardian 1 Decider | Perplexity Decisions and Batch APIs |
 | Gemini Decision 2 | Google’s Decisions API |
 | Kumo-Labs, Tucano 3 and Phonon Small | Downloads on Hugging Face |
