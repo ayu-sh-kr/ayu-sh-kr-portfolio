@@ -89,44 +89,23 @@ export const portfolioContent = {
       meta: "Freelance · open source · web & product · IST (UTC+5:30)",
     },
   ],
-  work: [
-    {
-      eyebrow: "Open source · maintainer",
-      title: "Dota Wrap",
-      body: "A typed toolkit for building applications with native web components. It also provides the foundation for this portfolio.",
-      chips: ["Web Components", "TypeScript", "Vite"],
-      link: { label: "View the package", href: "https://www.npmjs.com/package/@ayu-sh-kr/dota-wrap", external: true },
-    },
-    {
-      eyebrow: "Product platform",
+  work: {
+    sacrena: {
       title: "Sacrena",
-      body: "The product platform for a growing dating application, covering APIs, data, security, deployment, AWS infrastructure, and dependable operations.",
-      chips: ["Product platform", "Kotlin", "AWS", "PostgreSQL", "Redis"],
-      link: { label: "Discuss a product build", href: "#contact", external: false },
+      body: "Sign-in, scheduled jobs and cloud infrastructure for a dating app.",
+      href: "/showcase/sacrena/",
     },
-    {
-      eyebrow: "Agentic systems",
-      title: "Production AI agents",
-      body: "Focused agent workflows that connect language models to product capabilities, operational tools, and explicit safeguards.",
-      chips: ["Spring AI", "LangChain", "AWS"],
-      link: { label: "Ask about selected work", href: "#contact", external: false },
+    dota: {
+      title: "Dota Wrap",
+      body: "An open-source TypeScript library for building web components.",
+      href: "/showcase/dota-wrap/",
     },
-    {
-      eyebrow: "Brand & product web",
-      title: "Webingo",
-      body: "An end-to-end web engagement covering brand presence, product experience, frontend delivery, and the technology that supports it.",
-      chips: ["Brand website", "Product", "Web"],
-      link: { label: "Visit Webingo", href: "https://webingo-frontend-six.vercel.app/", external: true },
+    restaurant: {
+      title: "Restaurant OMS",
+      body: "A shared order tracker for servers and kitchen staff.",
+      href: "/showcase/restaurant-oms/",
     },
-    {
-      eyebrow: "Selected engagements",
-      title: "Work with me",
-      body: "I take on focused technology work: brand websites, dashboards, event forms, Meta app integrations, AI features, and the systems that support them.",
-      chips: ["Web & product", "Integrations", "Fixed scope", "Retainer"],
-      link: { label: "Discuss an engagement", href: "#contact", external: false },
-      cta: true,
-    },
-  ],
+  },
   editorial: {
     dispatch: {
       eyebrow: "News & analysis",
