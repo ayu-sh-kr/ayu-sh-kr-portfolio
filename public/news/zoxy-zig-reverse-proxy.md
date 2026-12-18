@@ -1,43 +1,53 @@
-# Zoxy is a Zig reverse proxy with a fixed memory budget
+# Zoxy fixes a retry bug that could send the same POST twice
 
-If an API slows down, its reverse proxy has to hold more requests open while it waits. A burst can fill those connection slots before any of the requests finish. **Zoxy**, an open-source reverse proxy and load balancer written in Zig, reserves that capacity at startup and turns new work away when it runs out.
+An order can go through even when the checkout page shows a `502 Bad Gateway`. The store’s server may have saved the order and lost the connection before it could send back a confirmation.
 
-Version **2.3.1**, released December 15, also changed what happens when a backend closes a reused connection without replying. Zoxy no longer replays a `POST` in that case: the backend may already have processed it. An order can still have been placed even if the caller sees a `502`.
+**Zoxy**, an open-source reverse proxy written in Zig, could send the order a second time if the reply went missing on a reused connection. [Version 2.3.1](https://github.com/zoxy-io/zoxy/releases/tag/v2.3.1), released December 15, stops that automatic replay of `POST` requests over HTTP/1.1 and HTTP/2.
 
-## What happens when the pools fill?
+## How an order reaches the right server
 
-Zoxy sits in front of the backend servers and chooses where to send incoming requests. One thread handles network I/O on each process using Linux’s `io_uring`, which lets it submit and complete I/O without waiting on one socket at a time. Connection slots and buffers come from **fixed pools**. When a pool is full, Zoxy rejects new work rather than growing the pool. The exact response depends on where it runs out of room: an HTTP request can get a `503`, while a new connection can be reset.
+A checkout app might send all its requests to `api.shop.example`. If the app uses [Rustle, a forward proxy written in Rust](/news/rustle-forward-proxy-benchmarks/), Rustle connects to that host on its behalf. For plain HTTP requests, each Rustle worker keeps its own pool of open connections. Reusing one saves the round trip needed to open a new TCP connection.
 
-Before starting the proxy, `zoxy --check zoxy.json` shows how much memory the configuration reserves and how many file descriptors it needs, without opening a listener. Production use targets **Linux 6.1 or later**; the macOS build is for development.
+On the store’s side, **Zoxy chooses the server**. Its routing rules can send `POST /orders` to the checkout servers and `GET /products` to the catalogue servers, both under the same hostname.
 
-## What the one-core benchmark measured
+By default, Zoxy samples two checkout servers and picks the one with fewer requests in progress. If one is handling 12 orders and the other just three, the next order goes to the second. As a slow server falls behind, it receives fewer new orders.
 
-In its [December 18 HTTP/1.1 run](https://github.com/zoxy-io/benchmark/actions/runs/50220107761) (`20261218-035023`), the project gave each proxy one CPU core and ramped traffic over five minutes across 1,000 connections. Every request fetched the same **10 KiB response**. The table records that one run; the project’s dashboard updates nightly.
+With a cap of 12 requests per server, Zoxy skips the first server until a request finishes. Once every checkout server reaches that limit, Zoxy returns `503 Service Unavailable`.
+
+The proxy has limits of its own. Each Zoxy process handles network traffic on one thread through Linux’s `io_uring` interface and reserves its connection slots and buffers at startup. When all connection slots are taken, it resets new connections.
+
+## How much traffic can Zoxy handle on one core?
+
+In [Zoxy’s December 18 benchmark](https://github.com/zoxy-io/benchmark/actions/runs/50220107761), the team configured all five reverse proxies to use **round robin**. Each proxy ran on one core and sent HTTP/1.1 requests to four servers in turn. Traffic rose from 200 to 40,000 requests per second over five minutes across 1,000 connections. Every response was 10 KiB.
+
+The sustained rate is the highest throughput each proxy reached while serving at least 90% of incoming requests. The team measured latency at about 2,000 requests per second. The **p99** column gives the time within which 99 out of 100 requests finished.
 
 <div class="benchmark-table">
 
-| Proxy | Max sustained requests/s | Peak container memory |
-| :--- | ---: | ---: |
-| Zoxy 2.3.1 | 20,900 | 162.2 MiB |
-| nginx 1.31 | 17,100 | 64.4 MiB |
-| HAProxy 3.4.9 | 15,700 | 132.0 MiB |
-| Pingora 0.9 | 9,800 | 59.0 MiB |
-| Envoy 1.40.2 | 7,000 | 92.3 MiB |
+| Proxy | Max sustained req/s | Median | p99 | Peak container memory |
+| :--- | ---: | ---: | ---: | ---: |
+| Zoxy 2.3.1 | 20,900 | 0.48 ms | 1.89 ms | 162.2 MiB |
+| nginx 1.31 | 17,100 | 0.53 ms | 1.00 ms | 64.4 MiB |
+| HAProxy 3.4.9 | 15,700 | 0.51 ms | 2.19 ms | 132.0 MiB |
+| Pingora 0.9 | 9,800 | 0.52 ms | 0.90 ms | 59.0 MiB |
+| Envoy 1.40.2 | 7,000 | 0.65 ms | 1.23 ms | 92.3 MiB |
 
 </div>
 
-Zoxy sustained about **22% more requests per second than nginx** in that run and used about **2.5× the peak container memory**, including kernel overhead such as socket buffers. Reserving memory up front makes the proxy’s own pools predictable. It doesn’t make the container smaller.
+Zoxy sustained **3,800 more requests per second** than nginx, a 22% lead. Its median response arrived slightly sooner, though nginx had a lower p99 and used less than half as much memory at peak.
 
-## How Zoxy compares with Rustle
+## When Zoxy can try another server
 
-[Rustle, the Rust forward proxy covered earlier](/news/rustle-forward-proxy-benchmarks/), keeps each connection on one Tokio worker. Zoxy also keeps I/O under one owner, but it scales by running separate processes and fixes each process’s pool sizes at startup. The two proxies sit on different sides of the request: Rustle relays **outgoing client traffic**, while Zoxy directs **incoming traffic** to the servers behind it. Rustle’s published 1 KB forward-proxy result measures a different workload from Zoxy’s 10 KiB reverse-proxy test.
+If a checkout server refuses a new connection, it hasn’t received the order yet. With retries enabled, Zoxy can try another HTTP/1.1 server within the original connection deadline.
 
-For an API that gets sudden bursts, the useful next test is to size the pools for its normal traffic, slow an upstream down and see which requests still complete when new ones start getting rejected.
+In the [regression test for Zoxy 2.3.1](https://github.com/zoxy-io/zoxy/pull/545/files), the connection fails a little later. A server answers a `GET`, reads a complete `POST` over the same connection, then hangs up without replying. The test checks that the client gets a `502` and the server sees the `POST` **only once**.
+
+The customer may still have to check their order history after a `502`. A lost confirmation, though, is no longer enough for Zoxy to submit the order again.
 
 ## Sources
 
-- [Zoxy 2.3.1 release notes](https://github.com/zoxy-io/zoxy/releases/tag/v2.3.1)
-- [Zoxy architecture and scaling model](https://zoxy.io/)
-- [Pool limits and saturation behaviour](https://zoxy.io/docs/limits/)
-- [December 18 benchmark run and artifact](https://github.com/zoxy-io/benchmark/actions/runs/50220107761)
-- [HTTP/1.1 benchmark methodology and latest results](https://zoxy.io/bench/)
+- [Rustle’s connection pools and worker model](https://github.com/EdouardCourty/rustle#readme)
+- [Zoxy’s HTTP routing rules](https://zoxy.io/docs/routing/) and [load balancing policies](https://zoxy.io/docs/clusters-and-load-balancing/)
+- [Per-server limits](https://zoxy.io/docs/per-endpoint-in-flight-cap/) and [memory pools](https://zoxy.io/docs/limits/)
+- [Connection retries and replay rules](https://zoxy.io/docs/retrying-a-refused-dial/)
+- [HTTP/1.1 benchmark methodology and results](https://zoxy.io/bench/)
