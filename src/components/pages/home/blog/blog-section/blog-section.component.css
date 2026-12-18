@@ -1,0 +1,106 @@
+portfolio-blog .editorial-blog {
+  min-block-size: 0;
+  padding-block: var(--layout-section-md);
+}
+
+portfolio-blog .blog-section-header,
+portfolio-blog .blog-reading-grid {
+  display: grid;
+  align-items: end;
+  gap: var(--layout-space-5);
+}
+
+portfolio-blog .blog-section-archive {
+  display: grid;
+  justify-items: start;
+  gap: var(--layout-space-1);
+  color: var(--muted-color);
+  font-size: var(--type-compact-size);
+}
+
+portfolio-blog .blog-section-archive span,
+portfolio-blog .blog-read-time {
+  font-variant-numeric: tabular-nums;
+}
+
+portfolio-blog .blog-reading-grid {
+  align-items: stretch;
+}
+
+portfolio-blog .home-blog-featured,
+portfolio-blog .blog-reading-list {
+  display: grid;
+  align-content: start;
+  gap: var(--layout-space-4);
+  min-inline-size: 0;
+}
+
+portfolio-blog .home-blog-featured {
+  border: 1px solid var(--border-color);
+  border-radius: var(--layout-radius-lg);
+  background: var(--surface-color);
+  padding: var(--layout-pad-card);
+  align-content: space-between;
+  gap: var(--layout-space-6);
+}
+
+portfolio-blog .home-blog-featured-label {
+  justify-self: start;
+}
+
+portfolio-blog .home-blog-featured-story {
+  display: grid;
+  gap: var(--layout-space-3);
+}
+
+portfolio-blog .home-blog-featured h3 {
+  max-inline-size: 23ch;
+  font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+  font-weight: var(--type-control-weight);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+portfolio-blog .blog-reading-list {
+  padding-block-start: var(--layout-space-2);
+}
+
+portfolio-blog .blog-reading-list ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  border-block-start: 1px solid var(--border-color);
+}
+
+portfolio-blog .blog-reading-list li {
+  display: grid;
+  gap: var(--layout-space-2);
+  padding-block: var(--layout-space-4);
+  border-block-end: 1px solid var(--border-color);
+}
+
+portfolio-blog .blog-reading-list h4 {
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+portfolio-blog .blog-read-time {
+  color: var(--muted-color);
+  font-size: var(--type-compact-size);
+}
+
+@media (min-width: 48rem) {
+  portfolio-blog .blog-section-header {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  portfolio-blog .blog-section-archive {
+    justify-items: end;
+  }
+
+  portfolio-blog .blog-reading-grid {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4rem);
+  }
+}

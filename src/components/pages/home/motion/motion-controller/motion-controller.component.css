@@ -1,3 +1,7 @@
+portfolio-motion-controller {
+  display: contents;
+}
+
 .motion-eyebrow {
   color: var(--primary-color-strong);
   font-size: var(--type-eyebrow-size);
@@ -52,4 +56,28 @@
   height: 100vh;
   height: 100svh;
   overflow: hidden;
+}
+
+#hero-inner,
+.work-rail {
+  will-change: transform;
+}
+
+.motion-reveal {
+  opacity: 0;
+  transform: translateY(1.5rem);
+  transition: opacity 700ms ease, transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.motion-reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }

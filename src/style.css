@@ -78,11 +78,14 @@
 @import "./components/pages/offline/shell/offline-page/offline-page.component.css";
 @import "./components/pages/offline/hero/offline-hero/offline-hero.component.css";
 @import "./components/pages/offline/troubleshoot/offline-troubleshoot/offline-troubleshoot.component.css";
-@import "./pages/home.page.css";
 @import "./components/pages/home/hero/hero-section/hero-section.component.css";
+@import "./components/pages/home/journey/journey-section/journey-section.component.css";
 @import "./components/pages/home/motion/motion-controller/motion-controller.component.css";
 @import "./components/pages/home/projects/projects-section/projects-section.component.css";
 @import "./components/pages/home/editorial/editorial-section.css";
+@import "./components/pages/home/dispatch/dispatch-section/dispatch-section.component.css";
+@import "./components/pages/home/blog/blog-section/blog-section.component.css";
+@import "./components/pages/home/speaking/speaking-section/speaking-section.component.css";
 @import "./components/pages/pricing/hero/pricing-hero/pricing-hero.component.css";
 @import "./components/pages/pricing/service-switch/pricing-switch/pricing-switch.component.css";
 @import "./components/pages/pricing/build/build-offering/build-offering.component.css";
@@ -127,6 +130,8 @@
 @import "./components/pages/coffee/closing/coffee-closing/coffee-closing.component.css";
 @import "./components/pages/coffee/sticky/coffee-sticky/coffee-sticky.component.css";
 @import "./pages/pricing/pricing.page.css";
+@import "./components/pages/home/skills/skills-section/skills-section.component.css";
+@import "./components/pages/home/services/services-section/services-section.component.css";
 @import "./components/pages/home/contact/about-contact-section/about-contact-section.component.css";
 @import "./components/pages/cards/utils/card-page-header/card-page-header.component.css";
 @import "./components/pages/cards/reach-out/reach-out-card-deck.component.css";

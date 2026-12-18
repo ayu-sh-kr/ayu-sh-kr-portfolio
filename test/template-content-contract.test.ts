@@ -79,15 +79,14 @@ it("shows the published reading estimate after each curated Dispatch headline", 
   const root = document.createElement("div");
   const view = render(root, new PortfolioDispatchComponent().render());
   const {stories, readTimeLabel} = portfolioContent.editorial.dispatch;
-  const estimates = [...root.querySelectorAll(".dispatch-story h3 + .home-story-meta")];
+  const estimates = [...root.querySelectorAll(".dispatch-story h3 + .dispatch-read-time")];
 
   expect(estimates.map((estimate) => estimate.textContent?.trim())).toEqual(stories.map(({slug}) => {
     const note = getNewsNote(slug);
     expect(note).toBeDefined();
-    return `Dispatch · ${note!.minutes} ${readTimeLabel}`;
+    return `${note!.minutes} ${readTimeLabel}`;
   }));
-  expect([...root.querySelectorAll(".dispatch-story h3 a")].map((link) => link.getAttribute("href")))
-    .toEqual(stories.map(({slug}) => `/news/${slug}/`));
+  expect(root.querySelector(".dispatch-sponsor .dispatch-read-time")).toBeNull();
   view.dispose();
 });
 
@@ -102,7 +101,8 @@ it("features the newest published Blog post even if it is added at the end of th
   catalog.push(incoming);
   try {
     const view = render(root, component.render());
-    const [featured, ...recent] = root.querySelectorAll("#blog .home-story h3 a");
+    const featured = root.querySelector("#blog .home-blog-featured h3 a");
+    const recent = [...root.querySelectorAll("#blog .blog-reading-list li a")];
     expect(featured?.getAttribute("href")).toBe(getBlogPath(incoming.slug));
     expect(recent.map((link) => link.getAttribute("href"))).toEqual([first, second].map((post) => getBlogPath(post!.slug)));
     view.dispose();

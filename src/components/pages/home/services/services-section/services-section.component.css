@@ -1,0 +1,14 @@
+portfolio-services {
+  display: block;
+}
+
+.service-row {
+  min-height: 22rem;
+  padding: var(--layout-pad-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--layout-radius-lg);
+}
+
+.service-grid {
+  margin-block-start: var(--layout-space-8);
+}

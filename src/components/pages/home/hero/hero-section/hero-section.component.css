@@ -1,77 +1,26 @@
-.home-intro {
-  display: grid;
-  grid-template-columns: 33.5% minmax(0, 1fr);
-  gap: var(--layout-space-5) clamp(0.75rem, 4.6vw, 2rem);
-  align-items: center;
-  padding-block: clamp(2rem, 10vw, 3rem);
+/* Home-page hero; complements the shared pinned-hero layout and its reduced-motion fallback. */
+portfolio-hero {
+  display: block;
 }
 
-.home-intro img {
-  inline-size: 100%;
-  block-size: auto;
-  border-radius: var(--layout-radius-sm);
+.hero-stage {
+  text-align: center;
 }
 
-.home-intro h1 {
-  font-size: clamp(1.7rem, 8.85vw, 3.25rem);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.05em;
-}
-
-.home-intro p {
-  margin-block-start: var(--layout-space-3);
-  font-size: clamp(0.97rem, 4.35vw, 1.25rem);
-  line-height: 1.44;
-  letter-spacing: -0.018em;
-  color: var(--home-copy);
-}
-
-.home-intro h1 span,
-.home-intro p a {
-  color: var(--home-accent);
-}
-
-.home-intro p a {
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 0.12em;
-}
-
-.home-intro portfolio-contact {
-  grid-column: 1 / -1;
-}
-
-@media (min-width: 700px) {
-  .home-intro {
-    grid-template-columns: 26.4% minmax(0, 1fr);
-    column-gap: 8.2%;
-    row-gap: var(--layout-space-6);
-    padding-block: var(--layout-space-7) clamp(3rem, 5.3vw, 4.25rem);
+@media (prefers-reduced-motion: reduce) {
+  #hero-wrap {
+    block-size: auto;
   }
 
-  .home-intro img {
-    grid-row: 1 / 3;
-    border-radius: var(--layout-radius-md);
+  .hero-stage {
+    position: static;
+    min-block-size: auto;
+    padding-block: 14vh;
+    overflow: visible;
   }
 
-  .home-intro > div {
-    align-self: end;
-  }
-
-  .home-intro h1 {
-    font-size: clamp(3rem, 6vw, 3.875rem);
-  }
-
-  .home-intro p {
-    margin-block-start: var(--layout-space-4);
-    font-size: clamp(1.125rem, 2.35vw, 1.375rem);
-    line-height: 1.5;
-    text-wrap: pretty;
-  }
-
-  .home-intro portfolio-contact {
-    grid-column: 2;
-    align-self: start;
+  #hero-inner {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

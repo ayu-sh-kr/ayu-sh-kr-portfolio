@@ -176,9 +176,9 @@ export const showcaseSeo: PageSeoContent = {
 /** Authored copy for the showcase landing-page hero. */
 export const showcaseHeroContent = {
   eyebrow: "Showcase",
-  titleBeforeAccent: "Selected",
-  titleAccent: "projects",
-  summary: "A closer look at the APIs, websites and open-source tools I’ve built, and the decisions behind them.",
+  titleBeforeAccent: "Things I’ve designed, built, and",
+  titleAccent: "shipped.",
+  summary: "From brand websites and product dashboards to Meta integrations, platform work, open-source tooling, and client projects, these are the things that made it out into the world.",
   counts: {
     projects: "projects",
     openSource: "open source",

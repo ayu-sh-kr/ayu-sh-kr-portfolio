@@ -1,0 +1,376 @@
+portfolio-dispatch .dispatch-stage .motion-title {
+  max-width: 26ch;
+  font-size: clamp(2.15rem, 5vw, 4.3rem);
+  text-wrap: balance;
+}
+
+portfolio-dispatch .dispatch-section {
+  --dispatch-travel: clamp(16rem, 42svh, 28rem);
+  --dispatch-sticky-top: var(--layout-nav-h);
+
+  min-block-size: 0;
+  align-content: start;
+}
+
+portfolio-dispatch .dispatch-stage {
+  display: grid;
+  gap: var(--layout-space-4);
+
+  position: static;
+  block-size: auto;
+  overflow: visible;
+}
+
+portfolio-dispatch .dispatch-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--layout-space-2) var(--layout-space-4);
+  font-size: var(--type-compact-size);
+}
+
+portfolio-dispatch .dispatch-actions .dispatch-count {
+  color: var(--muted-color);
+  font-size: var(--type-compact-size);
+  font-variant-numeric: tabular-nums;
+}
+
+portfolio-dispatch .dispatch-ledger {
+  min-inline-size: 0;
+}
+
+portfolio-dispatch .dispatch-stories {
+  display: grid;
+  gap: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+portfolio-dispatch .dispatch-panel {
+  padding-block: var(--layout-space-3);
+  min-inline-size: 0;
+}
+
+portfolio-dispatch .dispatch-story-copy {
+  display: grid;
+  gap: var(--layout-space-2);
+}
+
+portfolio-dispatch .dispatch-panel h3 {
+  max-inline-size: 25ch;
+  font-size: clamp(1.4rem, 3vw, 2.5rem);
+  font-weight: var(--type-control-weight);
+  line-height: 1.15;
+  text-wrap: pretty;
+}
+
+portfolio-dispatch .dispatch-story h3 {
+  font-weight: 500;
+}
+
+portfolio-dispatch .dispatch-read-time {
+  color: var(--muted-color);
+  font-size: var(--type-compact-size);
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+}
+
+portfolio-dispatch .dispatch-stage .editorial-summary {
+  max-inline-size: 45ch;
+}
+
+portfolio-dispatch .dispatch-panel {
+  border-block-start: 1px solid var(--border-color);
+}
+
+portfolio-dispatch .dispatch-section:not([data-dispatch-stepped]) :is(
+  .dispatch-desktop-intro, .dispatch-story-label, .dispatch-sponsor
+),
+portfolio-dispatch .dispatch-section:not([data-dispatch-stepped])
+  .dispatch-story:not(:first-child) .editorial-summary {
+  display: none;
+}
+
+@media (min-width: 48rem) {
+  portfolio-dispatch .dispatch-section:not([data-dispatch-stepped]) .dispatch-story:where(:first-child) {
+    padding-block: var(--layout-space-4);
+  }
+
+  portfolio-dispatch .dispatch-section:not([data-dispatch-stepped]) .dispatch-story:where(:not(:first-child)) h3 {
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    line-height: 1.4;
+    max-inline-size: none;
+  }
+}
+
+portfolio-dispatch .dispatch-section:not([data-dispatch-stepped]) .dispatch-panel h3 a {
+  display: inline-flex;
+  min-block-size: 2.75rem;
+  align-items: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  portfolio-dispatch .dispatch-story-copy.motion-reveal[data-reveal-observed]:not(.is-in, :focus-within) {
+    opacity: 0.55;
+    transform: translateX(0.55rem);
+  }
+}
+
+@media (min-width: 48rem) and (min-height: 35rem) and (orientation: landscape) {
+  portfolio-dispatch .dispatch-section:not([data-dispatch-stepped]) .dispatch-stories {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    column-gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: start;
+  }
+
+  portfolio-dispatch .dispatch-section:not([data-dispatch-stepped]) .dispatch-story:where(:first-child) {
+    grid-row: span 2;
+  }
+}
+
+/* Desktop-site mode can widen the viewport without giving a touch device a mouse. */
+@media (min-width: 54rem) and (pointer: coarse) {
+  portfolio-dispatch .dispatch-section:not([data-dispatch-stepped]) .dispatch-stage {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "intro stories"
+      "links stories";
+    column-gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+
+  portfolio-dispatch .dispatch-section:not([data-dispatch-stepped]) .editorial-header {
+    grid-area: intro;
+  }
+
+  portfolio-dispatch .dispatch-section:not([data-dispatch-stepped]) .dispatch-actions {
+    grid-area: links;
+  }
+
+  portfolio-dispatch .dispatch-section:not([data-dispatch-stepped]) .dispatch-ledger {
+    grid-area: stories;
+  }
+
+  portfolio-dispatch .dispatch-section:not([data-dispatch-stepped]) .dispatch-stories {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  portfolio-dispatch .dispatch-section:not([data-dispatch-stepped]) .dispatch-story {
+    grid-row: auto;
+    padding-block: var(--layout-space-2);
+  }
+
+  portfolio-dispatch .dispatch-section:not([data-dispatch-stepped]) .dispatch-story h3 {
+    max-inline-size: none;
+    font-size: clamp(1rem, 1.85vw, 1.25rem);
+    line-height: 1.4;
+  }
+
+  portfolio-dispatch .dispatch-section:not([data-dispatch-stepped]) .dispatch-story .editorial-summary {
+    display: none;
+  }
+}
+
+portfolio-dispatch .dispatch-sponsor .app-link {
+  justify-self: start;
+  margin-block-start: var(--layout-space-2);
+}
+
+portfolio-dispatch .dispatch-picker {
+  display: none;
+}
+
+portfolio-dispatch [data-dispatch-stepped] {
+  padding: 0 var(--layout-gutter) var(--layout-section-md);
+}
+
+/* Scroll travel belongs to the wrapper's content box, not its padding. */
+portfolio-dispatch [data-dispatch-stepped] .dispatch-track::after {
+  display: block;
+  block-size: calc(var(--dispatch-travel) * (var(--dispatch-panel-count) - 1));
+  content: "";
+}
+
+portfolio-dispatch [data-dispatch-stepped] .dispatch-stage {
+  position: sticky;
+  inset-block-start: var(--dispatch-sticky-top);
+  min-block-size: calc(100svh - var(--dispatch-sticky-top));
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "intro stories"
+    "links stories";
+  align-content: center;
+  column-gap: clamp(2rem, 5vw, 5rem);
+  padding-block: var(--layout-space-5);
+}
+
+portfolio-dispatch [data-dispatch-stepped] .editorial-header {
+  grid-area: intro;
+  align-self: end;
+}
+
+portfolio-dispatch [data-dispatch-stepped] .dispatch-ledger {
+  grid-area: stories;
+  align-self: center;
+}
+
+portfolio-dispatch [data-dispatch-stepped] .dispatch-actions {
+  grid-area: links;
+  align-self: start;
+}
+
+portfolio-dispatch [data-dispatch-stepped] :is(
+  .dispatch-compact-sponsor, .dispatch-compact-archive, .dispatch-compact-stories-label
+),
+portfolio-dispatch .dispatch-section:not([data-dispatch-stepped]) .dispatch-desktop-archive {
+  display: none;
+}
+
+portfolio-dispatch .dispatch-section:not([data-dispatch-stepped]) .dispatch-actions {
+  align-items: center;
+}
+
+portfolio-dispatch .dispatch-actions .dispatch-compact-sponsor {
+  min-block-size: 2.75rem;
+}
+
+portfolio-dispatch .dispatch-compact-stories-label {
+  margin-block-end: var(--layout-space-2);
+}
+
+portfolio-dispatch [data-dispatch-stepped] .dispatch-story-copy.motion-reveal {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+/* Share one slot so the heading and picker do not jump between panel heights. */
+portfolio-dispatch [data-dispatch-stepped] .dispatch-panel {
+  grid-area: 1 / 1;
+  border-block-start: 0;
+  visibility: hidden;
+}
+
+portfolio-dispatch [data-dispatch-stepped] .dispatch-panel.is-current {
+  opacity: var(--dispatch-reveal-opacity, 1);
+  transform: translate3d(var(--dispatch-reveal-x, 0px), 0, 0) scale(var(--dispatch-reveal-scale, 1));
+  transform-origin: left center;
+  visibility: visible;
+}
+
+portfolio-dispatch [data-dispatch-stepped] .dispatch-picker {
+  display: flex;
+  align-items: center;
+  gap: var(--layout-space-2);
+  margin-block-start: var(--layout-space-3);
+}
+
+portfolio-dispatch .dispatch-picker button {
+  display: grid;
+  place-items: center;
+  padding-inline: var(--layout-space-2);
+  min-inline-size: 2.75rem;
+  min-block-size: 2.75rem;
+  border-block-end: 2px solid var(--border-color);
+  color: var(--muted-color);
+  cursor: pointer;
+  font-size: var(--type-compact-size);
+  white-space: nowrap;
+}
+
+portfolio-dispatch .dispatch-picker button:is(:hover, [aria-current]) {
+  border-color: var(--primary-color);
+  color: var(--foreground-color);
+}
+
+@media (width < 48rem) {
+  portfolio-dispatch .dispatch-stage > .editorial-header {
+    gap: var(--layout-space-2);
+  }
+
+  portfolio-dispatch .dispatch-stage .motion-title {
+    font-size: clamp(2.25rem, 8.5vw, 3.25rem);
+  }
+
+  portfolio-dispatch .dispatch-section:not([data-dispatch-stepped]) .dispatch-story {
+    padding-block: var(--layout-space-3);
+  }
+
+  portfolio-dispatch .dispatch-story-copy {
+    gap: var(--layout-space-1);
+  }
+
+  portfolio-dispatch .dispatch-story:first-child .editorial-summary {
+    display: none;
+  }
+
+  portfolio-dispatch .dispatch-section:not([data-dispatch-stepped]) .dispatch-story h3 {
+    font-size: 1.0625rem;
+    line-height: 1.4;
+    max-inline-size: none;
+  }
+
+  portfolio-dispatch .dispatch-read-time {
+    font-size: var(--type-eyebrow-size);
+  }
+
+  portfolio-dispatch .dispatch-actions > .app-link--text {
+    display: inline-flex;
+    min-block-size: 2.75rem;
+    align-items: center;
+  }
+
+  portfolio-dispatch .dispatch-ledger {
+    margin-block-start: var(--layout-space-2);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      portfolio-dispatch .dispatch-stage .editorial-header,
+      portfolio-dispatch .dispatch-story .dispatch-story-copy {
+        transition: none;
+        opacity: 1;
+        transform: none;
+      }
+
+      portfolio-dispatch .dispatch-stage .editorial-header {
+        animation: dispatch-phone-heading linear both;
+        animation-timeline: view(block);
+        animation-range: cover 0% cover 22%;
+      }
+
+      portfolio-dispatch .dispatch-stage .editorial-header .motion-title {
+        animation: none;
+      }
+
+      /* Each row follows its own position, not a shared timer. */
+      portfolio-dispatch .dispatch-story {
+        view-timeline: --dispatch-phone-story block;
+      }
+
+      portfolio-dispatch .dispatch-story .dispatch-story-copy {
+        animation: dispatch-phone-story linear both;
+        animation-timeline: --dispatch-phone-story;
+        animation-range: cover 5% cover 23%;
+      }
+
+      portfolio-dispatch .dispatch-story .dispatch-story-copy:focus-within {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+    }
+  }
+}
+
+@keyframes dispatch-phone-heading {
+  from { opacity: 0.3; transform: translateY(0.85rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes dispatch-phone-story {
+  from { opacity: 0.22; transform: translateX(1rem); }
+  to { opacity: 1; transform: translateX(0); }
+}
