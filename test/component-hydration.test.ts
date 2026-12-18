@@ -91,8 +91,8 @@ it("links the introduction and all three project rows to published case studies"
 
   const work = render(root, new PortfolioWorkComponent().render());
   const rows = [...root.querySelectorAll("#work-wrap li a")].map((link) => link.getAttribute("href"));
-  const slugs = ["sacrena", "dota-wrap", "restaurant-oms"];
+  const slugs = ["sacrena", "dota-wrap", "astrology-api"];
   expect(rows).toEqual(slugs.map((slug) => `/showcase/${getShowcaseProject(slug)?.slug}/`));
-  expect(intro).toEqual(rows.slice(0, 2));
+  expect(intro).toEqual([rows[2], rows[1]]);
   work.dispose();
 });

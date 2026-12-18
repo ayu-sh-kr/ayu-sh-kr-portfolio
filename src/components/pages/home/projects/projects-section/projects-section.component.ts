@@ -10,11 +10,11 @@ import { portfolioContent } from "@app/data/portfolio-content.ts";
 export class PortfolioWorkComponent extends BaseElement {
   /** Keeps the original work fragment reachable from the shared footer. */
   render(): TemplateResult {
-    const { sacrena, dota, restaurant } = portfolioContent.work;
+    const { sacrena, dota, astrology } = portfolioContent.work;
     const projects = [
       { project: sacrena, icon: "M3 13 20 4l17 9-17 9z M3 20l17 9 17-9 M3 27l17 9 17-9 M12 8.5l17 9 M20 22v14" },
       { project: dota, icon: "M5 11 20 3l15 8v17l-15 9-15-9z M5 11l15 9 15-9 M20 20v17 M12 7l16 9v8l-6 4" },
-      { project: restaurant, icon: "M4 26a16 16 0 0 1 32 0Z M2 30h36 M9 34h22 M20 10V6m-3 0h6 M10 22q1-4 6-6" },
+      { project: astrology, icon: "M20 4a16 16 0 1 0 16 16 M20 9Q21 18 30 20Q21 21 20 31Q19 21 10 20Q19 18 20 9Z M31 3v10 M26 8h10" },
     ];
 
     return html`

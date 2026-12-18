@@ -12,7 +12,7 @@ export const siteIdentity = {
 export const portfolioContent = {
   seo: {
     title: `${siteIdentity.fullName} — Backend Engineer`,
-    description: "Ayush Kumar Jaiswal builds backend systems and maintains Dota Wrap. Explore his work on Sacrena, open-source projects and writing about software.",
+    description: "Ayush Kumar Jaiswal is a backend engineer working on Astrology API and Dota Wrap. Read about his projects, developer tools and software design.",
     keywords: [siteIdentity.fullName, siteIdentity.name, siteIdentity.brand, "Backend engineer", "Kotlin", "Spring Boot", "AWS", "Dota Wrap"],
     ogTitle: `${siteIdentity.fullName} — Backend Engineer`,
     ogDescription: "Selected projects, open-source work and writing by Ayush.",
@@ -30,8 +30,8 @@ export const portfolioContent = {
   hero: {
     greeting: "Hi, I’m",
     name: "Ayush.",
-    introduction: "I’m a backend engineer. I built",
-    connection: "APIs and maintain",
+    introduction: "I’m a backend engineer working on",
+    connection: "I also maintain",
     closing: "the library behind this site.",
   },
   error: {
@@ -44,46 +44,26 @@ export const portfolioContent = {
     } satisfies PageSeoContent,
   },
   journey: [
-    {
-      label: "01 · Education",
-      title: "B.Tech in Information Technology",
-      body: "A foundation in software engineering, computer systems, and networks, supported by practical application development.",
-      meta: "Systems · networks · software fundamentals",
-    },
-    {
-      label: "02 · Indiknot",
-      title: "Commercial software delivery",
-      body: "A year building software for a retail business, with direct responsibility for requirements, delivery, and day-to-day use.",
-      meta: "1 year · business software · production ownership",
-    },
-    {
-      label: "03 · Sacrena",
-      title: "End-to-end product systems",
-      body: "Ownership of the APIs, data model, deployments, AWS infrastructure, security, and reliability behind a growing dating application.",
-      meta: "2 years · product systems · Kotlin · AWS · PostgreSQL · Redis",
-    },
-    {
-      label: "04 · Current work",
-      title: "Independent technology work",
-      body: "I maintain the Dota web-component libraries and build selected websites, web apps, business tools, integrations, and AI-powered experiences.",
-      meta: "Freelance · open source · web & product · IST (UTC+5:30)",
-    },
+    { label: "Current work", body: "At Melman Labs, I work on chart calculations and the developer tools for Astrology API." },
+    { label: "Sacrena", body: "I built Kotlin APIs, designed the PostgreSQL schema and managed AWS deployments for a dating app." },
+    { label: "Indiknot", body: "I built and maintained software for a retail business." },
+    { label: "Education", body: "B.Tech in Information Technology." },
   ],
   work: {
     sacrena: {
       title: "Sacrena",
-      body: "Sign-in, scheduled jobs and cloud infrastructure for a dating app.",
+      body: "The backend for a dating app, from sign-in to scheduled notifications.",
       href: "/showcase/sacrena/",
     },
     dota: {
       title: "Dota Wrap",
-      body: "An open-source TypeScript library for building web components.",
+      body: "An open-source library for building web components in TypeScript.",
       href: "/showcase/dota-wrap/",
     },
-    restaurant: {
-      title: "Restaurant OMS",
-      body: "A shared order tracker for servers and kitchen staff.",
-      href: "/showcase/restaurant-oms/",
+    astrology: {
+      title: "Astrology API",
+      body: "Turns a birth date, time and place into a Vedic or Western chart.",
+      href: "/showcase/astrology-api/",
     },
   },
   editorial: {
@@ -112,46 +92,14 @@ export const portfolioContent = {
     },
   },
   speaking: {
-    eyebrow: "Speaking & teaching",
-    headline: "I can teach what I build.",
-    summary:
-      "I’m available for occasional talks and small workshops on web development, backend systems, and applied AI. I can adapt the examples to the group.",
-    formats: ["Guest talks", "Small-group workshops", "Live demos"],
-    topicLink: { label: "Ask about this topic", href: "#contact" },
+    summary: "I give talks and run small workshops on backend engineering, web components and AI integrations.",
     topics: [
-      {
-        number: "01",
-        title: "From idea to working product",
-        body: "Turning a business need into a useful website, workflow, dashboard, or application with clear choices about experience and delivery.",
-        chips: ["Product delivery", "Web apps", "Systems"],
-      },
-      {
-        number: "02",
-        title: "Practical platforms for small teams",
-        body: "Choosing and operating the web, cloud, and integration tools that help a team ship without unnecessary complexity.",
-        chips: ["AWS", "Integrations", "Operations"],
-      },
-      {
-        number: "03",
-        title: "Applied AI and integrations",
-        body: "Designing AI features and connected workflows with useful boundaries, practical safeguards, and clear outcomes.",
-        chips: ["AI agents", "Meta apps", "APIs"],
-      },
-      {
-        number: "04",
-        title: "Building for the web",
-        body: "Brand sites, event forms, dashboards, web components, and the decisions that keep web products useful as they grow.",
-        chips: ["Websites", "Dashboards", "Web components"],
-      },
+      { title: "Building a backend", body: "How to turn a product workflow into an API and a database schema." },
+      { title: "Running services on AWS", body: "When to use a long-running service, a scheduled job or a Lambda function." },
+      { title: "AI integrations", body: "How to give an agent access to a tool and limit what it can do." },
+      { title: "Web components", body: "How to build reusable interfaces with the browser’s custom elements API." },
     ],
-    invite: {
-      title: "Have a topic in mind?",
-      body: "Tell me what your group wants to learn and how much time you have.",
-      primaryCta: {
-        label: "Ask about a session",
-        href: MAILTO.helloSubject("Speaking invitation"),
-      },
-    },
+    invite: { label: "Invite me to speak", href: MAILTO.helloSubject("Speaking invitation") },
   },
   skills: [
     { name: "Web & brand", items: ["Websites", "Design systems", "Web Components", "TypeScript"] },
@@ -165,37 +113,14 @@ export const portfolioContent = {
     { name: "Frontend", items: ["Dota", "Nuxt", "Angular", "Vite"] },
   ],
   services: {
-    eyebrow: "How I can help",
-    title: "Websites, tools, and the systems behind them",
-    summary: "I can build a new product, improve one you already use, or connect tools that need to work together.",
     items: [
-      {
-        number: "01",
-        title: "Websites",
-        body: "Give customers a clear place to learn about your business, find what they need, and get in touch.",
-      },
-      {
-        number: "02",
-        title: "Dashboards, forms & web apps",
-        body: "Build tools for work your team does every day, from tracking orders to taking registrations.",
-      },
-      {
-        number: "03",
-        title: "Integrations & AI features",
-        body: "Connect payments, messaging, and other tools to your product. Add AI where it helps with a specific task.",
-      },
-      {
-        number: "04",
-        title: "APIs & cloud infrastructure",
-        body: "Build or improve the backend, from APIs and databases to access controls and deployment.",
-      },
+      { title: "Websites", body: "I build sites for businesses that need to show their work, list products or take enquiries." },
+      { title: "Web apps", body: "I build dashboards, order trackers and registration forms for teams." },
+      { title: "Integrations", body: "I connect apps to payment providers, messaging services and AI tools." },
+      { title: "Backend systems", body: "I design APIs, improve database performance and deploy services on AWS." },
     ],
   },
   contact: {
-    eyebrow: "Contact",
-    titleBeforeAccent: "Discuss your next",
-    accent: "project.",
-    body: "Share the context, current constraints, and intended outcome. I will respond with an initial assessment and a practical next step.",
     email: EMAIL.hello,
     emailHref: MAILTO.helloSubject("Technology project inquiry"),
     resumeHref: MAILTO.helloSubject("Resume request"),

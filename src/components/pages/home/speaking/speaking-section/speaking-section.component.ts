@@ -22,7 +22,7 @@ export class PortfolioSpeakingComponent extends BaseElement {
               <li><strong>${topic.title}</strong> · ${topic.body}</li>
             `)}
           </ul>
-          <p><a href="${speaking.invite.primaryCta.href}">${speaking.invite.primaryCta.label}</a></p>
+          <p><a href="${speaking.invite.href}">${speaking.invite.label}</a></p>
         </div>
       </details>
     `;

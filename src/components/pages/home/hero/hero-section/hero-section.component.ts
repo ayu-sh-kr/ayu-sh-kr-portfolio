@@ -24,7 +24,7 @@ export class PortfolioHeroComponent extends BaseElement {
         <div>
           <h1 id="hero-title">${hero.greeting} <span>${hero.name}</span></h1>
           <p>
-            ${hero.introduction} <a href="${work.sacrena.href}">${work.sacrena.title}’s</a>
+            ${hero.introduction} <a href="${work.astrology.href}">${work.astrology.title}</a>.
             ${hero.connection} <a href="${work.dota.href}">${work.dota.title}</a>, ${hero.closing}
           </p>
         </div>
