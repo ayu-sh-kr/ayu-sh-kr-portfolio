@@ -78,6 +78,7 @@
 @import "./components/pages/offline/shell/offline-page/offline-page.component.css";
 @import "./components/pages/offline/hero/offline-hero/offline-hero.component.css";
 @import "./components/pages/offline/troubleshoot/offline-troubleshoot/offline-troubleshoot.component.css";
+@import "./pages/home.page.css";
 @import "./components/pages/home/hero/hero-section/hero-section.component.css";
 @import "./components/pages/home/motion/motion-controller/motion-controller.component.css";
 @import "./components/pages/home/projects/projects-section/projects-section.component.css";
