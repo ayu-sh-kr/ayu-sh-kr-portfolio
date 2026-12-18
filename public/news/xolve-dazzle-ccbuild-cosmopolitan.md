@@ -1,8 +1,15 @@
-# Xolve, Dazzle, ccbuild and Cosmopolitan Libc
+# Xolve, Dazzle, ccbuild and Cosmopolitan Libc from build to runtime
 
-Xolve’s sample sales query took about a second on its first run. Repeated in the same JVM, it took about 26 milliseconds. That gap matters for a scheduled report that starts a fresh process every time. Xolve’s prototype shows how much of the setup can be reused.
+A scheduled sales report starts a fresh Java virtual machine (JVM) every morning. Xolve’s sample query took about a second on its first run and about 26 milliseconds on a repeat in the same JVM. Which of those numbers should you use to estimate tomorrow’s run?
 
-The other three projects change how developers build and ship a program. Dazzle 0.4 switches to C output, ccbuild lets C++ projects describe their build in C++, and Cosmopolitan Libc 5.0 updates the runtime inside a portable executable.
+Neither tells you how much work a fresh process can reuse. For that, look at Xolve’s disk cache tests. The other three projects tackle different stages of a program’s life.
+
+| If you need to… | Start with | What to inspect |
+| --- | --- | --- |
+| Run a query in a fresh JVM | Xolve | Which compiled classes survive the restart |
+| Compile a Dazzle program | Dazzle 0.4 | The C source it generates |
+| Rebuild after editing one C++ file | ccbuild | Which steps Ninja skips |
+| Ship SQLite on Windows | Cosmopolitan Libc 5.0 | How the runtime handles file locks |
 
 ## Xolve reuses the code it generates for a query
 

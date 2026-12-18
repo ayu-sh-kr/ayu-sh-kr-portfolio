@@ -147,8 +147,8 @@ export const newsNotes: readonly NewsNote[] = [
   {
     slug: "pomarlang-fast-native-builds",
     date: "2026-12-15",
-    title: "Pomar programming language debuts with explicit mutation checks",
-    summary: "Pomar 0.1 uses the mut keyword to show where a function can change data in place. Its native compiler checks both the declaration and the call.",
+    title: "Pomar programming language (pomarlang) and the two uses of mut",
+    summary: "Can a function reorder your array? Sort four scores in Pomar 0.1, then remove one mut at a time to see what the compiler checks.",
     kind: "shipped",
     document: "/news/pomarlang-fast-native-builds.md",
     keywords: ["Pomar programming language", "pomarlang", "Pomar 0.1.0", "systems programming language", "mut keyword", "compile-time mutation checks", "native compiler"],
@@ -191,8 +191,8 @@ export const newsNotes: readonly NewsNote[] = [
   {
     slug: "sqldiffer-database-schema-diff-migration-sql",
     date: "2026-12-14",
-    title: "sqldiffer detects database schema drift before deployment",
-    summary: "The database schema comparison tool generates migration SQL from two snapshots. Version 2.0 adds warnings for data loss and drift checks in CI.",
+    title: "How to compare PostgreSQL schemas and review migration SQL with sqldiffer",
+    summary: "Compare two PostgreSQL snapshots with sqldiffer 2.0. See how to spot schema drift, check existing rows before adding NOT NULL and catch a destructive ALTER TABLE.",
     kind: "infra",
     document: "/news/sqldiffer-database-schema-diff-migration-sql.md",
     keywords: ["database schema drift", "sqldiffer 2.0", "PostgreSQL schema diff", "database schema comparison", "schema drift detection in CI"],
@@ -235,8 +235,8 @@ export const newsNotes: readonly NewsNote[] = [
   {
     slug: "xolve-dazzle-ccbuild-cosmopolitan",
     date: "2026-12-11",
-    title: "Xolve, Dazzle, ccbuild and Cosmopolitan Libc",
-    summary: "See how Xolve shortens JVM query startup, Dazzle 0.4 emits C, ccbuild plans incremental C++ builds, and Cosmopolitan Libc 5.0 updates portable executables.",
+    title: "Xolve, Dazzle, ccbuild and Cosmopolitan Libc from build to runtime",
+    summary: "What can you reuse after a restart or a source edit? Compare Xolve’s JVM caches, Dazzle’s C output, ccbuild’s Ninja plans and Cosmopolitan’s SQLite changes.",
     kind: "shipped",
     document: "/news/xolve-dazzle-ccbuild-cosmopolitan.md",
     keywords: ["Xolve JVM query engine", "Dazzle 0.4", "ccbuild C++ build system", "Cosmopolitan Libc 5.0", "portable C executables"],
