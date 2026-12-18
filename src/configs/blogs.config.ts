@@ -54,9 +54,10 @@ export const blogPosts: readonly BlogPost[] = [
   {
     slug: "claude-dwarf-planet-gaia-signal",
     date: "2026-12-13",
+    updated: "2026-12-18",
     writer: siteIdentity.name,
-    header: "Claude’s dwarf planet candidate and Gaia’s 865.68 nm signal",
-    description: "Compare three telescope images and see how AI helped uncover a dwarf planet candidate in old data. Two peaks in Gaia’s archive still need a closer look.",
+    header: "How Claude helped find TESS TNO-2, a dwarf planet candidate",
+    description: "Compare three telescope images to see why TESS TNO-2 is a dwarf planet candidate. Then examine a separate puzzle in Gaia’s spectra at 865.68 nm.",
     keywords: ["Claude dwarf planet candidate", "Planet Nine", "TESS TNO-2", "Gaia 865.68 nm signal", "Gemini Neon", "TYC 5808-328-1"],
     category: "tutorial",
     tags: ["ai", "astronomy"],
