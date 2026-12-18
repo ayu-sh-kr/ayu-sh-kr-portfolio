@@ -1,6 +1,6 @@
 # ayu-sh-kr.com
 
-> The professional portfolio of Ayush Kumar, a tech and product builder creating brand websites, dashboards, event forms, Meta app integrations, AI features, and the platforms behind them. It documents selected work, technical writing, services, and contact paths.
+> Ayush Kumar Jaiswal is a backend engineer and open-source maintainer. His portfolio covers Sacrena, Astrology API, Dota Wrap and his writing about software.
 
 ## Primary pages
 
@@ -21,6 +21,7 @@
 - [Dota Workspace](https://www.ayu-sh-kr.com/showcase/dota-workspace/)
 - [Restaurant OMS](https://www.ayu-sh-kr.com/showcase/restaurant-oms/)
 - [Sacrena](https://www.ayu-sh-kr.com/showcase/sacrena/)
+- [Astrology API](https://www.ayu-sh-kr.com/showcase/astrology-api/)
 - [Indiknots](https://www.ayu-sh-kr.com/showcase/indiknots/)
 - [Jalans](https://www.ayu-sh-kr.com/showcase/jalans/)
 - [Dota Wrap](https://www.ayu-sh-kr.com/showcase/dota-wrap/)

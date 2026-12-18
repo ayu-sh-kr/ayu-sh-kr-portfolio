@@ -34,6 +34,7 @@ const showcaseRoutes = [
   "/showcase/dota-workspace",
   "/showcase/restaurant-oms",
   "/showcase/sacrena",
+  "/showcase/astrology-api",
   "/showcase/indiknots",
   "/showcase/jalans",
   "/showcase/dota-wrap",

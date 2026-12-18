@@ -1391,6 +1391,11 @@
       "permanent": true
     },
     {
+      "source": "/showcase/astrology-api",
+      "destination": "/showcase/astrology-api/",
+      "permanent": true
+    },
+    {
       "source": "/showcase/dota-rest",
       "destination": "/showcase/dota-rest/",
       "permanent": true
