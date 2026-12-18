@@ -48,7 +48,7 @@ export class PortfolioMotionControllerComponent extends BaseElement {
     this.sizeTracks();
     this.setupReveals();
     this.alignEditorialAnchor();
-    void document.fonts?.ready.then(() => {
+    void document.fonts?.ready?.then(() => {
       if (this.isConnected) this.resizeTracks();
     });
   }
@@ -102,7 +102,7 @@ export class PortfolioMotionControllerComponent extends BaseElement {
     if (!work?.hasAttribute("data-pinned")) rail?.style.removeProperty("transform");
     if (!journey?.hasAttribute("data-pinned")) {
       journey?.querySelectorAll<HTMLElement>(".journey-chapter").forEach((chapter) => {
-        chapter.inert = false;
+        chapter.removeAttribute("inert");
       });
     }
   }
@@ -184,9 +184,17 @@ export class PortfolioMotionControllerComponent extends BaseElement {
   /** Jump to a milestone or advance by one card while keeping focus on the control. */
   @DocumentListener({ event: "click" })
   private moveTrack(event: MouseEvent): void {
-    const button = (event.target as Element | null)?.closest<HTMLButtonElement>("[data-journey-step], [data-work-direction]");
-    const wrapper = button?.closest<HTMLElement>("[data-pinned]");
-    if (!button || !wrapper || button.getAttribute("aria-disabled") === "true") return;
+    const button = (event.target as Element | null)?.closest<HTMLButtonElement>(
+      "[data-journey-step], [data-work-direction], [data-dispatch-step]",
+    );
+    if (!button || button.getAttribute("aria-disabled") === "true") return;
+    if (button.dataset.dispatchStep !== undefined) {
+      this.jumpToDispatchStory(button);
+      return;
+    }
+
+    const wrapper = button.closest<HTMLElement>("[data-pinned]");
+    if (!wrapper) return;
 
     if (button.dataset.journeyStep !== undefined) {
       const count = wrapper.querySelectorAll("[data-journey-step]").length;
@@ -204,14 +212,12 @@ export class PortfolioMotionControllerComponent extends BaseElement {
   }
 
   /** Lets keyboard and pointer users select the same panel positions as scrolling. */
-  @DocumentListener({ event: "click" })
-  private jumpToDispatchStory(event: MouseEvent): void {
-    const button = (event.target as Element | null)?.closest<HTMLButtonElement>("[data-dispatch-step]");
-    const section = button?.closest<HTMLElement>("[data-dispatch-stepped]");
+  private jumpToDispatchStory(button: HTMLButtonElement): void {
+    const section = button.closest<HTMLElement>("[data-dispatch-stepped]");
     const track = section?.querySelector<HTMLElement>(".dispatch-track");
     const stage = section?.querySelector<HTMLElement>(".dispatch-stage");
 
-    if (!button || !track || !stage) return;
+    if (!track || !stage) return;
 
     const count = track.querySelectorAll(".dispatch-panel").length;
     const index = Number(button.dataset.dispatchStep);
@@ -342,7 +348,8 @@ export class PortfolioMotionControllerComponent extends BaseElement {
     const heroProgress = this.progressOf(heroWrap);
     const journeyProgress = this.progressOf(journeyWrap);
     const workProgress = this.progressOf(workWrap);
-    const speakingProgress = this.progressOf(speakingHeadWrap);
+    const speakingTop = speakingHeadWrap.getBoundingClientRect().top;
+    const speakingProgress = clamp(0.65 - speakingTop / window.innerHeight, 0, 1);
     const railDistance = Math.max(0, workRail.scrollWidth - workStage.clientWidth);
     const chapterCount = journeyChapters.length;
     const activeChapter = clamp(Math.floor(journeyProgress * chapterCount), 0, chapterCount - 1);
@@ -353,16 +360,18 @@ export class PortfolioMotionControllerComponent extends BaseElement {
 
     if (journeyWrap.hasAttribute("data-pinned")) {
       const chapterNumber = String(activeChapter + 1).padStart(2, "0");
-      if (journeyGhost && journeyGhost.textContent !== chapterNumber) journeyGhost.textContent = chapterNumber;
-      if (journeyCurrent && journeyCurrent.textContent !== chapterNumber) journeyCurrent.textContent = chapterNumber;
+      for (const indicator of [journeyGhost, journeyCurrent]) {
+        if (indicator && indicator.textContent !== chapterNumber) indicator.textContent = chapterNumber;
+      }
       if (journeySpine) journeySpine.style.transform = `scaleX(${journeyProgress})`;
 
       const steps = journeyWrap.querySelectorAll<HTMLButtonElement>("[data-journey-step]");
       journeyChapters.forEach((chapter, index) => {
         const active = index === activeChapter;
-        if (active && !steps[index]?.hasAttribute("aria-current")) steps[index]?.setAttribute("aria-current", "step");
-        if (!active) steps[index]?.removeAttribute("aria-current");
-        if (chapter.inert === active) chapter.inert = !active;
+        const step = steps[index];
+        if (active && !step?.hasAttribute("aria-current")) step?.setAttribute("aria-current", "step");
+        if (!active) step?.removeAttribute("aria-current");
+        chapter.toggleAttribute("inert", !active);
       });
     }
 
@@ -371,15 +380,17 @@ export class PortfolioMotionControllerComponent extends BaseElement {
       workWrap.style.setProperty("--work-progress", String(workProgress));
       workWrap.querySelectorAll<HTMLButtonElement>("[data-work-direction]").forEach((button) => {
         const atEdge = Number(button.dataset.workDirection) < 0 ? workProgress <= 0.001 : workProgress >= 0.999;
-        button.setAttribute("aria-disabled", String(atEdge));
+        if (button.getAttribute("aria-disabled") !== String(atEdge)) {
+          button.setAttribute("aria-disabled", String(atEdge));
+        }
       });
     }
 
-    const speakingFillProgress = clamp(speakingProgress / 0.8, 0, 1) * 100;
-    const speakingScale = 0.82 + clamp(speakingProgress / 0.8, 0, 1) * 0.18;
+    const speakingFillProgress = speakingProgress * 100;
+    const speakingScale = 0.9 + speakingProgress * 0.1;
     speakingFills.forEach((fill) => fill.style.setProperty("--fill-progress", `${speakingFillProgress}%`));
     speakingLead.style.transform = `scale(${speakingScale})`;
-    speakingHeadInner.classList.toggle("lit", speakingProgress > 0.06);
+    speakingHeadInner.classList.toggle("is-entering", speakingProgress <= 0.06);
   }
 
   /**

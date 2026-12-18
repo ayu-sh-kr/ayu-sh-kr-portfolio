@@ -69,7 +69,9 @@ portfolio-motion-controller {
   transition: opacity 700ms ease, transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.motion-reveal.is-in {
+.motion-reveal.is-in,
+app-home .motion-reveal:not([data-reveal-observed]),
+app-home .motion-reveal:focus-within {
   opacity: 1;
   transform: none;
 }

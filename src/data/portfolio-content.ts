@@ -112,7 +112,7 @@ export const portfolioContent = {
     {
       eyebrow: "Product platform",
       title: "Sacrena",
-      body: "I built the APIs for sign-in and scheduled notifications, designed the database and managed security and deployments on AWS.",
+      body: "For this dating app, I built sign-in and scheduled notifications, designed the database and managed security and deployments on AWS.",
       chips: ["Product platform", "Kotlin", "AWS", "PostgreSQL", "Redis"],
       link: { label: "Discuss a similar project", href: "#contact", external: false },
     },
@@ -126,7 +126,7 @@ export const portfolioContent = {
     {
       eyebrow: "Brand website",
       title: "Webingo",
-      body: "I designed and built Webingo’s website, bringing its brand and product experience together in the frontend.",
+      body: "I built Webingo’s website and the interfaces visitors use to explore its products, carrying the brand through both.",
       chips: ["Brand website", "Product", "Web"],
       link: { label: "Visit Webingo", href: "https://webingo-frontend-six.vercel.app/", external: true },
     },
@@ -143,7 +143,7 @@ export const portfolioContent = {
     dispatch: {
       eyebrow: "News & analysis",
       title: "The Dispatch",
-      summary: "I cover new developer tools, AI and infrastructure. I look at what changed, how it works and who can use it.",
+      summary: "I cover releases in developer tools, AI and infrastructure. Each story explains what changed, how it works and who it affects.",
       storyPickerLabel: "Explore The Dispatch",
       compactStoriesLabel: "Selected stories",
       readTimeLabel: "min read",
@@ -199,7 +199,7 @@ export const portfolioContent = {
     eyebrow: "Speaking & teaching",
     headline: "Talks and workshops",
     summary:
-      "I give occasional talks and small workshops on web development, backend systems and applied AI. I tailor the examples to your group.",
+      "I’m available for occasional talks and small workshops on web development, backend systems and applied AI. I tailor the examples to your group.",
     formats: ["Guest talks", "Small-group workshops", "Live demos"],
     topicLink: { label: "Ask about this topic", href: "#contact" },
     topics: [

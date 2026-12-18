@@ -47,10 +47,10 @@ portfolio-speaking {
   background-image: linear-gradient(
     90deg,
     var(--foreground-color) 0%,
-    var(--foreground-color) calc(var(--fill-progress, 0%) - 6%),
-    var(--primary-color) calc(var(--fill-progress, 0%) - 6%),
-    var(--primary-color) var(--fill-progress, 0%),
-    color-mix(in srgb, var(--foreground-color) 14%, transparent) var(--fill-progress, 0%),
+    var(--foreground-color) calc(var(--fill-progress, 100%) - 6%),
+    var(--primary-color) calc(var(--fill-progress, 100%) - 6%),
+    var(--primary-color) var(--fill-progress, 100%),
+    color-mix(in srgb, var(--foreground-color) 14%, transparent) var(--fill-progress, 100%),
     color-mix(in srgb, var(--foreground-color) 14%, transparent) 100%
   );
   background-clip: text;
@@ -64,14 +64,13 @@ portfolio-speaking {
   color: var(--muted-color);
   font-size: clamp(1rem, 2vw, 1.2rem);
   line-height: 1.6;
-  opacity: 0;
-  transform: translateY(0.75rem);
+  opacity: 1;
   transition: opacity 600ms ease, transform 600ms ease;
 }
 
-#sp-head-inner.lit .sp-sub {
-  opacity: 1;
-  transform: none;
+#sp-head-inner.is-entering :is(.sp-sub, .sp-proof) {
+  opacity: 0;
+  transform: translateY(0.75rem);
 }
 
 .sp-proof {
@@ -84,14 +83,8 @@ portfolio-speaking {
   font-size: 0.9rem;
   font-weight: 500;
   letter-spacing: 0.01em;
-  opacity: 0;
-  transform: translateY(0.75rem);
-  transition: opacity 600ms ease 100ms, transform 600ms ease 100ms;
-}
-
-#sp-head-inner.lit .sp-proof {
   opacity: 1;
-  transform: none;
+  transition: opacity 600ms ease 100ms, transform 600ms ease 100ms;
 }
 
 .sp-proof li {
@@ -228,8 +221,7 @@ portfolio-speaking {
     transform: none !important;
   }
 
-  .sp-sub,
-  .sp-proof {
+  #sp-head-inner.is-entering :is(.sp-sub, .sp-proof) {
     opacity: 1;
     transform: none;
   }
