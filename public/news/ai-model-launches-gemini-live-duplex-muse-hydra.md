@@ -1,8 +1,6 @@
-# Gemini Live Duplex 1, Muse Video 2 and Hydra 1 Flash compared
+# Google previews Gemini Live Duplex 1 as Meta unveils Muse Video 2
 
-Choose Gemini Live Duplex 1 for live conversation, Muse Video 2 for sound tied to a generated scene, or Hydra 1 Flash for research across several websites.
-
-In a voice app, a quick “yeah” can mean the listener wants the speaker to continue. A voice assistant that treats every sound as an interruption will stop mid-sentence.
+A quick “yeah” in the middle of a conversation usually means the speaker should carry on. A voice assistant can hear the same word as an interruption and stop mid-sentence.
 
 Google’s [Gemini Live Duplex 1](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/) can keep talking through a brief acknowledgment and pause for a correction. This is **full-duplex audio** at work. The model listens while it speaks and can follow a live camera feed throughout the exchange.
 

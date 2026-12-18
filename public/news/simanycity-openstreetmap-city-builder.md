@@ -1,4 +1,4 @@
-# How SimAnyCity turns OpenStreetMap streets into a playable city
+# SimAnyCity turns OpenStreetMap neighbourhoods into playable cities
 
 Barcelona’s Eixample district is easy to recognise from above. Long, straight streets divide it into blocks with the corners cut off. In **SimAnyCity**, those corners can help decide where the next apartment building goes.
 
@@ -6,7 +6,7 @@ The browser-based city builder, [shared on Hacker News on 13 December](https://n
 
 The project includes a [map of Barcelona](https://lusob.github.io/simanycity/sim.html?city=barcelona&play=1) alongside other prepared cities. Its [custom map loader](https://github.com/lusob/simanycity/blob/main/live.js) can also fetch data for a location someone picks, so a neighbourhood can be part of the game even if the developer has never mapped it by hand.
 
-## How SimAnyCity decides which plots have road access
+## How a street corner shapes a block
 
 A detail in the [simulation code](https://github.com/lusob/simanycity/blob/6fc775e8c10ed821d04524f66ae6137887eb22fc/sim.js) explains why the shape of a street matters. For a home to go up on an empty residential plot, the nearest road has to be within **three squares**. Measuring that distance takes a little work when the road runs at an angle.
 
@@ -15,8 +15,6 @@ For Barcelona, the browser loads the map in small pieces called tiles. Each tile
 A diagonal stretch of road still looks smooth in the 3D view. On the grid underneath, it forms a staircase. From each step, the simulation counts outwards one square at a time, moving across or down the grid in either direction. It stops at three.
 
 That gives the browser a record of road access across the whole block. When a player marks out land for housing, the game can immediately highlight the squares beyond the reach of any street.
-
-Try counting from a road square to a plot two squares east and two south. Even if the plot looks close on the map, that route takes four steps. A road square one step closer could put the same plot within reach. Check the nearest bend before spending money on another street.
 
 ## What happens inside the block
 

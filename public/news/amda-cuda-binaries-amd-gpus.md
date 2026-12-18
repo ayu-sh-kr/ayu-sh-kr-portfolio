@@ -1,4 +1,4 @@
-# AMDA runs selected CUDA binaries on AMD GPUs without ROCm
+# AMDA runs the CUDA build of llama.cpp on AMD’s MI300X without ROCm
 
 AMDA’s maintainer ran the CUDA build of llama.cpp on an AMD Instinct MI300X without changing the executable or installing ROCm, AMD’s GPU computing stack. Introduced on December 15, the Rust runtime fits in a **10.04 MiB** compressed package. On Hacker News, the maintainer invited Radeon owners to try it on their own machines.
 
@@ -9,8 +9,6 @@ AMDA handles supported cuBLAS calls with its own GPU routines. For code embedded
 > **PTX** (Parallel Thread Execution) is an intermediate instruction set. A CUDA application can carry its GPU code in this form for translation to a particular GPU.
 >
 > **cuBLAS** is NVIDIA’s linear algebra library for GPUs. An application can call it to multiply two matrices without supplying its own multiplication kernel.
-
-For example, a program might use a supported cuBLAS routine for matrix multiplication and then call a custom kernel available only as NVIDIA machine code. The first operation could work while the second blocks the entire job. Check the kernels your workload actually calls before comparing speeds.
 
 ## AMDA vs ROCm in llama.cpp
 

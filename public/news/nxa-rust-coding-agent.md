@@ -1,16 +1,14 @@
-# What Nxa keeps when you switch a coding agent to Docker
+# Nxa beta preserves chat history across local and Docker sessions
 
 Developers using [Nxa](https://github.com/immane/nxa) can now start investigating a failing test on their machine, switch to a Docker container with the project’s dependencies installed and pick up the same conversation.
 
 The change arrives in [Nxa 0.4.2-beta.3](https://github.com/immane/nxa/releases/tag/v0.4.2-beta.3). Nxa, short for Nano eXecution Agent, is an open-source AI coding agent written in Rust. It can search a repository, edit files and run tests. Developers can connect a local model through Ollama or use a hosted service such as OpenAI or Anthropic.
 
-## What carries over from a local session to Docker?
+## How Nxa switches between local tools and Docker
 
 Earlier versions treated Docker as a separate mode. The new beta uses a single project list for both environments. Switching [restarts the service](https://github.com/immane/nxa/blob/v0.4.2-beta.3/docs/releases/v0.4.2-beta.3.md#switching-without-losing-work) and restores saved conversations without rerunning earlier commands. Nxa blocks the switch while a task is running or a message is queued.
 
 **Plan mode** runs in a separate read-only container, so the agent can inspect code while another session edits it. In **Build mode**, sessions working on the same project can share a container and run commands concurrently.
-
-Suppose the last reply says a test failed because a dependency was missing. After switching, you can still read that reply. Run the test again inside the container to find out whether its dependencies fixed the failure. The saved output describes the earlier run on your machine.
 
 Local execution remains the default. Docker support is experimental, and the container works directly with mounted project files. Edits to writable files appear in the host checkout. Some helpers and plugins still run on the host.
 

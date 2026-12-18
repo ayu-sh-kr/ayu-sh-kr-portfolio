@@ -1,12 +1,10 @@
-# OpenAI Skydive vs. Freefall and 5 more open-source alternatives
+# Freefall joins a wave of open-source alternatives to OpenAI Skydive
 
 Ask [OpenAI’s Skydive](https://openai.com/index/meet-skydive/) how to hide part of a photo and it can circle the layer mask button in your editor. You can try it yourself or ask Skydive to click it for you.
 
 What caught my attention was the pause that comes next. While you study the photo and decide which part to keep, **Skydive keeps drawing on the allowance you share with Codex** if you leave it listening.
 
 OpenAI launched Skydive in ChatGPT for Mac on December 14. Within hours, Walid Boulanouar had published [Freefall](https://github.com/walidboulanouar/freefall), an open-source alternative that lets you choose the model. Its continuous voice mode is still in preview.
-
-If you need to choose between them, start with what happens while you pause. Skydive shares an allowance with Codex. Freefall lets you choose who runs the model, so check that provider’s charges. For a voice session that works without a network connection, look at localdive.
 
 When Bilal Dhouib shared a roundup of six alternatives on X, Boulanouar invited the developers to work together and share computing resources.
 

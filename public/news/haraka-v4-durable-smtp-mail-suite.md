@@ -1,16 +1,14 @@
-# When Haraka v4 sends SMTP 250 and what it means for queued mail
+# Haraka v4 alpha syncs queued mail to disk before replying SMTP 250
 
 An order receipt can still be waiting in a mail queue after the shop’s app gets a success reply. If the recipient’s mail server is temporarily unavailable, the relay holds the receipt and tries again. **Haraka v4**, now in alpha, syncs the queued message to disk before sending that first success reply.
 
-## What does SMTP 250 confirm in Haraka v4?
+## From SMTP acceptance to relay delivery
 
 Haraka is a Node.js SMTP server. Plugins can run at points such as recipient validation and message acceptance. Once the relay receives the full message, it writes it to the on-disk queue, syncs the file and its directory, and then replies with SMTP status `250`.
 
 ![A receipt enters Haraka’s SMTP listener and is synced to the disk queue before the relay returns 250. The delivery worker keeps the receipt queued after a temporary failure and relays it on the retry.](/news/assets/haraka-v4-durable-smtp-mail-suite/smtp-acceptance.svg)
 
 A delivery worker then contacts the recipient’s mail server. On a temporary failure, the message stays queued for another attempt. The first `250` means Haraka has taken responsibility for the message. A later success reply from the destination confirms that the next server accepted it.
-
-If a customer asks where the receipt went and your app recorded that first `250`, check the relay’s most recent delivery attempt. Sending a second receipt at this point risks a duplicate if the first one is still queued.
 
 ## The SMTP server and mailbox suite
 

@@ -1,6 +1,6 @@
-# How Claude helped find TESS TNO-2, a dwarf planet candidate
+# Claude helps identify dwarf planet candidate TESS TNO-2
 
-Claude helped find **TESS TNO-2**, a possible dwarf planet beyond Neptune. The first clue you can check for yourself is motion. A dot that shifts against the same background stars gives astronomers a path to follow. Its shape, which matters for dwarf planet status, is much harder to establish.
+Is that faint point of light a star, a planet or just noise?
 
 On December 3, 2014, the Pan-STARRS1 telescope in Hawaii photographed the same patch of sky three times in 50 minutes. In the 09:29 image, a faint dot sits between two short marks to the left of a bright star. As you switch to 09:45 and then 10:19, watch the gap between them.
 
@@ -54,7 +54,7 @@ Telescope archives are full of observations made for one purpose that can answer
 
 <div class="astronomy-part blog-eyebrow">Part I</div>
 
-## How two searches picked up TESS TNO-2 beyond Neptune
+## Two searches for a world beyond Neptune
 
 In November 2026, Nolan Koblischke, an astrophysics PhD student at the University of Toronto, [asked Claude to find Planet Nine](https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data), a large planet some astronomers suspect orbits far beyond Neptune. He also asked it to look for smaller worlds that might qualify as dwarf planets.
 
@@ -142,7 +142,7 @@ TESS TNO-2 is much smaller than the proposed Planet Nine. Koblischke estimates i
 
 <div class="astronomy-part blog-eyebrow">Part II</div>
 
-## What could explain the two peaks at 865.68 nm in Gaia’s archive?
+## Two unusual readings in Gaia’s archive
 
 For the moving world, each photograph added a little more light to the same spot once the images were aligned. In Gaia’s archive, averaging the observations of one star would have made the most interesting detail almost disappear.
 
