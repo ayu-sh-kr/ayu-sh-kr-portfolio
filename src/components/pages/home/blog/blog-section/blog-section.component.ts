@@ -1,6 +1,6 @@
 import { BaseElement, Component } from "@ayu-sh-kr/dota-wrap/core";
 import { html, type TemplateResult } from "@ayu-sh-kr/dota-wrap/rendering";
-import { blogPosts, getBlogPath, getBlogPostsForIndex } from "@app/configs/blogs.config.ts";
+import { blogPosts, formatBlogDate, getBlogPath, getBlogPostsForIndex } from "@app/configs/blogs.config.ts";
 import { portfolioContent } from "@app/data/portfolio-content.ts";
 
 const { blog } = portfolioContent.editorial;
@@ -36,13 +36,16 @@ export class PortfolioBlogComponent extends BaseElement {
         <div class="blog-reading-grid">
           ${featuredPost ? html`
             <article class="home-blog-featured motion-reveal">
-              <p class="home-blog-featured-label"><span class="motion-chip">${blog.featuredLabel}</span></p>
+              <div class="layout-row layout-row-split">
+                <span class="motion-chip">${blog.featuredLabel}</span>
+                <span class="blog-read-time">${featuredPost.minutes} ${blog.readTimeLabel}</span>
+              </div>
               <div class="home-blog-featured-story">
                 <h3>
                   <a class="app-link app-link--card" href="${getBlogPath(featuredPost.slug)}">${featuredPost.header}</a>
                 </h3>
                 <p class="editorial-summary">${featuredPost.description}</p>
-                <span class="blog-read-time">${featuredPost.minutes} ${blog.readTimeLabel}</span>
+                <time class="blog-read-time" datetime="${featuredPost.date}">${formatBlogDate(featuredPost.date, true)}</time>
               </div>
             </article>
           ` : null}
@@ -53,7 +56,10 @@ export class PortfolioBlogComponent extends BaseElement {
               ${latestPosts.map((post) => html`
                 <li>
                   <h4><a class="app-link app-link--card" href="${getBlogPath(post.slug)}">${post.header}</a></h4>
-                  <span class="blog-read-time">${post.minutes} ${blog.readTimeLabel}</span>
+                  <div class="blog-read-time layout-row layout-row-split">
+                    <time datetime="${post.date}">${formatBlogDate(post.date, true)}</time>
+                    <span>${post.minutes} ${blog.readTimeLabel}</span>
+                  </div>
                 </li>
               `)}
             </ul>

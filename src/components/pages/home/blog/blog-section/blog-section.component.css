@@ -1,4 +1,5 @@
 portfolio-blog .editorial-blog {
+  border-block-start: 1px solid var(--border-color);
   min-block-size: 0;
   padding-block: var(--layout-section-md);
 }
@@ -38,14 +39,10 @@ portfolio-blog .blog-reading-list {
 portfolio-blog .home-blog-featured {
   border: 1px solid var(--border-color);
   border-radius: var(--layout-radius-lg);
-  background: var(--surface-color);
+  background: var(--primary-color-subtle);
   padding: var(--layout-pad-card);
   align-content: space-between;
   gap: var(--layout-space-6);
-}
-
-portfolio-blog .home-blog-featured-label {
-  justify-self: start;
 }
 
 portfolio-blog .home-blog-featured-story {
@@ -54,7 +51,8 @@ portfolio-blog .home-blog-featured-story {
 }
 
 portfolio-blog .home-blog-featured h3 {
-  max-inline-size: 23ch;
+  max-inline-size: 26ch;
+  letter-spacing: var(--type-card-title-tracking);
   font-size: clamp(1.5rem, 2.8vw, 2.25rem);
   font-weight: var(--type-control-weight);
   line-height: 1.2;
@@ -63,24 +61,30 @@ portfolio-blog .home-blog-featured h3 {
 
 portfolio-blog .blog-reading-list {
   padding-block-start: var(--layout-space-2);
+  align-content: stretch;
+  grid-template-rows: auto 1fr;
 }
 
 portfolio-blog .blog-reading-list ul {
   padding: 0;
   margin: 0;
   list-style: none;
+  display: grid;
+  grid-auto-rows: 1fr;
   border-block-start: 1px solid var(--border-color);
 }
 
 portfolio-blog .blog-reading-list li {
   display: grid;
   gap: var(--layout-space-2);
-  padding-block: var(--layout-space-4);
+  align-content: center;
+  padding-block: var(--layout-space-5);
   border-block-end: 1px solid var(--border-color);
 }
 
 portfolio-blog .blog-reading-list h4 {
-  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  font-size: clamp(1.125rem, 1.6vw, 1.35rem);
+  font-weight: var(--type-control-weight);
   line-height: 1.4;
   text-wrap: pretty;
 }

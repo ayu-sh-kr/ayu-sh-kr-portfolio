@@ -5,8 +5,6 @@
 :is(portfolio-dispatch, portfolio-blog) .editorial-section {
   display: grid;
   gap: clamp(1.5rem, 4vw, 3rem);
-  min-block-size: calc(100vh - var(--layout-nav-h));
-  min-block-size: calc(100svh - var(--layout-nav-h));
   align-content: center;
   padding-block: var(--layout-section-md);
   scroll-margin-top: var(--layout-nav-h);
@@ -19,9 +17,16 @@
 }
 
 :is(portfolio-dispatch, portfolio-blog) .editorial-summary {
-  max-width: 60ch;
+  max-width: 54ch;
+  text-wrap: pretty;
   color: var(--muted-color);
-  line-height: 1.65;
+  line-height: var(--type-lede-leading);
+}
+
+:is(portfolio-dispatch, portfolio-blog) .app-link--card:is(:hover, :focus-visible) {
+  color: var(--primary-color-strong);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
 }
 
 :is(portfolio-dispatch, portfolio-blog) .motion-reveal:not([data-reveal-observed]),

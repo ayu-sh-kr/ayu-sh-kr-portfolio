@@ -22,24 +22,28 @@ export class PortfolioDispatchComponent extends BaseElement {
         <div class="pin-wrap dispatch-track" style="--dispatch-panel-count: ${dispatch.stories.length + 1}">
           <div class="pin-stage dispatch-stage">
             <header class="editorial-header motion-reveal">
-              <p class="motion-eyebrow dispatch-desktop-intro">${dispatch.eyebrow}</p>
+              <p class="motion-eyebrow">${dispatch.eyebrow}</p>
               <h2 id="dispatch-title" class="motion-title">${dispatch.title}</h2>
               <p class="editorial-summary">${dispatch.summary}</p>
             </header>
 
             <div class="dispatch-actions">
-              <a class="app-link app-link--button app-link--accent app-link--compact dispatch-compact-sponsor" href="${dispatch.partnership.link.href}">
-                ${dispatch.partnership.compactLabel}
-              </a>
-              <a class="app-link app-link--text" href="${dispatch.archive.href}">
-                <span class="dispatch-desktop-archive">${dispatch.archive.label}</span>
-                <span class="dispatch-compact-archive">${dispatch.archive.compactLabel}</span>
-              </a>
-              <span class="dispatch-count dispatch-desktop-intro">${countFormat.format(newsNotes.length)} ${dispatch.countLabel}</span>
+              <span class="dispatch-count">${countFormat.format(newsNotes.length)} ${dispatch.countLabel}</span>
+              <a class="app-link app-link--text" href="${dispatch.archive.href}">${dispatch.archive.label}</a>
             </div>
 
             <div class="dispatch-ledger">
               <p class="motion-eyebrow dispatch-compact-stories-label">${dispatch.compactStoriesLabel}</p>
+              <nav class="dispatch-picker" aria-label="${dispatch.storyPickerLabel}">
+                ${dispatch.stories.map((story, index) => html`
+                  <button type="button" data-dispatch-step="${index}" aria-label="${story.title}" aria-controls="dispatch-story-${index + 1}">
+                    ${story.pickerLabel}
+                  </button>
+                `)}
+                <button type="button" class="dispatch-sponsor-step" data-dispatch-step="${dispatch.stories.length}" aria-controls="dispatch-sponsor">
+                  ${dispatch.partnership.stepLabel}
+                </button>
+              </nav>
               <ol class="dispatch-stories" role="list">
                 ${dispatch.stories.map((story, index) => {
                   const note = getNewsNote(story.slug);
@@ -70,16 +74,6 @@ export class PortfolioDispatchComponent extends BaseElement {
                   </div>
                 </li>
               </ol>
-              <nav class="dispatch-picker" aria-label="${dispatch.storyPickerLabel}">
-                ${dispatch.stories.map((story, index) => html`
-                  <button type="button" data-dispatch-step="${index}" aria-label="${story.title}" aria-controls="dispatch-story-${index + 1}">
-                    ${story.pickerLabel}
-                  </button>
-                `)}
-                <button type="button" class="dispatch-sponsor-step" data-dispatch-step="${dispatch.stories.length}" aria-controls="dispatch-sponsor">
-                  ${dispatch.partnership.stepLabel}
-                </button>
-              </nav>
             </div>
           </div>
         </div>
