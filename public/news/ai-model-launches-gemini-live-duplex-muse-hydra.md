@@ -32,13 +32,11 @@ The four agents were all running [Hydra 1 Flash](https://huggingface.co/perplexi
 
 On Perplexity’s WANDR web research benchmark, a single agent scored **65.5%** and a team of four scored **80.6%**. Both ran at the high reasoning setting. Perplexity put the estimated time per task at 97 minutes for one agent and 69 minutes for four. Eight agents scored higher again, at a higher total cost.
 
-## How Mistral 5 Nano and Flash differ
+## Mistral puts Nano and Flash to work on its own code
 
-On the spec sheet, [Mistral 5 Nano](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview) has **95.2 billion parameters**. It uses about **6.7 billion per token**. Nano and [Mistral 5 Flash](https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview) both use a mixture of experts: a router picks which parts of the model to use for each token. Flash has 422.1 billion parameters in total and uses 24.1 billion per token.
+To [test its two new models](https://mistral.ai/news/mistral-5/), Mistral turned 200 pull requests its engineers had already merged into coding tasks. The company kept those changes out of the training data. On that test, [Mistral 5 Flash](https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview) solved **77% of the tasks**, up from **60%** for Mistral Large 4 in October.
 
-That smaller active count describes how much of the model does the work, not how much needs to fit in memory. Mistral lists **one H100 or H200** for Nano and **eight H100s or four H200s** for Flash. Both take text and images and return text. Both list a one-million-token context window.
-
-At [Mistral’s preview API rates](https://mistral.ai/news/mistral-5/), a request with 100,000 uncached input tokens and 10,000 output tokens would cost about **$0.014 on Nano** or **$0.027 on Flash**. The weights are also downloadable under Mistral’s modified MIT license. Model-as-a-service providers and organisations with annual revenue above $1 billion need a separate agreement.
+The smaller [Mistral 5 Nano](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview) also beat Large 4 on the same test, according to Mistral. Nano runs on a single NVIDIA H100 or H200 GPU. Mistral lists eight H100s or four H200s for Flash.
 
 ## Decision models for email, video and tables
 
