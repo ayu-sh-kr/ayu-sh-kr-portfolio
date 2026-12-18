@@ -83,7 +83,6 @@
 @import "./components/pages/home/motion/motion-controller/motion-controller.component.css";
 @import "./components/pages/home/projects/projects-section/projects-section.component.css";
 @import "./components/pages/home/editorial/editorial-section.css";
-@import "./components/pages/home/dispatch/dispatch-section/dispatch-section.component.css";
 @import "./components/pages/home/blog/blog-section/blog-section.component.css";
 @import "./components/pages/home/speaking/speaking-section/speaking-section.component.css";
 @import "./components/pages/pricing/hero/pricing-hero/pricing-hero.component.css";
