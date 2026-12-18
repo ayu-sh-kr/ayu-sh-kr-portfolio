@@ -1,4 +1,4 @@
-# Haraka v4 saves queued mail before acknowledging it
+# Haraka v4 alpha syncs queued mail to disk before replying SMTP 250
 
 An order receipt can still be waiting in a mail queue after the shop’s app gets a success reply. If the recipient’s mail server is temporarily unavailable, the relay holds the receipt and tries again. **Haraka v4**, now in alpha, syncs the queued message to disk before sending that first success reply.
 

@@ -1,4 +1,4 @@
-# OpenSpans 1.0 lets teams strip prompts from AI agent traces
+# OpenSpans 1.0 adds per-destination prompt redaction for AI traces
 
 When an AI assistant takes ten seconds to answer a customer, the first question is where the time went. Did the model take nine seconds to write the reply, or was the assistant waiting for an order lookup?
 

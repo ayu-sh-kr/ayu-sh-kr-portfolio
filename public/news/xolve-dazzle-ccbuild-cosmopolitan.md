@@ -1,4 +1,4 @@
-# Xolve, Dazzle, ccbuild and Cosmopolitan Libc
+# Xolve targets JVM startup as Dazzle 0.4 switches to C output
 
 Xolve’s sample sales query took about a second on its first run. Repeated in the same JVM, it took about 26 milliseconds. That gap matters for a scheduled report that starts a fresh process every time. Xolve’s prototype shows how much of the setup can be reused.
 

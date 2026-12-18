@@ -1,4 +1,4 @@
-# Caramel-2 adds an unscripted laugh to a scripted phone call
+# Cloudy releases Caramel-2 for offline text-to-speech on Apple Silicon
 
 Thirty-seven seconds into a phone call, a son tries to tell his mother he never got to share the news himself. He starts again halfway through the sentence and laughs. Cloudy wrote “I didn’t” into the script twice. The laugh was Caramel-2’s own addition.
 

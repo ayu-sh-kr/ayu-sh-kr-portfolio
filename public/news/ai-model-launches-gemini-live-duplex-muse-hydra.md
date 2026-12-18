@@ -1,4 +1,4 @@
-# Gemini Live Duplex 1, Muse Video 2 and Hydra 1 Flash debut
+# Google previews Gemini Live Duplex 1 as Meta unveils Muse Video 2
 
 A quick “yeah” in the middle of a conversation usually means the speaker should carry on. A voice assistant can hear the same word as an interruption and stop mid-sentence.
 

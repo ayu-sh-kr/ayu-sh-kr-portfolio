@@ -1,4 +1,4 @@
-# OpenAI Skydive vs. Freefall and 5 more open-source alternatives
+# Freefall joins a wave of open-source alternatives to OpenAI Skydive
 
 Ask [OpenAI’s Skydive](https://openai.com/index/meet-skydive/) how to hide part of a photo and it can circle the layer mask button in your editor. You can try it yourself or ask Skydive to click it for you.
 

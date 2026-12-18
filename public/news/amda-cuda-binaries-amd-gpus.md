@@ -1,4 +1,4 @@
-# AMDA runs selected CUDA binaries on AMD GPUs without ROCm
+# AMDA runs the CUDA build of llama.cpp on AMD’s MI300X without ROCm
 
 AMDA’s maintainer ran the CUDA build of llama.cpp on an AMD Instinct MI300X without changing the executable or installing ROCm, AMD’s GPU computing stack. Introduced on December 15, the Rust runtime fits in a **10.04 MiB** compressed package. On Hacker News, the maintainer invited Radeon owners to try it on their own machines.
 

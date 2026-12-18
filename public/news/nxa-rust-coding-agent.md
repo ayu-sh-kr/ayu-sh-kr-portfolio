@@ -1,4 +1,4 @@
-# Nxa AI coding agent keeps chat history when switching to Docker
+# Nxa beta preserves chat history across local and Docker sessions
 
 Developers using [Nxa](https://github.com/immane/nxa) can now start investigating a failing test on their machine, switch to a Docker container with the project’s dependencies installed and pick up the same conversation.
 

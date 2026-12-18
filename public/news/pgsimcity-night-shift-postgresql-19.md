@@ -1,4 +1,4 @@
-# PGSimCity Night Shift puts you on call for PostgreSQL 19
+# PGSimCity Night Shift puts players in charge of a PostgreSQL 19 upgrade
 
 The railway has sold **10,000 tickets** for the first train of the morning. The platform is empty. The query that checks tickets at the gate has rejected every passenger.
 

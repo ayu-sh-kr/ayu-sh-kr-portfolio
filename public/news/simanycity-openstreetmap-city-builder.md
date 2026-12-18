@@ -1,4 +1,4 @@
-# SimAnyCity builds city simulations from OpenStreetMap
+# SimAnyCity turns OpenStreetMap neighbourhoods into playable cities
 
 Barcelona’s Eixample district is easy to recognise from above. Long, straight streets divide it into blocks with the corners cut off. In **SimAnyCity**, those corners can help decide where the next apartment building goes.
 

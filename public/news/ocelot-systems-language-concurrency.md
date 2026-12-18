@@ -1,4 +1,4 @@
-# Ocelot takes on concurrency in a new open-source systems language
+# Ocelot debuts with compiler checks for deadlocks and conflicting writes
 
 Ocelot, an open-source systems language by Navid Momtahen, appeared on Hacker News on December 15. Concurrency is part of its design from the start. Tasks exchange messages through typed channels, and the compiler can examine how groups of tasks communicate to find cases where they could leave one another waiting indefinitely.
 

@@ -1,4 +1,4 @@
-# sqldiffer detects database schema drift before deployment
+# sqldiffer 2.0 flags destructive migration SQL and schema drift in CI
 
 An email address that fits in a shop’s development database can be too long for production. Both databases have an email column. They may even show the same migration history if someone changed the limit by hand.
 

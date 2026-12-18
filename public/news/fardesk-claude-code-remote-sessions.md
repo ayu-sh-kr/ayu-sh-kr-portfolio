@@ -1,4 +1,4 @@
-# Fardesk brings Claude Code prompts to your phone
+# Fardesk brings remote Claude Code sessions to iPhone and iPad
 
 Claude Code is working through a change when it asks which test to run. You’ve already stepped away from your desk, so the session waits for an answer. **Fardesk** shows the question on an iPhone or iPad and sends your reply back to the computer running the session.
 

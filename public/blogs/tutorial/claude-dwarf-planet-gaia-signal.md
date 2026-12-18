@@ -1,4 +1,4 @@
-# Claude’s dwarf planet candidate and Gaia’s 865.68 nm signal
+# Claude helps identify dwarf planet candidate TESS TNO-2
 
 Is that faint point of light a star, a planet or just noise?
 

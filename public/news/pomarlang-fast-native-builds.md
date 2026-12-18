@@ -1,4 +1,4 @@
-# Pomar programming language debuts with explicit mutation checks
+# Pomar 0.1 launches with explicit mutation checks at the call site
 
 [Pomar 0.1.0](https://github.com/bbodi/pomarlang/releases/tag/v0.1.0), the first public release of a new open-source systems programming language, arrived on December 13 for Linux, macOS and Windows. It includes a native compiler, a standard library, a formatter, a test runner and a language server for editors.
 

@@ -1,4 +1,4 @@
-# Workpiece turns Python CAD models into assembly videos
+# Workpiece turns Python CAD designs into step-by-step assembly videos
 
 A sofa can fit perfectly in your living room and still get stuck in the doorway. Tobias Jacob ran into the same problem on a much smaller scale. In an early design for a model steam engine, a metal pin fit the joint it was meant to hold together. The surrounding parts left **no way to slide it in**.
 
