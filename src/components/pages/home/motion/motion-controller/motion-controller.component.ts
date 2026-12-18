@@ -45,8 +45,12 @@ export class PortfolioMotionControllerComponent extends BaseElement {
     this.motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
     this.reducedMotion = this.motionPreference.matches;
     this.motionPreference.addEventListener("change", this.updateMotionPreference);
+    this.sizeTracks();
     this.setupReveals();
     this.alignEditorialAnchor();
+    void document.fonts?.ready?.then(() => {
+      if (this.isConnected) this.resizeTracks();
+    });
   }
 
   /**
@@ -66,8 +70,52 @@ export class PortfolioMotionControllerComponent extends BaseElement {
     this.ticking = false;
   }
 
+  /** Pin only when every panel fits below the fixed navigation. */
+  private sizeTracks(): void {
+    const journey = document.getElementById("journey-wrap");
+    const work = document.getElementById("work-wrap");
+    const wide = window.matchMedia("(min-width: 52rem) and (min-height: 38rem)").matches;
+    const tall = window.matchMedia("(min-width: 24rem) and (min-height: 46rem)").matches;
+    journey?.toggleAttribute("data-pinned", wide && !this.reducedMotion);
+    work?.toggleAttribute("data-pinned", (wide || tall) && !this.reducedMotion);
+
+    const content = journey?.querySelector<HTMLElement>(".journey-content");
+    if (journey?.hasAttribute("data-pinned") && content && content.offsetHeight > window.innerHeight * 0.8) {
+      journey.removeAttribute("data-pinned");
+    }
+
+    const stage = document.getElementById("work-stage");
+    const rail = document.getElementById("work-rail");
+    if (work?.hasAttribute("data-pinned") && stage && rail) {
+      const heading = stage.querySelector<HTMLElement>(".work-heading");
+      const controls = stage.querySelector<HTMLElement>(".work-controls");
+      if (heading && controls) {
+        const style = getComputedStyle(stage);
+        const required = heading.offsetHeight + rail.offsetHeight + controls.offsetHeight
+          + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom) + 2 * parseFloat(style.rowGap);
+        if (required > stage.clientHeight || rail.scrollWidth <= stage.clientWidth) {
+          work.removeAttribute("data-pinned");
+        }
+      }
+    }
+
+    if (!work?.hasAttribute("data-pinned")) rail?.style.removeProperty("transform");
+    if (!journey?.hasAttribute("data-pinned")) {
+      journey?.querySelectorAll<HTMLElement>(".journey-chapter").forEach((chapter) => {
+        chapter.removeAttribute("inert");
+      });
+    }
+  }
+
+  /** Recalculate track geometry when the available viewport changes. */
+  @WindowListener({ event: "resize" })
+  private resizeTracks(): void {
+    this.sizeTracks();
+    this.scheduleRender();
+  }
+
   /** Requests the next animation-frame render for scroll and viewport changes. */
-  @WindowListener({ event: ["scroll", "resize"] })
+  @WindowListener({ event: "scroll" })
   private scheduleRender(): void {
     if (this.ticking) {
       return;
@@ -96,6 +144,7 @@ export class PortfolioMotionControllerComponent extends BaseElement {
   /** Rebuilds reveal behavior when the user's reduced-motion preference changes. */
   private readonly updateMotionPreference = (event: MediaQueryListEvent): void => {
     this.reducedMotion = event.matches;
+    this.sizeTracks();
     this.setupReveals();
     this.scheduleRender();
   };
@@ -113,32 +162,62 @@ export class PortfolioMotionControllerComponent extends BaseElement {
     const card = (event.target as HTMLElement | null)?.closest<HTMLElement>(".work-card");
     const workWrap = document.querySelector<HTMLElement>("#work-wrap");
     const workRail = document.querySelector<HTMLElement>("#work-rail");
-    if (!card || !workWrap || !workRail) {
+    if (!card || !workWrap?.hasAttribute("data-pinned") || !workRail) {
       return;
     }
 
-    const cards = Array.from(workRail.querySelectorAll<HTMLElement>(".work-card"));
-    const index = cards.indexOf(card);
-    if (index < 0) {
+    if (!event.target || !(event.target as HTMLElement).matches(":focus-visible")) return;
+    const distance = workRail.scrollWidth - workWrap.clientWidth;
+    if (distance <= 0) return;
+
+    const center = card.offsetLeft + card.offsetWidth / 2 - workWrap.clientWidth / 2;
+    this.seekTrack(workWrap, center / distance);
+  }
+
+  /** Converts a chapter or rail position into the same page offset used on scroll. */
+  private seekTrack(wrapper: HTMLElement, progress: number): void {
+    const start = window.scrollY + wrapper.getBoundingClientRect().top;
+    const travel = wrapper.offsetHeight - window.innerHeight;
+    window.scrollTo({ top: start + travel * clamp(progress, 0, 1), behavior: "instant" });
+  }
+
+  /** Jump to a milestone or advance by one card while keeping focus on the control. */
+  @DocumentListener({ event: "click" })
+  private moveTrack(event: MouseEvent): void {
+    const button = (event.target as Element | null)?.closest<HTMLButtonElement>(
+      "[data-journey-step], [data-work-direction], [data-dispatch-step]",
+    );
+    if (!button || button.getAttribute("aria-disabled") === "true") return;
+    if (button.dataset.dispatchStep !== undefined) {
+      this.jumpToDispatchStory(button);
       return;
     }
 
-    const travel = workWrap.offsetHeight - window.innerHeight;
-    const progress = cards.length > 1 ? index / (cards.length - 1) : 0;
-    const wrapperTop = window.scrollY + workWrap.getBoundingClientRect().top;
+    const wrapper = button.closest<HTMLElement>("[data-pinned]");
+    if (!wrapper) return;
 
-    window.scrollTo({ top: wrapperTop + travel * progress, behavior: "auto" });
+    if (button.dataset.journeyStep !== undefined) {
+      const count = wrapper.querySelectorAll("[data-journey-step]").length;
+      this.seekTrack(wrapper, (Number(button.dataset.journeyStep) + 0.5) / count);
+      return;
+    }
+
+    const rail = wrapper.querySelector<HTMLElement>("#work-rail");
+    const card = rail?.querySelector<HTMLElement>(".work-card");
+    if (!rail || !card) return;
+    const step = card.offsetWidth + parseFloat(getComputedStyle(rail).columnGap);
+    const distance = rail.scrollWidth - wrapper.clientWidth;
+    if (distance <= 0) return;
+    this.seekTrack(wrapper, this.progressOf(wrapper) + Number(button.dataset.workDirection) * step / distance);
   }
 
   /** Lets keyboard and pointer users select the same panel positions as scrolling. */
-  @DocumentListener({ event: "click" })
-  private jumpToDispatchStory(event: MouseEvent): void {
-    const button = (event.target as Element | null)?.closest<HTMLButtonElement>("[data-dispatch-step]");
-    const section = button?.closest<HTMLElement>("[data-dispatch-stepped]");
+  private jumpToDispatchStory(button: HTMLButtonElement): void {
+    const section = button.closest<HTMLElement>("[data-dispatch-stepped]");
     const track = section?.querySelector<HTMLElement>(".dispatch-track");
     const stage = section?.querySelector<HTMLElement>(".dispatch-stage");
 
-    if (!button || !track || !stage) return;
+    if (!track || !stage) return;
 
     const count = track.querySelectorAll(".dispatch-panel").length;
     const index = Number(button.dataset.dispatchStep);
@@ -269,7 +348,8 @@ export class PortfolioMotionControllerComponent extends BaseElement {
     const heroProgress = this.progressOf(heroWrap);
     const journeyProgress = this.progressOf(journeyWrap);
     const workProgress = this.progressOf(workWrap);
-    const speakingProgress = this.progressOf(speakingHeadWrap);
+    const speakingTop = speakingHeadWrap.getBoundingClientRect().top;
+    const speakingProgress = clamp(0.65 - speakingTop / window.innerHeight, 0, 1);
     const railDistance = Math.max(0, workRail.scrollWidth - workStage.clientWidth);
     const chapterCount = journeyChapters.length;
     const activeChapter = clamp(Math.floor(journeyProgress * chapterCount), 0, chapterCount - 1);
@@ -278,30 +358,39 @@ export class PortfolioMotionControllerComponent extends BaseElement {
     heroInner.style.transform = `scale(${1 - heroProgress * 0.12}) translate3d(0, ${heroProgress * -40}px, 0)`;
     heroWrap.querySelector<HTMLElement>("scroll-hint")?.setAttribute("progress", String(heroProgress));
 
-    const chapterNumber = String(activeChapter + 1).padStart(2, "0");
-    if (journeyGhost) journeyGhost.textContent = chapterNumber;
-    if (journeyCurrent) journeyCurrent.textContent = chapterNumber;
-    if (journeySpine) journeySpine.style.transform = `scaleX(${journeyProgress})`;
+    if (journeyWrap.hasAttribute("data-pinned")) {
+      const chapterNumber = String(activeChapter + 1).padStart(2, "0");
+      for (const indicator of [journeyGhost, journeyCurrent]) {
+        if (indicator && indicator.textContent !== chapterNumber) indicator.textContent = chapterNumber;
+      }
+      if (journeySpine) journeySpine.style.transform = `scaleX(${journeyProgress})`;
 
-    journeyChapters.forEach((chapter, index) => {
-      const localProgress = clamp((journeyProgress - index / chapterCount) * chapterCount, 0, 1);
-      const fadeIn = clamp(localProgress / 0.18, 0, 1);
-      const fadeOut = index === chapterCount - 1 ? 0 : clamp((localProgress - 0.82) / 0.18, 0, 1);
-      const opacity = fadeIn - fadeOut;
-      const translateY = (1 - fadeIn) * 32 - fadeOut * 32;
+      const steps = journeyWrap.querySelectorAll<HTMLButtonElement>("[data-journey-step]");
+      journeyChapters.forEach((chapter, index) => {
+        const active = index === activeChapter;
+        const step = steps[index];
+        if (active && !step?.hasAttribute("aria-current")) step?.setAttribute("aria-current", "step");
+        if (!active) step?.removeAttribute("aria-current");
+        chapter.toggleAttribute("inert", !active);
+      });
+    }
 
-      chapter.style.opacity = String(opacity);
-      chapter.style.transform = `translate3d(0, ${translateY}px, 0)`;
-      chapter.style.pointerEvents = opacity > 0.5 ? "auto" : "none";
-    });
+    if (workWrap.hasAttribute("data-pinned")) {
+      workRail.style.transform = `translate3d(${-workProgress * railDistance}px, 0, 0)`;
+      workWrap.style.setProperty("--work-progress", String(workProgress));
+      workWrap.querySelectorAll<HTMLButtonElement>("[data-work-direction]").forEach((button) => {
+        const atEdge = Number(button.dataset.workDirection) < 0 ? workProgress <= 0.001 : workProgress >= 0.999;
+        if (button.getAttribute("aria-disabled") !== String(atEdge)) {
+          button.setAttribute("aria-disabled", String(atEdge));
+        }
+      });
+    }
 
-    workRail.style.transform = `translate3d(${-workProgress * railDistance}px, 0, 0)`;
-
-    const speakingFillProgress = clamp(speakingProgress / 0.8, 0, 1) * 100;
-    const speakingScale = 0.82 + clamp(speakingProgress / 0.8, 0, 1) * 0.18;
+    const speakingFillProgress = speakingProgress * 100;
+    const speakingScale = 0.9 + speakingProgress * 0.1;
     speakingFills.forEach((fill) => fill.style.setProperty("--fill-progress", `${speakingFillProgress}%`));
     speakingLead.style.transform = `scale(${speakingScale})`;
-    speakingHeadInner.classList.toggle("lit", speakingProgress > 0.06);
+    speakingHeadInner.classList.toggle("is-entering", speakingProgress <= 0.06);
   }
 
   /**

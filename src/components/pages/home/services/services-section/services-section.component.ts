@@ -31,26 +31,29 @@ export class PortfolioServicesComponent extends BaseElement {
         class="layout-page layout-section border-y border-(--border-color)"
         aria-labelledby="services-title"
       >
-        <div class="layout-stack layout-stack-sm">
+        <div class="service-heading layout-stack layout-stack-sm">
           <p class="motion-eyebrow motion-reveal">${services.eyebrow}</p>
           <h2 id="services-title" class="motion-title motion-reveal">
             ${services.title}
           </h2>
           <p class="motion-reveal max-w-xl leading-7 text-(--muted-color)">${services.summary}</p>
         </div>
-        <div class="service-grid layout-grid-3">
+        <div class="service-grid layout-grid-2">
           ${services.items.map(
             (service) => html`
               <article class="service-row motion-reveal">
-                <span class="font-mono text-xs text-(--muted-strong-color)">${service.number}</span>
-                <h3 class="mt-16 text-2xl font-semibold leading-tight tracking-[-0.02em]">
-                  ${service.title}
-                </h3>
-                <p class="mt-5 text-[0.98rem] leading-7 text-(--muted-color)">${service.body}</p>
+                <span class="motion-eyebrow">${service.number}</span>
+                <div class="layout-stack layout-stack-sm">
+                  <h3 class="text-2xl font-semibold leading-tight tracking-[-0.02em]">${service.title}</h3>
+                  <p class="leading-7 text-(--muted-color)">${service.body}</p>
+                </div>
               </article>
             `
           )}
         </div>
+        <a class="app-link app-link--text motion-reveal" href="/pricing/">
+          See pricing and project options <span aria-hidden="true">→</span>
+        </a>
       </section>
     `;
   }

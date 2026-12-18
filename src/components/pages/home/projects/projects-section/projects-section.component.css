@@ -1,36 +1,48 @@
-/* Home-page work pin; maps vertical travel to the horizontal project rail. */
 portfolio-work {
   display: block;
 }
 
-.work-pin-wrap {
-  height: 440vh;
+.work-pin-wrap,
+.work-stage.pin-stage {
+  height: auto;
 }
 
-.work-stage {
+.work-stage.pin-stage {
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: clamp(2rem, 5vh, 3.5rem);
+  gap: var(--layout-space-6);
+  padding-block: var(--layout-section-md);
+  overflow: visible;
+}
+
+.work-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--layout-space-4);
+  width: 100%;
 }
 
 .work-rail {
-  width: max-content;
-  display: flex;
-  align-items: stretch;
-  gap: 1.5rem;
-  padding-inline: 6vw;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  max-width: var(--layout-page-max);
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: var(--layout-gutter);
+  gap: var(--layout-space-5);
 }
 
 .work-card {
-  width: min(26.25rem, 82vw);
-  min-height: 25rem;
-  flex: 0 0 min(26.25rem, 82vw);
   display: flex;
   flex-direction: column;
-  padding: 2rem;
+  min-inline-size: 0;
+  padding: var(--layout-pad-card);
   border: 1px solid var(--border-color);
-  border-radius: 1.5rem;
+  border-radius: var(--layout-radius-lg);
   background: var(--surface-color);
   transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 300ms ease;
 }
@@ -45,53 +57,98 @@ portfolio-work {
   background: var(--primary-color-subtle);
 }
 
-.work-card-link {
-  margin-top: auto;
-  padding-top: 2rem;
-}
-
-.work-drag-hint {
-  position: absolute;
-  right: 6vw;
-  bottom: 4vh;
+.work-number {
   color: var(--muted-color);
-  font-size: 0.72rem;
+  font: var(--type-label-size) var(--font-mono);
 }
 
-@media (max-width: 36rem) {
-  .work-drag-hint {
-    display: none;
-  }
+.work-card-link {
+  margin-block-start: auto;
+  padding-block-start: var(--layout-space-5);
+  align-self: start;
+}
+
+.work-controls,
+.work-heading {
+  flex: none;
+}
+
+.work-controls {
+  display: none;
+}
+
+/* Keep the first card and heading on the same page gutter at any width. */
+.work-pin-wrap[data-pinned] {
+  height: 410svh;
+}
+
+[data-pinned] .work-stage.pin-stage {
+  position: sticky;
+  height: 100svh;
+  overflow: clip;
+  padding-block: var(--layout-stick) var(--layout-space-5);
+  gap: var(--layout-space-5);
+}
+
+[data-pinned] .work-rail {
+  position: relative;
+  display: flex;
+  flex: none;
+  width: max-content;
+  max-width: none;
+  margin: 0;
+  padding-inline: calc(var(--layout-gutter) + max(0px, (100vw - var(--layout-page-max)) / 2));
+}
+
+[data-pinned] .work-card {
+  width: min(26rem, 86vw);
+  flex: none;
+}
+
+[data-pinned] .work-controls {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: var(--layout-space-4);
+}
+
+.work-controls button {
+  border: 1px solid var(--border-color);
+  border-radius: var(--layout-radius-round);
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+.work-controls button[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.work-controls button:hover:not([aria-disabled="true"]) {
+  background: var(--surface-hover-color);
+}
+
+.work-progress {
+  flex: 1;
+  height: 2px;
+  background: var(--border-color);
+}
+
+.work-progress::before {
+  content: "";
+  display: block;
+  block-size: 100%;
+  background: var(--primary-color);
+  transform-origin: left;
+  transform: scaleX(var(--work-progress, 0));
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .work-pin-wrap {
-    height: auto;
-  }
-
-  .work-stage {
-    position: static;
-    display: block;
-    height: auto;
-    padding-block: 7rem;
-    overflow: visible;
-  }
-
-  .work-rail {
-    width: auto;
-    flex-wrap: wrap;
-    justify-content: center;
-    margin-top: 3rem;
-    transform: none !important;
-  }
-
-  .work-card {
-    flex-basis: min(26.25rem, 100%);
-    transition: none;
-  }
-
-  .work-drag-hint {
-    display: none;
+  .work-card:hover {
+    transform: none;
+    box-shadow: none;
   }
 }
 

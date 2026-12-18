@@ -30,15 +30,21 @@ export class PortfolioWorkComponent extends BaseElement {
     return html`
       <div id="work-wrap" class="pin-wrap work-pin-wrap">
         <section id="work-stage" class="pin-stage work-stage" aria-labelledby="work-title">
-          <div class="work-heading px-5 text-center sm:px-8">
-            <p class="motion-eyebrow">Selected work</p>
-            <h2 id="work-title" class="motion-title mt-4">Things I’ve shipped</h2>
-          </div>
+          <header class="layout-page work-heading">
+            <div>
+              <p class="motion-eyebrow">Selected work</p>
+              <h2 id="work-title" class="motion-title mt-4">Projects I’ve shipped</h2>
+            </div>
+            <a class="app-link app-link--text" href="/showcase/">All projects <span aria-hidden="true">→</span></a>
+          </header>
           <div id="work-rail" class="work-rail">
             ${work.map(
-              (project) => html`
+              (project, index) => html`
                 <article class="work-card ${"cta" in project && project.cta ? "work-card-cta" : ""}">
-                  <p class="motion-eyebrow">${project.eyebrow}</p>
+                  <div class="layout-row layout-row-split">
+                    <p class="motion-eyebrow">${project.eyebrow}</p>
+                    <span class="work-number" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span>
+                  </div>
                   <h3 class="mt-5 text-[1.85rem] font-semibold leading-tight tracking-tight">
                     ${project.title}
                   </h3>
@@ -57,7 +63,11 @@ export class PortfolioWorkComponent extends BaseElement {
               `
             )}
           </div>
-          <p class="work-drag-hint" aria-hidden="true">Scroll to move through the work →</p>
+          <div class="layout-page work-controls">
+            <button type="button" data-work-direction="-1" aria-controls="work-rail" aria-label="Previous project">←</button>
+            <div class="work-progress" aria-hidden="true"></div>
+            <button type="button" data-work-direction="1" aria-controls="work-rail" aria-label="Next project">→</button>
+          </div>
         </section>
       </div>
     `;

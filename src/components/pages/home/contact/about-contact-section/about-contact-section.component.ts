@@ -47,25 +47,25 @@ export class PortfolioContactComponent extends BaseElement {
     return html`
       <section
         id="contact"
-        class="layout-page layout-section-end border-b border-(--border-color) text-center"
+        class="layout-page layout-section-end border-b border-(--border-color)"
         aria-labelledby="contact-title"
       >
-        <div class="layout-content">
+        <header class="layout-stack">
           <p class="motion-eyebrow motion-reveal">${contact.eyebrow}</p>
-          <h2 id="contact-title" class="motion-display motion-reveal mx-auto mt-5 max-w-5xl">
+          <h2 id="contact-title" class="motion-display motion-reveal">
             ${contact.titleBeforeAccent} <span class="text-(--primary-color)">${contact.accent}</span>
           </h2>
-          <p
-            class="motion-reveal mx-auto mt-7 max-w-xl text-[length:var(--type-lede-size)] leading-[var(--type-lede-leading)] text-(--muted-color)"
-          >
+        </header>
+        <div class="layout-stack layout-stack-lg">
+          <p class="motion-reveal text-[length:var(--type-lede-size)] leading-[var(--type-lede-leading)] text-(--muted-color)">
             ${contact.body}
           </p>
-          <div class="motion-reveal mt-10 flex flex-wrap justify-center gap-3">
+          <div class="motion-reveal layout-row">
             <a
               class="app-link app-link--button app-link--accent"
               data-analytics-contact="email"
               href="${contact.emailHref}"
-              >Email me</a
+              >${contact.email}</a
             >
             <a
               class="app-link app-link--button app-link--ghost"
@@ -74,24 +74,22 @@ export class PortfolioContactComponent extends BaseElement {
               >Request résumé</a
             >
           </div>
-          <div
-            class="motion-reveal mt-9 flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm font-medium text-(--muted-color)"
-          >
+          <div class="contact-elsewhere motion-reveal layout-row">
             <a
-              class="quiet-link"
+              class="app-link app-link--text"
               data-analytics-contact="github"
               href="${contact.github}"
               target="_blank"
               rel="noreferrer"
-              >GitHub</a
+              >GitHub <span aria-hidden="true">↗</span></a
             >
             <a
-              class="quiet-link"
+              class="app-link app-link--text"
               data-analytics-contact="linkedin"
               href="${contact.linkedin}"
               target="_blank"
               rel="noreferrer"
-              >LinkedIn</a
+              >LinkedIn <span aria-hidden="true">↗</span></a
             >
             <span>India · IST (UTC+5:30)</span>
           </div>

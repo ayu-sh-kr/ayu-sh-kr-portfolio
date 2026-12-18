@@ -39,7 +39,7 @@ export interface ShowcaseProject {
   /** Optional spotlight metric; omit it when a project has no headline measure. */
   metric?: { value: string; label: string };
   /** CSS visual family used by `showcase-visual`. */
-  visual: "workspace" | "restaurant" | "sacrena" | "jalans" | "pipeline" | "rest";
+  visual: "workspace" | "astrology" | "restaurant" | "sacrena" | "jalans" | "pipeline" | "rest";
 }
 
 /** Authored project catalog shared by all showcase landing and article views. */
@@ -83,6 +83,19 @@ export const showcaseProjects: ShowcaseProject[] = [
     stack: ["Kotlin", "AWS", "Redis"],
     summary: "A production dating-app backend shaped around secure onboarding, durable data, and reliable operations across APIs, scheduled workflows, and AWS infrastructure.",
     visual: "sacrena",
+  },
+  {
+    slug: "astrology-api",
+    source: "/showcases/astrology-api.md",
+    title: "Astrology API",
+    tagline: "Vedic and Western birth charts for apps and websites.",
+    tier: "archive",
+    kind: "product",
+    year: 2026,
+    status: "active",
+    stack: ["HTTP", "JSON", "Astronomy"],
+    summary: "How Melman Labs turns a birth date, time and location into chart data, and how apps handle missing planetary positions.",
+    visual: "astrology",
   },
   {
     slug: "indiknots",

@@ -2,12 +2,38 @@ portfolio-skills {
   display: block;
 }
 
-.skills-grid {
-  margin-block-start: var(--layout-space-8);
+portfolio-skills #skills {
+  display: grid;
+  gap: var(--layout-space-7);
 }
 
-.skill-group {
-  min-height: 12rem;
+portfolio-skills .skill-group {
+  display: grid;
+  align-items: baseline;
+  gap: var(--layout-space-3);
   padding-block: var(--layout-space-5);
-  border-top: 1px solid var(--border-color);
+  border-block-start: 1px solid var(--border-color);
+}
+
+portfolio-skills dt {
+  font-size: var(--type-card-title-size);
+  font-weight: var(--type-card-title-weight);
+  letter-spacing: var(--type-card-title-tracking);
+}
+
+portfolio-skills .motion-chip {
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 40rem) {
+  portfolio-skills .skill-group {
+    grid-template-columns: 12rem minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 1100px) {
+  portfolio-skills #skills {
+    grid-template-columns: 30% minmax(0, 1fr);
+  }
 }

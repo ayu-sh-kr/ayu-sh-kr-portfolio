@@ -9,7 +9,7 @@ portfolio-speaking {
 
 #sp-head-wrap {
   position: relative;
-  height: 160vh;
+  height: 136svh;
 }
 
 #sp-head-stage {
@@ -26,19 +26,10 @@ portfolio-speaking {
 
 #sp-head-inner {
   width: 100%;
-  max-width: var(--layout-page-max);
-  margin: 0 auto;
-  padding-inline: 1.25rem;
+  display: grid;
+  align-items: center;
+  gap: var(--layout-space-6);
   will-change: transform;
-}
-
-#sp-head-inner .motion-eyebrow {
-  opacity: 0;
-  transition: opacity 500ms ease;
-}
-
-#sp-head-inner.lit .motion-eyebrow {
-  opacity: 1;
 }
 
 .sp-lead {
@@ -56,10 +47,10 @@ portfolio-speaking {
   background-image: linear-gradient(
     90deg,
     var(--foreground-color) 0%,
-    var(--foreground-color) calc(var(--fill-progress, 0%) - 6%),
-    var(--primary-color) calc(var(--fill-progress, 0%) - 6%),
-    var(--primary-color) var(--fill-progress, 0%),
-    color-mix(in srgb, var(--foreground-color) 14%, transparent) var(--fill-progress, 0%),
+    var(--foreground-color) calc(var(--fill-progress, 100%) - 6%),
+    var(--primary-color) calc(var(--fill-progress, 100%) - 6%),
+    var(--primary-color) var(--fill-progress, 100%),
+    color-mix(in srgb, var(--foreground-color) 14%, transparent) var(--fill-progress, 100%),
     color-mix(in srgb, var(--foreground-color) 14%, transparent) 100%
   );
   background-clip: text;
@@ -69,18 +60,17 @@ portfolio-speaking {
 
 .sp-sub {
   max-width: 34rem;
-  margin-top: 1.6rem;
+  text-wrap: pretty;
   color: var(--muted-color);
   font-size: clamp(1rem, 2vw, 1.2rem);
   line-height: 1.6;
-  opacity: 0;
-  transform: translateY(0.75rem);
+  opacity: 1;
   transition: opacity 600ms ease, transform 600ms ease;
 }
 
-#sp-head-inner.lit .sp-sub {
-  opacity: 1;
-  transform: none;
+#sp-head-inner.is-entering :is(.sp-sub, .sp-proof) {
+  opacity: 0;
+  transform: translateY(0.75rem);
 }
 
 .sp-proof {
@@ -93,14 +83,8 @@ portfolio-speaking {
   font-size: 0.9rem;
   font-weight: 500;
   letter-spacing: 0.01em;
-  opacity: 0;
-  transform: translateY(0.75rem);
-  transition: opacity 600ms ease 100ms, transform 600ms ease 100ms;
-}
-
-#sp-head-inner.lit .sp-proof {
   opacity: 1;
-  transform: none;
+  transition: opacity 600ms ease 100ms, transform 600ms ease 100ms;
 }
 
 .sp-proof li {
@@ -108,24 +92,24 @@ portfolio-speaking {
   border-inline-start: 1px solid var(--primary-color);
 }
 
-.sp-topics {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16.25rem, 1fr));
-  gap: 1rem;
+@media (min-width: 52rem) {
+  #sp-head-inner {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--layout-space-7);
+  }
 }
 
 .topic {
   position: relative;
   display: flex;
-  min-height: 20rem;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: var(--layout-space-4);
   overflow: hidden;
-  padding: 1.6rem 1.7rem;
+  padding: var(--layout-pad-card);
   border: 1px solid var(--border-color);
-  border-radius: 1.375rem;
+  border-radius: var(--layout-radius-lg);
   background: var(--surface-color);
-  cursor: default;
+  cursor: pointer;
   transform: translateZ(0);
   transition: transform 500ms cubic-bezier(0.2, 0.9, 0.25, 1), box-shadow 500ms ease, border-color 500ms ease;
 }
@@ -176,8 +160,10 @@ portfolio-speaking {
 }
 
 .topic h3 {
-  margin-top: 1.25rem;
-  font-size: 1.15rem;
+  display: flex;
+  align-items: baseline;
+  gap: var(--layout-space-3);
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
   font-weight: 600;
   letter-spacing: -0.015em;
   line-height: 1.25;
@@ -185,19 +171,16 @@ portfolio-speaking {
 
 .topic-arrow {
   margin-top: auto;
-  padding-top: 1.2rem;
+  padding-top: var(--layout-space-2);
   color: var(--primary-color-strong);
   font-size: 0.875rem;
   font-weight: 500;
-  opacity: 0;
-  transform: translateX(-0.25rem);
-  transition: opacity 350ms ease, transform 350ms ease;
+  transition: transform 350ms ease;
 }
 
 .topic:hover .topic-arrow,
 .topic:focus-within .topic-arrow {
-  opacity: 1;
-  transform: none;
+  transform: translateX(0.25rem);
 }
 
 .topic:focus-visible {
@@ -206,24 +189,22 @@ portfolio-speaking {
 }
 
 .sp-invite {
-  margin-top: 3.5rem;
-  padding: 2.6rem 2.2rem;
-  border-radius: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--layout-space-5);
+  margin-top: var(--layout-space-5);
+  padding: var(--layout-pad-panel);
+  border-radius: var(--layout-radius-lg);
   background: var(--primary-color-subtle);
-  text-align: center;
 }
 
 .sp-invite-title {
-  font-size: clamp(1.7rem, 4vw, 2.6rem);
+  font-size: var(--type-subsection-size);
 }
 
-@media (max-width: 36rem) {
-  #sp-head-inner {
-    padding-inline: 1.25rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce), (max-width: 51.99rem), (max-height: 37.99rem), (forced-colors: active) {
   #sp-head-wrap {
     height: auto;
   }
@@ -233,22 +214,20 @@ portfolio-speaking {
     display: block;
     height: auto;
     overflow: visible;
-    padding: 10vh 0 2vh;
+    padding-block-end: var(--layout-space-7);
   }
 
   #sp-head-inner {
     transform: none !important;
   }
 
-  #sp-head-inner .motion-eyebrow,
-  .sp-sub,
-  .sp-proof {
+  #sp-head-inner.is-entering :is(.sp-sub, .sp-proof) {
     opacity: 1;
     transform: none;
   }
 
   .sp-lead {
-    font-size: clamp(2.4rem, 6vw, 5rem);
+    font-size: var(--type-section-size);
     transform: none !important;
   }
 
@@ -261,6 +240,7 @@ portfolio-speaking {
   .topic,
   .topic-arrow {
     transition: none;
+    transform: none !important;
   }
 
   .topic::before {
