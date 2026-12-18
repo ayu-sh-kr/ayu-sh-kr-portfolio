@@ -68,6 +68,17 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "zoxy-zig-reverse-proxy",
+    date: "2026-12-18",
+    title: "How Zoxy routes traffic when a backend slows down",
+    summary: "The Zig reverse proxy uses the number of active requests to balance traffic. In a separate round-robin benchmark, it sustained 20,900 requests per second on one core.",
+    kind: "infra",
+    document: "/news/zoxy-zig-reverse-proxy.md",
+    keywords: ["Zoxy 2.3.1", "Zig reverse proxy", "power of two choices", "load balancing", "reverse proxy benchmark"],
+    minutes: 2.5,
+    reference: {label: "Zoxy 2.3.1 release notes", href: "https://github.com/zoxy-io/zoxy/releases/tag/v2.3.1"},
+  },
+  {
     slug: "openspans-ai-agent-traces",
     date: "2026-12-17",
     title: "OpenSpans 1.0 lets teams strip prompts from AI agent traces",

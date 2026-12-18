@@ -114,6 +114,7 @@
 
 ## Recent Dispatch notes
 
+- [How Zoxy routes traffic when a backend slows down](https://www.ayu-sh-kr.com/news/zoxy-zig-reverse-proxy/): The Zig reverse proxy uses the number of active requests to balance traffic. In a separate round-robin benchmark, it sustained 20,900 requests per second on one core. [Article Markdown](https://www.ayu-sh-kr.com/news/zoxy-zig-reverse-proxy.md).
 - [OpenSpans 1.0 lets teams strip prompts from AI agent traces](https://www.ayu-sh-kr.com/news/openspans-ai-agent-traces/): The open-source router can keep a full trace in Amazon S3 and send timing and token counts to Datadog. Teams set the rules for each destination in YAML. [Article Markdown](https://www.ayu-sh-kr.com/news/openspans-ai-agent-traces.md).
 - [Gemini Live Duplex 1, Muse Video 2 and Hydra 1 Flash debut](https://www.ayu-sh-kr.com/news/ai-model-launches-gemini-live-duplex-muse-hydra/): Google’s Gemini listens as it speaks. Meta’s Muse adds sound to video, Perplexity’s Hydra splits web research, and Mistral releases Nano and Flash previews. [Article Markdown](https://www.ayu-sh-kr.com/news/ai-model-launches-gemini-live-duplex-muse-hydra.md).
 - [Caramel-2 adds an unscripted laugh to a scripted phone call](https://www.ayu-sh-kr.com/news/caramel-2-local-text-to-speech/): Cloudy’s Caramel-2 is an open-source text-to-speech model for Apple Silicon. It voices both sides of the demo call, including a laugh at 0:37. [Article Markdown](https://www.ayu-sh-kr.com/news/caramel-2-local-text-to-speech.md).
