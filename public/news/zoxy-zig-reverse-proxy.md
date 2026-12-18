@@ -12,21 +12,21 @@ Before starting the proxy, `zoxy --check zoxy.json` shows how much memory the co
 
 ## What the one-core benchmark measured
 
-In its [December 17 HTTP/1.1 run](https://zoxy.io/bench/), the project gave each proxy one CPU core and ramped traffic over five minutes across 1,000 connections. Every request fetched the same **10 KiB response**.
+In its [December 18 HTTP/1.1 run](https://github.com/zoxy-io/benchmark/actions/runs/50220107761) (`20261218-035023`), the project gave each proxy one CPU core and ramped traffic over five minutes across 1,000 connections. Every request fetched the same **10 KiB response**. The table records that one run; the project’s dashboard updates nightly.
 
 <div class="benchmark-table">
 
 | Proxy | Max sustained requests/s | Peak container memory |
 | :--- | ---: | ---: |
-| Zoxy 2.3.1 | 23,000 | 164.9 MiB |
-| nginx 1.31 | 16,100 | 63.0 MiB |
-| HAProxy 3.4.9 | 15,700 | 90.6 MiB |
-| Pingora 0.9 | 10,000 | 59.1 MiB |
-| Envoy 1.40.2 | 7,200 | 94.0 MiB |
+| Zoxy 2.3.1 | 20,900 | 162.2 MiB |
+| nginx 1.31 | 17,100 | 64.4 MiB |
+| HAProxy 3.4.9 | 15,700 | 132.0 MiB |
+| Pingora 0.9 | 9,800 | 59.0 MiB |
+| Envoy 1.40.2 | 7,000 | 92.3 MiB |
 
 </div>
 
-Zoxy sustained about **43% more requests per second than nginx** in that run and used about **2.6× the peak container memory**, including kernel overhead such as socket buffers. Reserving memory up front makes the proxy’s own pools predictable. It doesn’t make the container smaller.
+Zoxy sustained about **22% more requests per second than nginx** in that run and used about **2.5× the peak container memory**, including kernel overhead such as socket buffers. Reserving memory up front makes the proxy’s own pools predictable. It doesn’t make the container smaller.
 
 ## How Zoxy compares with Rustle
 
@@ -39,4 +39,5 @@ For an API that gets sudden bursts, the useful next test is to size the pools fo
 - [Zoxy 2.3.1 release notes](https://github.com/zoxy-io/zoxy/releases/tag/v2.3.1)
 - [Zoxy architecture and scaling model](https://zoxy.io/)
 - [Pool limits and saturation behaviour](https://zoxy.io/docs/limits/)
-- [HTTP/1.1 benchmark methodology and results](https://zoxy.io/bench/)
+- [December 18 benchmark run and artifact](https://github.com/zoxy-io/benchmark/actions/runs/50220107761)
+- [HTTP/1.1 benchmark methodology and latest results](https://zoxy.io/bench/)
