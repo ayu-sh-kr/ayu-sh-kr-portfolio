@@ -23,7 +23,7 @@ portfolio-hero .hero-portrait {
 }
 
 portfolio-hero .hero-summary {
-  max-inline-size: 46ch;
+  max-inline-size: 44ch;
   margin-inline: auto;
   text-wrap: pretty;
 }
@@ -38,8 +38,8 @@ portfolio-hero .hero-actions {
 
 @media (min-width: 48rem) {
   portfolio-hero .hero-intro {
-    grid-template-columns: min(30%, 36svh) minmax(0, 1fr);
-    gap: var(--layout-space-8);
+    grid-template-columns: min(32%, 36svh) minmax(0, 1fr);
+    gap: clamp(var(--layout-space-7), 7vw, var(--layout-space-10));
     text-align: start;
   }
 
@@ -48,7 +48,7 @@ portfolio-hero .hero-actions {
   }
 
   portfolio-hero .motion-display {
-    font-size: min(var(--type-display-size), 8vw, 5rem);
+    font-size: min(var(--type-display-size), 8vw);
   }
 
   portfolio-hero .hero-summary {

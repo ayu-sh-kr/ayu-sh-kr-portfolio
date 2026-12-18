@@ -1,126 +1,163 @@
-/* Home-page journey pin; owns chapter dwell time and the reduced-motion static flow. */
 portfolio-journey {
   display: block;
 }
 
-.journey-pin-wrap {
-  height: 600vh;
+.journey-pin-wrap,
+.journey-stage.pin-stage {
+  height: auto;
 }
 
-.journey-stage {
-  display: flex;
+.journey-stage.pin-stage {
+  position: relative;
+  padding-block: var(--layout-section-md);
+  overflow: visible;
+}
+
+.journey-content {
+  display: grid;
+  gap: var(--layout-space-6);
   align-items: center;
-  justify-content: center;
 }
 
+.journey-index,
+.journey-progress,
 .journey-ghost {
+  display: none;
+}
+
+.journey-chapters {
+  display: grid;
+  position: relative;
+  min-inline-size: 0;
+}
+
+.journey-chapter {
+  display: grid;
+  align-content: center;
+  gap: var(--layout-space-4);
+  padding-block: var(--layout-space-6);
+  border-block-start: 1px solid var(--border-color);
+}
+
+.journey-chapter .motion-title {
+  max-inline-size: 21ch;
+  font-size: var(--type-subsection-size);
+}
+
+.journey-body {
+  max-inline-size: 50ch;
+  color: var(--muted-color);
+  font-size: var(--type-lede-size);
+  line-height: var(--type-lede-leading);
+}
+
+.journey-meta {
+  font-size: var(--type-compact-size);
+  font-weight: 500;
+  color: var(--muted-strong-color);
+}
+
+/* The complete timeline is the default until the scroll controller is ready. */
+.journey-pin-wrap[data-pinned] {
+  height: 360svh;
+}
+
+[data-pinned] .journey-stage.pin-stage {
+  position: sticky;
+  display: grid;
+  align-content: center;
+  height: 100svh;
+  overflow: clip;
+}
+
+[data-pinned] .journey-content {
+  grid-template-columns: 30% minmax(0, 1fr);
+  inline-size: 100%;
+  gap: var(--layout-space-8);
+}
+
+[data-pinned] .journey-index {
+  display: grid;
+  margin-block-start: var(--layout-space-5);
+}
+
+.journey-index button {
+  padding-block: var(--layout-space-4);
+  border-block-start: 1px solid var(--border-color);
+  text-align: start;
+  color: var(--muted-color);
+  cursor: pointer;
+}
+
+.journey-index button:is(:hover, [aria-current]) {
+  color: var(--primary-color-strong);
+  border-color: var(--primary-color);
+}
+
+.journey-index button[aria-current] {
+  font-weight: var(--type-control-weight);
+}
+
+[data-pinned] .journey-ghost {
+  display: block;
   position: absolute;
+  inset-inline-end: 0;
   top: 50%;
-  left: 2vw;
   translate: 0 -50%;
-  color: var(--foreground-color);
-  font-size: clamp(10rem, 26vw, 22rem);
-  font-weight: 700;
-  letter-spacing: -0.05em;
-  line-height: 1;
+  font-size: clamp(10rem, 24vw, 21rem);
+  font-weight: var(--type-display-weight);
+  letter-spacing: var(--type-display-tracking);
   opacity: 0.045;
   pointer-events: none;
   user-select: none;
 }
 
-.journey-chapter {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding-inline: 8vw;
-  text-align: center;
+[data-pinned] .journey-chapter {
+  grid-area: 1 / 1;
+  border: 0;
+  padding: 0;
+  gap: var(--layout-space-5);
+  transition: opacity 260ms ease 120ms, transform 400ms ease 120ms;
+}
+
+[data-pinned] .journey-chapter[inert] {
   opacity: 0;
+  transform: translateY(1rem);
+  transition-delay: 0ms;
+  transition-duration: 150ms;
+}
+
+[data-pinned] .journey-chapter .motion-title {
+  font-size: var(--type-section-size);
+}
+
+[data-pinned] .journey-label {
+  display: none;
+}
+
+[data-pinned] .journey-progress {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: var(--layout-space-5);
+  font: var(--type-label-size) var(--font-mono);
+  color: var(--muted-color);
 }
 
 .journey-spine {
-  position: absolute;
-  right: 8vw;
-  bottom: 9vh;
-  left: 8vw;
+  flex: 1;
   height: 2px;
-  overflow: hidden;
-  border-radius: 2px;
   background: var(--border-color);
 }
 
 .journey-spine-fill {
-  width: 100%;
   height: 100%;
-  border-radius: inherit;
   background: var(--primary-color);
-  transform: scaleX(0);
   transform-origin: left center;
 }
 
-.journey-count {
-  position: absolute;
-  right: 8vw;
-  bottom: calc(9vh + 1rem);
-  color: var(--muted-color);
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-}
-
-@media (max-width: 36rem) {
-  .journey-ghost {
-    left: -1.5rem;
-    font-size: 13rem;
-  }
-
-  .journey-chapter {
-    padding-inline: 1.25rem;
-  }
-
-  .journey-spine {
-    right: 1.25rem;
-    left: 1.25rem;
-  }
-
-  .journey-count {
-    right: 1.25rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .journey-pin-wrap {
-    height: auto;
-  }
-
-  .journey-stage.pin-stage {
-    position: static;
-    display: block;
-    height: auto;
-    padding-block: 5rem;
-    overflow: visible;
-  }
-
-  .journey-ghost,
-  .journey-spine,
-  .journey-count {
-    display: none;
-  }
-
-  .journey-chapter {
-    position: static;
-    min-height: 70svh;
-    opacity: 1 !important;
-    transform: none !important;
-    pointer-events: auto !important;
-  }
-}
-
 @media (forced-colors: active) {
-  .journey-ghost {
+  [data-pinned] .journey-ghost {
     display: none;
   }
 }

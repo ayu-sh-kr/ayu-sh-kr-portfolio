@@ -19,7 +19,7 @@ export class PortfolioHeroComponent extends BaseElement {
     return html`
       <div id="hero-wrap" class="layout-hero-pin-wrap layout-hero-pin-wrap--long">
         <section class="layout-hero-pin-stage hero-stage" aria-labelledby="hero-title">
-          <div id="hero-inner" class="layout-content hero-intro">
+          <div id="hero-inner" class="layout-page hero-intro">
             <img
               class="hero-portrait"
               src="/images/ayush-seated.webp"
