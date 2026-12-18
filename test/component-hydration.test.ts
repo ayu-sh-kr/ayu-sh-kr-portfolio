@@ -5,6 +5,12 @@ import {PortfolioDispatchComponent} from "@app/components/pages/home/dispatch/di
 import {PortfolioBlogComponent} from "@app/components/pages/home/blog/blog-section/blog-section.component.ts";
 import {PortfolioHeroComponent} from "@app/components/pages/home/hero/hero-section/hero-section.component.ts";
 import {PortfolioWorkComponent} from "@app/components/pages/home/projects/projects-section/projects-section.component.ts";
+import {PortfolioJourneyComponent} from "@app/components/pages/home/journey/journey-section/journey-section.component.ts";
+import {PortfolioSpeakingComponent} from "@app/components/pages/home/speaking/speaking-section/speaking-section.component.ts";
+import {PortfolioSkillsComponent} from "@app/components/pages/home/skills/skills-section/skills-section.component.ts";
+import {PortfolioServicesComponent} from "@app/components/pages/home/services/services-section/services-section.component.ts";
+import {PortfolioContactComponent} from "@app/components/pages/home/contact/about-contact-section/about-contact-section.component.ts";
+import {portfolioContent} from "@app/data/portfolio-content.ts";
 import {getShowcaseProject} from "@app/data/showcase-content.ts";
 import {HomePage} from "@app/pages/home.page.ts";
 import {AppHeaderComponent} from "@app/components/utils/header/app-header/app-header.component.ts";
@@ -18,7 +24,27 @@ import {PricingProjectSpecFormComponent} from "@app/components/pages/pricing/sta
 import {PricingProjectQuoteFormComponent} from "@app/components/pages/pricing/start-project/project-quote-form/project-quote-form.component.ts";
 import {PricingProjectIdeaFormComponent} from "@app/components/pages/pricing/start-project/project-idea-form/project-idea-form.component.ts";
 
-const components = [HomePage, PortfolioHeroComponent, PortfolioWorkComponent, PortfolioDispatchComponent, PortfolioBlogComponent, AppHeaderComponent, BlogListComponent, NewsIndexComponent, ActionButtonComponent, ArticleShareComponent, DesignIndexReferenceComponent, PricingProjectSpecFormComponent, PricingProjectQuoteFormComponent, PricingProjectIdeaFormComponent];
+const components = [
+  HomePage,
+  PortfolioHeroComponent,
+  PortfolioJourneyComponent,
+  PortfolioWorkComponent,
+  PortfolioDispatchComponent,
+  PortfolioBlogComponent,
+  PortfolioSpeakingComponent,
+  PortfolioSkillsComponent,
+  PortfolioServicesComponent,
+  PortfolioContactComponent,
+  AppHeaderComponent,
+  BlogListComponent,
+  NewsIndexComponent,
+  ActionButtonComponent,
+  ArticleShareComponent,
+  DesignIndexReferenceComponent,
+  PricingProjectSpecFormComponent,
+  PricingProjectQuoteFormComponent,
+  PricingProjectIdeaFormComponent,
+];
 
 afterEach(() => {
   setHydrationEmit(false);
@@ -100,4 +126,45 @@ it("keeps both hero actions and links the intro and work rail to the Astrology A
   ]);
   expect(cards[1]?.querySelector("a")?.getAttribute("href")).toBe(intro[0]);
   work.dispose();
+});
+
+it("connects career and work controls to their rendered content", () => {
+  const root = document.createElement("div");
+  const journey = render(root, new PortfolioJourneyComponent().render());
+  const steps = [...root.querySelectorAll("[data-journey-step]")];
+  expect(steps).toHaveLength(portfolioContent.journey.length);
+  steps.forEach((step, index) => {
+    const chapter = root.querySelector(`#${step.getAttribute("aria-controls")}`);
+    expect(chapter?.querySelector("h3")?.textContent).toContain(portfolioContent.journey[index]!.title);
+  });
+  journey.dispose();
+
+  const work = render(root, new PortfolioWorkComponent().render());
+  expect(root.querySelectorAll('button[aria-controls="work-rail"]')).toHaveLength(2);
+  expect(root.querySelector('a[href="/showcase/"]')).not.toBeNull();
+  work.dispose();
+});
+
+it("keeps all topics, skills, services and contact methods available", () => {
+  const root = document.createElement("div");
+  const talks = render(root, new PortfolioSpeakingComponent().render());
+  expect(root.querySelectorAll("[data-tilt]")).toHaveLength(portfolioContent.speaking.topics.length);
+  expect(root.querySelector(".sp-invite a")?.getAttribute("href")).toBe(portfolioContent.speaking.invite.primaryCta.href);
+  talks.dispose();
+
+  const skills = render(root, new PortfolioSkillsComponent().render());
+  const items = [...root.querySelectorAll("dd .motion-chip")].map((chip) => chip.textContent);
+  expect(items).toEqual(portfolioContent.skills.flatMap((group) => [...group.items]));
+  skills.dispose();
+
+  const services = render(root, new PortfolioServicesComponent().render());
+  expect(root.querySelectorAll("#services article")).toHaveLength(portfolioContent.services.items.length);
+  expect(root.querySelector('#services a[href="/pricing/"]')).not.toBeNull();
+  services.dispose();
+
+  const contact = render(root, new PortfolioContactComponent().render());
+  const {emailHref, resumeHref, github, linkedin} = portfolioContent.contact;
+  expect([...root.querySelectorAll("[data-analytics-contact]")].map((link) => link.getAttribute("href")))
+    .toEqual([emailHref, resumeHref, github, linkedin]);
+  contact.dispose();
 });
