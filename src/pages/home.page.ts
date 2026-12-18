@@ -14,6 +14,10 @@ import { toSEO } from "@app/utils/seo.utils.ts";
   shadow: false,
 })
 export class HomePage extends DotaPageElement {
+  constructor() {
+    super();
+  }
+
   /** Uses the same identity for the document title and social preview. */
   get seo(): SEO {
     return toSEO(portfolioContent.seo);
