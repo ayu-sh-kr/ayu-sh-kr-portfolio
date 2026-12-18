@@ -147,12 +147,12 @@ export const newsNotes: readonly NewsNote[] = [
   {
     slug: "pomarlang-fast-native-builds",
     date: "2026-12-15",
-    title: "Pomar programming language (pomarlang) and the two uses of mut",
-    summary: "Can a function reorder your array? Sort four scores in Pomar 0.1, then remove one mut at a time to see what the compiler checks.",
+    title: "Why the Pomar programming language uses mut twice",
+    summary: "Follow the pomarlang sorting example in Pomar 0.1. Remove a mut marker to see how the compiler checks which calls can reorder an array.",
     kind: "shipped",
     document: "/news/pomarlang-fast-native-builds.md",
     keywords: ["Pomar programming language", "pomarlang", "Pomar 0.1.0", "systems programming language", "mut keyword", "compile-time mutation checks", "native compiler"],
-    minutes: 2,
+    minutes: 2.5,
     reference: {label: "Pomar 0.1.0 release", href: "https://github.com/bbodi/pomarlang/releases/tag/v0.1.0"}
   },
   {
@@ -196,7 +196,7 @@ export const newsNotes: readonly NewsNote[] = [
     kind: "infra",
     document: "/news/sqldiffer-database-schema-diff-migration-sql.md",
     keywords: ["database schema drift", "sqldiffer 2.0", "PostgreSQL schema diff", "database schema comparison", "schema drift detection in CI"],
-    minutes: 2.5,
+    minutes: 3,
     reference: {label: "sqldiffer 2.0 release", href: "https://github.com/sumeetchhetri/sqldiffer/releases/tag/2.0"}
   },
   {

@@ -1,4 +1,4 @@
-# Pomar programming language (pomarlang) and the two uses of mut
+# Why the Pomar programming language uses mut twice
 
 Can a function reorder an array you pass to it? In **Pomar**, you can tell at the call site. A sort that changes the original array reads `mut scores.sort()`. Leave out `mut` and the compiler rejects the call.
 
