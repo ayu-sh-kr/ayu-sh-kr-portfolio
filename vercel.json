@@ -14,6 +14,11 @@
   ],
   "redirects": [
     {
+      "source": "/news/zoxy-zig-reverse-proxy",
+      "destination": "/news/zoxy-zig-reverse-proxy/",
+      "permanent": true
+    },
+    {
       "source": "/news/openspans-ai-agent-traces",
       "destination": "/news/openspans-ai-agent-traces/",
       "permanent": true
