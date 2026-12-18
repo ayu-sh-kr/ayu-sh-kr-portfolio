@@ -46,11 +46,16 @@ export const portfolioContent = {
     ],
   },
   hero: {
-    eyebrow: "Web · product · platforms · AI",
-    titleBeforeAccent: "Technology that helps ideas",
-    accent: "move.",
-    summary:
-      "I design and build the technology around a real need: brand websites, dashboards, event registration flows, Meta app integrations, AI features, and the platforms behind them.",
+    eyebrow: "Backend engineer · India",
+    titleBeforeAccent: "Hi, I’m",
+    accent: "Ayush.",
+    summary: [
+      "I work on ",
+      { label: "Astrology API", href: "/showcase/astrology-api/" },
+      " at Melman Labs. I also maintain ",
+      { label: "Dota Wrap", href: "/showcase/dota-wrap/" },
+      ", the library behind this site.",
+    ],
     primaryCta: { label: "View selected work", href: "#work-wrap" },
     secondaryCta: { label: "Contact me", href: "#contact" },
   },
@@ -96,6 +101,13 @@ export const portfolioContent = {
       body: "A typed toolkit for building applications with native web components. It also provides the foundation for this portfolio.",
       chips: ["Web Components", "TypeScript", "Vite"],
       link: { label: "View the package", href: "https://www.npmjs.com/package/@ayu-sh-kr/dota-wrap", external: true },
+    },
+    {
+      eyebrow: "Melman Labs · Developer API",
+      title: "Astrology API",
+      body: "Apps send a birth date, time and location. The API returns the planetary positions they need to draw Vedic and Western birth charts.",
+      chips: ["HTTP", "JSON", "Astronomy"],
+      link: { label: "Read the case study", href: "/showcase/astrology-api/", external: false },
     },
     {
       eyebrow: "Product platform",
