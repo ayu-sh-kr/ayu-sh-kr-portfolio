@@ -119,6 +119,7 @@
 
 ## Recent Dispatch notes
 
+- [Kirinki-110M cleans up iPhone dictation without an LLM](https://www.ayu-sh-kr.com/news/kirinki-110m-offline-iphone-dictation/): Feanor Labs released a 74 MB download for offline English dictation. Its editor took 1.3 ms on an iPhone 15 Pro to remove fillers and false starts. [Article Markdown](https://www.ayu-sh-kr.com/news/kirinki-110m-offline-iphone-dictation.md).
 - [TinkerBench tests how well AI agents fine-tune models](https://www.ayu-sh-kr.com/news/tinkerbench-ai-agent-fine-tuning/): Thinking Machines Lab made 10 of the 20 tasks public. In its SVG test, fine-tuning Inkling 2 Mini improved image quality and cut the cost per pass from $6.23 to $0.34. [Article Markdown](https://www.ayu-sh-kr.com/news/tinkerbench-ai-agent-fine-tuning.md).
 - [NVIDIA releases Nemotron-Labs Cascade-3 for coding agents](https://www.ayu-sh-kr.com/news/nvidia-nemotron-cascade-3-coding-agents/): Developers can run the 30B model with OpenCode or Claude Code. NVIDIA reports an 85.3% pass rate on Terminal-Bench 2.1 and 18.5% on the tougher 4.1 suite. [Article Markdown](https://www.ayu-sh-kr.com/news/nvidia-nemotron-cascade-3-coding-agents.md).
 - [How Zoxy routes traffic when a backend slows down](https://www.ayu-sh-kr.com/news/zoxy-zig-reverse-proxy/): The Zig reverse proxy uses the number of active requests to balance traffic. In a separate round-robin benchmark, it sustained 20,900 requests per second on one core. [Article Markdown](https://www.ayu-sh-kr.com/news/zoxy-zig-reverse-proxy.md).
