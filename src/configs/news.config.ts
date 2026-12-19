@@ -650,7 +650,7 @@ export const newsNotes: readonly NewsNote[] = [
   {
     slug: "t3-code-telemetry-controversy",
     date: "2026-11-26",
-    title: "T3 Code Telemetry Controversy: The Broken Opt-In Promise",
+    title: "What changed in T3 Code telemetry with v0.1.12?",
     summary: "Why T3 Code’s default-on telemetry drew backlash, what v0.1.12 fixed, and how Theo Browne responded to the fork dispute and German GDPR complaint.",
     kind: "explainer",
     document: "/news/t3-code-telemetry-controversy.md",

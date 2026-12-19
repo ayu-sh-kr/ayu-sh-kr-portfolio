@@ -1,4 +1,4 @@
-# T3 Code Telemetry Controversy: The Broken Opt-In Promise
+# What changed in T3 Code telemetry with v0.1.12?
 
 A developer apologized for a mix-up over an unofficial T3 Code fork. Theo Browne still threatened to have their GitHub account taken down. The next day, it was his own project that had something to explain: T3 Code told users it would ask before collecting telemetry, then collected it by default.
 
