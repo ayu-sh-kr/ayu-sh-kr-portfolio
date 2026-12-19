@@ -155,6 +155,18 @@
   border-block-end: 0;
 }
 
+/* Scroll the wrapper so the Markdown table can lay out its rows at full width. */
+.news-note-prose .benchmark-table {
+  overflow-x: auto;
+  margin-block: var(--layout-space-6);
+  scrollbar-color: var(--blog-ink-soft) transparent;
+}
+
+.news-note-prose .benchmark-table table {
+  display: table;
+  margin-block: 0;
+}
+
 .news-note-prose .benchmark-table :is(th, td) {
   min-inline-size: 0;
   padding: var(--layout-space-2);
