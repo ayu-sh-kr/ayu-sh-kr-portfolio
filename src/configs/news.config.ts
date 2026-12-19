@@ -68,6 +68,17 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "tinkerbench-ai-agent-fine-tuning",
+    date: "2026-12-19",
+    title: "TinkerBench tests how well AI agents fine-tune models",
+    summary: "Thinking Machines Lab made 10 of the 20 tasks public. In its SVG test, fine-tuning Inkling 2 Mini improved image quality and cut the cost per pass from $6.23 to $0.34.",
+    kind: "shipped",
+    document: "/news/tinkerbench-ai-agent-fine-tuning.md",
+    keywords: ["TinkerBench", "Thinking Machines Lab", "AI agent fine-tuning", "TinkerBench-AA", "Pareto lift", "Inkling 2 Mini", "SVG reconstruction"],
+    minutes: 2,
+    reference: {label: "Thinking Machines Lab’s TinkerBench results and SVG training run", href: "https://thinkingmachines.ai/news/tinkerbench/"},
+  },
+  {
     slug: "nvidia-nemotron-cascade-3-coding-agents",
     date: "2026-12-19",
     title: "NVIDIA releases Nemotron-Labs Cascade-3 for coding agents",

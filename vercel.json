@@ -14,6 +14,11 @@
   ],
   "redirects": [
     {
+      "source": "/news/tinkerbench-ai-agent-fine-tuning",
+      "destination": "/news/tinkerbench-ai-agent-fine-tuning/",
+      "permanent": true
+    },
+    {
       "source": "/news/nvidia-nemotron-cascade-3-coding-agents",
       "destination": "/news/nvidia-nemotron-cascade-3-coding-agents/",
       "permanent": true
