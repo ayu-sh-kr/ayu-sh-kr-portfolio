@@ -1296,7 +1296,7 @@ export const newsNotes: readonly NewsNote[] = [
   {
     slug: "hatchzip-in-place-archive-extraction",
     date: "2026-10-24",
-    title: "Hatchzip shrinks archives while extracting: claims, benchmarks and design",
+    title: "How Hatchzip saves disk space when extracting ZIP and 7z files",
     summary: "Hatchzip reclaims archive space as files are extracted. Its reported benchmarks, shared Rust engine and crash-recovery design explain the gains and limits.",
     kind: "shipped",
     document: "/news/hatchzip-in-place-archive-extraction.md",

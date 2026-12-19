@@ -1,4 +1,4 @@
-# Hatchzip shrinks archives while extracting: claims, benchmarks and design
+# How Hatchzip saves disk space when extracting ZIP and 7z files
 
 A **180 GB download** finishes, then extraction fails because the disk cannot hold another 200 GB. **Hatchzip**, a free Rust extractor for Windows, macOS and Linux, reclaims space by shrinking the archive as it extracts.
 
