@@ -47,12 +47,16 @@ When analytics are unavailable, make a provisional choice using dated announceme
 
 ## Report a launch
 
-Start with the product or project, the release or announcement, and the specific change. State who can use it now. Distinguish an announcement, a preview, a beta and a generally available release. Check the original release notes, changelog or announcement, then use dated reporting for context. Separate the publication date from when the feature shipped.
+Write to a developer who knows the field and may be meeting this project for the first time. Name the product, briefly say what it does and lead with the change. Skip invented scenarios and “imagine you…” openings. Use the product's actual behaviour to explain the consequence. Bring in an example later if it helps.
+
+For example, “Zoxy 2.3.1 fixes a bug that could send the same `POST` request twice. The Zig reverse proxy could resend the request if a reused connection closed before the backend replied.”
+
+State who can use it now. Distinguish an announcement, a preview, a beta and a generally available release. Check the original release notes, changelog or announcement, then use dated reporting for context. Separate the publication date from when the feature shipped.
 
 Answer these questions in a natural order. They need no fixed headings.
 
 - **What launched and what was added?** Pick the one or two changes most likely to matter. Explain what users could do before and what they can do now.
-- **Why should a reader care?** Follow a concrete action far enough to show its consequence. Define unfamiliar terms as they arise. Add something useful beyond the announcement, such as a short example, a verified limitation or a difference from the previous release.
+- **Why should a reader care?** Explain what changes for someone using the product. A verified limitation, a difference from the previous release or a brief example can add value beyond the announcement.
 - **Is there a meaningful alternative?** Compare only if the same reader could use either option for the same job. Check both primary sources. Explain the relevant difference in a sentence or a compact table. For example, Freefall and Skydive both let Mac users control desktop apps. The ability to choose a local model is a useful difference to verify. Use equivalent versions, workloads and conditions for numerical claims. Attribute vendor results. Leave out rankings when tests differ.
 - **What is available?** Give verified platforms, access, pricing, licence or rollout limits where they change the decision. Link to the release, demo or official documentation. End with a useful next step or remaining limitation.
 

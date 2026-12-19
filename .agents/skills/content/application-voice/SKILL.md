@@ -10,7 +10,7 @@ Write as an engineer explaining a specific change, responsibility or decision to
 ## Help the reader follow the facts
 
 - Lead with the useful fact. Name the actor, action and consequence. Replace “a game-changing release” with the capability a reader can now use.
-- Explain one unfamiliar term at the point it matters. Use short paragraphs and descriptive headings. Let an example show why the next detail matters.
+- Assume technical literacy in developer coverage. Explain unfamiliar product-specific terms when they matter. Use short paragraphs and descriptive headings.
 - Use direct, measured language. Keep the difference between a requirement, a recommendation and a possibility clear. Remove hype, artificial urgency, filler, slogans and unsupported guarantees.
 - Prefer connected prose for a story. Use lists for steps and tables for real choices. Use emphasis sparingly. Close with the answer, next action or unresolved limit.
 
@@ -26,7 +26,8 @@ Check a chart or table together with its caption and surrounding prose. Attribut
 
 | Surface | Voice and detail |
 | --- | --- |
-| Dispatch and events | Report the development or practical detail directly. Attribute claims and keep uncertain details close to their source. |
+| Dispatch | Start with the project and the actual change. Save examples for details that benefit from one. |
+| Events | Lead with the attendance decision. Keep uncertain programme details close to their source. |
 | Technical blogs | Address the reader's system and walk through the reasoning. Use “we” for a shared example and first person for work the author actually did. |
 | Service pages and case studies | Give the operating context, constraints, responsibilities, decisions and demonstrated result. Respect client confidentiality. Label indicative estimates and work in progress accurately. |
 | Newsletter and calls to action | Name the update and why it matters. Use a concrete action such as “Read the guide” or “Request a proposal”. |

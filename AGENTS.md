@@ -25,7 +25,7 @@ Before pitching, drafting, revising, optimising or reviewing **any Dispatch, eve
 
 Keep 3–4 Dispatch stories daily and cover every in-scope event. Search evidence guides the angle and extra reporting effort. It never removes coverage. Use the relevant format guide.
 
-- [Dispatch](.agents/skills/content/portfolio-writing/SKILL.md#report-a-launch) leads with the launch, additions and availability.
+- [Dispatch](.agents/skills/content/portfolio-writing/SKILL.md#report-a-launch) opens with the product and what changed. Assume technical literacy and introduce unfamiliar projects briefly. Skip fictional opening scenarios.
 - [Event guides](docs/event-editorial-guide.md) help readers attend, choose sessions or find confirmed recordings.
 - [Technical blogs](.agents/skills/content/technical-blog-writing/SKILL.md) explain a task, mechanism or engineering decision in depth.
 
