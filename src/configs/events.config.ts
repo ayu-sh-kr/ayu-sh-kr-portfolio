@@ -632,7 +632,7 @@ export const events: PortfolioEvent[] = [
   {
     slug: "intel-ces-keynote-2027",
     addedAt: "2026-12-10T04:10:29Z",
-    title: "Intel at CES 2027: Keynote and AI Infrastructure Sessions",
+    title: "Intel CES 2027 keynote time, livestream and AI sessions",
     format: "Keynote",
     start: "2027-01-05T15:00:00-08:00",
     end: "2027-01-07T16:00:00-08:00",
