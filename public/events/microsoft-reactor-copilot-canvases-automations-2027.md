@@ -1,13 +1,21 @@
 # GitHub Copilot App Hands-On: Canvases and Automations
 
-Microsoft Reactor’s **Canvases and Automations** workshop is for developers using the GitHub Copilot app who want to keep track of a change and check when it’s ready for review. **Julia Muiruri** and **Marlene Mhangami** lead the English-language livestream on **Thursday, 14 January 2027, from 09:00 to 10:30 UTC**.
+A pull request can pass every automated check and still have a reviewer waiting for a change. In Microsoft Reactor’s **Canvases and Automations** workshop, developers will use the GitHub Copilot app to track a feature as they build it, then set up a daily report that flags what’s holding up each pull request.
 
-## What you’ll build
+Microsoft’s **Julia Muiruri** and **Marlene Mhangami** lead the English-language livestream on **Thursday, 14 January 2027, from 09:00 to 10:30 UTC**. [Register on Microsoft Reactor](https://developer.microsoft.com/en-us/reactor/events/27932/) with a Microsoft account or an email address.
 
-The first exercise uses the course’s Book App. You’ll make a shared canvas that keeps the feature plan, progress and test results together, so someone picking up the work can see what was checked without reading an entire chat.
+## Prepare the Book App
 
-The second turns a **pull request readiness report** into a repeatable task. Start by running the report manually so you can see what it reads and what it reports. Then schedule it. GitHub’s [automation exercise](https://awesome-copilot.github.com/learning-hub/app-for-beginners/07-automations/) uses a read-only report, so the output helps a reviewer decide what to do without changing the pull request. A local schedule needs the computer awake and the Copilot app running; the workshop also covers event triggers and cloud runs.
+To follow along, fork the [course repository](https://github.com/github/copilot-app-for-beginners) and open your fork in the GitHub Copilot app. GitHub’s exercises use Git, Node.js LTS and the GitHub CLI. Sign in with a Copilot plan or connect your own model provider.
 
-## Register and catch up
+In the app, open **Pull requests** and select **Authored by me**. If the list is empty, follow [GitHub’s setup guide](https://awesome-copilot.github.com/learning-hub/app-for-beginners/00-setup/) to enable Actions and run the setup script. It creates practice pull requests for the report to inspect, including one with a deliberately failing check.
 
-[Register on Microsoft Reactor](https://developer.microsoft.com/en-us/reactor/events/27932/) with a Microsoft account or an email address. This session covers chapters six and seven of the [GitHub Copilot app for Beginners course](https://github.com/github/copilot-app-for-beginners). If you want to follow the Book App from the start of the series, the [12 January workshop](/events/microsoft-reactor-copilot-sessions-pull-requests-2027/) takes a change through a pull request and the [13 January workshop](/events/microsoft-reactor-copilot-skills-agents-mcp-2027/) covers reusable review instructions and tool access.
+This session covers chapters six and seven of the course. The [12 January workshop](/events/microsoft-reactor-copilot-sessions-pull-requests-2027/) takes a Book App fix through review. The [13 January workshop](/events/microsoft-reactor-copilot-skills-agents-mcp-2027/) covers reusable review instructions and the tools an agent can access.
+
+## From a feature plan to a daily report
+
+The [canvas exercise](https://awesome-copilot.github.com/learning-hub/app-for-beginners/06-canvases/) adds a **Clear filters** button to the Book App. The shared canvas keeps the plan, code changes and browser checks together. A teammate can see whether the button resets the search, genre and reading status without scrolling through the conversation.
+
+The [automation exercise](https://awesome-copilot.github.com/learning-hub/app-for-beginners/07-automations/) starts with a manual run. The read-only report lists failing checks, unresolved comments and the next step for each pull request. Once you’ve checked the results, you can schedule it for the morning.
+
+A local run needs your computer awake and the Copilot app open at the scheduled time. The workshop also covers cloud runs and triggers such as a new pull request.

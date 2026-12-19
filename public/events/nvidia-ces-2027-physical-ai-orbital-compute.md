@@ -1,18 +1,27 @@
-# NVIDIA at CES 2027: Physical AI and orbital computing
+# NVIDIA at CES 2027: Robotics, RTX Spark labs and orbital computing
 
-NVIDIA has two sessions on **Wednesday, 6 January 2027** at CES in Las Vegas. Start at the **Fontainebleau** if you want to hear what it takes to deploy robots beyond the lab. The afternoon session moves to the **Las Vegas Convention Center**, where NVIDIA and SpaceX will discuss what it would take to operate computing infrastructure in orbit.
+The **13:45 computer vision lab** is the one to pick if you want to catch both NVIDIA’s robotics panel and its conversation with SpaceX at CES. On **Wednesday, 6 January 2027**, you can spend the morning and early afternoon at the Fontainebleau, then head to the Las Vegas Convention Center for the discussion on computing in orbit.
 
-| Las Vegas time (PST) | Session and venue |
-| --- | --- |
+CES requires attendees to be **18 or older** and show proof of affiliation with the consumer technology industry. The [CES registration guide](https://www.ces.tech/attendee-guides/registration-information/) lists the credentials you’ll need. The Standard Pass costs **$350 through 9 January** and includes Great Minds sessions, among them the orbital computing talk.
+
+## Five picks from the 6 January programme
+
+| Time (PST) | Session and venue |
+| :--- | :--- |
+| 10:45–11:45 | Build a local AI agent on RTX Spark<br>Fontainebleau, Level 4, Capri 6 |
 | 11:10–11:40 | [Physical AI From Concept to Production](https://www.ces.tech/schedule/physical-ai-from-concept-to-production-presented-by-nvidia/)<br>Fontainebleau, Level 4, Azure Ballroom, Discovery Stage |
-| 15:40–16:00 | Could 2027 Be the Turning Point for Orbital Compute?<br>Las Vegas Convention Center, West Hall, W232, Great Minds Stage |
+| 13:45–14:45 | Computer vision on RTX Spark<br>Fontainebleau, Level 4, Capri 6 |
+| 15:40–16:00 | Orbital computing with NVIDIA and SpaceX<br>Las Vegas Convention Center, West Hall, Level 2, W232, Great Minds Stage |
+| 15:45–16:45 | Simulate a Microduck companion in Isaac Sim on RTX Spark<br>Fontainebleau, Level 4, Capri 6 |
 
-## Which session to choose
+## From the robotics panel to the lab
 
-**Amit Goel**, who leads NVIDIA’s robotics ecosystem, moderates the morning panel. CES lists **Deepak Pathak**, CEO of Skild, as a speaker. The programme pairs model development with data, simulation and validation. That makes this the session for teams deciding what they need to test before putting robots to work outside a controlled setting.
+NVIDIA’s **Amit Goel** moderates the morning panel with **Deepak Pathak**, CEO of Skild. The discussion follows a robot from simulation into the physical world. How much can a team learn from simulated data, and what still needs testing before the robot goes to work?
 
-In the afternoon, **Ian Buck** of NVIDIA and **Mike Nicolls** of SpaceX look at a different deployment problem: how satellite design, available power and operating costs affect whether computing in orbit can scale.
+Sam Pastoriza’s local agent lab overlaps the entire panel. If you’re more interested in how a robot sees its surroundings, join Ashley Malqui and Arthur Cheung after lunch in Capri 6, on the same floor as the panel.
 
-## Plan the stop
+## Stay for Isaac Sim or head to West Hall
 
-Start with [NVIDIA’s CES schedule and pass link](https://www.nvidia.com/en-us/events/ces/). CES seats conference sessions **first come, first served**. The two NVIDIA talks are at different venues, so leave time to move between them. If you’re watching remotely, the [Intel CES keynote guide](/events/intel-ces-keynote-2027/) lists a public stream for Intel’s event on 5 January.
+When the computer vision lab ends at 14:45, you have **55 minutes** to reach West Hall for the Great Minds session at the Las Vegas Convention Center. NVIDIA’s Ian Buck and SpaceX’s Mike Nicolls will discuss how satellite design, power supply and operating costs shape the prospects for computing in orbit. CES seats conference sessions in order of arrival.
+
+The Microduck lab starts five minutes into the SpaceX talk. For more time with the robotics tools, stay at the Fontainebleau and join Tony Clark and Seun Doherty in Capri 6. [NVIDIA’s full CES programme](https://www.nvidia.com/en-us/events/ces/) lists the other lab dates and the rest of the week’s demonstrations.
