@@ -33,7 +33,7 @@
 - [Claude helps identify dwarf planet candidate TESS TNO-2](https://www.ayu-sh-kr.com/blog/claude-dwarf-planet-gaia-signal/): Two independent searches found the same object beyond Neptune. A separate investigation examines two unusual peaks near 865.68 nm in Gaia’s archive. [Article Markdown](https://www.ayu-sh-kr.com/blogs/tutorial/claude-dwarf-planet-gaia-signal.md).
 - [Why eight copies suffice in Hadwiger’s 3D covering conjecture](https://www.ayu-sh-kr.com/blog/hadwiger-covering-conjecture-3d/): See why eight smaller copies can cover any convex solid in 3D. Follow the proof from a cube’s eight corners to the shadow curve left by two opposite lights. [Article Markdown](https://www.ayu-sh-kr.com/blogs/tutorial/hadwiger-covering-conjecture-3d.md).
 
-- [Reverse Engineer Anything (REA) and Rust app clones: where the line sits](https://www.ayu-sh-kr.com/news/rea-rust-app-clones-ai-reverse-engineering/): REA helps coding agents study software behavior. ArtCraft’s Rust alternatives to Adobe and Office bring the questions of file compatibility and independent implementation into focus.
+- [Reverse Engineer Anything (REA) and ArtCraft’s Rust apps](https://www.ayu-sh-kr.com/news/rea-rust-app-clones-ai-reverse-engineering/): REA helps coding agents study software behavior. ArtCraft’s Rust alternatives to Adobe and Office bring the questions of file compatibility and independent implementation into focus.
 
 - [UI Design Trends: Skeuomorphism, Isometric Art and Motion](https://www.ayu-sh-kr.com/blog/ui-design-trends-skeuomorphism-isometric-glass/): A visual guide to skeuomorphism, isometric illustration and motion UI. Fifteen automatic examples connect real reader tasks to practical uses, with professional references for further study.
 

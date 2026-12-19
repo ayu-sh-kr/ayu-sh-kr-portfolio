@@ -1501,7 +1501,7 @@ export const newsNotes: readonly NewsNote[] = [
   {
     slug: "rea-rust-app-clones-ai-reverse-engineering",
     date: "2026-10-12",
-    title: "Reverse Engineer Anything (REA) and Rust app clones: where the line sits",
+    title: "Reverse Engineer Anything (REA) and ArtCraft’s Rust apps",
     summary: "REA helps coding agents study software behavior. ArtCraft’s Rust alternatives to Adobe and Office bring the questions of file compatibility and independent implementation into focus.",
     kind: "reading",
     document: "/news/rea-rust-app-clones-ai-reverse-engineering.md",

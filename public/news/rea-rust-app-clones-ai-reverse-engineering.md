@@ -1,4 +1,4 @@
-# Reverse Engineer Anything (REA) and Rust app clones: where the line sits
+# Reverse Engineer Anything (REA) and ArtCraft’s Rust apps
 
 The first thing a designer wants from a Photoshop alternative may be as simple as opening yesterday’s file and picking up where they left off. ArtCraft is testing that idea with **PhotoCraft**, its Rust photo editor, and has taken a similar approach to Office tools.
 
