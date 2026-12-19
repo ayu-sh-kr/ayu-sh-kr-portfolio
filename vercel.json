@@ -14,6 +14,11 @@
   ],
   "redirects": [
     {
+      "source": "/news/kirinki-110m-offline-iphone-dictation",
+      "destination": "/news/kirinki-110m-offline-iphone-dictation/",
+      "permanent": true
+    },
+    {
       "source": "/news/tinkerbench-ai-agent-fine-tuning",
       "destination": "/news/tinkerbench-ai-agent-fine-tuning/",
       "permanent": true

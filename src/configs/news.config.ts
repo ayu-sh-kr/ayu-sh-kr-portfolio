@@ -68,6 +68,17 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "kirinki-110m-offline-iphone-dictation",
+    date: "2026-12-20",
+    title: "Kirinki-110M cleans up iPhone dictation without an LLM",
+    summary: "Feanor Labs released a 74 MB download for offline English dictation. Its editor took 1.3 ms on an iPhone 15 Pro to remove fillers and false starts.",
+    kind: "shipped",
+    document: "/news/kirinki-110m-offline-iphone-dictation.md",
+    keywords: ["Kirinki-110M", "Feanor Labs", "Auri Keyboard", "offline iPhone dictation", "Kirinki-Edit-14M", "Kirinki vs Whisper large-v3", "Core ML speech recognition"],
+    minutes: 2.5,
+    reference: {label: "Feanor Labs’ Kirinki model card, dictation examples and benchmarks", href: "https://huggingface.co/FeanorLabs/Kirinki-110M"},
+  },
+  {
     slug: "tinkerbench-ai-agent-fine-tuning",
     date: "2026-12-19",
     title: "TinkerBench tests how well AI agents fine-tune models",
