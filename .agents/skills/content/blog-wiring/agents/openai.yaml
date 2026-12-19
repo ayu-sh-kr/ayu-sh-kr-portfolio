@@ -1,4 +1,4 @@
 interface:
   display_name: "Blog Wiring"
-  short_description: "Register blog markdown in dota-web."
-  default_prompt: "Use the blog-wiring skill to wire this markdown blog into dota-web by placing it in the correct blogs folder and adding the matching entry in blogs.config.ts."
+  short_description: "Register portfolio blog sources, tags and assets"
+  default_prompt: "Use $blog-wiring to register this portfolio blog, organise its assets and verify its public route."
