@@ -160,7 +160,7 @@ export const events: PortfolioEvent[] = [
   {
     slug: "fosdem-2027",
     addedAt: "2026-12-04T07:19:25Z",
-    title: "FOSDEM 2027",
+    title: "FOSDEM 2027 in Brussels — dates, devrooms and stands",
     format: "Open-source conference",
     // Programme coverage from the accepted developer rooms and project stands linked in the article.
     languages: ["Perl", "PHP", "Python", "Raku", "Ruby", "Rust"],
