@@ -64,6 +64,16 @@ For a new brief, sketch the headline, summary and order of the facts before draf
 
 For replica or reverse-engineering coverage, distinguish observed behaviour from recovered source and separate independent projects. Attribute clean-room claims, assess compatibility and maturity, and explain both user value and creator concerns. Avoid unsupported legal conclusions.
 
+## Plan the visuals
+
+For a draft or substantial revision, look at the shape of the whole article. Where does the reader face a long stretch of uninterrupted text? A well-placed illustration can give the eye a rest, set the tone and make a section memorable, even when the prose already explains the idea. Choose the subject and placement while outlining. A short brief can stand on its own.
+
+- Look for a natural pause, such as the point where the article moves from what shipped to how it works. Place the visual beside that passage. A table near the end may leave a dense opening untouched.
+- Explore an original [isometric illustration](../../documentation/isometric-illustrations/SKILL.md) when the subject lends itself to a scene. [Kawa's gateway](../../../../public/news/kawa-kafka-gateway.md) shows a request moving between clients and brokers. [FastVM](../../../../public/news/fastvm-microvm-sleep-wake-benchmarks.md) shows a packet waiting as a microVM wakes. Let each subject suggest its own composition.
+- Choose the medium that suits the story. A product view can show an interface change, a chart can reveal a trend and a table can carry precise figures. Existing media may already give the piece enough variety.
+
+Scroll through the draft at desktop and phone widths. Check the spacing around the visual and its relationship to the text. Keep the composition legible in a still frame. Follow [Dispatch illustration style](../../documentation/dispatch-illustration-style/SKILL.md) for news artwork. For copy-only edits, leave the artwork in place and flag any opportunity separately.
+
 ## Use the right writing guide
 
 - **Dispatch** uses the launch guidance above. Adapt it to incidents and other news by leading with the verified development and separating confirmed effects from open questions.

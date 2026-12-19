@@ -38,7 +38,7 @@ Compare the old and new page counts. At 15 stories per page, story 106 creates `
 
 - Review the diff for each item against its scope. Confirm the source file, links, media and references. For title-only changes, verify that the Markdown below the H1 is unchanged.
 - Run `pnpm test`, `pnpm build:ssg` and `git diff --check` for publication changes. The build checks internal links. Use `pnpm check:links` to repeat that check against an existing `dist/`. Parse the sitemap XML and Vercel JSON and check each affected URL.
-- Inspect the rendered article and listing. Verify one H1, appropriate heading order, title, description, social preview metadata, canonical, dates, reading time and any schedule or illustration. Check the primary reader action, such as registration or release notes.
+- Inspect the rendered article and listing. Verify one H1, appropriate heading order, title, description, social preview metadata, canonical, dates, reading time and any schedule or illustration. For new or substantially revised pieces, [review visual placement](../portfolio-writing/SKILL.md#plan-the-visuals) on desktop and mobile. Check the primary reader action, such as registration or release notes.
 - Report the angle and checks completed per item, with gaps identified. Keep private metrics and scores out of public handoffs. Distinguish local checks from verification of a live deployment.
 
 ## After deployment

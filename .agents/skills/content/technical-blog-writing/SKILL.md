@@ -25,6 +25,6 @@ Choose evidence suited to the question. A trace, inspected source path, measured
 - For benchmarks, give the workload, versions, hardware, units and measurement conditions. Keep results with their attribution.
 - End by resolving the opening decision. Link to related guides or Dispatch coverage only where they help the reader continue.
 
-Let the task determine the length. A short lookup can end with the answer and source. A long tutorial should earn each section through a new step, decision or piece of evidence.
+Let the task determine the length. A short lookup can end with the answer and source. For a longer guide, [plan the visuals](../portfolio-writing/SKILL.md#plan-the-visuals) alongside the sections and check where readers would welcome a pause.
 
 Use [blog-wiring](../blog-wiring/SKILL.md) for files and tags and [content-seo-publishing](../content-seo-publishing/SKILL.md) for route checks.

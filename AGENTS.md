@@ -33,7 +33,9 @@ Apply [application-voice](.agents/skills/content/application-voice/SKILL.md) to 
 
 ## Article illustrations
 
-When the user requests an SVG diagram for a blog or news article, use [blog-svg-diagrams](.agents/skills/documentation/blog-svg-diagrams/SKILL.md). Read the current theme, keep the diagram explanatory and accessible, use a root-relative asset URL, and render it to inspect legibility and geometry before delivery.
+For each new piece or substantial revision, [plan the visuals](.agents/skills/content/portfolio-writing/SKILL.md#plan-the-visuals) and review the reading experience at article width. Give long runs of prose particular attention. Preserve existing artwork during copy edits.
+
+Use [blog-svg-diagrams](.agents/skills/documentation/blog-svg-diagrams/SKILL.md) for blog diagrams and its accessibility and validation checks for Dispatch SVGs. Read the current theme, use a root-relative asset URL and render the illustration to inspect legibility and geometry before delivery.
 
 For every new or revised Dispatch illustration, apply [dispatch-illustration-style](.agents/skills/documentation/dispatch-illustration-style/SKILL.md) for stroke hierarchy, typography, pointers, and comparison with published figures.
 
