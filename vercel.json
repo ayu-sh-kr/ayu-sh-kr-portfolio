@@ -426,6 +426,21 @@
       "permanent": true
     },
     {
+      "source": "/events/devfest-bujumbura-2026",
+      "destination": "/events/devfest-bujumbura-2026/",
+      "permanent": true
+    },
+    {
+      "source": "/events/nvidia-ces-2027-physical-ai-orbital-compute",
+      "destination": "/events/nvidia-ces-2027-physical-ai-orbital-compute/",
+      "permanent": true
+    },
+    {
+      "source": "/events/microsoft-reactor-copilot-canvases-automations-2027",
+      "destination": "/events/microsoft-reactor-copilot-canvases-automations-2027/",
+      "permanent": true
+    },
+    {
       "source": "/events",
       "destination": "/events/",
       "permanent": true
