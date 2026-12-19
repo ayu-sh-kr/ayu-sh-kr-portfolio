@@ -1,4 +1,4 @@
-# Microsoft Quicksand adds host connections to reversible agent VMs
+# Microsoft Quicksand adds two-way port forwarding for AI agents
 
 **Microsoft’s Quicksand lets AI agents run commands inside disposable Linux virtual machines and return them to an earlier state.** Its October 14 update adds bidirectional port forwarding, allowing a guest to reach selected services on the host as well as exposing services in the other direction.
 

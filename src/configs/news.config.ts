@@ -1161,7 +1161,7 @@ export const newsNotes: readonly NewsNote[] = [
   {
     slug: "microsoft-quicksand-qemu-agent-sandboxes",
     date: "2026-10-27",
-    title: "Microsoft Quicksand adds host connections to reversible agent VMs",
+    title: "Microsoft Quicksand adds two-way port forwarding for AI agents",
     summary: "Quicksand’s networking update lets local Linux guests reach selected host services. Its Python API combines command execution, desktop control and checkpoints for agent experiments.",
     kind: "infra",
     document: "/news/microsoft-quicksand-qemu-agent-sandboxes.md",
