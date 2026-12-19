@@ -10,11 +10,11 @@ export const eventCopy = {
     titleAccent: "conference calendar.",
     summary: "Find technology conferences in progress and coming up. Explore the programme, check the dates and head to the organiser for attendance details.",
   },
-  indexTitle: "Technology conferences and events",
+  indexTitle: "Upcoming developer conferences, meetups and livestreams",
   moreUpcoming: "More upcoming events",
   archive: {
     link: "Past events",
-    title: "Technology event archive",
+    title: "Past developer conferences, talks and recordings",
     description: "Find schedules, recordings and guides from past technology conferences, meetups and online talks.",
     empty: "Past events will appear here after they end.",
   },
