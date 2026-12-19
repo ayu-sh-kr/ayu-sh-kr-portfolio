@@ -1,4 +1,4 @@
-# Kiri: a Rust Docker Desktop alternative built for fast startup
+# Kiri vs Docker Desktop in macOS container startup tests
 
 Running a container usually starts with a familiar Docker command. **Kiri changes the engine that answers it.** The Rust container runtime runs Docker images and supports the Docker Engine API, so CLI commands, Compose projects and buildx workflows can connect to its runtime.
 

@@ -821,7 +821,7 @@ export const newsNotes: readonly NewsNote[] = [
   {
     slug: "kiri-rust-container-runtime",
     date: "2026-11-16",
-    title: "Kiri: a Rust Docker Desktop alternative built for fast startup",
+    title: "Kiri vs Docker Desktop in macOS container startup tests",
     summary: "Kiri rebuilds container startup in Rust while supporting Docker CLI, Compose and buildx. Explore its runtime architecture and reported startup benchmarks.",
     kind: "infra",
     document: "/news/kiri-rust-container-runtime.md",
