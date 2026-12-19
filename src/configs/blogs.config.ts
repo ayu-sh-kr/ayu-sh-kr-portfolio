@@ -52,6 +52,18 @@ export type BlogPost = {
 export const blogPosts: readonly BlogPost[] = [
 
   {
+    slug: "anthropic-claude-opus-pretraining",
+    date: "2026-12-19",
+    writer: siteIdentity.name,
+    header: "Anthropic is gatekeeping LLM pretraining with Claude Opus",
+    description: "The next Claude Opus will block pretraining research even for tiny models. Anthropic’s internal models are exempt. How do open-weight teams compete?",
+    keywords: ["Anthropic", "Claude Opus", "LLM pretraining", "open-weight AI models", "Claude safeguards", "AI research restrictions"],
+    category: "rant",
+    tags: ["ai", "llm", "security"],
+    source: "/blogs/rant/anthropic-claude-opus-pretraining.md",
+    minutes: 3,
+  },
+  {
     slug: "claude-dwarf-planet-gaia-signal",
     date: "2026-12-13",
     writer: siteIdentity.name,

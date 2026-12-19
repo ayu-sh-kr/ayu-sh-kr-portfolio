@@ -281,6 +281,11 @@
       "permanent": true
     },
     {
+      "source": "/blog/anthropic-claude-opus-pretraining",
+      "destination": "/blog/anthropic-claude-opus-pretraining/",
+      "permanent": true
+    },
+    {
       "source": "/blog/business-logic-auth-middleware",
       "destination": "/blog/business-logic-auth-middleware/",
       "permanent": true
