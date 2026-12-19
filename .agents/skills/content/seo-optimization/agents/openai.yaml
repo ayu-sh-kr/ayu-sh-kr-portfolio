@@ -1,4 +1,4 @@
 interface:
-  display_name: "SEO Optimization"
-  short_description: "Optimize titles, headings, metadata, and discoverability."
-  default_prompt: "Use $seo-optimization to optimize this technical blog."
+  display_name: "Editorial SEO"
+  short_description: "Review search intent, titles and summaries across coverage"
+  default_prompt: "Use $seo-optimization to review the reader question, evidence, headline and summary for this Dispatch, event guide or blog."

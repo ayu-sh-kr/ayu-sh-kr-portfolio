@@ -1,6 +1,6 @@
 # Skills
 
-Agent skills for this Dota Web portfolio, grouped by concern. Each leaf folder holds one `SKILL.md` (and an optional `agents/openai.yaml`). All skills speak the same grammar: TypeScript custom elements built on Dota Core / Dota Wrap, discovered by the Vite preloader, styled with Tailwind and semantic tokens.
+Agent skills for this Dota Web portfolio, grouped by concern. Each leaf folder holds one `SKILL.md` (and an optional `agents/openai.yaml`).
 
 ## framework/
 Core conventions for building with Dota.
@@ -13,11 +13,19 @@ Color, typography, and mode.
 - **dark-mode** — class-based dark mode, `themeChange`, and persistence.
 
 ## content/
-Long-form content.
-- **markdown-rendering** — the loader → renderer → viewer pipeline.
-- **blog-wiring** — placing blog markdown and registering it in `blogs.config.ts`.
-- **portfolio-writing** — researched, readable blog and Dispatch news stories with a connected hook, explanation, and closure.
-- **content-seo-publishing** — SEO metadata and complete blog/news wiring across SSG, sitemap, llms.txt, and Vercel.
+
+Start each pitch, draft, edit or review with the [coverage decision](content/portfolio-writing/SKILL.md#before-every-assignment). Follow the links for the work at hand.
+
+| Task | Guide |
+| --- | --- |
+| Plan Dispatch coverage and report launches | [Portfolio writing](content/portfolio-writing/SKILL.md) |
+| Write an attendance or replay guide | [Event editorial guide](../../docs/event-editorial-guide.md) |
+| Teach a technical task or explain a decision | [Technical blog writing](content/technical-blog-writing/SKILL.md) |
+| Edit prose and attribution | [Application voice](content/application-voice/SKILL.md) |
+| Choose headlines and assess search results | [SEO optimization](content/seo-optimization/SKILL.md) |
+| Register and verify articles and event guides | [Content SEO and publishing](content/content-seo-publishing/SKILL.md) |
+| Place blog files, tags and assets | [Blog wiring](content/blog-wiring/SKILL.md) |
+| Implement a Markdown loader or viewer | [Markdown rendering](content/markdown-rendering/SKILL.md) |
 
 ## documentation/
 Documenting the system.

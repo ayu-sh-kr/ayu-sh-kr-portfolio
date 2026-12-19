@@ -1,61 +1,44 @@
 ---
 name: seo-optimization
-description: Optimize technical blog titles, headings, metadata, keyword context, technical assets, and conclusions for search discoverability without keyword stuffing. Use when adding, revising, or reviewing Markdown blog posts and their catalog metadata in this portfolio.
+description: Choose and review search angles, headlines and summaries for Dispatch news, event guides and technical blogs. Use for title-only edits and page-level search performance reviews.
 ---
 
-# SEO Optimization
+# Editorial SEO
 
-Apply this skill when a technical blog needs search-focused structure without losing its engineering voice.
+Start with the [coverage decision](../portfolio-writing/SKILL.md#before-every-assignment). Read the article and its catalogue entry before proposing edits. For new work, use the verified reporting notes.
 
-## Workflow
+## Identify the search question
 
-1. Read the complete Markdown source and the live blog catalog entry.
-2. Identify the primary technologies, the specific engineering problem, the delivery contract or outcome, and the surrounding stack.
-3. Keep the title aligned between the Markdown H1 and the catalog header.
-4. Preserve the article's claims and technical boundaries; never add metrics, guarantees, or scale that the source cannot defend.
-5. Validate Markdown fences, headings, source paths, slug, description, keywords, category, and reading time.
+- Look for the product, version, feature or event edition a reader would recognise. Check the site's existing coverage. Give two pages on the same subject distinct jobs, such as a release lookup and an implementation guide.
+- When Search Console data is available, filter by the canonical page and examine the queries behind its impressions and clicks. Separate a familiar product's recurring demand from a recent spike around a launch. Treat a broad name query as ambiguous.
+- For a new page, consider related queries and what current results leave unanswered. Label any inferred demand. A dated announcement establishes freshness. It cannot establish search volume on its own.
 
-## Title
+## Write for that question
 
-Use one H1 that combines the main technologies, the concrete problem, and the outcome or decision. Prefer a comparison or problem-solving form such as:
+| Surface | Headline | Summary and opening |
+| --- | --- | --- |
+| Dispatch | Put the project or product, relevant version and concrete addition early. Use an accurate release verb. | Explain who gains what, when they can use it and the most important condition. |
+| Event | Identify the edition and the distinguishing detail, such as city, workshop topic or confirmed replays. | Give the attendee a reason to choose this guide. Include verified dates, access or programme details where useful. |
+| Blog | Name the task or choice and the constraint that matters. | Answer the question early and establish the conditions for the advice. |
 
-- Redis vs. Kafka: Defining Delivery Contracts in Distributed Systems
-- Choosing a Message Broker: When to Use Redis Pub/Sub or Kafka
-- Implementing Cache Invalidation with Redis and Spring Boot
+For example, “OpenSpans 1.0 is here” leaves the reader guessing. “OpenSpans 1.0 adds per-destination prompt redaction for AI traces” identifies the change. The summary can explain that a team can keep prompts in its archive while sending only timings and other selected fields to a monitoring service.
 
-Avoid abstract titles, slogan fragments, keyword lists, and titles that promise more than the article explains.
+Use a comparison headline only when the article answers a genuine choice with evidence for both options. Avoid extra product names, promotional claims, generic “what you need to know” endings and keyword lists. Let the summary add information. Keep catalogue keywords specific to subjects the article covers.
 
-## Heading hierarchy
+## Review the edit
 
-Use H2 headings for major transitions and H3 headings for implementations, edge cases, or focused subcomponents. Make headings descriptive and search-relevant without repeating the same keyword mechanically.
+Check that the reader can find the promised answer near the top. Use descriptive subheadings only where they help navigation. Match the Markdown H1 and catalogue headline. Check the rendered title, description and sharing preview using the [publishing checklist](../content-seo-publishing/SKILL.md).
 
-Good headings name the decision or concept: “Defining Delivery Contracts: Redis Pub/Sub vs. Kafka”, “Implementing Cache Invalidation with Redis and Spring Boot”, and “Redis Streams: At-Least-Once Delivery”.
+For a **title-only edit**, match the existing facts and change only the headline and its copies. Preserve the body below the H1, summary, slug, dates and unrelated metadata. Verify the diff. If the stronger angle would require new reporting, flag that separately.
 
-## Keyword context
+## Learn from results
 
-Weave the ecosystem into the opening paragraphs and examples. Name relevant languages, frameworks, stores, cloud services, client types, or deployment environments before showing code. Use technical identifiers selectively in inline code.
+When reviewing performance, check deployment, canonical selection, indexing and the last crawl first. A crawl before an edit gives no evidence about the revised title. Record unavailable checks and separate pages awaiting discovery from indexed pages with little visibility.
 
-Include only terms the article genuinely explains. Catalog keywords should reflect the title, body, and reader search intent; they should not become a padded synonym list.
+Compare complete, equivalent windows after recrawl, such as seven days against seven days, using the same filters. Compare new releases at similar ages and event guides at similar distances from the event. Keep calendar, archive and article URLs separate. Include low-visibility pages and distinguish missing data from a measured zero.
 
-## Technical assets
+- **Few impressions** warrant checking demand, query fit, competing pages and average position.
+- **Impressions with few clicks** warrant reading the result alongside other results for the same query. Consider position, device and sample size before revising a title.
+- **After a change**, report impressions, clicks, click-through rate and position together. Where available, pair engagement time with active users and check relevant outbound clicks. A useful release-note or registration click can end a short visit.
 
-Precede every code or diagram block with one or two sentences explaining what it shows and why it matters. Tag executable examples with their language. Keep diagrams focused on actors, direction, ordering, state transitions, or failure branches.
-
-Use descriptive alt text when adding image assets. Prefer an existing SVG or project-native asset system for diagrams; do not create decorative graphics just to add an image.
-
-Add one or two quotable principles as Markdown blockquotes. A good quote states a defensible boundary, such as: “A broker choice cannot repair an unclear rule.”
-
-## Conclusion
-
-End with an actionable summary. A short three-item TL;DR may cover the primary tool, the bounded alternative, and the durable alternative. Keep the conclusion practical rather than promotional.
-
-## Validation checklist
-
-- Markdown has one H1 and a logical H2/H3 hierarchy.
-- H1 and catalog header match.
-- Title, description, keywords, and headings describe the actual article.
-- Technical examples name their language and have explanatory lead-in prose.
-- Code fences are balanced and diagrams are readable.
-- At least one boundary or principle is highlighted.
-- The conclusion states when to choose each major option.
-
+Use the results to inform the next pitch. Small samples, news cycles and simultaneous edits limit what can be attributed to a headline.
