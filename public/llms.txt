@@ -115,6 +115,7 @@
 
 ## Recent Dispatch notes
 
+- [NVIDIA releases Nemotron-Labs Cascade-3 for coding agents](https://www.ayu-sh-kr.com/news/nvidia-nemotron-cascade-3-coding-agents/): Developers can run the 30B model with OpenCode or Claude Code. NVIDIA reports an 85.3% pass rate on Terminal-Bench 2.1 and 18.5% on the tougher 4.1 suite. [Article Markdown](https://www.ayu-sh-kr.com/news/nvidia-nemotron-cascade-3-coding-agents.md).
 - [How Zoxy routes traffic when a backend slows down](https://www.ayu-sh-kr.com/news/zoxy-zig-reverse-proxy/): The Zig reverse proxy uses the number of active requests to balance traffic. In a separate round-robin benchmark, it sustained 20,900 requests per second on one core. [Article Markdown](https://www.ayu-sh-kr.com/news/zoxy-zig-reverse-proxy.md).
 - [OpenSpans 1.0 adds per-destination prompt redaction for AI traces](https://www.ayu-sh-kr.com/news/openspans-ai-agent-traces/): Teams can archive full OpenTelemetry traces in Amazon S3 while sending Datadog timing and token counts without the conversation. [Article Markdown](https://www.ayu-sh-kr.com/news/openspans-ai-agent-traces.md).
 - [Google previews Gemini Live Duplex 1 as Meta unveils Muse Video 2](https://www.ayu-sh-kr.com/news/ai-model-launches-gemini-live-duplex-muse-hydra/): Gemini can listen while speaking, Muse generates video with sound and Perplexity’s Hydra 1 Flash splits web research across agents. [Article Markdown](https://www.ayu-sh-kr.com/news/ai-model-launches-gemini-live-duplex-muse-hydra.md).

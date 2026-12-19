@@ -42,6 +42,7 @@ const showcaseRoutes = [
   "/showcase/dota-rest",
 ];
 const newsRoutes = [
+  "/news/nvidia-nemotron-cascade-3-coding-agents",
   "/news/zoxy-zig-reverse-proxy",
   "/news/openspans-ai-agent-traces",
   "/news/ai-model-launches-gemini-live-duplex-muse-hydra",
