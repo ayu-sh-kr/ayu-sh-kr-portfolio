@@ -1639,7 +1639,7 @@ export const newsNotes: readonly NewsNote[] = [
   {
     slug: "yarrtube-self-hosted-youtube-no-recommendations",
     date: "2026-10-06",
-    title: "Yarrtube replaces YouTube recommendations with a feed you choose",
+    title: "Yarrtube syncs YouTube channels to a self-hosted library",
     summary: "Yarrtube mirrors selected YouTube channels to a home server. Retention settings, favorites and Plex watch-state sync give a household control over what stays in its library.",
     kind: "reading",
     document: "/news/yarrtube-self-hosted-youtube-no-recommendations.md",

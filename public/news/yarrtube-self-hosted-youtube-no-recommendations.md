@@ -1,4 +1,4 @@
-# Yarrtube replaces YouTube recommendations with a feed you choose
+# Yarrtube syncs YouTube channels to a self-hosted library
 
 Follow a few YouTube channels for recipes or tutorials and their uploads can be hard to spot among everything else the home feed suggests. [Yarrtube](https://github.com/sergigp/yarrtube), an open-source project by Sergi González, gives those channels a place of their own. You choose the channels or playlists, and a service you run at home brings their videos into one library.
 
