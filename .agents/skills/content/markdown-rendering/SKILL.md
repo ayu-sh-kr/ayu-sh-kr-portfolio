@@ -1,6 +1,6 @@
 ---
 name: markdown-rendering
-description: Use when adding Markdown documentation, blogs, tutorials, changelogs, or other long-form content to a web app. Provides a reusable content-loading and rendering pipeline with syntax highlighting, heading anchors, a table of contents, routing, loading/error states, accessibility, security, caching, and a framework-agnostic custom-theme contract. Use it when a client project needs Markdown rendering quickly or when an existing Markdown viewer needs to be made reusable and themeable.
+description: Implement or refactor a Markdown loader, renderer or viewer with navigation, theming and accessibility. For editorial assignments using the existing pipeline, start with portfolio-writing.
 ---
 
 # Markdown Rendering

@@ -1,51 +1,46 @@
 ---
 name: content-seo-publishing
-description: Optimize and publish this portfolio's blog articles and Dispatch news across catalog SEO, Vite SSG, sitemap.xml, llms.txt, and Vercel redirects. Use when creating, revising, auditing, or fixing content metadata, discoverability, and route wiring.
+description: Register, revise and verify portfolio Dispatch stories, event guides and blogs across Markdown, catalogues, prerendered routes, discovery files and redirects.
 ---
 
-# Content SEO and Publishing
+# Publish and verify coverage
 
-Treat the catalog entry, Markdown file, and public URL as one published unit. Read the current source and metadata before editing. Use [seo-optimization](../seo-optimization/SKILL.md) for title/heading/keyword quality, [blog-wiring](../blog-wiring/SKILL.md) for blog assets, and [portfolio-writing](../portfolio-writing/SKILL.md) when revising prose.
+Start with the [coverage decision](../portfolio-writing/SKILL.md#before-every-assignment) for each item. Reuse the writer's decision during review. Verify that the [headline and summary](../seo-optimization/SKILL.md) match the opening, the reported facts and the reader's question. Keep the reporting notes out of site files.
 
-## Identify the surface
+## Match the source to its catalogue
 
-| Surface | Markdown | Catalog | Canonical route |
+| Surface | Catalogue in `src/configs/` | Public source and route | Vite registration |
 | --- | --- | --- | --- |
-| Blog | `public/blogs/<category>/<file>.md` | `src/configs/blogs.config.ts` | `/blog/<slug>/` |
-| Dispatch | `public/news/<slug>.md` | `src/configs/news.config.ts` | `/news/<slug>/` |
+| Dispatch | `news.config.ts` → `newsNotes` | `/news/<slug>.md` → `/news/<slug>/` | Add `/news/<slug>` to `newsRoutes` |
+| Event | `events.config.ts` → `events` | `/events/<slug>.md` → `/events/<slug>/` | Derived from `events` |
+| Blog | `blogs.config.ts` → `blogPosts` | `/blogs/<directory>/<file>.md` → `/blog/<slug>/` | Add `/blog/<slug>` to `blogRoutes` |
 
-The Dispatch is a separate news product. Its entries belong in `newsNotes`, not just `blogPosts`. Use the entry’s explicit Markdown path; do not infer it from category. Preserve an existing slug and URL during copy edits unless a migration is explicitly requested.
+Store files under `public/`. Use their exact root-relative paths in the catalogue and omit YAML frontmatter. Match the single Markdown H1 to `title` for Dispatch and events or `header` for blogs. Review `summary` or blog `description`, topic-specific `keywords` and `minutes` based on the finished text.
 
-## SEO review
+- **Dispatch** needs an ISO publication `date`, accurate `kind` and `document`. Use `reference` for the primary record when applicable. Confirm any optional figures against the cited source.
+- **Events** use `document`, `format`, `venue`, `start`, exclusive `end`, IANA `timeZone` and the original publication timestamp `addedAt`. Check local dates and offsets, organiser `source` label and URL, and each `relatedSlugs` target. Verify the [programme](../../../../docs/event-editorial-guide.md) against the organiser.
+- **Blogs** use an explicit `source`. Follow [blog-wiring](../blog-wiring/SKILL.md) for author, category, tags, assets and revision dates.
 
-1. Make the Markdown H1 and catalog `header` (blog) or `title` (news) identical. Name the subject and specific point, using terms people would search for naturally.
-2. Write a concrete, distinct `description` or `summary` that tells readers what they will learn. The catalog drives the page's SEO; do not add YAML frontmatter. Check that the opening, H2s, and body fulfill the title's promise.
-3. Use a few topic-specific `keywords` supported by the body. Do not pad variants, promise unverified performance, or use a misleading large number for clicks. Attribute claims, link original sources, and state benchmark scope.
-4. Set the ISO `date` to publication date, keep the category/kind accurate, and estimate `minutes` from the actual text and complexity. Use the site's author convention for blogs and a source `reference` for sourced news.
+## Register new routes and preserve existing ones
 
-## Wire every new route
+1. Check the catalogue entry and registration in `vite.config.ts` against the table. Keep existing slugs, publication dates and event `addedAt` during revisions. Reuse existing route entries.
+2. Add the canonical URL once to `public/sitemap.xml` with an accurate `lastmod`. Use `https://www.ayu-sh-kr.com/<path>/` without filters or tracking parameters. Change freshness dates only for substantive updates.
+3. Keep the appropriate entry in `public/llms.txt` aligned with the headline and canonical link. Include the public Markdown link where the section uses it.
+4. Use descriptive links to internal pages with a trailing slash. Link assets and source files by their exact filename without a trailing slash. Confirm the permanent redirect from each extensionless route to its slash form in `vercel.json`. Inspect changes generated by the SSG build and preserve the fallback rewrite.
 
-For a new blog slug, add `/blog/<slug>` to `blogRoutes` in `vite.config.ts`; for a new Dispatch slug, add `/news/<slug>` to `newsRoutes`. Both arrays flow into the Dota SSG `routes` list. Then add:
+### When Dispatch counts change
 
-- A canonical trailing-slash `<loc>` and accurate `<lastmod>` in `public/sitemap.xml`, following the file's existing domain and ordering.
-- A descriptive entry in the appropriate section of `public/llms.txt`, linking the canonical article and, where the section convention does so, its Markdown URL.
-- A permanent extensionless-to-trailing-slash redirect in `vercel.json`, following its existing redirect order. Keep the catch-all rewrite intact.
+Keep one entry per story in `newsRoutes`. Vite derives numbered archive routes with `archivePageCount` in `src/utils/archive-page.utils.ts`. Page one stays at `/news/`, subsequent pages start at `/news/2/`, and the blog stays at `/blog/`.
 
-The same slug must appear in the catalog, public route, Vite route, sitemap, `llms.txt`, and Vercel redirect. The catalog’s `source` or `document` must resolve to the exact file under `public`. For assets, use root-relative public URLs without `public/` in the browser path. If the content already exists and only its wording changes, update the metadata and `lastmod` when appropriate; do not add duplicate route entries.
+Compare the old and new page counts. At 15 stories per page, story 106 creates `/news/8/`. Update sitemap and redirects for changed archive pages. Preserve article permalinks and modification dates as stories move back. Check pagination links, self-canonicals and that each story appears once across the listing pages.
 
-## Maintain the Dispatch archive
+## Before handoff
 
-Keep the blog’s full listing at `/blog/`. For Dispatch, keep page one at `/news/` and give each later page its own canonical URL, starting with `/news/2/`.
+- Review the diff for each item against its scope. Confirm the source file, links, media and references. For title-only changes, verify that the Markdown below the H1 is unchanged.
+- Run `pnpm test`, `pnpm build:ssg` and `git diff --check` for publication changes. The build checks internal links. Use `pnpm check:links` to repeat that check against an existing `dist/`. Parse the sitemap XML and Vercel JSON and check each affected URL.
+- Inspect the rendered article and listing. Verify one H1, appropriate heading order, title, description, social preview metadata, canonical, dates, reading time and any schedule or illustration. For new or substantially revised pieces, [review visual placement](../portfolio-writing/SKILL.md#plan-the-visuals) on desktop and mobile. Check the primary reader action, such as registration or release notes.
+- Report the angle and checks completed per item, with gaps identified. Keep private metrics and scores out of public handoffs. Distinguish local checks from verification of a live deployment.
 
-- **When publishing a Dispatch article**, complete the article wiring above. Preserve each older article’s `/news/<slug>/` permalink and sitemap entry as its listing moves back. Change an article’s `<lastmod>` only for a substantive update to that article.
-- **When the article count changes**, compare the old and new totals using `archivePageCount` in `src/utils/archive-page.utils.ts`. Vite derives numbered archive routes from the length of `newsRoutes`, so keep that list in sync with `newsNotes` and reserve it for article slugs.
-- **When a new archive page appears**, add its canonical URL to `public/sitemap.xml` and verify the matching permanent trailing-slash redirect in `vercel.json`. At 15 articles per page, the move from 105 to 106 creates `/news/8/` and needs a redirect from `/news/8`. Keep `public/llms.txt` entries pointed at individual article permalinks.
-- **After building**, check the prerendered HTML. Follow the previous last page’s next link to the new page, verify its self-canonical and confirm that each catalog article appears once across the archive listings.
+## After deployment
 
-## Verify before delivery
-
-- Check the H1 equals the catalog title, the article source exists, dates/read time make sense, and links and image paths resolve.
-- Keep every internal link canonical (`/path/` or `https://www.ayu-sh-kr.com/path/`). `pnpm build:ssg` runs `scripts/check-internal-links.mjs`, which fails on a missing trailing slash, the bare domain, `http://`, or a link with no generated page; `pnpm check:links` reruns it against an existing `dist`.
-- Check each route once in all publishing surfaces and parse `vercel.json` and `sitemap.xml`.
-- Run `git diff --check` and `npm run build` or the repository's SSG build when a checkout and dependencies are available; inspect generated route output when SSG changes.
-- State which checks actually ran. Do not claim a build or deployed page was verified from file inspection alone.
+For live checks, verify the production URL serves the intended revision. Review [IndexNow](../../../../docs/indexnow.md) for automatic notifications on new or retired sitemap URLs, changed `lastmod` or tracked article Markdown edits. Avoid duplicate submissions. Make manual indexing requests only when authorised, for verified live URLs within the available quota. A submission receipt confirms delivery only. Use the [search review](../seo-optimization/SKILL.md#learn-from-results) to assess visibility.

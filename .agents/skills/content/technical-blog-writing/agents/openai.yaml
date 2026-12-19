@@ -1,4 +1,4 @@
 interface:
   display_name: "Technical Blog Writing"
-  short_description: "Write connected engineering guides with original evidence."
-  default_prompt: "Use $technical-blog-writing to build this engineering article around one runnable example, original evidence, and clear failure boundaries."
+  short_description: "Explain engineering decisions, mechanisms and practical tasks"
+  default_prompt: "Use $technical-blog-writing to plan this blog around a reader question and choose evidence that answers it."

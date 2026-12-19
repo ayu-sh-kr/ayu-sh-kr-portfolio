@@ -1,6 +1,6 @@
 # Ayush Kumar Portfolio
 
-Source for [ayu-sh-kr.com](https://ayu-sh-kr.com), Ayush Kumar’s personal portfolio and technical writing site. It brings together selected projects, engineering articles, Dispatch news, service enquiries, and support.
+Source for [ayu-sh-kr.com](https://ayu-sh-kr.com), Ayush Kumar’s personal portfolio and technical writing site. It brings together selected projects, engineering articles, Dispatch news, event guides, service enquiries, and support.
 
 The frontend uses TypeScript and native custom elements through Dota Wrap, with Vite and Tailwind CSS. Public pages are prerendered for deployment, then run in the browser with client-side navigation. Newsletter subscriptions, enquiries, support tickets, and coffee payments connect to a separate backend.
 
@@ -57,7 +57,7 @@ Build output goes to `dist/`. Dota’s Vite integrations also generate component
 ## What’s in the site
 
 - **Portfolio and showcase:** career, skills, services, and project case studies.
-- **Blog and Dispatch:** technical articles and shorter news briefs, authored in Markdown.
+- **Blog, Dispatch and events** include technical articles, short news briefs and event guides authored in Markdown.
 - **Enquiries and support:** pricing estimates, project enquiries, support tickets, and coffee checkout.
 - **Newsletter:** subscription, verification, preferences, and unsubscribe flows.
 - **Design references:** live examples of the site’s typography, colors, components, and interactions.
@@ -80,6 +80,7 @@ src/
 public/
   blogs/           Blog Markdown and article assets
   news/            Dispatch Markdown and assets
+  events/          Event guides and assets
   showcases/       Project case studies
   legal/           Privacy policy and terms
   fonts/           Self-hosted fonts and their licences
@@ -91,16 +92,19 @@ The main libraries are `@ayu-sh-kr/dota-wrap` for components and routing, `@ayu-
 
 ## Editing content
 
-Keep page copy in the corresponding module under `src/data/`. Article metadata and Markdown live separately:
+Start each Dispatch, event guide and blog assignment with the [coverage decision](.agents/skills/content/portfolio-writing/SKILL.md#before-every-assignment). Use it to choose a reader question, angle and level of reporting. Keep the decision in working notes. The [event editorial guide](docs/event-editorial-guide.md) covers programmes, attendance and replays.
+
+Page copy lives in `src/data/`. Each article has a catalogue entry and a Markdown source.
 
 | Content | Metadata | Markdown |
 | --- | --- | --- |
-| Blog | [blogs.config.ts](src/configs/blogs.config.ts) | `public/blogs/<category>/` |
+| Blog | [blogs.config.ts](src/configs/blogs.config.ts) | `public/blogs/<directory>/` |
 | Dispatch | [news.config.ts](src/configs/news.config.ts) | `public/news/` |
+| Event | [events.config.ts](src/configs/events.config.ts) | `public/events/` |
 | Showcase | [showcase-content.ts](src/data/showcase-content.ts) | `public/showcases/` |
 | Legal | Page-owned configuration | `public/legal/` |
 
-When adding a public article, register its metadata and source, add its prerender route in [vite.config.ts](vite.config.ts), and update [sitemap.xml](public/sitemap.xml) and [llms.txt](public/llms.txt). Check canonical URLs and redirects in [vercel.json](vercel.json), then run `pnpm build:ssg` to verify the output and internal links.
+Follow the [publishing checklist](.agents/skills/content/content-seo-publishing/SKILL.md) for metadata, discovery files and verification. [Vite](vite.config.ts) derives event routes from the catalogue. Blog and Dispatch routes have explicit lists.
 
 See [Markdown pages](docs/markdown-pages.md) for rendering and authoring conventions. Repository-specific publishing guidance lives in [AGENTS.md](AGENTS.md) and the skills it references.
 
