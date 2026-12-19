@@ -11,7 +11,7 @@ Terminal-Bench gives an agent a shell and checks whether it completes an assigne
 <div class="benchmark-table">
 
 | Benchmark | Cascade-3 score |
-| :--- | ---: |
+| :--- | :--- |
 | Terminal-Bench 2.1 | 85.3 |
 | Terminal-Bench 4.1 | 18.5 |
 | DeepSWE v1.1 | 55.4 |
