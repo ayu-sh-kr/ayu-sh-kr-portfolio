@@ -1,6 +1,6 @@
 # TinkerBench tests how well AI agents fine-tune models
 
-Thinking Machines Lab released **TinkerBench** on December 18. The benchmark gives an AI agent $250 in credits on [Tinker](https://thinkingmachines.ai/news/announcing-tinker/), the lab’s training platform, to fine-tune an open-weight model for a specific job. The agent earns its score from the finished model’s performance on unseen examples and the cost of running it.
+Thinking Machines Lab released **TinkerBench** on December 18. The benchmark gives an AI agent $250 in credits on [Tinker](https://thinkingmachines.ai/news/announcing-tinker/), the lab’s training platform, to fine-tune an open-weight model for a specific job. TinkerBench grades the agent on how well its model handles new examples and how much those predictions cost.
 
 Thinking Machines and Proximal built [20 tasks](https://huggingface.co/datasets/thinkingmachines/tinkerbench), from forecasting time series to finding clauses in contracts. For each one, the agent chooses a base model, prepares the raw data and designs its own tests. It can train and compare several versions through the Tinker API before submitting its best version for grading.
 
@@ -12,11 +12,11 @@ In the lab’s experiment, **GPT-6.3 Astra** chose [Inkling 2 Mini](/news/inklin
 
 During training, Astra asked Mini for five drawings of each image and rewarded the closest match, with a small penalty for each token. The run took 7.6 hours and used $249.92 in Tinker credits.
 
-Thinking Machines measured how closely each drawing matched the original on a scale from zero to one. A perfect copy scores one. The cost covers one pass through all the hidden images.
+Thinking Machines scored the drawings on a scale of 0 to 1, with 1 for a perfect match. The cost below covers one pass through the full set of hidden images.
 
 <div class="benchmark-table">
 
-| Inkling 2 Mini | Quality (0–1) | Cost per pass |
+| Inkling 2 Mini | Quality | Cost |
 | :--- | :--- | :--- |
 | Original | 0.47 | $6.23 |
 | Fine-tuned | 0.77 | $0.34 |
