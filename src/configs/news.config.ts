@@ -595,7 +595,7 @@ export const newsNotes: readonly NewsNote[] = [
   {
     slug: "browser-compute-tabernetes-llm-os",
     date: "2026-11-29",
-    title: "Tabernetes runs Kubernetes pods in browser tabs, and LLM.OS runs Qwen",
+    title: "How Tabernetes turns browser tabs into Kubernetes nodes",
     summary: "Tabernetes turns browser tabs into Kubernetes workers. LLM.OS runs Qwen on the host CPU to play an arcade game in the same tab.",
     kind: "infra",
     document: "/news/browser-compute-tabernetes-llm-os.md",
