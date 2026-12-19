@@ -2,10 +2,10 @@
 
 NVIDIA has two sessions on **Wednesday, 6 January 2027** at CES in Las Vegas. Start at the **Fontainebleau** if you want to hear what it takes to deploy robots beyond the lab. The afternoon session moves to the **Las Vegas Convention Center**, where NVIDIA and SpaceX will discuss what it would take to operate computing infrastructure in orbit.
 
-| Las Vegas time (PST) | Session | Venue |
-| --- | --- | --- |
-| 11:10–11:40 | [Physical AI From Concept to Production](https://www.ces.tech/schedule/physical-ai-from-concept-to-production-presented-by-nvidia/) | Fontainebleau, Level 4, Azure Ballroom, Discovery Stage |
-| 15:40–16:00 | Could 2027 Be the Turning Point for Orbital Compute? | Las Vegas Convention Center, West Hall, W232, Great Minds Stage |
+| Las Vegas time (PST) | Session and venue |
+| --- | --- |
+| 11:10–11:40 | [Physical AI From Concept to Production](https://www.ces.tech/schedule/physical-ai-from-concept-to-production-presented-by-nvidia/)<br>Fontainebleau, Level 4, Azure Ballroom, Discovery Stage |
+| 15:40–16:00 | Could 2027 Be the Turning Point for Orbital Compute?<br>Las Vegas Convention Center, West Hall, W232, Great Minds Stage |
 
 ## Which session to choose
 
