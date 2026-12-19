@@ -68,6 +68,17 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "nvidia-nemotron-cascade-3-coding-agents",
+    date: "2026-12-19",
+    title: "NVIDIA releases Nemotron-Labs Cascade-3 for coding agents",
+    summary: "Developers can run the 30B model with OpenCode or Claude Code. NVIDIA reports an 85.3% pass rate on Terminal-Bench 2.1 and 18.5% on the tougher 4.1 suite.",
+    kind: "shipped",
+    document: "/news/nvidia-nemotron-cascade-3-coding-agents.md",
+    keywords: ["NVIDIA Nemotron-Labs Cascade-3", "Nemotron-Labs-Cascade-3-30B-A3B", "Terminal-Bench 4.1", "DeepSWE v1.1", "NL2Repo", "Cascade-3 vLLM"],
+    minutes: 2,
+    reference: {label: "NVIDIA’s Cascade-3 model card and benchmark results", href: "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B"},
+  },
+  {
     slug: "zoxy-zig-reverse-proxy",
     date: "2026-12-18",
     title: "How Zoxy routes traffic when a backend slows down",
