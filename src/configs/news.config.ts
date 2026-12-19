@@ -595,7 +595,7 @@ export const newsNotes: readonly NewsNote[] = [
   {
     slug: "browser-compute-tabernetes-llm-os",
     date: "2026-11-29",
-    title: "Tabernetes runs Kubernetes pods in browser tabs, and LLM.OS runs Qwen",
+    title: "How Tabernetes turns browser tabs into Kubernetes nodes",
     summary: "Tabernetes turns browser tabs into Kubernetes workers. LLM.OS runs Qwen on the host CPU to play an arcade game in the same tab.",
     kind: "infra",
     document: "/news/browser-compute-tabernetes-llm-os.md",
@@ -650,7 +650,7 @@ export const newsNotes: readonly NewsNote[] = [
   {
     slug: "t3-code-telemetry-controversy",
     date: "2026-11-26",
-    title: "T3 Code Telemetry Controversy: The Broken Opt-In Promise",
+    title: "What changed in T3 Code telemetry with v0.1.12?",
     summary: "Why T3 Code’s default-on telemetry drew backlash, what v0.1.12 fixed, and how Theo Browne responded to the fork dispute and German GDPR complaint.",
     kind: "explainer",
     document: "/news/t3-code-telemetry-controversy.md",
@@ -821,7 +821,7 @@ export const newsNotes: readonly NewsNote[] = [
   {
     slug: "kiri-rust-container-runtime",
     date: "2026-11-16",
-    title: "Kiri: a Rust Docker Desktop alternative built for fast startup",
+    title: "Kiri vs Docker Desktop in macOS container startup tests",
     summary: "Kiri rebuilds container startup in Rust while supporting Docker CLI, Compose and buildx. Explore its runtime architecture and reported startup benchmarks.",
     kind: "infra",
     document: "/news/kiri-rust-container-runtime.md",
@@ -1161,7 +1161,7 @@ export const newsNotes: readonly NewsNote[] = [
   {
     slug: "microsoft-quicksand-qemu-agent-sandboxes",
     date: "2026-10-27",
-    title: "Microsoft Quicksand adds host connections to reversible agent VMs",
+    title: "Microsoft Quicksand adds two-way port forwarding for AI agents",
     summary: "Quicksand’s networking update lets local Linux guests reach selected host services. Its Python API combines command execution, desktop control and checkpoints for agent experiments.",
     kind: "infra",
     document: "/news/microsoft-quicksand-qemu-agent-sandboxes.md",
@@ -1296,7 +1296,7 @@ export const newsNotes: readonly NewsNote[] = [
   {
     slug: "hatchzip-in-place-archive-extraction",
     date: "2026-10-24",
-    title: "Hatchzip shrinks archives while extracting: claims, benchmarks and design",
+    title: "How Hatchzip saves disk space when extracting ZIP and 7z files",
     summary: "Hatchzip reclaims archive space as files are extracted. Its reported benchmarks, shared Rust engine and crash-recovery design explain the gains and limits.",
     kind: "shipped",
     document: "/news/hatchzip-in-place-archive-extraction.md",
@@ -1501,7 +1501,7 @@ export const newsNotes: readonly NewsNote[] = [
   {
     slug: "rea-rust-app-clones-ai-reverse-engineering",
     date: "2026-10-12",
-    title: "Reverse Engineer Anything (REA) and Rust app clones: where the line sits",
+    title: "Reverse Engineer Anything (REA) and ArtCraft’s Rust apps",
     summary: "REA helps coding agents study software behavior. ArtCraft’s Rust alternatives to Adobe and Office bring the questions of file compatibility and independent implementation into focus.",
     kind: "reading",
     document: "/news/rea-rust-app-clones-ai-reverse-engineering.md",
@@ -1639,7 +1639,7 @@ export const newsNotes: readonly NewsNote[] = [
   {
     slug: "yarrtube-self-hosted-youtube-no-recommendations",
     date: "2026-10-06",
-    title: "Yarrtube replaces YouTube recommendations with a feed you choose",
+    title: "Yarrtube syncs YouTube channels to a self-hosted library",
     summary: "Yarrtube mirrors selected YouTube channels to a home server. Retention settings, favorites and Plex watch-state sync give a household control over what stays in its library.",
     kind: "reading",
     document: "/news/yarrtube-self-hosted-youtube-no-recommendations.md",

@@ -160,7 +160,7 @@ export const events: PortfolioEvent[] = [
   {
     slug: "fosdem-2027",
     addedAt: "2026-12-04T07:19:25Z",
-    title: "FOSDEM 2027",
+    title: "FOSDEM 2027 in Brussels — dates, devrooms and stands",
     format: "Open-source conference",
     // Programme coverage from the accepted developer rooms and project stands linked in the article.
     languages: ["Perl", "PHP", "Python", "Raku", "Ruby", "Rust"],
@@ -615,7 +615,7 @@ export const events: PortfolioEvent[] = [
   {
     slug: "40c3-chaos-communication-congress-2026",
     addedAt: "2026-12-10T04:10:29Z",
-    title: "40C3 in Hamburg: Chaos Communication Congress",
+    title: "40C3 Hamburg 2026 — opening day schedule and livestream",
     format: "Technology conference",
     start: "2026-12-27T11:00:00+01:00",
     end: "2026-12-31T00:00:00+01:00",
@@ -632,7 +632,7 @@ export const events: PortfolioEvent[] = [
   {
     slug: "intel-ces-keynote-2027",
     addedAt: "2026-12-10T04:10:29Z",
-    title: "Intel at CES 2027: Keynote and AI Infrastructure Sessions",
+    title: "Intel CES 2027 keynote time, livestream and AI sessions",
     format: "Keynote",
     start: "2027-01-05T15:00:00-08:00",
     end: "2027-01-07T16:00:00-08:00",

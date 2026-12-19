@@ -1,4 +1,4 @@
-# Tabernetes runs Kubernetes pods in browser tabs, and LLM.OS runs Qwen
+# How Tabernetes turns browser tabs into Kubernetes nodes
 
 Two WebAssembly projects show what a browser tab can run today. Tabernetes puts tabs to work in a live Kubernetes cluster, while LLM.OS runs an arcade game and the AI model playing it side by side.
 

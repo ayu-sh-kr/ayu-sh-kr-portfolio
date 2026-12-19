@@ -1,4 +1,4 @@
-# Intel at CES 2027: Keynote and AI Infrastructure Sessions
+# Intel CES 2027 keynote time, livestream and AI sessions
 
 A faster model can still make an AI task expensive if it needs several calls, tools and retries to get an answer. Intel has set aside three **CES 2027** sessions to look at what happens when that work runs in a data centre, on an edge device or inside a robot. The week starts with Intel’s public keynote on **Tuesday, 5 January** in Las Vegas, which is **Wednesday morning in India**.
 

@@ -1,4 +1,4 @@
-# FOSDEM 2027
+# FOSDEM 2027 in Brussels — dates, devrooms and stands
 
 A PostgreSQL user heading to Brussels in January has three ways to meet the project. There's a separate weekday conference, a free Saturday room for database talks and a project stand where contributors will take questions throughout the weekend. That pattern helps explain how FOSDEM works. Open-source communities run their own tracks, called developer rooms or “devrooms”, and the stands give conversations somewhere to continue when the next talk begins.
 
