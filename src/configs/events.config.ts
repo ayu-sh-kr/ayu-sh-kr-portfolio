@@ -615,7 +615,7 @@ export const events: PortfolioEvent[] = [
   {
     slug: "40c3-chaos-communication-congress-2026",
     addedAt: "2026-12-10T04:10:29Z",
-    title: "40C3 in Hamburg: Chaos Communication Congress",
+    title: "40C3 Hamburg 2026 — opening day schedule and livestream",
     format: "Technology conference",
     start: "2026-12-27T11:00:00+01:00",
     end: "2026-12-31T00:00:00+01:00",

@@ -1,4 +1,4 @@
-# 40C3 in Hamburg: Chaos Communication Congress
+# 40C3 Hamburg 2026 — opening day schedule and livestream
 
 A pointer in C can still hold an address after the object at that address has been freed. At **40C3**, Filip Pizlo will explain how the Fil-C compiler and runtime catch that kind of mistake. The same opening day at Hamburg Messe offers two other ways into the congress: how to make an open chip in a commercial fabrication process and how to compare clocks over fibre.
 
