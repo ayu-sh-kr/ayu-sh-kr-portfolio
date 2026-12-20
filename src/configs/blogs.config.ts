@@ -116,16 +116,16 @@ export const blogPosts: readonly BlogPost[] = [
   {
     slug: "java-native-builds-graalvm-vs-leyden",
     date: "2026-09-12",
-    updated: "2026-12-04",
+    updated: "2026-12-20",
     writer: siteIdentity.name,
-    header: "GraalVM vs Project Leyden: Java Native Builds and AOT Caching",
+    header: "GraalVM vs Project Leyden for Spring Boot deployments",
     description:
-      "Compare GraalVM Native Image and Project Leyden AOT caching for Java startup, JVM warm-up, memory use, and build trade-offs. Choose by workload.",
-    keywords: ["GraalVM vs Project Leyden", "GraalVM Native Image", "Project Leyden AOT cache", "Java native builds", "JVM startup time", "JIT warm-up", "Spring Boot native image", "Java cold start"],
+      "Should you ship a native executable or a JVM AOT cache? Run one Spring Boot endpoint three ways and see how the first request changes what HotSpot caches.",
+    keywords: ["GraalVM vs Project Leyden", "GraalVM Native Image", "Project Leyden AOT cache", "Spring Boot native image", "Spring Boot AOT cache", "JDK 25", "JVM warm-up", "Java cold start"],
     category: "tutorial",
     tags: ["java", "native-builds", "performance", "spring-boot"],
     source: "/blogs/tutorial/java-native-builds-graalvm-vs-leyden.md",
-    minutes: 20,
+    minutes: 9,
   },
   {
     slug: "what-is-a-native-build",
