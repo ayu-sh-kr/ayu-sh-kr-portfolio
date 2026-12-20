@@ -1,52 +1,90 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 398" width="720" height="398" role="img" aria-labelledby="title desc">
-  <title id="title">Three ways to prepare and run a Java application</title>
-  <desc id="desc">The plain JVM runs bytecode. A trained JVM can reuse an AOT cache. Native Image compiles reachable code into a platform-specific executable with its own runtime.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 416" width="680" height="442" role="img" aria-labelledby="title desc">
+  <title id="title">Three ways to deploy Spring Boot</title>
+  <desc id="desc">Each row follows the service from the build through deployment. The plain JVM runs a JAR. Leyden adds a cache. Native Image produces an executable for the target platform.</desc>
   <style>
-    text { fill: #242c12; font: 22px Arial, sans-serif; text-anchor: middle; }
-    .label { font-weight: 700; }
-    .stage { font-size: 20px; font-weight: 700; fill: #4c5c25; }
-    .line { fill: none; stroke: #5d702d; stroke-width: 3; stroke-linecap: round; }
+    svg {
+      --surface: #fdfdfb;
+      --edge: #d9dbd3;
+      --ink: #1d1d1f;
+      --label: #545457;
+      --rule: #e0e3da;
+      --track: #b5bbaf;
+      --accent: #567026;
+      --fill: #95bd44;
+      --accent-text: #40561b;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --surface: #161618;
+        --edge: #39393c;
+        --ink: #fafaf8;
+        --label: #bebec2;
+        --rule: #323235;
+        --track: #606064;
+        --accent: #c2e887;
+        --fill: #a2d854;
+        --accent-text: #c9e99b;
+      }
+    }
+    text { font: 21px -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; fill: var(--ink); }
+    .strong { font-weight: 600; }
+    .sub { fill: var(--label); font-size: 20px; }
+    .accent { fill: var(--accent-text); font-weight: 600; }
+    .rule { fill: none; stroke: var(--rule); stroke-width: 1.5; }
+    text { text-anchor: middle; }
   </style>
   <defs>
-    <marker id="arrow" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0 6 3 0 6Z" fill="#5d702d"/></marker>
-    <g id="row">
-      <g stroke="#5d702d" stroke-width="2">
-        <rect x="16" y="0" width="192" height="90" rx="12" fill="#ecf0df"/>
-        <rect x="248" y="0" width="224" height="90" rx="12" fill="#d9e2bd"/>
-        <rect x="512" y="0" width="192" height="90" rx="12" fill="#ecf0df"/>
-      </g>
-      <path class="line" d="M208 45 Q228 44 248 45" marker-end="url(#arrow)"/>
-      <path class="line" d="M472 45 Q492 44 512 45" marker-end="url(#arrow)"/>
+    <linearGradient id="wash" x2="0" y2="1">
+      <stop stop-color="var(--fill)" stop-opacity=".24"/>
+      <stop offset="1" stop-color="var(--fill)" stop-opacity=".035"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="var(--fill)" stop-opacity=".46"/>
+      <stop offset=".48" stop-color="var(--fill)" stop-opacity=".14"/>
+      <stop offset="1" stop-color="var(--fill)" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="arrow" viewBox="0 0 10 12" refX="9" refY="6" markerWidth="10" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 9 6 1 11" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </marker>
+    <g id="route">
+      <rect x="224" y="-40" width="192" height="80" rx="13" fill="url(#wash)" stroke="var(--accent)" stroke-opacity=".4" stroke-width="1.5"/>
+      <circle cx="224" r="26" fill="url(#halo)"/>
+      <circle cx="416" r="26" fill="url(#halo)"/>
+      <path d="M188 0H224" stroke="var(--accent)" stroke-width="2.5" marker-end="url(#arrow)"/>
+      <path d="M416 0H452" stroke="var(--accent)" stroke-width="2.5" marker-end="url(#arrow)"/>
     </g>
   </defs>
-  <rect width="720" height="398" rx="20" fill="#f8faf2"/>
-  <text x="112" y="40" class="stage">PREPARE</text>
-  <text x="360" y="40" class="stage">SHIP</text>
-  <text x="608" y="40" class="stage">RUN</text>
-  <g transform="translate(0 62)">
-    <use href="#row"/>
-    <text x="112" y="38" class="label">Plain JVM</text>
-    <text x="112" y="67">Build a JAR</text>
-    <text x="360" y="52">JAR + JVM</text>
-    <text x="608" y="38">Load classes</text>
-    <text x="608" y="67">and JIT compile</text>
+  <rect x="1" y="1" width="638" height="414" rx="22" fill="var(--surface)" stroke="var(--edge)" stroke-width="1.5"/>
+  <g text-anchor="middle">
+    <text x="106" y="48" class="sub">Prepare</text>
+    <text x="320" y="48" class="accent">Ship</text>
+    <text x="534" y="48" class="sub">Run</text>
   </g>
-  <g transform="translate(0 172)">
-    <use href="#row"/>
-    <text x="112" y="38" class="label">Leyden</text>
-    <text x="112" y="67">Train the app</text>
-    <text x="360" y="38">JAR + JVM</text>
-    <text x="360" y="67">+ AOT cache</text>
-    <text x="608" y="38">Reuse work</text>
-    <text x="608" y="67">and keep the JIT</text>
+  <path d="M27 72H613 M27 182H613 M27 292H613" class="rule"/>
+  <g transform="translate(0 127)">
+    <use href="#route"/>
+    <text x="106" y="-6" class="strong">Plain JVM</text>
+    <text x="106" y="23" class="sub">Build a JAR</text>
+    <text x="320" y="7" class="accent">JAR + JVM</text>
+    <text x="534" y="-6">Load classes</text>
+    <text x="534" y="23" class="sub">JIT compile</text>
   </g>
-  <g transform="translate(0 282)">
-    <use href="#row"/>
-    <text x="112" y="38" class="label">Native Image</text>
-    <text x="112" y="67">Compile ahead</text>
-    <text x="360" y="38">Executable</text>
-    <text x="360" y="67">+ required libraries</text>
-    <text x="608" y="38">Run compiled</text>
-    <text x="608" y="67">code directly</text>
+  <g transform="translate(0 237)">
+    <use href="#route"/>
+    <text x="106" y="-6" class="strong">Leyden</text>
+    <text x="106" y="23" class="sub">Train the app</text>
+    <text x="320" y="-6" class="accent">JAR + JVM</text>
+    <text x="320" y="23">+ AOT cache</text>
+    <text x="534" y="-6">Reuse work</text>
+    <text x="534" y="23" class="sub">Keep the JIT</text>
+  </g>
+  <g transform="translate(0 347)">
+    <use href="#route"/>
+    <text x="106" y="-6" class="strong">Native Image</text>
+    <text x="106" y="23" class="sub">Compile ahead</text>
+    <text x="320" y="-6" class="accent">Executable</text>
+    <text x="320" y="23">+ libraries</text>
+    <text x="534" y="-6">Run native</text>
+    <text x="534" y="23" class="sub">machine code</text>
   </g>
 </svg>

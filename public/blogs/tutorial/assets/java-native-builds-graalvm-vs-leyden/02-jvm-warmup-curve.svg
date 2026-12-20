@@ -1,20 +1,75 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 386" width="680" height="410" role="img" aria-labelledby="title desc">
   <title id="title">JVM warm-up under steady load</title>
-  <desc id="desc">Illustrative curve without measured values. Throughput may keep rising after the first response as HotSpot optimises frequently used methods.</desc>
+  <desc id="desc">Illustrative throughput over time, with no measured values. The JVM serves a first reply, compiles frequently used code, then approaches steady throughput.</desc>
   <style>
-    text { font: 22px Arial, sans-serif; fill: #242c12; }
-    .label { font-weight: 700; }
-    .note { font-size: 20px; fill: #4c5c25; }
-    .line { fill: none; stroke: #5d702d; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    svg {
+      --surface: #fdfdfb;
+      --edge: #d9dbd3;
+      --ink: #1d1d1f;
+      --label: #545457;
+      --rule: #e0e3da;
+      --track: #b5bbaf;
+      --accent: #567026;
+      --fill: #95bd44;
+      --accent-text: #40561b;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --surface: #161618;
+        --edge: #39393c;
+        --ink: #fafaf8;
+        --label: #bebec2;
+        --rule: #323235;
+        --track: #606064;
+        --accent: #c2e887;
+        --fill: #a2d854;
+        --accent-text: #c9e99b;
+      }
+    }
+    text { font: 21px -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; fill: var(--ink); }
+    .title { font-weight: 650; font-size: 26px; letter-spacing: -.6px; }
+    .strong { font-weight: 600; }
+    .sub { fill: var(--label); font-size: 20px; }
+    .accent { fill: var(--accent-text); font-weight: 600; }
+    .rule { fill: none; stroke: var(--rule); stroke-width: 1.5; }
+    .trace { fill: none; stroke: var(--accent); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
   </style>
-  <rect width="720" height="300" rx="20" fill="#f8faf2"/>
-  <text x="32" y="40" class="note">Illustration · One possible warm-up curve</text>
-  <text x="42" y="91" class="label">Throughput</text>
-  <path d="M48 226 V112 M48 226 H674" class="line"/>
-  <path d="M56 202 C154 197 185 202 267 155 S398 105 486 100 S607 98 667 97 V222 H56Z" fill="#ecf0df"/>
-  <path d="M56 202 C154 197 185 202 267 155 S398 105 486 100 S607 98 667 97" class="line" style="stroke-width:6"/>
-  <circle cx="56" cy="202" r="8" fill="#242c12"/>
-  <text x="73" y="174">First reply</text>
-  <text x="470" y="79">Steady throughput</text>
-  <text x="675" y="269" text-anchor="end" class="label">Time since first response →</text>
+  <defs>
+    <radialGradient id="halo">
+      <stop stop-color="var(--fill)" stop-opacity=".46"/>
+      <stop offset=".48" stop-color="var(--fill)" stop-opacity=".14"/>
+      <stop offset="1" stop-color="var(--fill)" stop-opacity="0"/>
+    </radialGradient>
+    <g id="point">
+      <circle r="32" fill="url(#halo)"/>
+      <circle r="12" fill="var(--accent)" fill-opacity=".14" stroke="var(--accent)" stroke-opacity=".34"/>
+      <circle r="6.5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+    </g>
+    <filter id="bloom" filterUnits="userSpaceOnUse" x="0" y="0" width="640" height="386" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <linearGradient id="area" x2="0" y2="1">
+      <stop stop-color="var(--fill)" stop-opacity=".48"/>
+      <stop offset=".5" stop-color="var(--fill)" stop-opacity=".2"/>
+      <stop offset="1" stop-color="var(--fill)" stop-opacity=".02"/>
+    </linearGradient>
+    <path id="curve" d="M33 282 C107 279 144 275 194 251 S264 186 317 162 S387 128 445 123 S552 119 607 119"/>
+  </defs>
+  <rect x="1" y="1" width="638" height="384" rx="22" fill="var(--surface)" stroke="var(--edge)" stroke-width="1.5"/>
+  <text x="30" y="48" class="title">JVM warm-up</text>
+  <text x="610" y="47" class="sub" text-anchor="end">Illustrative</text>
+  <path class="rule" d="M32 119H608 M32 168H608 M32 217H608 M32 266H608 M32 315H608"/>
+  <path class="rule" stroke-dasharray="3 7" d="M33 115V315 M148 115V315 M263 115V315 M378 115V315 M493 115V315 M607 115V315"/>
+  <text x="31" y="97" class="sub">Throughput ↑</text>
+  <path fill="url(#area)" d="M33 282 C107 279 144 275 194 251 S264 186 317 162 S387 128 445 123 S552 119 607 119 V315 H33Z"/>
+  <use href="#curve" stroke="var(--fill)" stroke-width="10" opacity=".53" filter="url(#bloom)" fill="none"/>
+  <use href="#curve" class="trace"/>
+  <path d="M263 203V315" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="4 6" opacity=".6"/>
+  <use href="#point" x="33" y="282"/>
+  <use href="#point" x="263" y="199"/>
+  <use href="#point" x="607" y="119"/>
+  <text x="39" y="251" class="strong">First reply</text>
+  <text x="287" y="230" class="accent">JIT compilation</text>
+  <text x="607" y="97" text-anchor="end" class="strong">Steady state</text>
+  <text x="608" y="357" class="sub" text-anchor="end">Time since first reply →</text>
 </svg>

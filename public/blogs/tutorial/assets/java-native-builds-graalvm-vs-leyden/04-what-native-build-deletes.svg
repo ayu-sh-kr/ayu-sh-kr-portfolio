@@ -1,29 +1,79 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="268" viewBox="0 0 720 268" role="img" aria-labelledby="title desc">
-  <title id="title">How a price handler reaches the native build</title>
-  <desc id="desc">A direct call exposes the standard handler to analysis. A name from configuration may require an explicit reflection hint for the custom handler.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 288" width="680" height="306" role="img" aria-labelledby="title desc">
+  <title id="title">How Native Image finds a price handler</title>
+  <desc id="desc">Build analysis can follow a direct call. A handler named only in configuration may require a runtime hint to include its constructor for reflection.</desc>
   <style>
-    text { font: 22px Arial, sans-serif; fill: #242c12; }
-    .label { font-weight: 700; }
-    .note { font-size: 20px; fill: #4c5c25; }
-    .line { fill: none; stroke: #5d702d; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    svg {
+      --surface: #fdfdfb;
+      --edge: #d9dbd3;
+      --ink: #1d1d1f;
+      --label: #545457;
+      --rule: #e0e3da;
+      --track: #b5bbaf;
+      --accent: #567026;
+      --fill: #95bd44;
+      --accent-text: #40561b;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --surface: #161618;
+        --edge: #39393c;
+        --ink: #fafaf8;
+        --label: #bebec2;
+        --rule: #323235;
+        --track: #606064;
+        --accent: #c2e887;
+        --fill: #a2d854;
+        --accent-text: #c9e99b;
+      }
+    }
+    text { font: 21px -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; fill: var(--ink); }
+    .title { font-weight: 650; font-size: 26px; letter-spacing: -.6px; }
+    .strong { font-weight: 600; }
+    .sub { fill: var(--label); font-size: 20px; }
+    .accent { fill: var(--accent-text); font-weight: 600; }
+    .rule { fill: none; stroke: var(--rule); stroke-width: 1.5; }
+    .trace { fill: none; stroke: var(--accent); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
   </style>
-  <rect width="720" height="268" rx="20" fill="#f8faf2"/>
   <defs>
-    <marker id="arrow" markerWidth="7" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0 0 7 3.5 0 7Z" fill="#5d702d"/></marker>
+    <linearGradient id="wash" x2="0" y2="1">
+      <stop stop-color="var(--fill)" stop-opacity=".24"/>
+      <stop offset="1" stop-color="var(--fill)" stop-opacity=".035"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="var(--fill)" stop-opacity=".46"/>
+      <stop offset=".48" stop-color="var(--fill)" stop-opacity=".14"/>
+      <stop offset="1" stop-color="var(--fill)" stop-opacity="0"/>
+    </radialGradient>
+    <g id="point">
+      <circle r="32" fill="url(#halo)"/>
+      <circle r="12" fill="var(--accent)" fill-opacity=".14" stroke="var(--accent)" stroke-opacity=".34"/>
+      <circle r="6.5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+    </g>
+    <filter id="bloom" filterUnits="userSpaceOnUse" x="0" y="0" width="640" height="288" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 12" refX="9" refY="6" markerWidth="10" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 9 6 1 11" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </marker>
   </defs>
-  <text x="32" y="43" class="note">Native Image · What the builder can see</text>
-  <g stroke="#5d702d" stroke-width="2">
-    <rect x="32" y="68" width="277" height="74" rx="13" fill="#ecf0df"/>
-    <rect x="32" y="164" width="277" height="74" rx="13" fill="#ecf0df"/>
-    <rect x="390" y="68" width="298" height="74" rx="13" fill="#d9e2bd"/>
-    <rect x="390" y="164" width="298" height="74" rx="13" fill="#d9e2bd"/>
+  <rect x="1" y="1" width="638" height="286" rx="22" fill="var(--surface)" stroke="var(--edge)" stroke-width="1.5"/>
+  <text x="30" y="48" class="title">Finding the price handler</text>
+  <path class="rule" d="M30 74H610"/>
+  <text x="30" y="123" class="strong">Direct call</text>
+  <text x="30" y="151" class="sub">Standard price</text>
+  <text x="30" y="215" class="strong">Configured class</text>
+  <text x="30" y="243" class="sub">Contract price</text>
+  <path d="M246 130H371 M246 222H371" fill="none" stroke="var(--fill)" stroke-width="10" filter="url(#bloom)" opacity=".48"/>
+  <path d="M246 130H371" class="trace" marker-end="url(#arrow)"/>
+  <path d="M246 222H371" class="trace" stroke-dasharray="6 10" marker-end="url(#arrow)"/>
+  <use href="#point" x="246" y="130"/>
+  <use href="#point" x="246" y="222"/>
+  <g fill="url(#wash)" stroke="var(--accent)" stroke-opacity=".4" stroke-width="1.5">
+    <rect x="371" y="96" width="239" height="68" rx="13"/>
+    <rect x="371" y="188" width="239" height="68" rx="13" stroke-dasharray="6 5"/>
   </g>
   <g text-anchor="middle">
-    <text x="170" y="112" class="label">Direct call</text>
-    <text x="170" y="208" class="label">Name from config</text>
-    <text x="539" y="112">Found by analysis</text>
-    <text x="539" y="208">May need a hint</text>
+    <text x="490" y="137" class="accent">Found by analysis</text>
+    <text x="490" y="229" class="accent">May need a hint</text>
   </g>
-  <path d="M309 105 Q350 103 390 105" class="line" marker-end="url(#arrow)"/>
-  <path d="M309 201 Q350 199 390 201" class="line" marker-end="url(#arrow)"/>
 </svg>

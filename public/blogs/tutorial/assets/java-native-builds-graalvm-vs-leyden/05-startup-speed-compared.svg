@@ -1,31 +1,81 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="282" viewBox="0 0 720 282" role="img" aria-labelledby="title desc">
-  <title id="title">Where a training run ends</title>
-  <desc id="desc">Illustrative training coverage, independent of elapsed time. Both runs start Spring. Only the second sends a request through the controller and JSON serialiser.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 302" width="680" height="321" role="img" aria-labelledby="title desc">
+  <title id="title">What the training run covers</title>
+  <desc id="desc">Both runs refresh the Spring context. Only the second calls the controller and writes the JSON response. Filled markers show the work exercised in each run.</desc>
   <style>
-    text { font: 22px Arial, sans-serif; fill: #242c12; }
-    .label { font-weight: 700; }
-    .note { font-size: 20px; fill: #4c5c25; }
-    .line { fill: none; stroke: #5d702d; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    svg {
+      --surface: #fdfdfb;
+      --edge: #d9dbd3;
+      --ink: #1d1d1f;
+      --label: #545457;
+      --rule: #e0e3da;
+      --track: #b5bbaf;
+      --accent: #567026;
+      --fill: #95bd44;
+      --accent-text: #40561b;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --surface: #161618;
+        --edge: #39393c;
+        --ink: #fafaf8;
+        --label: #bebec2;
+        --rule: #323235;
+        --track: #606064;
+        --accent: #c2e887;
+        --fill: #a2d854;
+        --accent-text: #c9e99b;
+      }
+    }
+    text { font: 21px -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; fill: var(--ink); }
+    .title { font-weight: 650; font-size: 26px; letter-spacing: -.6px; }
+    .strong { font-weight: 600; }
+    .sub { fill: var(--label); font-size: 20px; }
+    .rule { fill: none; stroke: var(--rule); stroke-width: 1.5; }
+    .trace { fill: none; stroke: var(--accent); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
   </style>
-  <rect width="720" height="282" rx="20" fill="#f8faf2"/>
-  <text x="32" y="42" class="note">Illustration · Work exercised during training</text>
+  <defs>
+    <radialGradient id="halo">
+      <stop stop-color="var(--fill)" stop-opacity=".46"/>
+      <stop offset=".48" stop-color="var(--fill)" stop-opacity=".14"/>
+      <stop offset="1" stop-color="var(--fill)" stop-opacity="0"/>
+    </radialGradient>
+    <g id="point">
+      <circle r="32" fill="url(#halo)"/>
+      <circle r="12" fill="var(--accent)" fill-opacity=".14" stroke="var(--accent)" stroke-opacity=".34"/>
+      <circle r="6.5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+    </g>
+    <linearGradient id="wash" x2="0" y2="1">
+      <stop stop-color="var(--fill)" stop-opacity=".24"/>
+      <stop offset="1" stop-color="var(--fill)" stop-opacity=".035"/>
+    </linearGradient>
+    <filter id="bloom" filterUnits="userSpaceOnUse" x="0" y="0" width="640" height="302" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+  </defs>
+  <rect x="1" y="1" width="638" height="300" rx="22" fill="var(--surface)" stroke="var(--edge)" stroke-width="1.5"/>
+  <text x="30" y="48" class="title">Training coverage</text>
+  <text x="610" y="47" class="sub" text-anchor="end">Illustrative</text>
   <g text-anchor="middle">
-    <text x="316" y="101" class="label">Spring</text>
-    <text x="480" y="101" class="label">Controller</text>
-    <text x="636" y="101" class="label">JSON</text>
+    <text x="251" y="108" class="sub">Spring</text>
+    <text x="410" y="108" class="sub">Controller</text>
+    <text x="566" y="108" class="sub">JSON</text>
   </g>
-  <text x="32" y="157">Context only</text>
-  <text x="32" y="229">With requests</text>
-  <path d="M316 150 H636 M316 222 H636" stroke="#d9e2bd" stroke-width="4"/>
-  <path d="M316 222 Q473 224 636 222" class="line"/>
-  <g fill="#5d702d">
-    <circle cx="316" cy="150" r="12"/>
-    <circle cx="316" cy="222" r="12"/>
-    <circle cx="480" cy="222" r="12"/>
-    <circle cx="636" cy="222" r="12"/>
+  <path d="M251 126V269 M410 126V269 M566 126V269" class="rule" stroke-dasharray="4 6"/>
+  <text x="30" y="171" class="strong">Startup only</text>
+  <text x="30" y="249" class="strong">One request</text>
+  <rect x="198" y="142" width="405" height="44" rx="12" fill="var(--rule)" opacity=".36"/>
+  <rect x="198" y="142" width="106" height="44" rx="12" fill="url(#wash)"/>
+  <path d="M212 164H251 M212 242H566" stroke="var(--fill)" stroke-width="11" opacity=".66" filter="url(#bloom)"/>
+  <path d="M251 164H566" stroke="var(--track)" stroke-dasharray="5 6" stroke-width="2"/>
+  <path class="trace" d="M212 164H251"/>
+  <use href="#point" x="251" y="164"/>
+  <g fill="var(--surface)" stroke="var(--track)" stroke-width="2.5">
+    <circle cx="410" cy="164" r="7"/>
+    <circle cx="566" cy="164" r="7"/>
   </g>
-  <g fill="#f8faf2" stroke="#5d702d" stroke-width="3">
-    <circle cx="480" cy="150" r="11"/>
-    <circle cx="636" cy="150" r="11"/>
-  </g>
+  <rect x="198" y="220" width="405" height="44" rx="12" fill="url(#wash)"/>
+  <path class="trace" d="M212 242H566"/>
+  <use href="#point" x="251" y="242"/>
+  <use href="#point" x="410" y="242"/>
+  <use href="#point" x="566" y="242"/>
 </svg>
