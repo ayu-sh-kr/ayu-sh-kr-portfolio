@@ -1,7 +1,7 @@
 import {ApplicationEventService, BaseElement, BeforeInit, Component, WindowListener} from "@ayu-sh-kr/dota-wrap/core";
 import {html, trustedHTML} from "@ayu-sh-kr/dota-wrap/rendering";
 import {OnEvent} from "@ayu-sh-kr/dota-wrap/event";
-import {blogPosts, formatBlogDate, getBlogPath, getBlogPost, getBlogSlug, labelForCategory, type BlogPost} from "@app/configs/blogs.config.ts";
+import {blogPosts, getBlogPath, getBlogPost, getBlogSlug, labelForCategory, type BlogPost} from "@app/configs/blogs.config.ts";
 import {blogArticleContent, blogIndexContent} from "@app/data/blog-content.ts";
 import {BLOG_MARKDOWN_SOURCE_EVENT, type BlogMarkdownSource} from "@app/events/blog.events.ts";
 import {escapeHtml} from "@app/utils/html.utils.ts";
@@ -164,15 +164,11 @@ export class BlogArticleComponent extends BaseElement {
           <div class="blog-progress" data-blog-progress aria-hidden="true"></div>
           <main class="blog-article-shell layout-page layout-section-hero" data-blog-article>
             <a class="blog-back-link" href="/blog/">← ${blogArticleContent.allPostsLabel}</a>
-              <blog-article-header
+            <blog-article-header
               category="${escapeHtml(labelForCategory(post.category))}"
-              metadata="${escapeHtml(
-                `${post.minutes} ${blogIndexContent.readTimeSuffix} · ${formatBlogDate(post.date)}${
-                  post.updated
-                    ? ` · ${blogArticleContent.updatedPrefix} ${formatBlogDate(post.updated)}`
-                    : ""
-                }`
-              )}"
+              reading-time="${post.minutes} ${escapeHtml(blogIndexContent.readTimeSuffix)}"
+              published="${escapeHtml(post.date)}"
+              updated="${escapeHtml(post.updated ?? "")}"
               title="${escapeHtml(post.header)}"
               writer="${escapeHtml(post.writer)}">
             </blog-article-header>

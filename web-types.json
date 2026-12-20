@@ -579,7 +579,7 @@
           "name": "blog-article",
           "source": {
             "file": "./src/components/pages/blog/article/blog-article/blog-article.component.ts",
-            "offset": 1559
+            "offset": 1543
           },
           "attributes": [],
           "js": {
@@ -590,7 +590,7 @@
           "name": "blog-article-header",
           "source": {
             "file": "./src/components/pages/blog/article/blog-article-header/blog-article-header.component.ts",
-            "offset": 377
+            "offset": 434
           },
           "attributes": [
             {
@@ -602,11 +602,11 @@
               },
               "source": {
                 "file": "./src/components/pages/blog/article/blog-article-header/blog-article-header.component.ts",
-                "offset": 538
+                "offset": 593
               }
             },
             {
-              "name": "metadata",
+              "name": "published",
               "default": "",
               "required": false,
               "value": {
@@ -614,7 +614,19 @@
               },
               "source": {
                 "file": "./src/components/pages/blog/article/blog-article-header/blog-article-header.component.ts",
-                "offset": 666
+                "offset": 894
+              }
+            },
+            {
+              "name": "reading-time",
+              "default": "",
+              "required": false,
+              "value": {
+                "type": "string"
+              },
+              "source": {
+                "file": "./src/components/pages/blog/article/blog-article-header/blog-article-header.component.ts",
+                "offset": 748
               }
             },
             {
@@ -626,7 +638,19 @@
               },
               "source": {
                 "file": "./src/components/pages/blog/article/blog-article-header/blog-article-header.component.ts",
-                "offset": 762
+                "offset": 1138
+              }
+            },
+            {
+              "name": "updated",
+              "default": "",
+              "required": false,
+              "value": {
+                "type": "string"
+              },
+              "source": {
+                "file": "./src/components/pages/blog/article/blog-article-header/blog-article-header.component.ts",
+                "offset": 1045
               }
             },
             {
@@ -638,7 +662,7 @@
               },
               "source": {
                 "file": "./src/components/pages/blog/article/blog-article-header/blog-article-header.component.ts",
-                "offset": 854
+                "offset": 1228
               }
             }
           ],
@@ -650,16 +674,25 @@
                 "default": "",
                 "source": {
                   "file": "./src/components/pages/blog/article/blog-article-header/blog-article-header.component.ts",
-                  "offset": 538
+                  "offset": 593
                 }
               },
               {
-                "name": "metadata",
+                "name": "published",
                 "type": "string",
                 "default": "",
                 "source": {
                   "file": "./src/components/pages/blog/article/blog-article-header/blog-article-header.component.ts",
-                  "offset": 666
+                  "offset": 894
+                }
+              },
+              {
+                "name": "readingTime",
+                "type": "string",
+                "default": "",
+                "source": {
+                  "file": "./src/components/pages/blog/article/blog-article-header/blog-article-header.component.ts",
+                  "offset": 748
                 }
               },
               {
@@ -668,7 +701,16 @@
                 "default": "",
                 "source": {
                   "file": "./src/components/pages/blog/article/blog-article-header/blog-article-header.component.ts",
-                  "offset": 762
+                  "offset": 1138
+                }
+              },
+              {
+                "name": "updated",
+                "type": "string",
+                "default": "",
+                "source": {
+                  "file": "./src/components/pages/blog/article/blog-article-header/blog-article-header.component.ts",
+                  "offset": 1045
                 }
               },
               {
@@ -677,7 +719,7 @@
                 "default": "",
                 "source": {
                   "file": "./src/components/pages/blog/article/blog-article-header/blog-article-header.component.ts",
-                  "offset": 854
+                  "offset": 1228
                 }
               }
             ]

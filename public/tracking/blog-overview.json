@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "blogs": [
-    { "slug": "java-native-builds-graalvm-vs-leyden", "title": "GraalVM vs Project Leyden: Java Native Builds and AOT Caching", "publishedOn": "2026-09-12", "category": "tutorial" },
+    { "slug": "java-native-builds-graalvm-vs-leyden", "title": "GraalVM vs Project Leyden for Spring Boot deployments", "publishedOn": "2026-09-12", "category": "tutorial" },
     { "slug": "what-is-a-native-build", "title": "What Is a Native Build? Compilation, Linking, and Managed Runtimes", "publishedOn": "2026-09-11", "category": "tutorial" },
     { "slug": "open-knowledge-format-okf-vs-rag", "title": "Open Knowledge Format (OKF): linked context for AI agents", "publishedOn": "2026-09-02", "category": "news" },
     { "slug": "why-use-redis-channels", "title": "Redis Pub/Sub vs. Kafka: Defining Delivery Contracts in Distributed Systems", "publishedOn": "2026-08-12", "category": "notes" },

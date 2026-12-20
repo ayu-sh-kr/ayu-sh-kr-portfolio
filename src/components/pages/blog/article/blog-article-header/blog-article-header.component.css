@@ -9,7 +9,49 @@ blog-article-header {
 }
 
 .blog-article-meta {
+  flex-wrap: wrap;
   justify-content: center;
+  gap: 0.5rem 0.7rem;
+}
+
+.blog-article-summary,
+.blog-article-dates {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.blog-article-dates {
+  flex-wrap: wrap;
+  justify-content: center;
+  row-gap: 0.2rem;
+}
+
+.blog-article-dates time {
+  text-wrap: balance;
+}
+
+.blog-article-dates,
+.blog-article-dates time + time {
+  border-inline-start: 1px solid var(--blog-hairline);
+  padding-inline-start: 0.7rem;
+}
+
+@media (max-width: 34rem) {
+  .blog-article-dates:has(time + time) {
+    flex-basis: 100%;
+    border: 0;
+    padding: 0;
+  }
+}
+
+@media (max-width: 19rem) {
+  .blog-article-dates,
+  .blog-article-dates time + time {
+    flex-basis: 100%;
+    border: 0;
+    padding: 0;
+  }
 }
 
 .blog-article-header h1 {
