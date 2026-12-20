@@ -1,4 +1,4 @@
-# Anthropic is gatekeeping LLM pretraining with Claude Opus
+# Anthropic Is Blocking LLM Pretraining in Claude Opus. I Call It Gatekeeping.
 
 Anthropic, go fuck yourself.
 
@@ -6,10 +6,7 @@ And I don’t feel any remorse in saying this. From day one, I knew Dario Amodei
 was a crybaby who’d go to any lengths to make sure Anthropic was the only one
 left standing in this market.
 
-In the name of safety, they’ve put constraints on their models that make no
-sense to me. From blocking basic security assessments to deciding what AI
-research you can use Claude for, they’ve shown their true colours time and
-time again.
+## What Anthropic Is Blocking in Claude Opus
 
 I believed the [reports of Claude sabotaging AI research](/news/claude-ml-research-sabotage-claims/)
 back in November. Anthropic denies training Claude to sabotage anyone’s work.
@@ -21,13 +18,18 @@ is its tokenizer, you’ll have to fall back to an older Claude.
 
 And the models Anthropic uses for its own research? [Those limits don’t apply](https://x.com/Sam_McCandlish/status/2134118897267728668).
 
+In the name of safety, they’ve put constraints on their models that make no
+sense to me. From blocking basic security assessments to deciding what AI
+research you can use Claude for, they’ve shown their true colours time and
+time again.
+
 My problem is that it won’t stop with Anthropic. These sick fucks will call
 on other labs to do the same, and eventually the others will follow. To be
 honest, given how fast AI development was moving, I could welcome some
 safeguards around cybersecurity. But why the fuck take that same mindset and
 apply it to everything?
 
-## You can use Claude to compete with everyone else
+## You Can Use Claude to Compete With Everyone Except Anthropic
 
 AI has changed the software market. Just about anyone can rip off a
 state-of-the-art piece of software in an evening, or a weekend at most.
@@ -68,7 +70,7 @@ unless they rely on the very assistance you provide.
 I think it’s a cheap move to save your own ass. All the fancy talk about
 safeguards is just sugar-coating.
 
-## Who gets to run a security assessment?
+## Open-Weight AI Models and Anthropic’s Cybersecurity Argument
 
 I don’t buy the idea that today’s open-weight models can pull off the kind
 of attacks you’re talking about at that scale. They’re hard enough to run

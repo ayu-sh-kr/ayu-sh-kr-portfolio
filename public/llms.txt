@@ -30,7 +30,7 @@
 
 ## Recent technical articles
 
-- [Anthropic is gatekeeping LLM pretraining with Claude Opus](https://www.ayu-sh-kr.com/blog/anthropic-claude-opus-pretraining/): The next Claude Opus will block pretraining research even for tiny models. Anthropic’s internal models are exempt. How do open-weight teams compete? [Article Markdown](https://www.ayu-sh-kr.com/blogs/rant/anthropic-claude-opus-pretraining.md).
+- [Anthropic Is Blocking LLM Pretraining in Claude Opus. I Call It Gatekeeping.](https://www.ayu-sh-kr.com/blog/anthropic-claude-opus-pretraining/): Anthropic will block LLM pretraining research in its next Claude Opus while exempting its own internal models. Here’s why I call that gatekeeping. [Article Markdown](https://www.ayu-sh-kr.com/blogs/rant/anthropic-claude-opus-pretraining.md).
 - [Claude helps identify dwarf planet candidate TESS TNO-2](https://www.ayu-sh-kr.com/blog/claude-dwarf-planet-gaia-signal/): Two independent searches found the same object beyond Neptune. A separate investigation examines two unusual peaks near 865.68 nm in Gaia’s archive. [Article Markdown](https://www.ayu-sh-kr.com/blogs/tutorial/claude-dwarf-planet-gaia-signal.md).
 - [Why eight copies suffice in Hadwiger’s 3D covering conjecture](https://www.ayu-sh-kr.com/blog/hadwiger-covering-conjecture-3d/): See why eight smaller copies can cover any convex solid in 3D. Follow the proof from a cube’s eight corners to the shadow curve left by two opposite lights. [Article Markdown](https://www.ayu-sh-kr.com/blogs/tutorial/hadwiger-covering-conjecture-3d.md).
 
