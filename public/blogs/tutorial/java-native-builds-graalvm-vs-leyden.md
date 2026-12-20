@@ -1,109 +1,64 @@
-# GraalVM vs Project Leyden: Java Native Builds and AOT Caching
+# GraalVM vs Project Leyden for Spring Boot deployments
 
-Your Java service handles a request in milliseconds. A fresh instance can take seconds before it handles one at all.
+Spring Boot logs `Started DemoApplication`. A customer waiting for a price sees nothing yet. Their request still has to reach the controller, and Jackson has to turn the quote into JSON.
 
-That gap becomes visible when a deployment replaces your containers, a traffic spike needs new capacity, or the first visitor wakes a service that scaled to zero. Your application code may be fast. The user still waits.
+For a service that scales to zero, that customer pays for startup and the first trip through the application. How much of that work can you move into the build?
 
-**How much of that waiting can you move out of the request path?** GraalVM Native Image and Project Leyden approach that question from different directions. Native Image compiles Java ahead of time into a native executable. Leyden brings ahead-of-time (AOT) caching to the JVM, allowing a later process to reuse work prepared earlier.
+If class loading delays the first response, **try a JVM ahead-of-time (AOT) cache first**. Project Leyden lets HotSpot reuse work from a previous run while keeping the JVM and its just-in-time (JIT) compiler.
 
-The opportunity is compelling: keep the Java application and libraries you have invested in, while changing how much preparation happens at startup. For a Spring Boot service, a CLI, or a serverless function, that can change whether a deployment model meets your latency and memory budget.
+**Test GraalVM Native Image** when fresh processes are common and the first response still arrives too late, or when memory limits how many instances you can run. You’ll ship a platform-specific executable and take on a different build and testing routine.
 
-But a faster start is only part of the decision. Native builds introduce reachability constraints and a different build pipeline. A JVM AOT cache retains the JVM, with capabilities and compatibility requirements that depend on your JDK. Neither removes database connections, application initialisation, or the need to measure real traffic.
+If opening a database connection accounts for most of the delay, start there. Both builds still have to connect.
 
-We will separate Java startup from JIT warm-up, follow what each approach moves ahead of execution, and work out when the payoff justifies the effort. If compilation and linking are new territory, start with [what a native build actually contains](/blog/what-is-a-native-build/).
+## What changes in the deployment?
 
-> Choose the runtime by the time and memory your workload can afford, then measure the cost of meeting that budget.
+Follow the same service from source to production. The middle column shows what your release pipeline has to deliver.
 
----
+![The plain JVM runs a JAR, Native Image produces an executable, and Leyden adds a cache to the JVM deployment.](/blogs/tutorial/assets/java-native-builds-graalvm-vs-leyden/03-three-roads.svg)
 
-## Part 1 — Why JVM startup takes time
+For each option, a different release check tells you whether the build is ready to ship.
 
-Before fixing it, look at the bill itemised. It is more interesting than "Java is slow."
+| Deployment | What to verify before release |
+| --- | --- |
+| Plain JVM | The packaged service handles the first request and can take its share of traffic. |
+| JVM with a Leyden cache | The production JVM accepts the cache. Training covers the requests that matter. |
+| GraalVM Native Image | The executable runs on the target OS and CPU with the libraries it needs. Rare requests work too. |
 
-When you run `java -jar app.jar`, the JVM does not have a program yet. It has a zip file full of class definitions. Before a single line of your logic runs, it must **find each class, read it, check the bytecode inside is legal and safe, resolve every name it mentions to a real thing in memory, and run its static setup code**. That last step is sneakier than people expect — a static initialiser can read config, build a lookup table, open a connection pool, or scan your classpath.
+The way you handle a rare request can settle the decision. A pricing service may use one handler for most orders and load a different one for a handful of customers. What happens if your tests only request the standard price?
 
-Now multiply. A mid-sized Spring Boot app touches roughly **fifteen to twenty-five thousand classes** before it is ready to answer anything.
+## The first response and the next hundred
 
-![A horizontal bar split into five segments showing where JVM startup time goes: finding and reading classes, checking bytecode, resolving names, running static setup, and a tiny sliver for the code you wrote](/blogs/tutorial/assets/java-native-builds-graalvm-vs-leyden/01-where-startup-time-goes.svg)
+For a request like `GET /quote`, start the clock when the process launches. Mark when the service is ready for traffic, then when the client receives a valid price. A readiness probe can succeed without ever calling the pricing code.
 
-That sliver on the right is you. The rest is the framework, the JDK, your JSON library, your database driver, your HTTP client, your metrics library, and the eight things each of those dragged along.
+![Illustrative timeline from process launch through readiness to the first complete quote. The two intervals cover startup and request handling.](/blogs/tutorial/assets/java-native-builds-graalvm-vs-leyden/01-where-startup-time-goes.svg)
 
-Here is the part worth being annoyed about: **none of it varies.** Same classes, same order, same resolved addresses, every run. It is the most cacheable work imaginable, and for most of Java's life nothing cached it.
+As Spring creates beans and starts the web server, HotSpot loads, verifies and links classes as needed. The first request can trigger more work. Spring MVC may initialise its dispatcher, Jackson may prepare a JSON serialiser, and the application may open its first connection to a pricing service.
 
-> **Note — this is not dependency bloat.** People assume a slow start means their dependency tree is out of hand. Sometimes it is. But even a lean app pays most of this, because a large share of those classes come from the JDK itself. You cannot diet your way out of this one.
+Then the mix of work changes. As requests arrive, HotSpot learns which methods run frequently and which implementations appear at a call site. If nearly every order uses the same price handler, the JIT can inline that handler into its caller. HotSpot can revise that choice when the mix changes.
 
-That is half the story. The other half is stranger, because it is the half where Java is slow deliberately.
+![Illustrative JVM warm-up curve showing how throughput can change after the first response under a steady load.](/blogs/tutorial/assets/java-native-builds-graalvm-vs-leyden/02-jvm-warmup-curve.svg)
 
----
+**Startup and warm-up can overlap.** A service can answer its first request promptly and still build up a queue when a load balancer sends it a full share of traffic. For a rolling deployment, the time until a new replica can carry that load may matter more than the time until it answers once.
 
-## Part 2 — JVM warm-up: how JIT compilation improves performance
+## What a Leyden training run buys you
 
-Your classes are loaded, the app is up, so you would expect full speed now. You do not get it.
+JDK 24 introduced caching for class loading and linking. [JDK 25 added method profiles and a simpler training command](https://inside.java/2025/10/20/jdk-25-performance-improvements/). A profile records observations such as which branches a method took. With that information available at launch, the JIT can start optimising sooner.
 
-Java bytecode is not machine code — your CPU cannot execute it. So the JVM begins by **interpreting**: reading one instruction at a time and doing what it says. It works, and it is slow, roughly the way reading a recipe aloud sentence by sentence is slower than having cooked the dish a hundred times.
+For a Spring Boot build, the interesting question is **where to stop training**. Spring can exit as soon as the application context refreshes. In the example below, that was enough to cache the `Quote` record. A single HTTP request brought in another piece of the response path, Jackson’s `GeneratorSettings` class.
 
-While it interprets, it is also **counting**. How often is this method called? How often does this loop go round? Which branch of this `if` actually gets taken? Which concrete class actually turns up behind this interface?
+![Illustrative comparison of two training runs. One stops at context refresh and the other exercises the HTTP handler and JSON response before exit.](/blogs/tutorial/assets/java-native-builds-graalvm-vs-leyden/05-startup-speed-compared.svg)
 
-Once a method has been called enough times, the JVM compiles it to real machine code and swaps the fast version in while your app keeps serving traffic.
+A run with traffic can exercise the controller, serialisation and both pricing handlers. If you leave the second handler out, the JVM can still load it when a customer needs it. You lose the chance to prepare that path in advance.
 
-![A line chart showing speed rising over time: a low flat section while the JVM interprets, a step up as hot code is compiled, and a plateau at full speed, with the rising region shaded and labelled warm-up](/blogs/tutorial/assets/java-native-builds-graalvm-vs-leyden/02-jvm-warmup-curve.svg)
+Keep the cache with the application release that produced it. Rebuild it when the application, dependencies, JDK build, operating system or CPU architecture changes. The [JDK’s cache options](https://docs.oracle.com/en/java/javase/25/docs/specs/man/java.html) let you make a rejected cache fail a release check while allowing normal startup in production.
 
-The counting is the whole trick. Because the JVM watched your **actual traffic**, it knows things a build-time compiler never could:
+[JEP 544](https://openjdk.org/jeps/544) takes this further in JDK 28 early-access builds. The cache can also carry compiled machine code. The JVM still runs the application and can recompile methods as traffic changes. The JDK 25 example below uses class data and profiles.
 
-- This interface has five implementations, but in production only one ever shows up here — so skip the lookup and inline the body directly.
-- This null check has not failed once in two million calls — so compile a version without it, and keep a safety net in case that ever changes.
-- This object never leaves the method that created it — so do not put it on the heap at all; keep the fields in CPU registers.
+## What Native Image needs to know at build time
 
-These are **guesses backed by evidence**. When one turns out wrong — a second implementation finally appears, that null finally arrives — the JVM notices, discards the optimised version, drops back, and recompiles with better information. Nothing breaks, and you never see it happen.
+[GraalVM Native Image](https://docs.spring.io/spring-boot/reference/packaging/native-image/introducing-graalvm-native-images.html) analyses the application from its entry points, follows the code it can reach and compiles it into a [native executable](/blog/what-is-a-native-build/). The executable includes runtime services such as garbage collection. The target machine needs no separate Java installation.
 
-This is Java's real superpower, and it is why "just compile it ahead of time like C" is not the free win it sounds like. A build-time compiler has no traffic to learn from. It has to be conservative about everything.
-
-> **Note — two problems, not one.** Startup cost is about **loading**. Warm-up cost is about **optimising**. They are separate, they have separate fixes, and a solution can attack one without touching the other. Most confusion in this area comes from mashing them together — keep them apart as you read on.
-
----
-
-## Part 3 — GraalVM Native Image vs Project Leyden: the core difference
-
-So: one cost that is pure repeated waste, and one that is the price of an excellent optimisation strategy. Any fix has to pick which it is attacking, and what it will give up to get there.
-
-![Three rows compare preparation, deployment artifacts, and runtime work for the plain JVM, GraalVM Native Image, and Project Leyden's AOT cache](/blogs/tutorial/assets/java-native-builds-graalvm-vs-leyden/03-three-roads.svg)
-
-Read each row from preparation through deployment to execution. The key distinction is what each approach carries into the next launch.
-
-**Native Image changes what you ship.** The application becomes a native executable with its runtime. Much of the preparation happens during the build, although the executable still has to start and initialise the application.
-
-**Leyden changes what your JVM has to do on the way up.** Still bytecode, still a JVM. It just hands that JVM a file saying "here is all the boring work, already done, from last time."
-
-One is a different destination. The other is a shortcut on the same road. The dramatic one first.
-
----
-
-## Part 4 — How GraalVM Native Image builds a native executable
-
-GraalVM is a JDK you can drop in where yours is. Most of it feels ordinary. The part that matters is a tool called **Native Image**, and what it does is close to audacious.
-
-You point it at your app and say: here is `main`. It works outwards, asking repeatedly, *what can this reach?* `main` calls `startServer`, so that is in. `startServer` constructs a `TomcatFactory`, so that is in, along with everything it touches. It keeps following until it has a complete map of everything your program could conceivably need.
-
-Then it does the bold thing.
-
-![Two grids of squares: the left is completely filled and labelled everything available, an arrow labelled trace points to the right grid where only a fifth of the squares remain, with a warning that anything reached by name at runtime gets deleted too](/blogs/tutorial/assets/java-native-builds-graalvm-vs-leyden/04-what-native-build-deletes.svg)
-
-**Everything off the map is deleted.** Not excluded from the classpath — genuinely not present in the output. The JDK classes you never call, the half of your logging library you do not touch, the four database drivers that came along for the ride: gone. What survives gets compiled to machine code and packaged with a small runtime into one executable file.
-
-The result is a different kind of artifact:
-
-- It starts in **tens of milliseconds**, because the loading work is already finished.
-- It uses a **fraction of the memory**, often three to five times less.
-- It needs **no Java installed** on the target machine — drop it in an empty container and it runs.
-- Its **attack surface is smaller**, because you cannot exploit code that does not exist.
-
-For a command-line tool that is not an improvement, it is the difference between usable and not. Nobody tolerates a pause before every invocation. For a [serverless function](/blog/lambda-pricing-infra-alone/), cold start *is* your latency story. For scale-to-zero, it decides whether scale-to-zero is a real option or a nice idea.
-
-### The catch, and it is a big one
-
-All of that rests on one assumption: **the map is complete.** It has to be, because at run time there is no compiler left to correct a mistake.
-
-Java, famously, does not work that way:
+Now consider a price handler selected by a class name in a customer’s configuration. This fragment shows how the service might construct it.
 
 ```java
 Class.forName(config.get("handler.class"))
@@ -111,184 +66,133 @@ Class.forName(config.get("handler.class"))
      .newInstance();
 ```
 
-Which class does that load? **Nobody knows until it runs.** The name lives in a config file. Nothing in your compiled code points at it. So it never reaches the map, and it gets deleted. Your binary builds cleanly, deploys cleanly, then fails at run time complaining about a class sitting right there in your source tree.
+The builder can resolve some reflective calls when their arguments are constant. Here the class name arrives later. If the build has no other way to discover the handler and its constructor, the first order from that customer can fail even though the standard price works.
 
-This is not an edge case. Dependency injection, JSON serialisation, entity mapping, dynamic proxies, service discovery, annotation scanning — a large slice of the Java ecosystem works exactly this way, and all of it is invisible to a build-time map.
+![Native Image can discover direct calls during analysis. A handler chosen by configuration may need its constructor registered for reflection.](/blogs/tutorial/assets/java-native-builds-graalvm-vs-leyden/04-what-native-build-deletes.svg)
 
-So you have to **declare the invisible parts.** That is the tax.
+Spring’s own AOT processing generates code and runtime hints for the application it sees at build time. Libraries can supply [reachability metadata](https://www.graalvm.org/latest/reference-manual/native-image/metadata/) for reflection, resources and proxies. For a custom lookup, register the known handlers with Spring runtime hints and test both configurations against the executable.
 
----
+A tracing agent can help find missing registrations, but it only observes the paths you exercise. If customers can install entirely new handler JARs after deployment, keeping the JVM lets you preserve that workflow.
 
-## Part 5 — Native Image reachability metadata and build trade-offs
+[GraalVM 25.1 removed fallback images](https://www.graalvm.org/release-notes/25.1/). The old `--no-fallback` option is deprecated and has no effect on that release. A useful CI check is to run the binary in the container you plan to ship and request a price for each handler, including the rarely used one.
 
-The declarations are called **reachability metadata** — JSON files riding along in your jar that say "keep this class, and its constructor, and this method, because something will reach them in a way you cannot see."
+## Run the same Spring Boot endpoint three ways
 
-A few other categories vanish for the same reason. Worth recognising the failures when they arrive:
+Install Maven, GraalVM for JDK 25 and the [native build prerequisites](https://docs.spring.io/spring-boot/how-to/native-image/developing-your-first-application.html) for your platform. Point `JAVA_HOME` and `PATH` at that JDK. The example uses Spring Boot 4.2.0, Spring Web and GraalVM Native Support.
 
-| What gets stripped | Why the builder misses it | What you see |
-| --- | --- | --- |
-| Reflected classes and methods | The name is a runtime string | `ClassNotFoundException` for a class you can see in your IDE |
-| Resource files | Resources aren't code, and the path may be built at runtime | A template, migration or `.properties` file silently missing |
-| Dynamic proxies | Each interface combination must be generated ahead of time | Proxy creation blows up on startup |
-| Serialised types | Serialisation reaches fields reflectively | Deserialisation fails on a class that works fine on the JVM |
-
-The good news: you will rarely write these by hand. Three sources stack up.
-
-**Your framework generates most of it.** Modern Spring Boot has a build step that inspects your beans, configuration properties, controller signatures and entities, works out what needs declaring, and writes the metadata. In places it goes further and replaces reflection with generated code, so there is nothing to declare at all. Quarkus and Micronaut sidestep even more by doing their wiring at compile time by design. If you are on one of these, a large fraction of the work is done before you start.
-
-**A shared repository covers popular libraries.** There is a community-maintained collection of metadata for widely used libraries that ship none of their own, and the build plugins pull from it automatically. That handles a surprising amount of the middle of your dependency tree.
-
-**An agent covers the rest.** For your own reflection and for obscure dependencies, run the app on a normal JVM with a tracing agent attached. It watches what actually gets reflected on and writes the metadata out.
-
-> **Note — the agent's trap, and it will bite you.** The agent only records paths you actually execute. Click through your app by hand for two minutes and you get the happy path. That error branch that reflectively builds a fallback handler? Never ran, never recorded, deleted from your binary, fails in production at 2 a.m. **Drive the agent with your integration test suite, not with your hands**, and merge results across runs.
-
-### Frameworks make this pleasant
-
-On Spring you rarely touch the JSON. There is a typed API for the same job: you describe what you need in Java, and the build step writes the metadata. The practical win is not brevity — it is that **a rename breaks your build instead of your binary**. A class name in a JSON file is a string nobody checks. The same name in a typed registration is a reference your compiler will defend.
-
-There is also a shortcut for the case you will hit most. Nearly all reflection in a typical web service is **data binding** — your JSON library reflecting over request and response objects. Spring has one annotation for that, and pointing it at your top-level request and response types pulls in the nested types and generics underneath automatically.
-
-You only need to get involved by hand when:
-
-- You do your own `Class.forName` with a computed name
-- You load a file whose path is assembled at runtime
-- A data object only appears behind a generic wrapper, so nothing in the signature reveals its real type
-- A library ships no metadata and is not in the shared repository
-
-> **Note — do not write these speculatively.** Blanket-declaring "just in case" keeps code alive that would otherwise be deleted, inflating your binary and undoing part of why you came. **Build the binary, run your integration tests against the binary, and let the failures tell you what is missing.** Metadata found by a failing test is correct by construction. Metadata you guessed at is just weight.
-
-### Tuning the build, at the level you actually need
-
-You will pass the builder some options. You do not need all of them; a handful change your day.
-
-| What you want | Roughly how | Worth knowing |
-| --- | --- | --- |
-| Builds that don't eat an afternoon | Quick-build mode, plus a memory ceiling for the builder | Roughly halves build time by skipping deep optimisation. Great locally, never ship it |
-| Better runtime performance | Higher optimisation level, and a real garbage collector | The default collector suits short-lived tools and is wrong for a busy service |
-| A smaller binary | Optimise for size, strip monitoring you aren't using | With a fully static build you get something that runs in an empty container |
-| To find out why the build failed | Diagnostic modes and a build report | The report shows which packages ate your binary size — usually one dependency dragging in half a world |
-| **To not ship a broken binary** | **Turn fallback mode off** | See below. Not optional |
-
-That last row needs its own paragraph. By default, when the builder hits something it cannot resolve, it does not fail. It quietly produces a **fallback image** — a wrapper that bundles a whole JVM and requires Java on the target machine. Your build goes green. Your CI is happy. You deploy a 200 MB "native binary" that starts slowly and needs the runtime you thought you had eliminated, and you discover this in production. **Disable fallback and the build fails instead**, which is what you wanted.
-
-Put your options in a build config file rather than a command line, so they travel with the project and everyone gets the same binary.
-
-### What you give up
-
-Remember all those clever runtime guesses from Part 2? A build-time compiler cannot make them. It has no traffic to learn from. So for a **long-running service under steady load, a native binary can be measurably slower at peak than the same app on a warmed-up JVM.**
-
-There is a partial fix: build an instrumented binary, run it under a realistic workload, capture the profile, feed it into a second build. That is borrowing the JIT's trick offline, and it recovers a good chunk of the gap. It is also a commercial feature rather than part of the free distribution, and your pipeline now has three stages.
-
-Total cost of this road: metadata to maintain forever, builds measured in minutes and gigabytes, a throughput penalty unless you add profiling, and anything doing runtime code generation simply will not work. For a CLI or a function, you pay that happily. For a service that has been up three weeks, ask what you are buying.
-
-Someone at OpenJDK asked exactly that.
-
----
-
-## Part 6 — How Project Leyden's AOT cache reduces JVM startup work
-
-Back to the itemised bill. Twenty thousand classes, loaded identically every start, discarded on exit.
-
-Native Image's answer is: *don't have a JVM, then.* Drastic, effective, expensive.
-
-**Project Leyden** asks the quieter question. If the work is identical every time — why not do it once, write the result to a file, and read the file next time?
-
-That is the **AOT cache**. You do a **training run**: start your app once, normally, and it records what got loaded and linked. From that recording it builds a cache file. Every run afterwards points at the cache and skips straight past the work.
+From an empty directory on Linux or macOS, fetch the project from [Spring Initializr](https://start.spring.io/).
 
 ```bash
-java -XX:AOTCacheOutput=app.aot -jar app.jar   # rehearse, and build the cache
-java -XX:AOTCache=app.aot -jar app.jar         # every real run from now on
+curl -fsSL -G https://start.spring.io/starter.zip \
+  -d type=maven-project -d language=java \
+  -d bootVersion=4.2.0 -d javaVersion=25 \
+  -d dependencies=web,native -o starter.zip
+unzip -q starter.zip
 ```
 
-Now look at what you did **not** do:
+Save this as `QuoteController.java` beside `DemoApplication.java` in the generated project. The fixed price keeps the HTTP and JSON work in the request while leaving the database out of the comparison.
 
-- You did not write any metadata.
-- You did not give up reflection, or dynamic proxies, or runtime code generation.
-- You did not give up the JIT — it is all still there, still watching, still optimising.
-- You did not change a line of your code.
+```java
+package com.example.demo;
 
-It has arrived one piece at a time across recent Java releases. Class loading and linking first. Then a simpler workflow. Then the piece that matters most: **the training run also records profiles**, so the optimising compiler can start work immediately instead of gathering evidence from scratch.
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
 
-Leyden can shorten **startup** by carrying earlier preparation forward, and **warm-up** by bringing profiles to the next launch. The JIT stays available to adapt to live traffic.
+@RestController
+public class QuoteController {
+    public record Quote(String sku, int cents) {}
 
-The [Leyden project page](https://openjdk.org/projects/leyden/) traces what each JDK adds. JDK 24 cached class loading and linking, JDK 25 added method profiles and a simpler command line, and JDK 26 extended object caching across garbage collectors.
+    @GetMapping("/quote")
+    public Quote quote() {
+        return new Quote("A17", 1299);
+    }
+}
+```
 
-OpenJDK’s [JEP 544 for JDK 28](https://openjdk.org/jeps/544) takes this a step further: the cache can also hold compiled machine code. If a request handler runs often during training, HotSpot can reuse its compiled code on a later launch and recompile it if live traffic changes. You still deploy a JAR, a JVM and a matching cache. With Native Image, the build produces the executable you deploy.
+For each launch below, use a second terminal to check the response. Expect HTTP 200 and a body of `{"sku":"A17","cents":1299}`. Stop the server with Ctrl+C before starting the next one.
 
-### What it asks in return
+```bash
+curl -i http://localhost:8080/quote
+```
 
-The cache is tied to the environment that produced it. **Train on the same kind of CPU and with the same garbage collector as production**, or the cache gets partly or wholly ignored — quietly, with no error, just your old startup time back.
+### 1. Establish the JVM baseline
 
-In practice the training run belongs in CI on an instance matching production, not on your laptop. More discipline than it sounds, but it is one pipeline step, and it does not need revisiting every time you add a dependency. Metadata, by contrast, you maintain forever.
+Use the same [extracted Spring Boot application](https://docs.spring.io/spring-boot/reference/packaging/aot-cache.html) for both JVM runs. That keeps the classpath layout constant when you add the cache.
 
-One practical gotcha: the single-command workflow runs two JVMs under the hood, so it needs roughly double your configured heap available while building the cache. On a small CI runner that will surprise you.
+```bash
+mvn clean package
+cp target/demo-0.0.1-SNAPSHOT.jar target/quote.jar
+java -Djarmode=tools -jar target/quote.jar extract --destination target/app
+cd target/app
+java -jar quote.jar
+```
 
----
+### 2. Train and verify the cache
 
-## Part 7 — Comparing startup, throughput, memory, and build cost
+Stay in `target/app`. The first command exits after context refresh and produces `quote.aot`. The second starts the server and requires a usable cache.
 
-![A line chart comparing three lines: the native binary lifts off at around fifty milliseconds and stays just below full speed, the JVM with a cache lifts off at about one second and climbs quickly, and the plain JVM does not start answering until around three seconds then climbs slowly to the highest final speed](/blogs/tutorial/assets/java-native-builds-graalvm-vs-leyden/05-startup-speed-compared.svg)
+```bash
+java -XX:AOTCacheOutput=quote.aot -Dspring.context.exit=onRefresh -jar quote.jar
+java -XX:AOTMode=on -XX:AOTCache=quote.aot \
+  -Xlog:class+load=info:file=quote.log -jar quote.jar
+```
 
-The chart illustrates how the three startup curves can differ. A native executable moves more work into the build, while Leyden lets a JVM start with work it did earlier. Where your own curves land depends on the application and workload.
+You can check the failure case by pointing HotSpot at a missing file. Run these commands separately after stopping the server.
 
-Filled out:
+```bash
+java -XX:AOTMode=on -XX:AOTCache=missing.aot -jar quote.jar
+java -XX:AOTCache=missing.aot -jar quote.jar
+```
 
-| | Plain JVM | Native Image | Leyden AOT cache |
-| --- | --- | --- | --- |
-| **Time to first request** | Seconds | Tens of milliseconds | Well under half of plain |
-| **Peak throughput** | Highest | Lower, unless you add profiling | Same as plain |
-| **Memory footprint** | Baseline | Three to five times smaller | Roughly baseline |
-| **Java needed at runtime?** | Yes | No | Yes |
-| **Reflection, proxies, runtime codegen** | All fine | Must be declared, or removed | All fine |
-| **Code changes** | None | Sometimes, plus metadata | None |
-| **Build time** | Seconds | Minutes, and gigabytes of RAM | A training run |
-| **Ongoing maintenance** | None | Metadata, forever | One pipeline step |
-| **Runs in an empty container** | No | Yes | No |
-| **When it goes wrong** | Runtime, loudly | Build time, if configured right | You just lose the speed-up |
+The first launch stops with `Unable to use AOT cache`. The second logs the problem and serves the quote anyway. That’s why a passing health check alone can miss a broken cache. Use `-Xlog:aot` to diagnose a mismatch, then rebuild from the files you deploy.
 
-One line each:
+**What changes after one request?**
 
-**Native Image gives you the lowest possible floor, and charges you in ongoing effort and peak performance.**
+Train a second cache. This time, let the server start, send one `GET /quote` and stop it with Ctrl+C so the JVM can finish writing the cache.
 
-**Leyden can trim startup and warm-up while keeping the JVM.** The trade is a training run and a cache that needs to stay compatible with what you deploy.
+```bash
+java -XX:AOTCacheOutput=traffic.aot -jar quote.jar
+```
 
----
+Launch with the new cache. Send the same request, stop the server and compare the two class-loading logs.
 
-## Part 8 — When to choose Native Image, an AOT cache, or the plain JVM
+```bash
+java -XX:AOTMode=on -XX:AOTCache=traffic.aot \
+  -Xlog:class+load=info:file=traffic.log -jar quote.jar
+grep -E 'QuoteController[$]Quote source:|GeneratorSettings source:' quote.log traffic.log
+```
 
-![A decision tree: is startup actually hurting you, no means stay where you are; yes leads to turning on the AOT cache, then asking whether that was fast enough; if not, asking whether the process dies between bursts of traffic, which leads to going native or staying on the JVM](/blogs/tutorial/assets/java-native-builds-graalvm-vs-leyden/06-which-road-decision-tree.svg)
+On Linux x86-64 with GraalVM Community Edition 25.0.2, Spring Boot 4.2.0 and Jackson 3.1.8, the logs showed a difference in where HotSpot found Jackson’s `GeneratorSettings` class.
 
-The order matters, because the cheapest answer is usually good enough and most people leap straight past it.
+| Training stopped after | Source of GeneratorSettings |
+| --- | --- |
+| Context refresh | jackson-databind JAR |
+| One HTTP response | shared objects file |
 
-**First, check that startup is actually your problem.** Measure it. If your container starts in four seconds and stays up for a fortnight, you spent four seconds. Do not rebuild your deployment story over four seconds. Plenty of teams go native for a cold-start problem their traffic pattern means they never have.
+Both logs list `shared objects file` for the `Quote` record. The difference is further along the response path. The extra request put Jackson’s class in the cache too. You can use this check on a real endpoint before spending time on a longer load test.
 
-**If it does matter, try the cache first.** One pipeline step. No code changes, no metadata, no understanding of reachability analysis, and if it does not help you have lost an afternoon. Best effort-to-benefit ratio available, and it should be your default attempt.
+### 3. Build and run the native executable
 
-**Go native when the shape of the workload demands it:**
+Return to the project root. Spring Initializr included the native build plugin, so the Maven profile can run Spring AOT processing and compile the application.
 
-- **A CLI.** Not negotiable. A tool that pauses before every invocation is a tool people stop reaching for, and you control the whole dependency tree so the metadata burden stays small.
-- **Serverless, or anything billed per request.** Cold start is your latency and your invoice at once.
-- **Genuine scale-to-zero.** If instances die between bursts, you pay startup constantly, and milliseconds versus seconds changes which architectures are available to you.
-- **Tight memory budgets.** Packing many small services onto limited hardware, a three-to-five-times footprint reduction can be the entire argument.
+```bash
+cd ../..
+mvn -Pnative native:compile
+./target/demo
+```
 
-**Stay on the JVM for a long-lived service.** Steady load, instances alive for weeks, peak throughput that matters: plain HotSpot with an AOT cache is very likely your answer, and native metadata would be a permanent tax against a one-time benefit you barely collect.
+The plain JVM, both cached launches and the native executable all returned the same quote. The Linux native build also produced shared libraries alongside `demo`, including `libjava.so` and `libjvm.so`. Check which libraries your application needs in the target container before copying the executable on its own.
 
-> **Note — the decision that will save you the most time.** If you are heading native, look at your serialisation library before anything else. Reflection-heavy JSON will have you declaring every data class you own. Compile-time serialisation generates its own wiring and needs almost none. The same logic runs through your whole stack: **every dependency that does its work at compile time instead of at runtime is one you will not fight.** Deciding this on day one costs nothing. Deciding it in week three costs a rewrite.
+Stop the process and run `mvn clean` when you’re done. This removes the generated files, including both caches.
 
----
+## Which build earns its place in production?
 
-## Make the first request part of the benchmark
+A correct quote tells you that the endpoint works. To measure the wait, turn off class-loading logs and automate the client. Start a fresh process, poll the endpoint at a fixed interval and stop the clock at the first complete, correct response. Record the polling interval so you know how much precision you have.
 
-Return to that fresh instance waiting to serve its first request. Give it a budget: how soon must it be ready, how much memory can it use, and what throughput must it sustain after warming up?
+Repeat with the same CPU and memory limits, the same application settings and the same traffic. Compare the spread across launches. Then send a steady load and record tail latency, sustained throughput and resident memory. Keep build time alongside those results.
 
-Measure the same application and workload on the plain JVM, with a compatible Leyden AOT cache, and as a native executable where practical. Record time to the first successful request, latency during warm-up, steady-state throughput, process memory, and build time. Repeat the runs under comparable conditions; a single fast launch is an observation, not a deployment decision.
+![Decision guide for a Spring Boot service. Keep the plain JVM if it meets the target, try a cache for JVM startup work, and test native builds when cold starts or memory still limit the service.](/blogs/tutorial/assets/java-native-builds-graalvm-vs-leyden/06-which-road-decision-tree.svg)
 
-Use the result to make a bounded choice:
+For a [function that scales to zero](/blog/lambda-pricing-infra-alone/), include the platform’s own provisioning time. For a rolling deployment, watch how quickly a new replica can take traffic without slowing down the rest of the fleet.
 
-- **Try a JVM AOT cache** when startup matters and you want to retain JVM behaviour. Verify the features supported by your JDK and rebuild the cache with your application releases.
-- **Choose GraalVM Native Image** when measured cold-start or memory savings justify native builds, metadata, and testing the executable itself. CLIs, serverless functions, and services that scale to zero are strong candidates.
-- **Keep the plain JVM** when it already meets your budgets. A long-lived service may gain more from application profiling than from changing its deployment artifact.
-
-The exciting part is having these choices within Java. You can move more work into the build, carry preparation forward in a cache, or keep the runtime optimising against live traffic. Each gives you a different place to pay for performance.
-
-Your user experiences the first request as part of your application's speed. Make it part of your definition of fast.
+Repeat the test with your real database and the least common pricing handler. If the cached JVM meets the target and still lets customers add handlers, ship the cache. If only the native executable fits the memory limit or returns the first quote in time, make those handler tests part of every release. And if the plain JVM already delivers the price on time within budget, keep it.
