@@ -23,7 +23,7 @@ for (const Component of components) customElements.define(`contract-${Component.
 
 it.each([BlogArticleHeaderComponent, ShowcaseArticleHeaderComponent])("preserves literal header copy through mount, serialization, hydration, and update", (Component) => {
   const component = new Component();
-  Object.assign(component, {title: text, category: text, metadata: text, writer: text, kind: text, year: text, status: text, tagline: text, stack: text});
+  Object.assign(component, {title: text, category: text, readingTime: text, writer: text, kind: text, year: text, status: text, tagline: text, stack: text});
   setHydrationEmit(true);
   const server = document.createElement("div");
   const serverView = render(server, component.render());
@@ -41,6 +41,27 @@ it.each([BlogArticleHeaderComponent, ShowcaseArticleHeaderComponent])("preserves
   expect(heading?.textContent).toBe(`Updated ${text}`);
   view.dispose();
   serverView.dispose();
+});
+
+it("keeps blog reading time separate from publication and optional revision dates", () => {
+  const component = new BlogArticleHeaderComponent();
+  component.category = "Tutorial";
+  component.readingTime = "9 min read";
+  component.published = "2026-09-12";
+  const root = document.createElement("div");
+  const view = render(root, component.render());
+
+  expect(root.querySelector(".blog-article-summary")?.textContent).toContain("9 min read");
+  expect(root.querySelectorAll("time")).toHaveLength(1);
+  expect(root.textContent).not.toContain("Updated");
+
+  component.updated = "2026-12-20";
+  update(view, component.render());
+  expect([...root.querySelectorAll("time")].map(date => [date.getAttribute("datetime"), date.textContent])).toEqual([
+    ["2026-09-12", "Sep 12, 2026"],
+    ["2026-12-20", "Updated Dec 20, 2026"],
+  ]);
+  view.dispose();
 });
 
 it.each([PrivacyDocumentHeaderComponent, TermsDocumentHeaderComponent])("does not double-escape legal metadata and keeps raw summary items safe", (Component) => {
