@@ -450,8 +450,17 @@
             },
             {
               "kind": "field",
-              "name": "metadata",
-              "attribute": "metadata",
+              "name": "published",
+              "attribute": "published",
+              "type": {
+                "text": "string"
+              },
+              "default": ""
+            },
+            {
+              "kind": "field",
+              "name": "readingTime",
+              "attribute": "reading-time",
               "type": {
                 "text": "string"
               },
@@ -461,6 +470,15 @@
               "kind": "field",
               "name": "title",
               "attribute": "title",
+              "type": {
+                "text": "string"
+              },
+              "default": ""
+            },
+            {
+              "kind": "field",
+              "name": "updated",
+              "attribute": "updated",
               "type": {
                 "text": "string"
               },
@@ -486,8 +504,16 @@
               "default": ""
             },
             {
-              "name": "metadata",
-              "fieldName": "metadata",
+              "name": "published",
+              "fieldName": "published",
+              "type": {
+                "text": "string"
+              },
+              "default": ""
+            },
+            {
+              "name": "reading-time",
+              "fieldName": "readingTime",
               "type": {
                 "text": "string"
               },
@@ -496,6 +522,14 @@
             {
               "name": "title",
               "fieldName": "title",
+              "type": {
+                "text": "string"
+              },
+              "default": ""
+            },
+            {
+              "name": "updated",
+              "fieldName": "updated",
               "type": {
                 "text": "string"
               },
