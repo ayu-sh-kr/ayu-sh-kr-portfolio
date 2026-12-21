@@ -39,6 +39,11 @@
       "permanent": true
     },
     {
+      "source": "/news/seeitfail-mutation-testing",
+      "destination": "/news/seeitfail-mutation-testing/",
+      "permanent": true
+    },
+    {
       "source": "/news/kirinki-110m-offline-iphone-dictation",
       "destination": "/news/kirinki-110m-offline-iphone-dictation/",
       "permanent": true
