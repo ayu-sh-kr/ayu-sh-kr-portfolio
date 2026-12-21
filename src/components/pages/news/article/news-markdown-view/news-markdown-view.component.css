@@ -178,6 +178,32 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Prose and short verdicts can fit without the benchmark table's nowrap columns. */
+.news-note-prose .results-table table {
+  display: table;
+  table-layout: fixed;
+}
+
+.news-note-prose .results-table :is(th, td) {
+  min-inline-size: 0;
+  padding: var(--layout-space-3);
+  overflow-wrap: anywhere;
+}
+
+.news-note-prose .results-table th:last-child {
+  inline-size: 5.5rem;
+}
+
+.news-note-prose .results-table td {
+  font-weight: inherit;
+}
+
+.news-note-prose .results-table-detail {
+  display: block;
+  margin-block-start: var(--layout-space-1);
+  color: var(--blog-ink-soft);
+}
+
 /* Keep before and after values together when a column name needs its own line. */
 @media (max-width: 40rem) {
   .news-note-prose .schema-comparison {

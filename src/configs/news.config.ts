@@ -68,6 +68,17 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "seeitfail-mutation-testing",
+    date: "2026-12-21",
+    title: "seeitfail checks whether the right test catches a bug",
+    summary: "The open-source CLI reintroduces a bug you choose and looks for the failure you expect. Two passing refund tests show why the distinction matters.",
+    kind: "shipped",
+    document: "/news/seeitfail-mutation-testing.md",
+    keywords: ["seeitfail", "targeted mutation testing", "regression tests", "Maven Surefire", "JUnit XML", "Node.js test runner"],
+    minutes: 1.7,
+    reference: {label: "seeitfail source code and test runner examples", href: "https://github.com/Marshal-GG/seeitfail"},
+  },
+  {
     slug: "kirinki-110m-offline-iphone-dictation",
     date: "2026-12-20",
     title: "Kirinki-110M cleans up iPhone dictation without an LLM",
