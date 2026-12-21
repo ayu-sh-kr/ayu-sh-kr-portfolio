@@ -1,22 +1,39 @@
-# Pristine SDK keeps hand edits when regenerating OpenAPI clients
+# Isaacus releases Pristine SDK as a local alternative to Stainless
 
-Isaacus released **Pristine SDK** on December 21 for teams that maintain Python or TypeScript clients from an OpenAPI specification. It reads an existing Stainless configuration and runs locally. Its most useful feature comes on the second run: developers can edit the generated files themselves without having to reapply every change when the API moves on.
+Isaacus released **Pristine SDK** on December 21, giving teams a way to generate client libraries locally or in CI after Stainless announced it would [retire its hosted generator](https://scalar.com/resources/stainless-wind-down/index).
 
-The OpenAPI file describes what the server accepts and returns. The Stainless configuration describes how developers call it. In the project's Petstore example, the HTTP endpoint `GET /pet/{petId}` becomes `client.pets.retrieve(1)`. Keeping that mapping matters to an application that already calls `retrieve`, even if the team behind the API changes generators.
+When [Anthropic acquired Stainless](https://www.anthropic.com/news/anthropic-acquires-stainless) in May, customers kept the SDKs they’d already generated. The problem was the next release. A different generator could give familiar methods new names, breaking applications even if nothing changed on the server.
 
-## What survives the next run
+[Isaacus says](https://github.com/isaacus-dev/pristine-sdk/tree/v0.1.1#readme) it was barred from using the migration tool offered to Stainless customers. It built Pristine with an exclusion of its own. The licence bars Anthropic from using the generator, but [version 0.1.1 clarifies](https://github.com/isaacus-dev/pristine-sdk/blob/v0.1.1/LICENSE#L90) that the restriction doesn’t apply to generated SDKs.
 
-Pristine records the previous generated output in `.pristine-sdk.json`. When the API changes, it compares three versions: that baseline, the files in the SDK repository and the newly generated client. A helper added by hand can stay in place while the generator adds a new endpoint elsewhere in the same file.
+## The one line that changed
 
-**When both changes touch the same lines, the build stops.** Git conflict markers show the competing edits; the maintainer resolves them and runs the generator again. The distinction is useful in code review: a new endpoint can come through automatically, but changing a method that customers already use gets a human decision.
+In Isaacus’s TypeScript example, an application turns the question “What is a non-compete clause?” into a vector for search. The developer calls `client.embeddings.create()`. The client sends a `POST` request to `/embeddings`.
 
-## Moving an existing client
+OpenAPI describes the HTTP request and response. Isaacus chose the name `create` in a [separate configuration file](https://github.com/isaacus-dev/openapi/blob/main/pristine-sdk.yml#L48). Pristine reads the same `stainless.yml` format, so that choice carries over.
 
-For a first migration, a team with Stainless's old `generated` branch can pass it as `--base-ref`. That gives Pristine a clean starting point against which to recognise earlier hand edits. The first run also needs network access to fetch Ruff or Prettier for formatting. Teams on Stainless's legacy TypeScript `node` layout face a breaking layout change.
+Across 250 lines in the Python embeddings file and 113 in its TypeScript counterpart, **only the first line of each file changed**. The comment that once credited Stainless now names Pristine SDK.
 
-Isaacus uses the generator for its own Python and TypeScript clients. Its [0.1.1 licence clarification](https://github.com/isaacus-dev/pristine-sdk/blob/v0.1.1/LICENSE) draws a boundary: the generator excludes Anthropic, but that exclusion does not pass to the SDKs it generates. For teams moving a maintained client, the first useful check is whether its existing tests and imports still pass after regeneration.
+<div class="benchmark-table">
+
+| Language | Stainless | Pristine |
+| :--- | :--- | :--- |
+| Python | [0.23.0](https://github.com/isaacus-dev/isaacus-python/blob/v0.23.0/src/isaacus/resources/embeddings.py) | [0.24.0](https://github.com/isaacus-dev/isaacus-python/blob/v0.24.0/src/isaacus/resources/embeddings.py) |
+| TypeScript | [0.24.0](https://github.com/isaacus-dev/isaacus-typescript/blob/v0.24.0/src/resources/embeddings.ts) | [0.25.0](https://github.com/isaacus-dev/isaacus-typescript/blob/v0.25.0/src/resources/embeddings.ts) |
+
+</div>
+
+## What happens to handwritten code?
+
+A helper written directly in a client file leaves no trace in the API specification. On the first run, maintainers can point Pristine at Stainless’s old `generated` branch with `--base-ref`. Comparing that untouched copy with the current SDK reveals what developers added by hand.
+
+From then on, Pristine saves its own copy of the generated code in `.pristine-sdk.json`. Git uses that snapshot for a **three-way merge** of the maintainer’s edits and the new output. Changes to separate parts of a file merge automatically.
+
+When edits conflict, Pristine marks the lines and exits with status `1`. In that case, [Isaacus’s workflow](https://github.com/isaacus-dev/openapi/blob/main/.github/workflows/sdks.yml) leaves the pull request open for a maintainer to resolve the conflict.
+
+There’s a catch for teams using Stainless’s legacy TypeScript `node` layout. Pristine changes the package structure, which can break imports even after a clean merge. An existing application can fail before it ever reaches that unchanged `create` call.
 
 ## Sources
 
-- [Isaacus release history for Pristine SDK](https://github.com/isaacus-dev/pristine-sdk/blob/v0.1.1/CHANGELOG.md)
-- [Pristine SDK's Petstore example and Stainless migration guide](https://github.com/isaacus-dev/pristine-sdk/tree/v0.1.1#readme)
+- [Pristine SDK 0.1.0 and 0.1.1 release notes](https://github.com/isaacus-dev/pristine-sdk/blob/v0.1.1/CHANGELOG.md)
+- [Migrating an existing Stainless client and supported layouts](https://github.com/isaacus-dev/pristine-sdk/blob/v0.1.1/README.md#L207)

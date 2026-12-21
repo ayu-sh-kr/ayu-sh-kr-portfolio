@@ -70,12 +70,12 @@ export const newsNotes: readonly NewsNote[] = [
   {
     slug: "pristine-sdk-openapi-stainless",
     date: "2026-12-21",
-    title: "Pristine SDK keeps hand edits when regenerating OpenAPI clients",
-    summary: "Isaacus’s local generator reads Stainless configs for Python and TypeScript. A Git merge separates changes it can carry forward from those a maintainer must resolve.",
+    title: "Isaacus releases Pristine SDK as a local alternative to Stainless",
+    summary: "Pristine reads existing Stainless configurations and generates Python and TypeScript clients from OpenAPI. Isaacus switched both of its own SDKs on launch day.",
     kind: "shipped",
     document: "/news/pristine-sdk-openapi-stainless.md",
-    keywords: ["Pristine SDK", "OpenAPI SDK generator", "Stainless migration", "Python SDK", "TypeScript SDK", "Git three-way merge"],
-    minutes: 1.6,
+    keywords: ["Pristine SDK", "Stainless alternative", "OpenAPI SDK generator", "Stainless migration", "Isaacus Python SDK", "Isaacus TypeScript SDK", "Git three-way merge"],
+    minutes: 2,
     reference: {label: "Pristine SDK 0.1.1 release", href: "https://github.com/isaacus-dev/pristine-sdk/releases/tag/v0.1.1"},
   },
   {
