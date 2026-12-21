@@ -10,12 +10,12 @@ The [project’s Node example](https://github.com/Marshal-GG/seeitfail/tree/v202
 
 Two variations on the same example show what a red or green test run can hide:
 
-<div class="benchmark-table">
+<div class="results-table">
 
-| Change | What the tests did | Verdict |
-| --- | --- | --- |
-| Return 500 cents for a valid 499-cent refund | Both tests passed. Neither checked the amount returned for an approved refund. | MISSED |
-| Double the refund limit, but tell the spec to expect the approval test to fail | The payment-limit test failed instead. | WRONG REASON |
+| Change and test result | Verdict |
+| --- | --- |
+| **Return 500 cents for a valid 499-cent refund**<span class="results-table-detail">Both tests passed. Neither checked the amount returned for an approved refund.</span> | MISSED |
+| **Double the refund limit, but tell the spec to expect the approval test to fail**<span class="results-table-detail">The payment-limit test failed instead.</span> | WRONG REASON |
 
 </div>
 
