@@ -39,6 +39,11 @@
       "permanent": true
     },
     {
+      "source": "/news/pristine-sdk-openapi-stainless",
+      "destination": "/news/pristine-sdk-openapi-stainless/",
+      "permanent": true
+    },
+    {
       "source": "/news/seeitfail-mutation-testing",
       "destination": "/news/seeitfail-mutation-testing/",
       "permanent": true

@@ -68,6 +68,17 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "pristine-sdk-openapi-stainless",
+    date: "2026-12-21",
+    title: "Pristine SDK keeps hand edits when regenerating OpenAPI clients",
+    summary: "Isaacus’s local generator reads Stainless configs for Python and TypeScript. A Git merge separates changes it can carry forward from those a maintainer must resolve.",
+    kind: "shipped",
+    document: "/news/pristine-sdk-openapi-stainless.md",
+    keywords: ["Pristine SDK", "OpenAPI SDK generator", "Stainless migration", "Python SDK", "TypeScript SDK", "Git three-way merge"],
+    minutes: 1.6,
+    reference: {label: "Pristine SDK 0.1.1 release", href: "https://github.com/isaacus-dev/pristine-sdk/releases/tag/v0.1.1"},
+  },
+  {
     slug: "seeitfail-mutation-testing",
     date: "2026-12-21",
     title: "seeitfail checks whether the right test catches a bug",
