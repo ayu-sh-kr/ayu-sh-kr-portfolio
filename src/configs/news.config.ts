@@ -68,6 +68,17 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "temporal-1-0-rust-zoneddatetime",
+    date: "2026-12-21",
+    title: "Rust’s Temporal 1.0 fixes a daylight saving bug in ZonedDateTime",
+    summary: "The Rust library behind JavaScript’s Temporal API in Chrome and Node.js moves from temporal_rs to temporal. Reading several fields now takes one conversion.",
+    kind: "shipped",
+    document: "/news/temporal-1-0-rust-zoneddatetime.md",
+    keywords: ["Temporal 1.0 Rust", "temporal_rs", "ZonedDateTime::with", "daylight saving time", "Temporal API", "V8", "Node.js"],
+    minutes: 1.7,
+    reference: {label: "Temporal 1.0 release notes", href: "https://github.com/boa-dev/temporal/releases/tag/v1.0.0"},
+  },
+  {
     slug: "pristine-sdk-openapi-stainless",
     date: "2026-12-21",
     title: "Isaacus releases Pristine SDK as a local alternative to Stainless",
