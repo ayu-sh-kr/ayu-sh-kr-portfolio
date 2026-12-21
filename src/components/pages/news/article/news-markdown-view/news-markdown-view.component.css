@@ -191,7 +191,7 @@
 }
 
 .news-note-prose .results-table th:last-child {
-  inline-size: clamp(5.25rem, 30%, 8.5rem);
+  inline-size: 5.5rem;
 }
 
 .news-note-prose .results-table td {
