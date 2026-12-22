@@ -43,6 +43,7 @@ const showcaseRoutes = [
   "/showcase/dota-rest",
 ];
 const newsRoutes = [
+  "/news/perplexity-search-api-fast-vs-exa-parallel",
   "/news/temporal-1-0-rust-zoneddatetime",
   "/news/pristine-sdk-openapi-stainless",
   "/news/seeitfail-mutation-testing",

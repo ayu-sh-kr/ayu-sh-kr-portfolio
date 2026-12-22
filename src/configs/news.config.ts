@@ -68,6 +68,17 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "perplexity-search-api-fast-vs-exa-parallel",
+    date: "2026-12-22",
+    title: "Perplexity Search API gets faster at $1 per 1,000 Fast requests",
+    summary: "Perplexity measured 130 ms for a Fast Search call. Compare its pricing, query batching and returned passages with Exa Lite and Parallel Fast.",
+    kind: "infra",
+    document: "/news/perplexity-search-api-fast-vs-exa-parallel.md",
+    keywords: ["Perplexity Search API", "Perplexity Fast Search pricing", "Exa Lite", "Parallel Fast", "web search API comparison", "search API latency"],
+    minutes: 2,
+    reference: {label: "Perplexity Search API reference", href: "https://docs.perplexity.ai/api-reference/search-post"},
+  },
+  {
     slug: "temporal-1-0-rust-zoneddatetime",
     date: "2026-12-21",
     title: "Rust’s Temporal 1.0 fixes a daylight saving bug in ZonedDateTime",
