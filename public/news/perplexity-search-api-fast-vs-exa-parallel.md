@@ -1,4 +1,4 @@
-# Perplexity Search API gets faster at $1 per 1,000 Fast requests
+# Perplexity Search API gets faster: how it compares with Exa and Parallel
 
 Perplexity rebuilt how its **Search API** finds pages and picks passages from them. In the company’s December 11–17 evaluation, a single Fast Search call returned in **130 milliseconds at the median** and 160 milliseconds at the 95th percentile. The price stayed at $1 per 1,000 requests.
 
@@ -18,11 +18,11 @@ These are list prices for 1,000 search requests. The difference is what each cal
 
 <div class="results-table">
 
-| Search mode | Price | What comes back |
+| Search mode | What comes back | Per 1,000 |
 | :--- | :--- | :--- |
-| Perplexity Fast | $1 | Ranked pages with relevant passages. |
-| Parallel Fast | $1 | Ten results with excerpts by default. |
-| Exa Lite | $4 | Up to ten results; cached text or highlights on request. |
+| Perplexity Fast | Ranked pages with relevant passages. | $1 |
+| Parallel Fast | Ten results with excerpts by default. | $1 |
+| Exa Lite | Up to ten results; cached text or highlights on request. | $4 |
 
 </div>
 
