@@ -124,6 +124,7 @@
 
 ## Recent Dispatch notes
 
+- [Perplexity Search API gets faster at $1 per 1,000 requests](https://www.ayu-sh-kr.com/news/perplexity-search-api-fast-vs-exa-parallel/): Perplexity returned results faster than Exa Lite and Parallel Fast in its tests. In Vals AI’s research tasks, Claude finished sooner with Parallel. [Article Markdown](https://www.ayu-sh-kr.com/news/perplexity-search-api-fast-vs-exa-parallel.md).
 - [Rust’s Temporal 1.0 fixes a daylight saving bug in ZonedDateTime](https://www.ayu-sh-kr.com/news/temporal-1-0-rust-zoneddatetime/): The Rust library behind JavaScript’s Temporal API in Chrome and Node.js moves from temporal_rs to temporal. Reading several fields now takes one conversion. [Article Markdown](https://www.ayu-sh-kr.com/news/temporal-1-0-rust-zoneddatetime.md).
 - [Isaacus releases Pristine SDK as a local alternative to Stainless](https://www.ayu-sh-kr.com/news/pristine-sdk-openapi-stainless/): Pristine reads existing Stainless configurations and generates Python and TypeScript clients from OpenAPI. Isaacus switched both of its own SDKs on launch day. [Article Markdown](https://www.ayu-sh-kr.com/news/pristine-sdk-openapi-stainless.md).
 - [seeitfail checks whether the right test catches a bug](https://www.ayu-sh-kr.com/news/seeitfail-mutation-testing/): The open-source CLI reintroduces a bug you choose and looks for the failure you expect. Two passing refund tests show why the distinction matters. [Article Markdown](https://www.ayu-sh-kr.com/news/seeitfail-mutation-testing.md).

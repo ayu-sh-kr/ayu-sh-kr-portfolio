@@ -39,6 +39,11 @@
       "permanent": true
     },
     {
+      "source": "/news/perplexity-search-api-fast-vs-exa-parallel",
+      "destination": "/news/perplexity-search-api-fast-vs-exa-parallel/",
+      "permanent": true
+    },
+    {
       "source": "/news/temporal-1-0-rust-zoneddatetime",
       "destination": "/news/temporal-1-0-rust-zoneddatetime/",
       "permanent": true
