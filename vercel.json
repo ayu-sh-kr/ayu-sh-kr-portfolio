@@ -54,6 +54,26 @@
       "permanent": true
     },
     {
+      "source": "/news/nginr-rust-reverse-proxy-http-fast-path",
+      "destination": "/news/nginr-rust-reverse-proxy-http-fast-path/",
+      "permanent": true
+    },
+    {
+      "source": "/news/alef-1-rust-language-bindings",
+      "destination": "/news/alef-1-rust-language-bindings/",
+      "permanent": true
+    },
+    {
+      "source": "/news/tokrim-1-14-playwright-android-gradle",
+      "destination": "/news/tokrim-1-14-playwright-android-gradle/",
+      "permanent": true
+    },
+    {
+      "source": "/news/mesm-tts-heart-v4-browser-speech",
+      "destination": "/news/mesm-tts-heart-v4-browser-speech/",
+      "permanent": true
+    },
+    {
       "source": "/news/hyvector-browser-svg-editor",
       "destination": "/news/hyvector-browser-svg-editor/",
       "permanent": true
