@@ -56,6 +56,9 @@
 
 ## Events
 
+- [Kestra London Build Night 2027 at Encode Hub](https://www.ayu-sh-kr.com/events/kestra-london-build-night-2027/): Build a data or AI workflow in Kestra Cloud at Encode Club’s 75-minute workshop on 21 January. Bring a laptop and use the sample data or your own. [Markdown](https://www.ayu-sh-kr.com/events/kestra-london-build-night-2027.md)
+- [Mamba Meets Boston 2027 covers how to review AI-written code](https://www.ayu-sh-kr.com/events/mamba-meets-boston-ai-code-review-2027/): At Hackmamba’s free meetup on 19 January, two Boston developers discuss reviewing AI-generated changes and getting faster feedback from tests. [Markdown](https://www.ayu-sh-kr.com/events/mamba-meets-boston-ai-code-review-2027.md)
+- [Builder Show & Tell with Langfuse in Singapore 2027](https://www.ayu-sh-kr.com/events/langfuse-builder-show-tell-singapore-2027/): Join AI Tinkerers Singapore on 19 January for live demos and a GovTech talk on AI agent evaluation. Apply for a free seat or propose a demo. [Markdown](https://www.ayu-sh-kr.com/events/langfuse-builder-show-tell-singapore-2027.md)
 - [AWS re:Invent 2026](https://www.ayu-sh-kr.com/events/aws-reinvent-2026/): Choose an AWS re:Invent keynote replay by topic, from testing AI-generated code to the data and infrastructure behind production agents. [Markdown](https://www.ayu-sh-kr.com/events/aws-reinvent-2026.md)
 - [NeurIPS 2026 in Sydney](https://www.ayu-sh-kr.com/events/neurips-sydney-2026/): Six invited talks and 48 workshops fill the Sydney programme, with sessions on AI evaluation, scientific discovery and how agents learn. [Markdown](https://www.ayu-sh-kr.com/events/neurips-sydney-2026.md)
 - [NDC AI 2026 in Oslo](https://www.ayu-sh-kr.com/events/ndc-ai-oslo-2026/): Choose among NDC AI’s Oslo sessions on human–agent teams, prompt testing, agent interfaces and locally hosted workflows. [Markdown](https://www.ayu-sh-kr.com/events/ndc-ai-oslo-2026.md)
