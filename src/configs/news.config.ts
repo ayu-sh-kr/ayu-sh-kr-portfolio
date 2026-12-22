@@ -68,6 +68,17 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "hyvector-browser-svg-editor",
+    date: "2026-12-22",
+    title: "Hyvector launches a free SVG editor that runs in your browser",
+    summary: "Jan Bösenberg built Hyvector to edit complex drawings locally. Its SVG files keep variable-width strokes editable and open in other apps.",
+    kind: "shipped",
+    document: "/news/hyvector-browser-svg-editor.md",
+    keywords: ["Hyvector", "Jan Bösenberg", "free browser SVG editor", "edit AI-generated SVG", "variable-width strokes", "Bézier curves"],
+    minutes: 1.7,
+    reference: {label: "Hyvector documentation", href: "https://hyvector.com/doc/"},
+  },
+  {
     slug: "perplexity-search-api-fast-vs-exa-parallel",
     date: "2026-12-22",
     title: "Perplexity Search API gets faster at $1 per 1,000 requests",

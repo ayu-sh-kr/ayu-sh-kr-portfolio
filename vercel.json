@@ -54,6 +54,11 @@
       "permanent": true
     },
     {
+      "source": "/news/hyvector-browser-svg-editor",
+      "destination": "/news/hyvector-browser-svg-editor/",
+      "permanent": true
+    },
+    {
       "source": "/news/perplexity-search-api-fast-vs-exa-parallel",
       "destination": "/news/perplexity-search-api-fast-vs-exa-parallel/",
       "permanent": true
