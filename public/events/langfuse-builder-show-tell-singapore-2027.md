@@ -1,16 +1,27 @@
-# Builder Show & Tell with Langfuse: tracing AI agents in Singapore
+# Builder Show & Tell with Langfuse in Singapore 2027
 
-When an AI agent gives the wrong answer, the reply alone won’t tell you whether it read the wrong document or overlooked the right one. **Builder Show & Tell with Langfuse** is for developers trying to tell those failures apart. AI Tinkerers Singapore meets on **Tuesday, 19 January 2027, from 18:00 to 21:00 SGT**, at Temus, 80 Pasir Panjang Road, #22-81. [Request a place with the hosts](https://luma.com/skl64qf9); attendance is subject to approval.
+When a support agent quotes an old refund policy, did it find the wrong document or ignore the current one? That’s the example AI Tinkerers Singapore gives for **Builder Show & Tell with Langfuse**. A trace lets you follow the search and see which version of the policy actually reached the model.
 
-## From one bad answer to a repeatable test
+AI Tinkerers Singapore meets on **Tuesday, 19 January 2027, from 18:00 to 21:00 SGT** at Temus, 80 Pasir Panjang Road, #22-81, Singapore 117372. The hosts review applications for **100 free places**. [Request a seat](https://luma.com/skl64qf9) or submit a demo proposal if you plan to present.
 
-A trace records the steps behind a single answer: the documents retrieved, the tools called and the input the model received. It helps you decide where to make a change. An evaluation answers the next question: does that change also work on other requests? The evening gives each question its own time.
+## When to catch the demos and the GovTech talk
 
-| Time (SGT) | Programme |
+| Singapore time | Programme |
 | :--- | :--- |
-| 18:00–19:00 | Check-in, then hands-on time with Langfuse from 18:30 |
-| 19:00–19:30 | Sid from Langfuse and ClickHouse gives a live demo; at 19:10 Timothy, a GovTech data scientist, discusses agent evaluations |
-| 19:30–20:30 | A Temus engineer gives a ten-minute demo before the community show-and-tell |
+| 18:00–18:30 | Check-in |
+| 18:30–19:00 | Hands-on time with Langfuse |
+| 19:00–19:10 | Live demo by Sid from Langfuse and ClickHouse |
+| 19:10–19:30 | Timothy, a data scientist at GovTech, on evaluating AI agents |
+| 19:30–19:40 | Live demo by a Temus engineer |
+| 19:40–20:30 | Community show and tell |
 | 20:30–21:00 | Wrap-up and networking |
 
-The longest part of the programme is the **50-minute community session**. If you bring a question, narrow it to one request: what did you expect the agent to do, and at which step did its behaviour stop making sense? That gives the room something more concrete to discuss than the final answer alone.
+## Which step needs the larger model?
+
+[Criteo’s internal search agent](https://langfuse.com/users/criteo) called a large model twice. The first call rewrote the search query. The second wrote the answer. To find out where they could save time, the engineers tried all four ways of pairing a small and a large model across those steps.
+
+Comparing the four runs in Langfuse revealed that **rewriting the query** needed the larger model. The smaller one could write the answer.
+
+## Presenting at the 19:40 show and tell
+
+If you’ve made a similar change, bring a laptop and show the group what happened. The [organisers’ demo guide](https://singapore.aitinkerers.org/p/builder-show-tell-with-langfuse) asks for a live run and a look at the code or configuration behind it. Each demo gets five minutes and a short Q&A. The [demo proposal form](https://singapore.aitinkerers.org/meetup/mu_oMn0JJT6vxs/speaking) includes event registration.
