@@ -8,7 +8,7 @@ That timing ends when the search results arrive. The API returns ranked pages an
 
 A page about a regulation might contain the rule itself, a navigation menu and links to other laws. All three contain words a search engine could match. Perplexity now uses a model to pick out the main text of HTML pages and a separate extractor that can read scanned PDFs. The company says the share of useful text it extracted rose from 72% to 91%.
 
-Its search engine, **Photon**, also does more work before the request arrives. For each search term, it stores candidate pages in order of relevance instead of calculating every score at query time. At lookup, it can start with the strongest matches.
+Its search engine, **Photon**, also does more work before the request arrives. For each search term, it stores candidate pages in order of relevance instead of calculating every score at query time. At lookup, Photon starts with the strongest matches. [CobbleDB](/news/perplexity-cobbledb/), Perplexity’s document store, supplies the page text.
 
 The [Search API documentation](https://docs.perplexity.ai/docs/search/quickstart) shows what reaches the application. A search for battery recycling policy returns the EU regulation alongside other sources. Each result includes a title, URL and a relevant passage. An app can show the original regulation or pass that passage to a model, much as [retrieval over a private help centre](/news/anthropic-contextual-retrieval-rag/) supplies the evidence for an answer.
 
