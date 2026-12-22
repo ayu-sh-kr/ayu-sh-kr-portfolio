@@ -24,6 +24,21 @@
       "permanent": true
     },
     {
+      "source": "/events/langfuse-builder-show-tell-singapore-2027",
+      "destination": "/events/langfuse-builder-show-tell-singapore-2027/",
+      "permanent": true
+    },
+    {
+      "source": "/events/mamba-meets-boston-ai-code-review-2027",
+      "destination": "/events/mamba-meets-boston-ai-code-review-2027/",
+      "permanent": true
+    },
+    {
+      "source": "/events/kestra-london-build-night-2027",
+      "destination": "/events/kestra-london-build-night-2027/",
+      "permanent": true
+    },
+    {
       "source": "/events/devfest-jammu-2026",
       "destination": "/events/devfest-jammu-2026/",
       "permanent": true
