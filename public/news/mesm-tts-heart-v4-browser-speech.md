@@ -1,26 +1,28 @@
-# Mesm TTS fits a browser voice and its speech engine into 0.74 MB
+# Mesm TTS shrinks browser text-to-speech to 0.74 MB
 
-Mesm TTS has released **Heart v4**, an English text-to-speech voice that runs in the browser. A first visit downloads **0.74 MB** of compressed files, enough to turn text into speech locally without a GPU or a call to a speech service.
+Mesm TTS can now read English text aloud in a browser with a **0.74 MB download**. The new Heart v4 voice runs locally on one CPU thread, so the page can generate speech without sending the text to a server.
 
-The team had already shrunk the voice model to a few megabytes when it ran into a much larger download. The WebAssembly runtime it used to play the voice weighed **21.6 MB**.
+Getting the voice down to that size meant replacing the software that ran it. The team had already shrunk the model to a few megabytes, but the WebAssembly runtime that came with ONNX Runtime Web still weighed **21.6 MB**.
 
-## Where the bytes went
+## What fits in 0.74 MB?
 
-In its [account of the build](https://huggingface.co/mesmertech/mesm-tts#how-it-was-made), the team describes using coding agents to write a smaller engine called `pdn`. The new engine takes up about 57 kB. Heart v4 itself accounts for 0.41 MB after Brotli compression.
+[Mesm’s team explains](https://huggingface.co/mesmertech/mesm-tts#how-it-was-made) how it used coding agents to build a smaller speech engine called `pdn`. The engine takes up about 57 kB. The Heart v4 model accounts for 0.41 MB after Brotli compression.
 
-Another 250 kB goes to the **phonemizer**, the part that turns written English into a sequence of sounds. It includes rules for handling unfamiliar words, so the page can work out a pronunciation even when a word is missing from its dictionary.
+Another 250 kB goes to the **phonemizer**. It converts written English into the sounds the model needs to produce and can work out a pronunciation for words missing from its dictionary.
 
-The 0.74 MB figure covers one voice. Mesm offers ten English voices in all. Heart learned from Kokoro’s `af_heart` voice. The team switched to Phonon for the other nine after listening to its first attempts at expanding the cast.
+That download covers one of Mesm’s ten English voices. The team distilled Heart from Kokoro’s `af_heart` voice and used Phonon for the other nine.
 
-## How soon is the first audio ready?
+## Heart v3 vs v4 in the browser
 
-Mesm’s single-threaded V8 tests put Heart v4 at **1,326 times real time** with WebAssembly relaxed SIMD, which lets the CPU process several values in one instruction. With standard SIMD128, the same voice reached about 865 times real time.
+In [Mesm’s single-threaded V8 benchmarks](https://huggingface.co/mesmertech/mesm-tts#benchmarks), Heart v4 generated about **1,326 seconds of speech per second** using WebAssembly relaxed SIMD. With standard SIMD128 instructions, it generated about 865 seconds.
 
-Those figures describe how quickly the engine generates a stretch of audio. For a read-aloud button, the more useful measurements are how long the engine takes to start and when it produces the first audio.
+That measures how quickly the engine can produce a long stretch of speech. For someone pressing a read-aloud button, two other timings matter more. How long does the engine take to start, and how soon can it produce the first sound?
 
-| Voice | Compressed download | Cold start | First audio |
+| Voice | Download | Cold start | First audio |
 | :--- | :--- | :--- | :--- |
 | Heart v3 | 0.98 MB | 21.9 ms | 1.6 ms |
 | Heart v4 | 0.74 MB | 17.6 ms | 1.3 ms |
 
-The [browser demo](https://mesmer.tools/free-tools/tts-generator) lets you hear all ten voices. For a closer comparison, the model card pairs Heart v3 and v4 reading the same lighthouse story, so you can listen for changes in phrasing as the download gets smaller.
+Moving from v3 to v4 cuts the download by about a quarter. The difference in time to first audio is just **0.3 milliseconds**.
+
+You can hear both versions read the same lighthouse story in the [model card’s audio samples](https://huggingface.co/mesmertech/mesm-tts#listen), or try your own text in the [browser demo](https://mesmer.tools/free-tools/tts-generator).

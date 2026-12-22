@@ -1,24 +1,26 @@
-# Nginr 0.1.1 adds an HTTP fast path to its Rust reverse proxy
+# Nginr 0.1.1 brings per-core workers to its Rust reverse proxy
 
-Nginr 0.1.1 gives two common web server jobs a shorter path through the code. The Rust server can now serve static files and forward requests to an application using its own **HTTP/1.1 and HTTP/2 engines**.
+Nginr 0.1.1 adds a fast path for static files and simple reverse proxy routes. In the maintainer’s tests, the Rust web server went from **178,000 to 309,000 proxy requests per second** on the same four-vCPU machine.
 
-The distinction comes down to what a site asks the server to do. A plain `reverse_proxy` rule qualifies for the fast path. When a request needs more processing, Nginr hands it to the full request pipeline **on the same connection**. The client can keep talking to the server without reconnecting.
+Two changes shipped together. Nginr now handles common requests with its own HTTP/1.1 and HTTP/2 engines, and it keeps each connection on one CPU core.
 
-## What stays on one core
+## Which requests take the fast path?
 
-Nginr pins one worker to each CPU core. A connection stays on the core that receives its packets, and that worker has its own sockets, caches and pool of connections to backend servers. When the worker needs an open connection to the application, it can look in its own pool without competing with every other worker for access.
+A site that forwards traffic to an application with a plain `reverse_proxy` rule qualifies. So does a site that serves static files. If a request needs the full processing pipeline, Nginr switches over **on the same connection**. The client doesn’t have to reconnect.
 
-There’s a separate decision about which backend should get the request. Nginr supports several ways to choose, including the **power of two choices**. [Zoxy uses that policy by default](/news/zoxy-zig-reverse-proxy/). It samples two servers and sends the request to the one with fewer requests in flight.
+Each CPU core runs a worker with its own sockets, caches and pool of connections to backend servers. When a worker needs a connection to the application, it can reuse one from its own pool without coordinating with other cores.
 
-## How much faster was the proxy?
+For applications with several backends, Nginr supports a routing policy called the **power of two choices**. It’s the [default policy in Zoxy, a Zig reverse proxy](/news/zoxy-zig-reverse-proxy/). Zoxy samples two servers and picks the one with fewer requests in flight, so a slow server gets less new work as requests pile up.
 
-In the [maintainer’s benchmarks](https://github.com/svviitzerland/nginr/tree/v0.1.1#benchmarks) on a four-vCPU AWS Graviton3 server, Nginr handled about **26% more proxy requests per second** than nginx 1.31. Both forwarded traffic to the same backend. The figures are medians of three runs.
+## Nginr vs nginx on four vCPUs
+
+The [maintainer compared Nginr with nginx 1.31](https://github.com/svviitzerland/nginr/tree/v0.1.1#benchmarks) on an AWS Graviton3 server. Both served the same files and forwarded requests to the same backend. The table shows median requests per second across three runs.
 
 | Workload | Nginr 0.1.1 | nginx 1.31 |
 | :--- | :--- | :--- |
-| Reverse proxy | 309,000 req/s | 245,000 req/s |
-| 1 KB static file | 732,000 req/s | 399,000 req/s |
+| Reverse proxy | 309,000 | 245,000 |
+| 1 KB static file | 732,000 | 399,000 |
 
-The bigger jump for proxy users was between Nginr releases. Version 0.1.0 handled **178,000 requests per second** on the same machine. The new version reached 309,000 with both the worker changes and the fast path in place.
+Nginr handled **26% more requests per second** in the proxy test. The gap widened to 83% when the servers could return a small file directly.
 
-Nginr also lets operators isolate the effect of the fast path on their own routes. Set `fast_lane off` and replay the same traffic against 0.1.1. That keeps the new worker model in place while sending every request through the full pipeline.
+To see how much of the gain comes from the fast path alone, operators can replay the same traffic with `fast_lane off` in 0.1.1. That keeps the per-core workers in place and sends every request through the full pipeline.
