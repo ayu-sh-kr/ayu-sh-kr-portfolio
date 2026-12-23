@@ -75,7 +75,7 @@ export const newsNotes: readonly NewsNote[] = [
     kind: "shipped",
     document: "/news/paraph-self-hosted-markdown-editor.md",
     keywords: ["Paraph Markdown editor", "self-hosted collaborative Markdown editor", "Markdown tracked changes", "AI document review", "MCP Markdown editor", "document approvals", "Loro CRDT", "Paraph 0.3.4"],
-    minutes: 2.5,
+    minutes: 2.7,
     reference: {label: "Paraph 0.3.4 release notes", href: "https://github.com/mr-karan/paraph/releases/tag/v0.3.4"},
   },
   {
