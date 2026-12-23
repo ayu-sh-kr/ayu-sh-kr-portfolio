@@ -75,7 +75,7 @@ export const newsNotes: readonly NewsNote[] = [
     kind: "shipped",
     document: "/news/paraph-self-hosted-markdown-editor.md",
     keywords: ["Paraph Markdown editor", "self-hosted collaborative Markdown editor", "Markdown tracked changes", "AI document review", "MCP Markdown editor", "document approvals", "Loro CRDT", "Paraph 0.3.4"],
-    minutes: 1.7,
+    minutes: 2.5,
     reference: {label: "Paraph 0.3.4 release notes", href: "https://github.com/mr-karan/paraph/releases/tag/v0.3.4"},
   },
   {
@@ -86,7 +86,7 @@ export const newsNotes: readonly NewsNote[] = [
     kind: "infra",
     document: "/news/lone-lisp-linux-pid-1-init.md",
     keywords: ["Lone Lisp", "Linux PID 1", "custom Linux init process", "Lisp interpreter without libc", "freestanding Lisp", "Linux system calls", "QEMU Linux boot", "init without initramfs"],
-    minutes: 1.7,
+    minutes: 2.5,
     reference: {label: "Lone's Linux boot example", href: "https://github.com/lone-lang/lone/blob/master/documentation/examples/init.md"},
   },
   {
