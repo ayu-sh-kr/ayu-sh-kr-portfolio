@@ -68,6 +68,17 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "paraph-self-hosted-markdown-editor",
+    date: "2026-12-23",
+    title: "Paraph brings tracked changes to self-hosted Markdown editing",
+    summary: "Paraph combines live Markdown co-editing, version-specific approvals and MCP access that lets AI agents propose changes without rewriting accepted text.",
+    kind: "shipped",
+    document: "/news/paraph-self-hosted-markdown-editor.md",
+    keywords: ["Paraph Markdown editor", "self-hosted collaborative Markdown editor", "Markdown tracked changes", "AI document review", "MCP Markdown editor", "document approvals", "Loro CRDT", "Paraph 0.3.4"],
+    minutes: 1.7,
+    reference: {label: "Paraph 0.3.4 release notes", href: "https://github.com/mr-karan/paraph/releases/tag/v0.3.4"},
+  },
+  {
     slug: "lone-lisp-linux-pid-1-init",
     date: "2026-12-23",
     title: "Lone Lisp now runs as Linux PID 1 without libc",

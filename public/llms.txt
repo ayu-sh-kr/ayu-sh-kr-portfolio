@@ -132,6 +132,7 @@
 
 ## Recent Dispatch notes
 
+- [Paraph brings tracked changes to self-hosted Markdown editing](https://www.ayu-sh-kr.com/news/paraph-self-hosted-markdown-editor/): Paraph combines live Markdown co-editing, version-specific approvals and MCP access that lets AI agents propose changes without rewriting accepted text. [Article Markdown](https://www.ayu-sh-kr.com/news/paraph-self-hosted-markdown-editor.md).
 - [Lone Lisp now runs as Linux PID 1 without libc](https://www.ayu-sh-kr.com/news/lone-lisp-linux-pid-1-init/): The freestanding Lisp interpreter boots as Linux init in QEMU, mounts procfs and sysfs, and reaps a child process through direct system calls. [Article Markdown](https://www.ayu-sh-kr.com/news/lone-lisp-linux-pid-1-init.md).
 - [Truediff helps AI agents review dependency updates](https://www.ayu-sh-kr.com/news/truediff-dependency-update-review/): Truediff collects code changes across Maven, npm and pinned Python dependencies so your coding agent can check how an update affects your app. [Article Markdown](https://www.ayu-sh-kr.com/news/truediff-dependency-update-review.md).
 - [Nginr 0.1.1 brings per-core workers to its Rust reverse proxy](https://www.ayu-sh-kr.com/news/nginr-rust-reverse-proxy-http-fast-path/): Nginr’s new HTTP fast path handles simple proxy routes and static files. The maintainer reports 309,000 proxy requests per second versus 245,000 for nginx. [Article Markdown](https://www.ayu-sh-kr.com/news/nginr-rust-reverse-proxy-http-fast-path.md).
