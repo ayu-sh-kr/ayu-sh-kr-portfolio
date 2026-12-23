@@ -68,6 +68,17 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "truediff-dependency-update-review",
+    date: "2026-12-23",
+    title: "Truediff shows the package code behind dependency updates",
+    summary: "One Spring Boot version bump changed 45 packages. Truediff’s free beta shows which 29 changed code and gives your coding agent the diff to review.",
+    kind: "shipped",
+    document: "/news/truediff-dependency-update-review.md",
+    keywords: ["Truediff", "dependency update review", "transitive dependency diff", "Spring Boot patch upgrade", "Maven dependency changes", "npm lockfile review"],
+    minutes: 1.7,
+    reference: {label: "Truediff public Spring Boot report", href: "https://truediff.onetothousand.com/example"},
+  },
+  {
     slug: "nginr-rust-reverse-proxy-http-fast-path",
     date: "2026-12-22",
     title: "Nginr 0.1.1 brings per-core workers to its Rust reverse proxy",

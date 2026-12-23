@@ -127,6 +127,7 @@
 
 ## Recent Dispatch notes
 
+- [Truediff shows the package code behind dependency updates](https://www.ayu-sh-kr.com/news/truediff-dependency-update-review/): One Spring Boot version bump changed 45 packages. Truediff’s free beta shows which 29 changed code and gives your coding agent the diff to review. [Article Markdown](https://www.ayu-sh-kr.com/news/truediff-dependency-update-review.md).
 - [Nginr 0.1.1 brings per-core workers to its Rust reverse proxy](https://www.ayu-sh-kr.com/news/nginr-rust-reverse-proxy-http-fast-path/): Nginr’s new HTTP fast path handles simple proxy routes and static files. The maintainer reports 309,000 proxy requests per second versus 245,000 for nginx. [Article Markdown](https://www.ayu-sh-kr.com/news/nginr-rust-reverse-proxy-http-fast-path.md).
 - [Alef 1.0 generates Rust bindings for Python, Java and Kotlin](https://www.ayu-sh-kr.com/news/alef-1-rust-language-bindings/): Xberg’s Alef generates packages and tests for 18 targets, including Node.js and WebAssembly. Kotlin gets separate packages for the JVM and Android. [Article Markdown](https://www.ayu-sh-kr.com/news/alef-1-rust-language-bindings.md).
 - [Tokrim 1.14 trims Playwright and Gradle logs for AI agents](https://www.ayu-sh-kr.com/news/tokrim-1-14-playwright-android-gradle/): Tokrim cuts routine Android build output and keeps Playwright failures visible to coding agents. Explicit JSON and JUnit reporter flags bypass filtering. [Article Markdown](https://www.ayu-sh-kr.com/news/tokrim-1-14-playwright-android-gradle.md).
