@@ -14,6 +14,11 @@
   ],
   "redirects": [
     {
+      "source": "/news/lone-lisp-linux-pid-1-init",
+      "destination": "/news/lone-lisp-linux-pid-1-init/",
+      "permanent": true
+    },
+    {
       "source": "/news/truediff-dependency-update-review",
       "destination": "/news/truediff-dependency-update-review/",
       "permanent": true

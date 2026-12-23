@@ -68,6 +68,17 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "lone-lisp-linux-pid-1-init",
+    date: "2026-12-23",
+    title: "Lone Lisp now runs as Linux PID 1 without libc",
+    summary: "The freestanding Lisp interpreter boots as Linux init in QEMU, mounts procfs and sysfs, and reaps a child process through direct system calls.",
+    kind: "infra",
+    document: "/news/lone-lisp-linux-pid-1-init.md",
+    keywords: ["Lone Lisp", "Linux PID 1", "custom Linux init process", "Lisp interpreter without libc", "freestanding Lisp", "Linux system calls", "QEMU Linux boot", "init without initramfs"],
+    minutes: 1.7,
+    reference: {label: "Lone's Linux boot example", href: "https://github.com/lone-lang/lone/blob/master/documentation/examples/init.md"},
+  },
+  {
     slug: "truediff-dependency-update-review",
     date: "2026-12-23",
     title: "Truediff helps AI agents review dependency updates",
