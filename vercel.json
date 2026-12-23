@@ -14,6 +14,11 @@
   ],
   "redirects": [
     {
+      "source": "/news/truediff-dependency-update-review",
+      "destination": "/news/truediff-dependency-update-review/",
+      "permanent": true
+    },
+    {
       "source": "/events/cafe-em-codigo-sao-paulo-2027",
       "destination": "/events/cafe-em-codigo-sao-paulo-2027/",
       "permanent": true

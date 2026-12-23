@@ -178,6 +178,25 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Keep package names and change counts together on narrow screens. */
+.news-note-prose .dependency-table {
+  overflow-x: auto;
+  margin-block: var(--layout-space-6);
+  scrollbar-color: var(--blog-ink-soft) transparent;
+}
+
+.news-note-prose .dependency-table table {
+  display: table;
+  margin-block: 0;
+}
+
+.news-note-prose .dependency-table :is(th, td) {
+  min-inline-size: 0;
+  padding: var(--layout-space-3);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
 /* Prose and short verdicts can fit without the benchmark table's nowrap columns. */
 .news-note-prose .results-table table {
   display: table;
