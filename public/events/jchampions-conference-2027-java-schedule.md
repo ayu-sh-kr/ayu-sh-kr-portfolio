@@ -1,20 +1,24 @@
-# jChampions Conference 2027: Java talks to watch across four days
+# jChampions Conference 2027 schedule and livestreams
 
-**jChampions Conference 2027** will stream 28 Java talks for free on **21–22 and 25–26 January**. Each talk has its own YouTube link, so you can join a single session and stay to ask the speaker a question.
+Each of the 28 talks at **jChampions Conference** has its own free YouTube stream. You can drop in for one session and stay for questions with the speaker.
 
-The [conference runs from 09:00 to 17:00 EST](https://jchampionsconf.com/) on each of the four days, with seven sessions a day and a break over the weekend. [Registration is optional](https://www.eventbrite.com/e/jchampions-conference-2027-tickets-2006033174225).
+The [conference runs from 09:00 to 17:00 EST](https://jchampionsconf.com/) on 21, 22, 25 and 26 January 2027, with seven sessions each day. [Registration is optional](https://www.eventbrite.com/e/jchampions-conference-2027-tickets-2006033174225).
 
-## One Java talk for each day
+## Four Java talks to watch
+
+<div class="event-table" role="region" aria-label="Java livestreams by date" tabindex="0">
 
 | Date | Livestream and speaker |
 | :--- | :--- |
-| Thu 21 January | [Project Leyden](https://www.youtube.com/watch?v=elqHvdgIZOQ) with María Arias de Reyna Dominguez. How can compiling code ahead of time help a Java application start faster and warm up sooner? |
-| Fri 22 January | [Spring AI Recipes](https://www.youtube.com/watch?v=xvu7M7nNOUI) with Craig Walls. Learn how a chatbot remembers earlier messages, calls tools and returns structured results. |
-| Mon 25 January | [API design](https://www.youtube.com/watch?v=rXwT9mXnrhE) with Rustam Mehmandarov. How do you change an API without breaking applications that already use it? |
-| Tue 26 January | [Bean Validation](https://www.youtube.com/watch?v=1Q7mGqkNR3w) with Kito Mann. See how to declare validation rules on Java objects so callers can reuse them. |
+| Thu 21 Jan | [Project Leyden](https://www.youtube.com/watch?v=elqHvdgIZOQ) with María Arias de Reyna Dominguez. How ahead-of-time compilation affects JVM startup and warmup. |
+| Fri 22 Jan | [Spring AI Recipes](https://www.youtube.com/watch?v=xvu7M7nNOUI) with Craig Walls. Conversational memory, tool calls and structured responses. |
+| Mon 25 Jan | [API design](https://www.youtube.com/watch?v=rXwT9mXnrhE) with Rustam Mehmandarov. Evolving an API without breaking existing clients. |
+| Tue 26 Jan | [Bean Validation](https://www.youtube.com/watch?v=1Q7mGqkNR3w) with Kito Mann. Reusable constraints on Java objects. |
 
-Thursday’s session goes further into JVM startup. If you’ve been weighing [GraalVM Native Image against Project Leyden’s AOT cache](/blog/java-native-builds-graalvm-vs-leyden/), the talk picks up with **JEP 544**, which explores compiling Java methods ahead of time for use by the JVM.
+</div>
 
-## How to watch
+Thursday’s Leyden talk covers **JEP 544**, a proposal to compile Java methods ahead of time for the JVM. For some background before the session, see [how Leyden’s AOT cache differs from GraalVM Native Image](/blog/java-native-builds-graalvm-vs-leyden/).
+
+## Live times and YouTube replays
 
 Select your time zone in the [full programme](https://jchampionsconf.com/schedule.html) to check the start time of each talk. If you miss a session, look for the replay on the [jChampions YouTube channel](https://www.youtube.com/@JChampionsConf/streams).

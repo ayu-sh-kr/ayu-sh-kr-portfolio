@@ -40,7 +40,7 @@
 }
 
 /* Two-column schedules have room to wrap both times and sessions on narrow screens. */
-.event-story-prose table:has(> thead th:nth-child(2):last-child) {
+.event-story-prose table:has(> thead th:nth-child(2):last-child):not(.event-table > table) {
   display: table;
   table-layout: fixed;
   margin-block: var(--layout-space-4) var(--layout-space-5);
@@ -57,6 +57,34 @@
   }
 
   & td:first-child {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Keep short schedule labels intact while session descriptions wrap normally. */
+.event-story-prose .event-table {
+  max-inline-size: 100%;
+  overflow-x: auto;
+  margin-block: var(--layout-space-4) var(--layout-space-5);
+  scrollbar-color: var(--blog-ink-soft) transparent;
+
+  & table {
+    display: table;
+    inline-size: 100%;
+    min-inline-size: 20rem;
+    margin-block: 0;
+  }
+
+  & :is(th, td) {
+    min-inline-size: 13rem;
+    padding: var(--layout-space-3) var(--layout-space-2);
+    text-align: start;
+  }
+
+  & :is(th, td):first-child {
+    inline-size: 1%;
+    min-inline-size: 0;
+    white-space: nowrap;
     font-variant-numeric: tabular-nums;
   }
 }
