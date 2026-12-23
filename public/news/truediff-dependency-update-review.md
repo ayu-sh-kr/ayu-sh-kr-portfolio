@@ -1,14 +1,18 @@
-# Truediff shows the package code behind dependency updates
+# Truediff reveals the code changes behind dependency updates
 
-Truediff turns a version bump into a review of the code that actually changed, including packages the application never names directly. Medad Newman [introduced the free beta on December 22](https://news.ycombinator.com/item?id=51014124). Its public example starts with a single line in a Maven project: the Spring Boot parent moves from 3.0.8 to 3.0.9. None of the code a reviewer needs to read is on that line.
+Truediff is a new tool that shows what changed inside the libraries a pull request updates. In [a demo by its creator, Medad Newman](https://truediff.onetothousand.com/), a one-line Spring Boot upgrade passed all nine tests. **The application still failed to start.**
 
-## What changed behind one Spring Boot patch?
+The pull request changed the Spring Boot parent version in `pom.xml` from **3.0.8 to 3.0.9**. Spring Boot manages versions for many of the libraries an application uses, so that one edit also updated Spring Security. A change in how it matched incoming requests meant the application could no longer load its security configuration.
 
-The [public Truediff report](https://truediff.onetothousand.com/example) lists **45 packages** that moved to new versions. Only **29** contributed to its code-change total. Together they account for 3,948 lines added and 2,724 removed. Another 629 changed lines, including documentation and tests, are available to read but counted separately.
+## What the pull request left out
+
+[Truediff’s report](https://truediff.onetothousand.com/example) lists 45 packages that changed versions. Of those, **29 accounted for 6,672 lines of code** added or removed. The report counts changes to tests and documentation separately.
+
+It also shows how each package got into the application. For example, Spring Boot’s web starter pulls in the Tomcat starter, which in turn includes the embedded Tomcat server. That makes Tomcat a **transitive dependency**, even though the application never lists it directly.
 
 <div class="results-table">
 
-| Package in the report | Lines added + removed |
+| Selected package | Lines added or removed |
 | :--- | :--- |
 | Tomcat embedded core | 2,834 |
 | Spring Web MVC | 1,073 |
@@ -16,12 +20,10 @@ The [public Truediff report](https://truediff.onetothousand.com/example) lists *
 
 </div>
 
-Tomcat accounts for about 42% of the 6,672 changed lines. The report traces how it got there: the application uses Spring Boot’s web starter, which brings in the Tomcat starter, which brings in Tomcat itself.
+Tomcat alone accounted for 42% of the changes. The clue to the startup failure was in the much smaller Spring Security update.
 
-The largest diff wasn’t the one that stopped the application. In [Newman’s demonstration](https://truediff.onetothousand.com/), all nine tests passed, but a change in how Spring Security handled request matching meant the application failed at startup. That’s the distinction between **what changed upstream** and **which change matters to this application**.
+## How to review an update
 
-## Who reads the diff?
+Newman [introduced the free beta on 22 December](https://news.ycombinator.com/item?id=51014124). Paste a public dependency pull request URL into Truediff to see the changes file by file. The [beta supports](https://truediff.onetothousand.com/docs) Maven, npm lockfiles and Python dependencies pinned to exact versions. A range like `requests>=2` leaves the installed version uncertain.
 
-Truediff prepares the package diffs; the developer’s own coding agent reads them alongside the application. The beta supports Maven, npm lockfiles and pinned Python dependencies. A Python requirement such as `requests>=2` alone isn’t enough: the diff needs two exact versions. Gradle, pnpm, Yarn and private registries aren’t [supported yet](https://truediff.onetothousand.com/docs).
-
-To try the beta without installing the app, paste an existing public dependency pull request into the site. For teams [checking what their regression tests actually catch](/news/seeitfail-mutation-testing/), the Spring Boot example suggests one more check: start the application with the configuration it actually deploys, rather than running the same nine tests again.
+Truediff collects the changes. Your coding agent can then compare them with the code that uses each library. For the Spring Boot example, a useful question is whether the updated request matcher still accepts the application’s existing URL rules. A [regression test](/news/seeitfail-mutation-testing/) that starts the application with those rules in place would catch the failure the original nine missed.

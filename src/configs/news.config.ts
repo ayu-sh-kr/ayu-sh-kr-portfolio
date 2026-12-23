@@ -70,8 +70,8 @@ export const newsNotes: readonly NewsNote[] = [
   {
     slug: "truediff-dependency-update-review",
     date: "2026-12-23",
-    title: "Truediff shows the package code behind dependency updates",
-    summary: "One Spring Boot version bump changed 45 packages. Truediff’s free beta shows which 29 changed code and gives your coding agent the diff to review.",
+    title: "Truediff reveals the code changes behind dependency updates",
+    summary: "A one-line Spring Boot upgrade passed nine tests but broke startup. Truediff shows what changed in Spring Security and the other libraries behind the update.",
     kind: "shipped",
     document: "/news/truediff-dependency-update-review.md",
     keywords: ["Truediff", "dependency update review", "transitive dependency diff", "Spring Boot patch upgrade", "Maven dependency changes", "npm lockfile review"],
