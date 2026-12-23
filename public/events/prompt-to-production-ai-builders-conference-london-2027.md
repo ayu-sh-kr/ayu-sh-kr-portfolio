@@ -1,17 +1,23 @@
 # Prompt to Production: AI Builders Conference London 2027
 
-Getting an AI-built prototype to run and getting someone to pay for it are different problems. **Prompt to Production** puts a workshop between two panels so London builders can spend an hour on the step they need: writing the app, assembling it visually or publishing it.
+**Prompt to Production** offers three workshops at the same time. At 17:30, you can work with coding agents, build an app visually in FlutterFlow or learn how to publish an app on the App Store.
 
-The free conference runs **Thursday, 21 January 2027, from 16:00 to 20:00 GMT**. [Register with FFDG London](https://www.meetup.com/ffdg-london/events/316945535/). The listing points to Covent Garden, but as of 23 December the organisers had not announced the specific venue or named the panellists.
+FFDG London’s free conference runs on **Thursday, 21 January 2027, from 16:00 to 20:00 GMT**. [Registration is required](https://www.meetup.com/ffdg-london/events/316945535/). As of 23 December, the listing shows Covent Garden, with the exact central London venue still to come.
 
-## Which part of the afternoon to attend
+## Which workshop fits your project?
 
-Doors open at 16:00. After the 16:30 welcome, the **16:40 panel** asks whether an AI-built application can hold up in production. You don’t need coding experience to attend the panels. The **18:30 panel** turns to a different decision: how to take a prototype to market and earn revenue from it. Networking follows at 19:15.
+Bring a laptop for the **17:30–18:30** session. Each track takes up the full hour.
 
-For the **17:30 workshops**, bring a laptop and choose by what you want to leave with:
+| If you want to… | Choose this workshop |
+| :--- | :--- |
+| Write code with an AI agent | Agentic coding with Claude Code and Codex |
+| Design and build an app visually | FlutterFlow with AI tools |
+| Release an app you’ve already built | App Store publishing and launch |
 
-- **Code:** the agentic coding track names Claude Code and Codex. Cursor also appears in the event overview, without a separate scheduled track.
-- **Build visually:** the FlutterFlow track focuses on assembling an application with visual and AI tools.
-- **Publish:** the App Store track starts where the other two leave off, with getting an app ready for release.
+## The two panels
 
-FFDG London puts all three tracks in the same hour. If you already have a prototype, the publishing workshop followed by the revenue panel lets you spend the afternoon on launch rather than rebuilding it.
+Doors open at 16:00 for coffee and registration. After the 16:30 welcome, the **16:40 panel** asks how well apps built with AI coding tools hold up in production.
+
+At **18:30**, the second panel looks at finding paying customers for a prototype. FFDG London expects panellists from Google, Meta and Microsoft and has yet to announce individual names.
+
+Both panels are open to people without coding experience. Networking starts at 19:15, with food and drinks until the conference closes at 20:00.

@@ -1,20 +1,25 @@
 # Jev Build Night Tokyo 2027: turn a model response into an action
 
-A model can read a support request; getting that request to the right queue is a separate piece of work. **Jev Build Night Tokyo** gives builders 90 minutes to connect those two steps. You can bring an application you already work on rather than starting with an empty project.
+At **Jev Build Night Tokyo**, you’ll have 90 minutes to build a feature that uses a model’s output to decide what your app does next. One of the organisers’ suggestions is a support tool that reads an enquiry and sends it to the right department.
 
-Jamie Ogundiran and +81Builders host the evening on **Wednesday, 20 January 2027, from 18:00 to 21:30 JST** at Build+, sixth floor of the MARIX Ebisu Building, 4-4-6 Ebisu, Shibuya. English and Japanese are both welcome. [Request a place on Luma](https://luma.com/f97kznpv); the host approves registrations.
+Jamie Ogundiran and +81Builders host the event on **Wednesday, 20 January 2027, from 18:00 to 21:30 JST**. [Request a place on Luma](https://luma.com/f97kznpv). Registration requires host approval, and both English and Japanese speakers are welcome.
 
-## Pick one decision to demonstrate
+## What to bring
 
-The organisers suggest routing an enquiry to a department or reading an invoice into structured fields. The first turns a response into a destination; the second produces values another program can use. A demo can be as small as one incoming invoice and the fields your application actually receives. You can also bring an idea of your own.
+You can add Jev to an existing project, work solo or find teammates on the night. Bring a laptop, charger and any development tools or API keys you’ll need.
 
-## When to build and when to show it
+For a small project you can finish in one evening, try the organisers’ invoice idea. Bring a sample invoice and show how your app turns the supplier name, due date and total into fields another program can read.
 
-| Tokyo time | What happens |
+## When to show your work
+
+| Tokyo time | Programme |
 | :--- | :--- |
-| 18:00 / 18:15 | Doors open, followed by the Jev introduction |
-| 18:30–20:00 | Build individually or with a team |
-| 20:00 / 20:40 | Share in small groups; two selected teams then present to the room |
+| 18:00 | Doors open at Build+ |
+| 18:15 | Introduction to Jev |
+| 18:30–20:00 | Build session |
+| 20:00 | Everyone shares their project in a small group |
+| 20:30 | Selection of two teams for the final demos |
+| 20:40 | Both teams present to the room |
 | 21:00–21:30 | Optional networking |
 
-Bring a laptop, charger and any credentials your own project requires. Everyone shares at **20:00**, not just the two teams picked for the final demos, so have one example ready by the end of the build block.
+Build+ is at **4-4-6 Ebisu, Shibuya**. Head straight to the sixth floor of the MARIX Ebisu Building.

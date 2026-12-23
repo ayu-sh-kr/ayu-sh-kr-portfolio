@@ -1,15 +1,17 @@
 # Beyond the Dashboard in Dubai: self-service analytics on Databricks
 
-What happens when a dashboard answers the first question but leaves the next one to an analyst? At **Beyond the Dashboard**, Dubai’s Databricks user group will hear two answers: MBC Shahid built follow-up questions into reporting, while a UAE bank changed how teams across the business access and use their data.
+At Dubai’s **Beyond the Dashboard** meetup, MBC Shahid will show how someone reading a report can ask a follow-up question without opening a ticket for an analyst. A second talk follows a UAE bank’s two-year plan to let staff explore data on their own.
 
-The meetup is on **Thursday, 21 January 2027, from 19:00 to 21:30 GST** at the Five Iron Members Lounge inside The Westin Dubai Mina Seyahi Beach Resort. [RSVP with the UAE Databricks User Meetup](https://www.meetup.com/uae-databricks-user-group/events/317593872/). Arrival is at 19:00, introductions at 19:30 and the two talks share the 19:40–21:00 block.
+The [UAE Databricks User Group](https://www.meetup.com/uae-databricks-user-group/events/317593872/) meets on **Thursday, 21 January 2027, from 19:00 to 21:30 GST** at the Five Iron Members Lounge inside The Westin Dubai Mina Seyahi Beach Resort. RSVP on Meetup. Doors open at 19:00, with introductions at 19:30 and both talks between **19:40 and 21:00**.
 
-## How Shahid handles the second question
+## How MBC Shahid answers follow-up questions
 
-Emre Kartal, senior data analytics manager, will walk through a production build at MBC Shahid. His team brings Databricks Apps, Lakehouse RT, governed metric views and Genie into the same reporting experience. The metric views matter because they give a measure a shared definition: a follow-up asked in ordinary language should still refer to the measure in the report.
+Emre Kartal, senior data analytics manager at MBC Shahid, will show how his team added Databricks Genie to a reporting app. Readers can ask questions in everyday language while the report is still in front of them.
 
-## What changed at the bank
+One challenge is keeping the numbers consistent. If a reader asks for a breakdown of a figure by region, the answer should use the same calculation as the original report. Kartal will explain how his team uses governed metric views to share those definitions across the app, alongside Databricks Apps and Lakehouse RT.
 
-Paul Hunter, head of customer analytics and intelligence, will explain the bank’s two-year plan for replacing static reporting with self-service analysis. Svetla Marinova, VP of data platform, takes the technical portion before Hunter returns to discuss the impact so far. The organisers identify the speakers but do not name the bank.
+## How a bank is moving beyond fixed reports
 
-If you’re weighing a similar change, stay for both accounts: Shahid’s shows what the person reading the report can do differently; the bank’s follows the platform and organisational work behind that change. Networking resumes at **21:00**.
+Paul Hunter, head of customer analytics and intelligence, will outline why the bank chose Databricks and which parts of reporting it wants business teams to handle themselves.
+
+Svetla Marinova, VP of data platform, will walk through the systems behind that change. Hunter will then return to discuss what has changed for staff so far and what the bank plans to tackle next. Networking resumes at **21:00**.
