@@ -7,7 +7,6 @@ import {BaseElement, BindEvent, Component, HostListener, WindowListener} from "@
 import {html, render, type TemplateResult} from "@ayu-sh-kr/dota-wrap/rendering";
 import {eventArchivePath, eventCopy, eventCountLabel, eventYearSelection, eventDockLabel, eventOptionRange, eventSelectionSummary, eventFilterKeys, eventHref, eventNavigationKeys} from "@app/data/events-content.ts";
 import {renderEventCard} from "../event-card.ts";
-import {renderEventGuideLinks} from "../event-guide-links.ts";
 import {eventSchedule, eventTags} from "../event-schedule.ts";
 
 import {renderArchivePagination} from "@app/components/navigation/archive-pagination/archive-pagination.ts";
@@ -468,8 +467,8 @@ export class EventProgrammeComponent extends BaseElement {
       ${leadEvent ? html`<section class="layout-content layout-section-sm" aria-label="${eventCopy.highlight}">
         ${this.featuredCard(leadEvent)}
       </section>` : ""}
-      <section class="layout-content layout-section layout-section-flush" aria-label="${eventCopy.calendar}">
-        <div class="layout-section-sm">
+      <div class="layout-content layout-section layout-section-flush">
+        <section class="layout-section-sm" aria-label="${eventCopy.calendar}">
           ${[...groupsByDate].map(([label, events]) => html`<section class="news-month">
             <div class="news-month-heading"><h2 class="news-label">${label}</h2></div>
             ${events.map(event => event === highlighted
@@ -477,17 +476,19 @@ export class EventProgrammeComponent extends BaseElement {
               : renderEventCard(event, window.location.search))}
           </section>`)}
           ${results.length ? "" : html`<p class="news-lede">${sessions.length ? (thisMonth && active.length === 1 ? eventCopy.quietMonth : eventCopy.noMatches) : eventCopy.empty}</p>`}
-        </div>
+        </section>
         ${renderArchivePagination(page, results.map(event => ({
           title: event.title, date: sort === "added" ? event.addedAt : event.start.slice(0, 10),
         })), target => viewLink(raw, {page: target === 1 ? null : String(target)}), eventCopy.pages, ["1", String(pages)])}
-      </section>
-      ${moreUpcoming.length ? html`
-        <section class="layout-content layout-section layout-section-flush" aria-labelledby="more-upcoming-title">
-          <h2 class="news-label" id="more-upcoming-title">${eventCopy.moreUpcoming}</h2>
-          ${renderEventGuideLinks(moreUpcoming)}
-        </section>
-      ` : ""}
+        ${moreUpcoming.length ? html`
+          <section class="event-upcoming" aria-labelledby="more-upcoming-title">
+            <div class="news-month-heading">
+              <h2 class="news-label" id="more-upcoming-title">${eventCopy.moreUpcoming}</h2>
+            </div>
+            ${moreUpcoming.map(event => renderEventCard(event))}
+          </section>
+        ` : ""}
+      </div>
       ${renderFilterDock("event-filter-panel", eventDockLabel(active), results.length, active.length > 0,
         description, html`
         <div class="event-choice-groups">

@@ -328,3 +328,14 @@ event-programme [data-news-dock-label] {
 .event-highlight .event-highlight-schedule {
   row-gap: var(--layout-space-1);
 }
+
+/* Keep the full guide clickable while the title supplies the link's accessible name. */
+.event-upcoming .news-note {
+  position: relative;
+}
+
+.event-upcoming .news-note-title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}

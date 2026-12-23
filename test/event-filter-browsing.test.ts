@@ -135,7 +135,7 @@ it("opens on this month and preserves broad selections across sorted result page
       .toEqual(["month", "category", "language", "framework"]);
     expect(month.querySelector("[data-filter-value][aria-pressed=true]")?.getAttribute("data-filter-value")).toBe("January 2030");
     expect(month.querySelectorAll("[data-event-choice]:checked")).toHaveLength(0);
-    expect(month.querySelectorAll(".news-note-title")).toHaveLength(1);
+    expect(month.querySelectorAll('[aria-label="On the calendar"] .news-note-title')).toHaveLength(1);
     const controls = month.querySelector('nav[aria-label="Event controls"]')!;
     expect(controls.children).toHaveLength(3);
     expect(controls.querySelector('a[href="/events/archive/"]')?.getAttribute("aria-label")).toBe("Past events");
@@ -143,12 +143,20 @@ it("opens on this month and preserves broad selections across sorted result page
     expect(sortMenu.open).toBe(false);
     expect(sortMenu.querySelector("summary")?.getAttribute("aria-label")).toBe("Sort events, Soonest");
     expect(sortMenu.querySelectorAll("[data-event-sort]")).toHaveLength(3);
-    const guideLinks = [...month.querySelectorAll('[aria-labelledby="more-upcoming-title"] a')];
-    expect(guideLinks.map(link => link.getAttribute("href")))
+
+    const upcoming = month.querySelector('[aria-labelledby="more-upcoming-title"]')!;
+    const cards = [...upcoming.querySelectorAll("article")];
+    expect(cards.map(card => card.querySelector("h3 a")?.getAttribute("href")))
       .toEqual(sessions.slice(1).map(event => `/events/${event.slug}/`));
+    expect(cards[0].querySelector("time")?.getAttribute("datetime")).toBe(sessions[1].start);
+    expect(cards[0].textContent).toContain(sessions[1].venue);
+    expect(cards[0].textContent).toContain(sessions[1].summary);
+    expect(cards[0].textContent).toContain(sessions[1].format);
+
     const dateToggle = controls.querySelector<HTMLAnchorElement>('a[aria-label="All upcoming"]')!;
     expect(dateToggle.getAttribute("href")).toBe("/events/?dates=all");
     const all = visit(dateToggle.href);
+    expect(all.querySelector("#more-upcoming-title")).toBeNull();
     expect(all.querySelector('a[aria-label="This month"]')?.getAttribute("href")).toBe("/events/");
     expect(all.querySelectorAll(".news-note-title")).toHaveLength(15);
     const shortList = visit("/events/?month=January+2030&month=February+2030");
