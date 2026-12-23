@@ -1,18 +1,20 @@
-# Truediff shows the code behind a dependency update
+# Truediff helps AI agents review dependency updates
 
-Truediff turns a version change in a pull request into a file-by-file comparison of the old and new libraries. Give that report to your coding agent and it can check how the changes affect your application.
+Truediff gives coding agents the file-by-file changes behind a dependency update. That includes changes to **transitive dependencies**, the packages your libraries bring into the project.
 
-Medad Newman [introduced Truediff on 22 December](https://news.ycombinator.com/item?id=51014124). Paste a public pull request URL into the site to try it. The [free beta](https://truediff.onetothousand.com/docs) supports Maven projects, npm lockfiles and Python dependencies pinned to exact versions.
+[Medad Newman introduced the free beta](https://news.ycombinator.com/item?id=51014124) on 22 December. Paste a public pull request URL into Truediff to see which packages changed, how they reached the project and what changed inside each one.
 
-In [Newman’s demonstration](https://truediff.onetothousand.com/), a Spring Boot patch passed all nine tests. **The application still failed to start.**
+[GitHub’s dependency review](https://docs.github.com/en/pull-requests/how-tos/review-pull-requests/reviewing-dependency-changes-in-a-pull-request) shows which packages a pull request adds, removes or updates and flags known vulnerabilities. Truediff lets a coding agent look inside those packages and check **whether the update changes a function your app calls**.
 
-## One line in the pull request
+## How Truediff compares npm, Python and Maven packages
 
-The only edit in `pom.xml` was a change to the Spring Boot parent version from **3.0.8 to 3.0.9**. Spring Boot manages versions for many of the libraries the app uses. That single edit moved 45 packages to new versions.
+- **npm.** A change to `package-lock.json` can update a package that never appears in `package.json`. You can compare two releases of one package with [`npm diff`](https://docs.npmjs.com/cli/commands/npm-diff/). Truediff gathers those comparisons for all the packages that changed.
+- **Python.** In `requirements.txt`, changing `requests==2.32.3` to `requests==2.32.4` names two releases to compare. A range like `requests>=2` leaves the installed version open. The [beta](https://truediff.onetothousand.com/docs) needs [pinned versions](https://pip.pypa.io/en/stable/topics/repeatable-installs/) for Python packages.
+- **Maven.** A parent POM can manage versions for many libraries. In [Newman’s Spring Boot demo](https://truediff.onetothousand.com/), changing the parent version from **3.0.8 to 3.0.9** in `pom.xml` updated 45 packages. All nine tests passed. **The application still failed to start.**
 
-[Truediff’s report](https://truediff.onetothousand.com/example) shows how each package reached the application. Spring Boot’s web starter, for example, pulls in the Tomcat starter, which brings in the embedded server. You can inspect the code changes in Tomcat even though the app never names that **transitive dependency** in its own `pom.xml`.
+## Why Spring Boot failed to start after the upgrade
 
-Of the 45 packages, **29** contributed to the report’s total of **6,672 lines of code** added or removed. Truediff lists tests and documentation separately.
+[Truediff’s report](https://truediff.onetothousand.com/example) traces the embedded Tomcat server back to Spring Boot’s web starter. Of the 45 updated packages, 29 contributed to the **6,672 lines of code** added or removed. Tomcat alone accounted for 42% of that total. Truediff counts tests and documentation separately.
 
 <div class="dependency-table" role="region" aria-label="Selected package changes" tabindex="0">
 
@@ -24,10 +26,6 @@ Of the 45 packages, **29** contributed to the report’s total of **6,672 lines 
 
 </div>
 
-Tomcat accounted for 42% of those lines. The change that stopped the app was in Spring Security.
+The failure came from the much smaller Spring Security update. A change in how it matched incoming requests prevented the app from loading its security configuration.
 
-## Why the app failed to start
-
-Spring Security had changed how it matched incoming requests to security rules. When the application started, it could no longer load its existing configuration.
-
-A reviewer can give the agent a specific question to answer using both Truediff’s report and the application code. **Will the new request matcher accept our existing URL rules?** That question also points to the [regression test](/news/seeitfail-mutation-testing/) the original nine missed. Start the app with those rules in place and check that the security configuration loads.
+A reviewer can now ask the agent to compare the new request matcher with the app’s URL rules. The team can turn that finding into a [regression test](/news/seeitfail-mutation-testing/) by starting the app with those rules in place and checking that the security configuration loads.

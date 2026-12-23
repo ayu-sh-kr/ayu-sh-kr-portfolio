@@ -70,12 +70,12 @@ export const newsNotes: readonly NewsNote[] = [
   {
     slug: "truediff-dependency-update-review",
     date: "2026-12-23",
-    title: "Truediff shows the code behind a dependency update",
-    summary: "A one-line Spring Boot upgrade passed nine tests but left the app unable to start. Truediff gives coding agents the library changes to review alongside the app.",
+    title: "Truediff helps AI agents review dependency updates",
+    summary: "Truediff compares the code inside direct and transitive dependencies in a pull request. Its free beta covers Maven, npm and pinned Python packages.",
     kind: "shipped",
     document: "/news/truediff-dependency-update-review.md",
-    keywords: ["Truediff", "dependency update review", "transitive dependencies", "AI coding agents", "Spring Boot upgrade", "Spring Security request matchers"],
-    minutes: 1.7,
+    keywords: ["Truediff", "dependency update review", "transitive dependency changes", "AI coding agents", "npm diff", "Python requirements.txt", "Maven dependency updates", "Spring Boot upgrade"],
+    minutes: 2,
     reference: {label: "Truediff public Spring Boot report", href: "https://truediff.onetothousand.com/example"},
   },
   {
