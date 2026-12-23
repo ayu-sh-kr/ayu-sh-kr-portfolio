@@ -68,6 +68,17 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "chronon-live-python-native-profiler",
+    date: "2026-12-23",
+    title: "HRT open-sources Chronon, a profiler for live Python and native code",
+    summary: "Chronon reconstructs hybrid Python and native call stacks, follows worker processes and streams profiles to Grafana Pyroscope without requiring application restarts.",
+    kind: "infra",
+    document: "/news/chronon-live-python-native-profiler.md",
+    keywords: ["Chronon profiler", "Hudson River Trading Chronon", "Python sampling profiler", "profile running Python process", "Python native stack profiling", "CPython profiling", "native stack unwinding", "Grafana Pyroscope", "continuous profiling"],
+    minutes: 3.8,
+    reference: {label: "Hudson River Trading's Chronon announcement", href: "https://www.hudsonrivertrading.com/hrtbeat/announcing-chronon/"},
+  },
+  {
     slug: "paraph-self-hosted-markdown-editor",
     date: "2026-12-23",
     title: "Paraph brings tracked changes to self-hosted Markdown editing",
