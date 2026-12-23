@@ -43,6 +43,7 @@ const showcaseRoutes = [
   "/showcase/dota-rest",
 ];
 const newsRoutes = [
+  "/news/truediff-dependency-update-review",
   "/news/nginr-rust-reverse-proxy-http-fast-path",
   "/news/alef-1-rust-language-bindings",
   "/news/tokrim-1-14-playwright-android-gradle",
