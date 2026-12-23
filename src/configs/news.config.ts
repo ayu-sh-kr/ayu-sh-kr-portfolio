@@ -71,7 +71,7 @@ export const newsNotes: readonly NewsNote[] = [
     slug: "truediff-dependency-update-review",
     date: "2026-12-23",
     title: "Truediff helps AI agents review dependency updates",
-    summary: "Truediff compares the code inside direct and transitive dependencies in a pull request. Its free beta covers Maven, npm and pinned Python packages.",
+    summary: "Truediff collects code changes across Maven, npm and pinned Python dependencies so your coding agent can check how an update affects your app.",
     kind: "shipped",
     document: "/news/truediff-dependency-update-review.md",
     keywords: ["Truediff", "dependency update review", "transitive dependency changes", "AI coding agents", "npm diff", "Python requirements.txt", "Maven dependency updates", "Spring Boot upgrade"],
