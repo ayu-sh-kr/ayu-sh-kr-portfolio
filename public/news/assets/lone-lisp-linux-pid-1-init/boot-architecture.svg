@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="454" viewBox="0 0 660 454" role="img" aria-labelledby="title desc">
+<title id="title">How Lone boots as Linux PID 1</title>
+<desc id="desc">In QEMU, Linux mounts the ext4 root disk and loads the lone ELF executable as PID 1. PT_LOAD maps the embedded Lisp bytes, and Lone finds the same bytes using PT_LONE. The interpreter evaluates them using its own allocator and garbage collector and directly calls Linux to mount procfs and sysfs, fork a child and reap its exit status.</desc>
+<style>
+text{font-family:system-ui,-apple-system,sans-serif;font-weight:400}
+.heading{fill:#fafaf8;font-size:22px;letter-spacing:-.45px}
+.label{fill:#e2e3e3;font-size:18px;letter-spacing:-.25px}
+.secondary{fill:#b6b8bd;font-size:16px}
+.code{fill:#c8c9cc;font:16px ui-monospace,SFMono-Regular,monospace}
+.foot{fill:#c8c9cc;font-size:16px}
+.accent{fill:#bacd85}
+.detail,.wire,.boot,.call,.registration,.leader{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.detail{stroke:#83848a;stroke-width:1}
+.wire{stroke:#8a8c90;stroke-width:1.6}
+.boot{stroke:#a9b981;stroke-width:1.7}
+.call{stroke:#8a8c90;stroke-width:1.5;stroke-dasharray:3 3}
+.registration{stroke:#626369;stroke-width:1;stroke-dasharray:2 5}
+.leader{stroke:#848688;stroke-width:1}
+@media (prefers-reduced-motion:reduce){.motion{display:none}}
+</style>
+<rect x="1" y="1" width="658" height="452" rx="17" fill="#161618" stroke="#404044"/>
+<g stroke-linejoin="round" stroke-linecap="round">
+<text x="330" y="34" class="heading" text-anchor="middle">How Lone boots as Linux PID 1</text>
+<polygon points="582.13,261 381.21,377 381.21,387 582.13,271" fill="#25262a" stroke="#626369" stroke-width="1"/>
+<polygon points="104.08,217 381.21,377 381.21,387 104.08,227" fill="#191a1d" stroke="#626369" stroke-width="1"/>
+<polygon points="305,101 582.13,261 381.21,377 104.08,217" fill="#202124" stroke="#626369" stroke-width="1"/>
+<polygon points="305,107.5 310.2,110.5 305,113.5 299.8,110.5" fill="#303135" stroke="#626369" stroke-width="1"/>
+<polygon points="564.81,257.5 570,260.5 564.81,263.5 559.61,260.5" fill="#303135" stroke="#626369" stroke-width="1"/>
+<polygon points="381.21,363.5 386.41,366.5 381.21,369.5 376.01,366.5" fill="#303135" stroke="#626369" stroke-width="1"/>
+<polygon points="121.4,213.5 126.6,216.5 121.4,219.5 116.21,216.5" fill="#303135" stroke="#626369" stroke-width="1"/>
+<path d="M228.79,231 L255.64,246.5 L279.89,232.5 L304.13,246.5" class="boot" />
+<path d="M295.45,245.53 L304.13,246.5 L298.95,239.47" fill="none" stroke="#a9b981" stroke-width="1.45"/>
+<path d="M421.05,279 L429.71,284 L478.21,256 L490.33,263" class="wire" />
+<path d="M481.65,262.03 L490.33,263 L485.15,255.97" fill="none" stroke="#a1a2a5" stroke-width="1.45"/>
+<path d="M391.6,296 L412.39,308" class="wire" />
+<path d="M403.71,307.03 L412.39,308 L407.21,300.97" fill="none" stroke="#a1a2a5" stroke-width="1.45"/>
+<g class="motion" opacity="0"><circle r="2.9" fill="#c3d695" stroke="#292a2b" stroke-width=".8"><animateMotion path="M228.79,231 L255.64,246.5 L279.89,232.5 L304.13,246.5" dur="12s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.016666666666666666;0.20833333333333334;1" calcMode="linear"/></circle><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.016666666666666666;0.051666666666666666;0.17333333333333334;0.20833333333333334;1"/></g>
+<polygon points="248.71,211.5 194.15,243 194.15,251 248.71,219.5" fill="#292a2e" stroke="#73747a" stroke-width="1"/>
+<polygon points="136.99,210 194.15,243 194.15,251 136.99,218" fill="#25262a" stroke="#73747a" stroke-width="1"/>
+<polygon points="191.55,178.5 248.71,211.5 194.15,243 136.99,210" fill="#303135" stroke="#73747a" stroke-width="1"/>
+<polygon points="248.71,203.5 194.15,235 194.15,242 248.71,210.5" fill="#2d2e32" stroke="#73747a" stroke-width="1"/>
+<polygon points="136.99,202 194.15,235 194.15,242 136.99,209" fill="#25262a" stroke="#73747a" stroke-width="1"/>
+<polygon points="191.55,170.5 248.71,203.5 194.15,235 136.99,202" fill="#3a3b3f" stroke="#73747a" stroke-width="1"/>
+<polygon points="191.55,176.5 238.32,203.5 194.15,229 147.38,202" fill="#28292c" stroke="#77787d" stroke-width="1"/>
+<polygon points="221,198.5 191.55,215.5 191.55,218.5 221,201.5" fill="#3c3d41" stroke="#73747a" stroke-width="1"/>
+<polygon points="164.7,200 191.55,215.5 191.55,218.5 164.7,203" fill="#343538" stroke="#73747a" stroke-width="1"/>
+<polygon points="194.15,183 221,198.5 191.55,215.5 164.7,200" fill="#4a4b4f" stroke="#73747a" stroke-width="1"/>
+<polygon points="193.28,187.3 213.2,198.8 201.94,205.3 182.02,193.8" fill="#3b3e32" stroke="#a5b379" stroke-width="1"/>
+<path d="M178.56,196.6 L172.5,200.1" class="detail" />
+<path d="M183.76,199.6 L177.69,203.1" class="detail" />
+<path d="M188.95,202.6 L182.89,206.1" class="detail" />
+<polygon points="235.72,223 225.33,229 225.33,233 235.72,227" fill="#414247" stroke="#73747a" stroke-width="1"/>
+<polygon points="221,226.5 225.33,229 225.33,233 221,230.5" fill="#35363a" stroke="#73747a" stroke-width="1"/>
+<polygon points="231.39,220.5 235.72,223 225.33,229 221,226.5" fill="#48494e" stroke="#73747a" stroke-width="1"/>
+<polygon points="430.57,256.5 356.96,299 356.96,316 430.57,273.5" fill="#303135" stroke="#73747a" stroke-width="1"/>
+<polygon points="270.36,249 356.96,299 356.96,316 270.36,266" fill="#28292d" stroke="#73747a" stroke-width="1"/>
+<polygon points="343.97,206.5 430.57,256.5 356.96,299 270.36,249" fill="#38393d" stroke="#73747a" stroke-width="1"/>
+<polygon points="343.97,212.4 420.18,256.4 356.96,292.9 280.75,248.9" fill="#2b2c30" stroke="#77787d" stroke-width="1"/>
+<polygon points="383.81,244.5 349.17,264.5 349.17,268.5 383.81,248.5" fill="#38393d" stroke="#73747a" stroke-width="1"/>
+<polygon points="311.06,242.5 349.17,264.5 349.17,268.5 311.06,246.5" fill="#303136" stroke="#73747a" stroke-width="1"/>
+<polygon points="345.7,222.5 383.81,244.5 349.17,264.5 311.06,242.5" fill="#424348" stroke="#73747a" stroke-width="1"/>
+<path d="M340.51,220.2 L346.57,223.7" class="detail" />
+<path d="M390.74,249.2 L406.32,258.2" class="detail" />
+<path d="M330.98,225.7 L337.04,229.2" class="detail" />
+<path d="M381.21,254.7 L396.8,263.7" class="detail" />
+<path d="M321.45,231.2 L327.52,234.7" class="detail" />
+<path d="M371.68,260.2 L387.27,269.2" class="detail" />
+<path d="M311.93,236.7 L317.99,240.2" class="detail" />
+<path d="M362.16,265.7 L377.75,274.7" class="detail" />
+<path d="M302.4,242.2 L308.46,245.7" class="detail" />
+<path d="M352.63,271.2 L368.22,280.2" class="detail" />
+<polygon points="345.7,229.3 351.77,232.8 330.98,244.8 324.92,241.3" fill="#35363a" stroke="#77787d" stroke-width="1"/>
+<polygon points="355.23,234.8 361.29,238.3 340.51,250.3 334.44,246.8" fill="#35363a" stroke="#77787d" stroke-width="1"/>
+<polygon points="364.76,240.3 370.82,243.8 350.03,255.8 343.97,252.3" fill="#35363a" stroke="#77787d" stroke-width="1"/>
+<polygon points="311.06,238.5 300.67,244.5 300.67,249.5 311.06,243.5" fill="#3b3c40" stroke="#73747a" stroke-width="1"/>
+<polygon points="296.34,242 300.67,244.5 300.67,249.5 296.34,247" fill="#333438" stroke="#73747a" stroke-width="1"/>
+<polygon points="306.73,236 311.06,238.5 300.67,244.5 296.34,242" fill="#494a4f" stroke="#73747a" stroke-width="1"/>
+<polygon points="427.98,272 419.32,277 419.32,282 427.98,277" fill="#3b3c40" stroke="#73747a" stroke-width="1"/>
+<polygon points="414.99,274.5 419.32,277 419.32,282 414.99,279.5" fill="#333438" stroke="#73747a" stroke-width="1"/>
+<polygon points="423.65,269.5 427.98,272 419.32,277 414.99,274.5" fill="#494a4f" stroke="#73747a" stroke-width="1"/>
+<polygon points="398.53,289 389.87,294 389.87,299 398.53,294" fill="#3b3c40" stroke="#73747a" stroke-width="1"/>
+<polygon points="385.54,291.5 389.87,294 389.87,299 385.54,296.5" fill="#333438" stroke="#73747a" stroke-width="1"/>
+<polygon points="394.2,286.5 398.53,289 389.87,294 385.54,291.5" fill="#494a4f" stroke="#73747a" stroke-width="1"/>
+<path d="M343.97,205.5 L343.97,140.5" class="registration" />
+<path d="M356.96,298 L356.96,233" class="registration" />
+<path d="M275.56,250 L275.56,185" class="boot" />
+<path d="M279.06,193 L275.56,185 L272.06,193" fill="none" stroke="#a9b981" stroke-width="1.45"/>
+<path d="M427.11,192.5 L427.11,257.5" class="call" />
+<path d="M423.61,249.5 L427.11,257.5 L430.61,249.5" fill="none" stroke="#b4b6b8" stroke-width="1.45"/>
+<path d="M418.45,262.5 L418.45,197.5" class="call" />
+<path d="M421.95,205.5 L418.45,197.5 L414.95,205.5" fill="none" stroke="#b4b6b8" stroke-width="1.45"/>
+<g class="motion" opacity="0"><circle r="2.9" fill="#c3d695" stroke="#292a2b" stroke-width=".8"><animateMotion path="M275.56,250 L275.56,185" dur="12s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.225;0.4083333333333334;1" calcMode="linear"/></circle><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.225;0.26;0.3733333333333334;0.4083333333333334;1"/></g>
+<g class="motion" opacity="0"><circle r="2.9" fill="#e3e4df" stroke="#292a2b" stroke-width=".8"><animateMotion path="M427.11,192.5 L427.11,257.5" dur="12s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.45;0.5833333333333334;1" calcMode="linear"/></circle><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.45;0.485;0.5483333333333333;0.5833333333333334;1"/></g>
+<polygon points="430.57,175.5 356.96,218 356.96,233 430.57,190.5" fill="#343539" stroke="#73747a" stroke-width="1"/>
+<polygon points="270.36,168 356.96,218 356.96,233 270.36,183" fill="#2d2e32" stroke="#73747a" stroke-width="1"/>
+<polygon points="343.97,125.5 430.57,175.5 356.96,218 270.36,168" fill="#3a3b3f" stroke="#73747a" stroke-width="1"/>
+<polygon points="343.97,131.3 420.18,175.3 356.96,211.8 280.75,167.8" fill="#2b2c2f" stroke="#74757a" stroke-width="1"/>
+<polygon points="378.61,155.5 325.78,186 325.78,189 378.61,158.5" fill="#363a30" stroke="#aab883" stroke-width="1"/>
+<polygon points="288.55,164.5 325.78,186 325.78,189 288.55,167.5" fill="#30332b" stroke="#aab883" stroke-width="1"/>
+<polygon points="341.37,134 378.61,155.5 325.78,186 288.55,164.5" fill="#3a3d33" stroke="#aab883" stroke-width="1"/>
+<path d="M339.64,139.8 L317.99,152.3" class="detail" style="stroke:#a0ad7f"/>
+<path d="M344.66,142.7 L316.95,158.7" class="detail" style="stroke:#a0ad7f"/>
+<path d="M349.69,145.6 L315.91,165.1" class="detail" style="stroke:#a0ad7f"/>
+<path d="M354.71,148.5 L333.06,161" class="detail" style="stroke:#a0ad7f"/>
+<path d="M359.73,151.4 L332.02,167.4" class="detail" style="stroke:#a0ad7f"/>
+<path d="M364.76,154.3 L330.98,173.8" class="detail" style="stroke:#a0ad7f"/>
+<polygon points="408.06,171.5 385.54,184.5 385.54,187.5 408.06,174.5" fill="#3b3c40" stroke="#73747a" stroke-width="1"/>
+<polygon points="363.89,172 385.54,184.5 385.54,187.5 363.89,175" fill="#333438" stroke="#73747a" stroke-width="1"/>
+<polygon points="386.41,159 408.06,171.5 385.54,184.5 363.89,172" fill="#44454a" stroke="#73747a" stroke-width="1"/>
+<polygon points="379.48,188 356.1,201.5 356.1,204.5 379.48,191" fill="#3b3c40" stroke="#73747a" stroke-width="1"/>
+<polygon points="334.44,189 356.1,201.5 356.1,204.5 334.44,192" fill="#333438" stroke="#73747a" stroke-width="1"/>
+<polygon points="357.83,175.5 379.48,188 356.1,201.5 334.44,189" fill="#44454a" stroke="#73747a" stroke-width="1"/>
+<path d="M382.94,164.8 L397.66,173.3" class="detail" />
+<path d="M377.75,167.8 L392.47,176.3" class="detail" />
+<path d="M372.55,170.8 L387.27,179.3" class="detail" />
+<path d="M354.36,181.3 L369.09,189.8" class="detail" />
+<path d="M349.17,184.3 L363.89,192.8" class="detail" />
+<path d="M343.97,187.3 L358.69,195.8" class="detail" />
+<path d="M361.29,168 L367.35,171.5" class="boot" />
+<polygon points="533.63,263 513.71,274.5 513.71,280.5 533.63,269" fill="#303135" stroke="#73747a" stroke-width="1"/>
+<polygon points="487.73,259.5 513.71,274.5 513.71,280.5 487.73,265.5" fill="#26272b" stroke="#73747a" stroke-width="1"/>
+<polygon points="507.65,248 533.63,263 513.71,274.5 487.73,259.5" fill="#36373b" stroke="#73747a" stroke-width="1"/>
+<polygon points="529.3,258.5 512.85,268 512.85,272 529.3,262.5" fill="#38393d" stroke="#73747a" stroke-width="1"/>
+<polygon points="492.06,256 512.85,268 512.85,272 492.06,260" fill="#303135" stroke="#73747a" stroke-width="1"/>
+<polygon points="508.52,246.5 529.3,258.5 512.85,268 492.06,256" fill="#424348" stroke="#73747a" stroke-width="1"/>
+<polygon points="524.97,255 511.98,262.5 511.98,265.5 524.97,258" fill="#3e3f43" stroke="#73747a" stroke-width="1"/>
+<polygon points="496.39,253.5 511.98,262.5 511.98,265.5 496.39,256.5" fill="#35363a" stroke="#73747a" stroke-width="1"/>
+<polygon points="509.38,246 524.97,255 511.98,262.5 496.39,253.5" fill="#4f5054" stroke="#73747a" stroke-width="1"/>
+<polygon points="508.52,277.5 488.6,289 488.6,295 508.52,283.5" fill="#303135" stroke="#73747a" stroke-width="1"/>
+<polygon points="462.62,274 488.6,289 488.6,295 462.62,280" fill="#26272b" stroke="#73747a" stroke-width="1"/>
+<polygon points="482.54,262.5 508.52,277.5 488.6,289 462.62,274" fill="#36373b" stroke="#73747a" stroke-width="1"/>
+<polygon points="504.19,273 487.73,282.5 487.73,286.5 504.19,277" fill="#38393d" stroke="#73747a" stroke-width="1"/>
+<polygon points="466.95,270.5 487.73,282.5 487.73,286.5 466.95,274.5" fill="#303135" stroke="#73747a" stroke-width="1"/>
+<polygon points="483.4,261 504.19,273 487.73,282.5 466.95,270.5" fill="#424348" stroke="#73747a" stroke-width="1"/>
+<polygon points="499.86,269.5 486.87,277 486.87,280 499.86,272.5" fill="#3e3f43" stroke="#73747a" stroke-width="1"/>
+<polygon points="471.28,268 486.87,277 486.87,280 471.28,271" fill="#35363a" stroke="#73747a" stroke-width="1"/>
+<polygon points="484.27,260.5 499.86,269.5 486.87,277 471.28,268" fill="#4f5054" stroke="#73747a" stroke-width="1"/>
+<polygon points="453.09,308.5 427.11,323.5 427.11,333.5 453.09,318.5" fill="#303135" stroke="#73747a" stroke-width="1"/>
+<polygon points="398.53,307 427.11,323.5 427.11,333.5 398.53,317" fill="#26272a" stroke="#73747a" stroke-width="1"/>
+<polygon points="424.51,292 453.09,308.5 427.11,323.5 398.53,307" fill="#393a3e" stroke="#73747a" stroke-width="1"/>
+<polygon points="424.51,295.8 446.16,308.3 427.11,319.3 405.46,306.8" fill="#242528" stroke="#73747a" stroke-width="1"/>
+<path d="M424.51,299.5 L412.39,306.5" class="detail" />
+<path d="M430.57,303 L418.45,310" class="detail" />
+<path d="M436.64,306.5 L424.51,313.5" class="detail" />
+<g class="motion" opacity="0"><circle r="2.9" fill="#e3e4df" stroke="#292a2b" stroke-width=".8"><animateMotion path="M421.05,279 L429.71,284 L478.21,256 L490.33,263" dur="12s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.5875;0.725;1" calcMode="linear"/></circle><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.5875;0.6225;0.69;0.725;1"/></g>
+<g class="motion" opacity="0"><circle r="2.9" fill="#e3e4df" stroke="#292a2b" stroke-width=".8"><animateMotion path="M391.6,296 L412.39,308" dur="12s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.7458333333333332;0.8166666666666668;1" calcMode="linear"/></circle><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.7458333333333332;0.7808333333333333;0.7816666666666667;0.8166666666666668;1"/></g>
+<path d="M405.46,312 L384.67,300" class="call" />
+<path d="M393.35,300.97 L384.67,300 L389.85,307.03" fill="none" stroke="#a1a2a5" stroke-width="1.45"/>
+<g class="motion" opacity="0"><circle r="2.9" fill="#e3e4df" stroke="#292a2b" stroke-width=".8"><animateMotion path="M405.46,312 L384.67,300" dur="12s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.8250000000000001;0.9;1" calcMode="linear"/></circle><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.8250000000000001;0.8600000000000001;0.865;0.9;1"/></g>
+<g class="motion" opacity="0"><circle r="2.9" fill="#e3e4df" stroke="#292a2b" stroke-width=".8"><animateMotion path="M418.45,262.5 L418.45,197.5" dur="12s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.9041666666666667;0.9791666666666666;1" calcMode="linear"/></circle><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.9041666666666667;0.9391666666666667;0.9441666666666666;0.9791666666666666;1"/></g>
+</g>
+<text x="38" y="117" class="label" text-anchor="start">ext4 disk</text>
+<text x="38" y="138" class="secondary" text-anchor="start">32 MiB · /lone</text>
+<path class="leader" d="M152,134 L175,134 L193.28,199.5"/><circle cx="193.28" cy="199.5" r="2" fill="#a7a9aa"/>
+<text x="144" y="63" class="label" text-anchor="start">Embedded Lisp</text>
+<path class="leader" d="M274,61 L288,61 L346.57,152"/><circle cx="346.57" cy="152" r="2" fill="#a7a9aa"/>
+<text x="468" y="81" class="label" text-anchor="start">Lone · PID 1</text>
+<text x="468" y="101" class="secondary" text-anchor="start">Allocator · GC</text>
+<path class="leader" d="M463,92 L445,92 L386.41,171"/><circle cx="386.41" cy="171" r="2" fill="#a7a9aa"/>
+<text x="275" y="170" class="code" text-anchor="end">init=lone</text>
+<text x="454" y="177" class="secondary" text-anchor="start">Direct</text>
+<text x="454" y="195" class="secondary" text-anchor="start">syscalls</text>
+<path class="leader" d="M448,183 L438,183 L427.11,217.5"/><circle cx="427.11" cy="217.5" r="2" fill="#a7a9aa"/>
+<text x="48" y="308" class="label" text-anchor="start">Linux kernel</text>
+<path class="leader" d="M152,302 L222,302 L286.81,266.5"/><circle cx="286.81" cy="266.5" r="2" fill="#a7a9aa"/>
+<text x="561" y="240" class="code" text-anchor="start">/proc</text>
+<path class="leader" d="M555,235 L545,235 L511.98,254.5"/><circle cx="511.98" cy="254.5" r="2" fill="#a7a9aa"/>
+<text x="546" y="291" class="code" text-anchor="start">/sys</text>
+<path class="leader" d="M540,285 L524,285 L486.87,269"/><circle cx="486.87" cy="269" r="2" fill="#a7a9aa"/>
+<text x="492" y="338" class="label" text-anchor="start">Child process</text>
+<text x="492" y="358" class="secondary" text-anchor="start">fork · wait4</text>
+<path class="leader" d="M487,332 L474,332 L427.98,304"/><circle cx="427.98" cy="304" r="2" fill="#a7a9aa"/>
+<text x="172" y="355" class="secondary" text-anchor="start">QEMU guest</text>
+<path class="leader" d="M259,350 L282,350 L298.94,329.5"/><circle cx="298.94" cy="329.5" r="2" fill="#a7a9aa"/>
+<path d="M39 398 H621" stroke="#393a3d"/>
+<text x="330" y="421" class="foot" text-anchor="middle"><tspan class="accent">PT_LOAD</tspan> maps the Lisp bytes; <tspan class="accent">PT_LONE</tspan> locates the same bytes.</text>
+<text x="330" y="440" class="secondary" text-anchor="middle">Lone evaluates the program without libc or a dynamic loader.</text>
+</svg>

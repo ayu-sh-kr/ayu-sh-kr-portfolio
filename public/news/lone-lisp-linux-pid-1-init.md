@@ -14,6 +14,8 @@ The `lone-embed` tool supplies the Lisp code by adding an [ELF segment](https://
 
 The embedded configuration tells Lone to skip filesystem module searches and read the Lisp program from the segment rather than standard input. The root filesystem therefore needs just one executable for the demonstration.
 
+![The Linux kernel loads Lone from an ext4 root disk in QEMU and maps its embedded Lisp program. Lone runs as PID 1 above the kernel, calling Linux directly to mount procfs and sysfs and to create and reap a child process.](/news/assets/lone-lisp-linux-pid-1-init/boot-architecture.svg)
+
 ## Bringing up a minimal userspace
 
 Most applications start with three open file descriptors: standard input, output and error. In the maintainer's QEMU example, the kernel boots with `console=null`, and Lone finds all three descriptors closed.
