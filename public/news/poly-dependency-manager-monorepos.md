@@ -25,3 +25,5 @@ Back at the repo root, run `poly sync` with both projects listed in `poly.toml` 
 > **For CI:** Poly’s [v0.6.2 workspace code](https://github.com/RitualDev-Lab/poly/blob/v0.6.2/src/workspace/dispatcher.ts) checks the snapshot, then runs each package manager’s normal install. Use your package managers’ own frozen-install options if CI needs to prevent lockfile changes.
 
 [Dependabot](https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/manage-your-dependency-security/manage-dependabot-prs) opens update PRs for you. Poly fits the changes you make yourself: add a package where it belongs, then sync the frontend and API from the same workspace without giving up either tool’s lockfile.
+
+Once a pull request is open, [Truediff can show what changed inside the updated libraries](/news/truediff-dependency-update-review/), including dependencies pulled in by other packages.
