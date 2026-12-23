@@ -14,6 +14,21 @@
   ],
   "redirects": [
     {
+      "source": "/news/12",
+      "destination": "/news/12/",
+      "permanent": true
+    },
+    {
+      "source": "/news/paraph-self-hosted-markdown-editor",
+      "destination": "/news/paraph-self-hosted-markdown-editor/",
+      "permanent": true
+    },
+    {
+      "source": "/news/lone-lisp-linux-pid-1-init",
+      "destination": "/news/lone-lisp-linux-pid-1-init/",
+      "permanent": true
+    },
+    {
       "source": "/news/truediff-dependency-update-review",
       "destination": "/news/truediff-dependency-update-review/",
       "permanent": true

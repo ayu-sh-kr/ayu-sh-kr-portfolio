@@ -30,7 +30,7 @@ Before drafting or revising, decide how much space each related question earns.
 
 - **A sentence** can answer a narrow question about availability, cost, supported files or a prerequisite. Place it beside the claim it qualifies.
 - **A section** earns its place when the answer changes how readers understand or use the subject. If one demo makes a multi-platform tool look limited to one ecosystem, give a verified example or constraint for each relevant ecosystem. For Truediff, an npm lockfile and a pinned Python requirement explain how versions are identified. The Maven demo can then carry the story.
-- **A separate guide** suits a task readers could complete without the featured product. A walkthrough of comparing Maven trees belongs there. Link an existing guide if it helps. Keep the brief within its requested reading time and scope.
+- **A separate guide** suits a task readers could complete without the featured product. A walkthrough of comparing Maven trees belongs there. Link an existing guide if it helps. Keep the article within its editorial scope and honour any explicit length limit.
 
 Read the opening, section headings and closing together. The opening should explain the change, the body should show how it works and the ending should resolve the original question. If removing the example leaves no clear account of the product, restore that explanation. If removing the product leaves the article essentially unchanged, the example has taken over.
 
@@ -72,7 +72,19 @@ Answer these questions in a natural order. They need no fixed headings.
 - **Is there a meaningful alternative?** Compare only if the same reader could use either option for the same job. Check both primary sources. Explain the relevant difference in a sentence or a compact table. For example, Freefall and Skydive both let Mac users control desktop apps. The ability to choose a local model is a useful difference to verify. Use equivalent versions, workloads and conditions for numerical claims. Attribute vendor results. Leave out rankings when tests differ.
 - **What is available?** Give verified platforms, access, pricing, licence or rollout limits where they change the decision. Link to the release, demo or official documentation. End with a useful next step or remaining limitation.
 
-For a new brief, sketch the headline, summary and order of the facts before drafting. Most launch briefs fit **350–650 words**. Let the facts and requested reading time determine length. Avoid padding and architecture detours. Save a full implementation walkthrough for the blog. Link to a relevant guide if a reader needs implementation details.
+For a new brief, sketch the headline, summary and order of the facts before drafting.
+
+### Let the coverage determine reading time
+
+**Reading time is an estimate of the finished article, not a default limit, target or quota.** Do not assign every Dispatch the same length or trim useful reporting to fit a preset duration. Do not stretch a straightforward announcement to meet a word count either.
+
+- Give a straightforward release or narrow fix a concise treatment. Expand a story when its architecture, verified results, practical example, adoption implications or relevant alternatives materially improve the reader's understanding.
+- Let the development and the questions in the coverage decision determine the depth. Include enough context, evidence and technical detail to fulfil the headline's promise, even if the article runs longer than a typical brief.
+- Remain a news story: keep the additional detail tied to what was announced and why it matters. Remove repetition, filler and tangents. A general implementation walkthrough belongs in a separate guide or blog.
+- Treat an approximate reading time requested by the user as a preference; honour an explicit maximum or other firm length constraint. If a firm constraint prevents essential coverage, flag the trade-off rather than silently cutting it.
+- Estimate reading time from the completed, proofread article, allowing for technical examples, code and figures that take extra time to understand. Update the catalogue's `minutes` value after substantial revisions. Different stories can naturally have different durations.
+
+During review, ask whether a missing explanation or source-backed example would materially improve the story and whether anything remains solely to reach a length. Adjust the article first, then its reading-time estimate.
 
 For replica or reverse-engineering coverage, distinguish observed behaviour from recovered source and separate independent projects. Attribute clean-room claims, assess compatibility and maturity, and explain both user value and creator concerns. Avoid unsupported legal conclusions.
 
