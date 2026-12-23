@@ -10,6 +10,12 @@ Start with the [coverage decision](../.agents/skills/content/portfolio-writing/S
 
 Use the official event name and edition in the headline. Distinguish multiple cities or related workshops with a useful location or subject. For example, two GitHub Copilot workshops might help readers take a fix through pull request review or build a reusable review skill. Give each guide a distinct promise. Use the summary to explain why someone would choose that session.
 
+## Help readers find the right event
+
+Check the organiser’s event name alongside likely searches by city, topic, speaker or viewing option. Keep the name recognisable. Add a city or edition when it distinguishes events, and use the summary for the decision a reader needs to make.
+
+For jChampions, “schedule and livestreams” earns headline space because the guide links to individual talks. For Jev Build Night Tokyo, the name already identifies the event and city. Put the bilingual format and build time in the summary. Where workshops overlap, show what attendees must choose. Where approval is required, link to the actual application and explain how a place is confirmed.
+
 ## Check the programme
 
 Start with the organiser's page for the current edition and location. Follow links to the programme, abstracts, venue, registration and stream. Record the source and date checked for details that may change.

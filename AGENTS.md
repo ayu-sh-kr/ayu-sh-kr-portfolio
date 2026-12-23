@@ -23,13 +23,13 @@ For implementation changes, consult [clean-code](.agents/skills/code-quality/cle
 
 Before pitching, drafting, revising, optimising or reviewing **any Dispatch, event guide or blog**, read [Before every assignment](.agents/skills/content/portfolio-writing/SKILL.md#before-every-assignment). Apply it per item, including assigned stories and automated batches. Keep one working line per item with the decision and supporting evidence. Reuse it through drafting and review.
 
-Keep 3–4 Dispatch stories daily and cover every in-scope event. Search evidence guides the angle and extra reporting effort. It never removes coverage. Use the relevant format guide.
+Keep 3–4 Dispatch stories daily and cover every in-scope event. Search evidence guides the angle and extra reporting effort. It never removes coverage. Preserve the subject and its significance when improving search visibility. In the same working line, pair the verified development with a question someone could ask before knowing its name. Use the [headline test](.agents/skills/content/seo-optimization/SKILL.md#test-the-headline) to check that the title conveys both. Use the relevant format guide.
 
 - [Dispatch](.agents/skills/content/portfolio-writing/SKILL.md#report-a-launch) opens with the product and what changed. Assume technical literacy and introduce unfamiliar projects briefly. Skip fictional opening scenarios.
 - [Event guides](docs/event-editorial-guide.md) help readers attend, choose sessions or find confirmed recordings.
 - [Technical blogs](.agents/skills/content/technical-blog-writing/SKILL.md) explain a task, mechanism or engineering decision in depth.
 
-Apply [application-voice](.agents/skills/content/application-voice/SKILL.md) to the prose and [seo-optimization](.agents/skills/content/seo-optimization/SKILL.md) to headlines and summaries. At review, reconstruct any missing decision from the sources. Check each opening against its reader question, verify the claims and briefly explain the chosen angle per item in the handoff. For repository changes, follow [content-seo-publishing](.agents/skills/content/content-seo-publishing/SKILL.md) for files, routes and validation.
+Apply [application-voice](.agents/skills/content/application-voice/SKILL.md) to the prose and [seo-optimization](.agents/skills/content/seo-optimization/SKILL.md) to query research, headlines, summaries and review. At review, reconstruct any missing decision from the sources. Check each opening against its reader question, verify the claims and briefly explain the chosen angle per item in the handoff. For repository changes, follow [content-seo-publishing](.agents/skills/content/content-seo-publishing/SKILL.md) for files, routes and validation.
 
 ## Article illustrations
 

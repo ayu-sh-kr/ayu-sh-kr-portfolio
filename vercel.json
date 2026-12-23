@@ -29,6 +29,31 @@
       "permanent": true
     },
     {
+      "source": "/events/claude-gov-ai-impact-lab-boston-2027",
+      "destination": "/events/claude-gov-ai-impact-lab-boston-2027/",
+      "permanent": true
+    },
+    {
+      "source": "/events/jev-build-night-tokyo-2027",
+      "destination": "/events/jev-build-night-tokyo-2027/",
+      "permanent": true
+    },
+    {
+      "source": "/events/uae-databricks-beyond-the-dashboard-dubai-2027",
+      "destination": "/events/uae-databricks-beyond-the-dashboard-dubai-2027/",
+      "permanent": true
+    },
+    {
+      "source": "/events/prompt-to-production-ai-builders-conference-london-2027",
+      "destination": "/events/prompt-to-production-ai-builders-conference-london-2027/",
+      "permanent": true
+    },
+    {
+      "source": "/events/jchampions-conference-2027-java-schedule",
+      "destination": "/events/jchampions-conference-2027-java-schedule/",
+      "permanent": true
+    },
+    {
       "source": "/events/langfuse-builder-show-tell-singapore-2027",
       "destination": "/events/langfuse-builder-show-tell-singapore-2027/",
       "permanent": true

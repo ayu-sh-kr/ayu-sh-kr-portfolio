@@ -18,6 +18,8 @@ Write as an engineer explaining a specific change, responsibility or decision to
 
 Work from dated primary material. Identify vendor claims, third-party findings and observations you verified yourself. Keep the scope, units, denominator and relevant conditions with a number. Distinguish potential exposure from confirmed access and announced plans from delivered features.
 
+Credit a demonstration to its creator and label an illustrative example as such when readers could mistake it for a result. Reading a public report does not establish that the author ran the test. Explain what a number measures before interpreting it. If 45 packages changed versions and 29 contributed to a code total, say what each count includes. Connect the figures to the outcome, especially when the largest change did not cause the failure.
+
 Link descriptive words inside a complete sentence. For example, “Check the Friday programme for workshops that overlap” can link “Friday programme” to the organiser's schedule. Put remaining references under **Sources**, one descriptive link per bullet. Skip duplicate links, dangling source labels and empty sections.
 
 Check a chart or table together with its caption and surrounding prose. Attribute the data once where readers need it, including the producer, date, version and settings that affect interpretation. Explain what the reader should notice and supply useful alt text for images.
