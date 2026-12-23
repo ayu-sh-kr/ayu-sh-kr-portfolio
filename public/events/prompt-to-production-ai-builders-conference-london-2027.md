@@ -1,27 +1,25 @@
 # Prompt to Production: AI Builders Conference London 2027
 
-**Prompt to Production** brings developers, designers and founders together to discuss what it takes to ship an app built with AI. Between the two panels, you can spend an hour learning to build or publish an app.
+At **Prompt to Production**, the workshop you choose depends on how far along your app is. You can spend an hour building with AI tools or, if you already have a working app, learning how to publish it.
 
-FFDG London’s free conference runs on **Thursday, 21 January 2027, from 16:00 to 20:00 GMT**. [Registration is required](https://www.meetup.com/ffdg-london/events/316945535/). As of 23 December, the listing shows Covent Garden, with the exact central London venue still to come.
+The conference runs on **Thursday, 21 January 2027, from 16:00 to 20:00 GMT**. [Registration with FFDG London](https://www.meetup.com/ffdg-london/events/316945535/) is free and required. As of 23 December, the listing points to Covent Garden. The organisers have yet to confirm the exact venue.
 
 ## Which workshop fits your project?
 
-Bring a laptop for the **17:30–18:30** session. All three workshops run at the same time.
+All three workshops run from **17:30 to 18:30**. Bring a laptop and choose one.
 
 <div class="event-table" role="region" aria-label="London workshop choices" tabindex="0">
 
-| Project stage | Workshop |
+| Focus | Workshop |
 | :--- | :--- |
 | Coding | Build with Claude Code and Codex |
-| Visual design | Build an app in FlutterFlow |
+| Visual tools | Design and build in FlutterFlow |
 | Release | Publish to the App Store |
 
 </div>
 
-## From production to revenue
+## The two panels
 
-Doors open at 16:00 for coffee and registration. After the 16:30 welcome, the **16:40 panel** asks how well apps built with AI coding tools hold up in production.
+Doors open at 16:00 for coffee and registration. After the 16:30 welcome, the **16:40 panel** looks at what it takes to run an AI-built app in production. The **18:30 panel** covers launching a product and earning revenue from it.
 
-At **18:30**, the second panel looks at finding paying customers for a prototype. FFDG London expects panellists from Google, Meta and Microsoft and has yet to announce individual names.
-
-Both panels are open to people without coding experience. Networking starts at 19:15, with food and drinks until the conference closes at 20:00.
+FFDG London plans to bring in panellists from Google, Meta and Microsoft. Individual speakers have yet to be announced. You can attend both panels without coding experience and stay for food, drinks and networking from 19:15.

@@ -1,17 +1,19 @@
 # Beyond the Dashboard at Dubai’s Databricks meetup
 
-When a dashboard raises a new question, the next step is often a request for another report. At **Beyond the Dashboard**, MBC Shahid’s Emre Kartal will show how readers can ask that question inside the reporting app.
+At **Beyond the Dashboard**, MBC Shahid will show how someone reading a report can ask a follow-up question without waiting for an analyst to build another one. A second talk follows a UAE bank’s move from fixed reports to self-service analytics.
 
-The meetup runs on **Thursday, 21 January 2027, from 19:00 to 21:30 GST** at the Five Iron Members Lounge inside The Westin Dubai Mina Seyahi Beach Resort. [RSVP with the UAE Databricks User Group](https://www.meetup.com/uae-databricks-user-group/events/317593872/). Doors open at 19:00, with introductions at 19:30 and both talks between **19:40 and 21:00**.
+The meetup runs on **Thursday, 21 January 2027, from 19:00 to 21:30 GST** at the Five Iron Members Lounge inside The Westin Dubai Mina Seyahi Beach Resort. [RSVP with the UAE Databricks User Group](https://www.meetup.com/uae-databricks-user-group/events/317593872/).
+
+Doors open at 19:00. Introductions start at 19:30, and the two talks run from **19:40 to 21:00**.
 
 ## How MBC Shahid uses Databricks Genie
 
-Kartal, Shahid’s senior data analytics manager, will explain how his team connected Databricks Genie to the app so readers can ask questions in everyday language.
+Emre Kartal, senior data analytics manager at MBC Shahid, will walk through the reporting system his team built with Databricks Apps, Lakehouse RT and Genie.
 
-One challenge is keeping the numbers consistent. If a reader asks for a breakdown of a figure by region, the answer should use the same calculation as the original report. Kartal will explain how his team uses governed metric views to share those definitions across the app, alongside Databricks Apps and Lakehouse RT.
+Genie lets readers ask questions in everyday language. The harder part is keeping the answer consistent with the report. If someone asks for a regional breakdown of a total, for instance, the app needs to calculate each region’s share using the same rules as the original report. Kartal will explain how his team uses governed metric views to define those calculations once and reuse them.
 
-## A UAE bank’s two-year plan for self-service analytics
+## A UAE bank’s two-year plan
 
-Paul Hunter, head of customer analytics and intelligence, will outline why the bank chose Databricks and which parts of reporting it wants business teams to handle themselves.
+Paul Hunter, head of customer analytics and intelligence, will outline what the bank wants staff to be able to do with their data and how it plans to get there over two years.
 
-Svetla Marinova, VP of data platform, will walk through the systems behind that change. Hunter will then return to discuss what has changed for staff so far and what the bank plans to tackle next. Networking resumes at **21:00**.
+Svetla Marinova, VP of data platform, will walk through the technical work behind the move. Hunter will return to discuss what’s changed for staff and what comes next. Networking resumes at **21:00**.
