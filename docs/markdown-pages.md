@@ -145,13 +145,19 @@ Terms contains authoring comments explaining an additional legal-content rule: p
 | --- | --- | --- |
 | H2/H3 headings | All page families | The reader needs a meaningful navigable section; do not use headings only for visual spacing. |
 | Fenced code | Blogs and the event-pipeline showcase | The exact syntax or output is evidence; name the language when known. |
-| Tables | Blogs and both legal documents | Comparing fields, permissions, retention, or other repeated values is clearer in rows and columns. |
+| Tables | Dispatch, events, blogs and both legal documents | Comparing fields, permissions, retention, or other repeated values is clearer in rows and columns. |
 | Ordered/unordered lists | Blogs and legal documents | Order matters or several independent rules need scanning. |
 | Images | Articles and case studies | A visual explains a detail more clearly. Provide useful alt text. |
 | Showcase custom elements | Showcases only | A small number of metrics or a purposeful callout improves the case study. |
 | HTML comments | Terms only | Persistent maintainer instructions that must never render. |
 
-Use standard Markdown before raw HTML. The custom elements above are the intentional exception; they are application components with known behavior. Markdown is inserted into a renderer and should be treated as content, not a way to add page layout, scripts, or unreviewed interactive markup.
+Use standard Markdown first. Reserve custom elements and wrappers for existing renderer patterns.
+
+For two-column event schedules and workshop choices, see the [Jev guide](../public/events/jev-build-night-tokyo-2027.md) and its `event-table` wrapper. For compact package counts, see [Truediff](../public/news/truediff-dependency-update-review.md) and `dependency-table`. Choose by the contents of the cells. A fixed column for a short verdict can split a longer heading mid-word.
+
+Keep headers concise, use left alignment for these layouts and allow descriptions to wrap. Keep dates, times and short labels intact. If the table needs more space, let its labelled, keyboard-focusable wrapper scroll horizontally. Leave blank lines around the Markdown table inside the wrapper. Check the narrowest phone layout and desktop for broken words, clipped values, unreachable columns and page-wide scrolling.
+
+Markdown is inserted into a renderer and should be treated as content, not a way to add page layout, scripts, or unreviewed interactive markup.
 
 ## Editing and validation checklist
 

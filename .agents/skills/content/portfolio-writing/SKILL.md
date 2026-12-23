@@ -22,6 +22,18 @@ A launch decision can be this brief.
 
 > Dispatch · OpenSpans 1.0 release notes (17 December) · Which monitoring tools can see prompts? Show one trace going to S3 and Datadog. Standard priority, demand unknown. Skip a comparison until equivalent controls are verified. Check feature queries after indexing.
 
+## Keep the story in focus
+
+Use the same working line to capture what readers should remember and how they might find it. A developer might search for “how to review transitive dependency updates” before hearing of Truediff. The story is that Truediff collects package changes for a coding agent to review against the application. A Spring Boot startup failure demonstrates why that matters.
+
+Before drafting or revising, decide how much space each related question earns.
+
+- **A sentence** can answer a narrow question about availability, cost, supported files or a prerequisite. Place it beside the claim it qualifies.
+- **A section** earns its place when the answer changes how readers understand or use the subject. If one demo makes a multi-platform tool look limited to one ecosystem, give a verified example or constraint for each relevant ecosystem. For Truediff, an npm lockfile and a pinned Python requirement explain how versions are identified. The Maven demo can then carry the story.
+- **A separate guide** suits a task readers could complete without the featured product. A walkthrough of comparing Maven trees belongs there. Link an existing guide if it helps. Keep the brief within its requested reading time and scope.
+
+Read the opening, section headings and closing together. The opening should explain the change, the body should show how it works and the ending should resolve the original question. If removing the example leaves no clear account of the product, restore that explanation. If removing the product leaves the article essentially unchanged, the example has taken over.
+
 ## Plan the daily Dispatch
 
 Maintain **3–4 Dispatch stories daily and full event coverage**. Events have their own calendar and never consume a Dispatch slot. Apply the check even when the user has already chosen the story. Use it to decide treatment and extra attention. Keep assigned coverage regardless of search demand.
@@ -80,6 +92,6 @@ Scroll through the draft at desktop and phone widths. Check the spacing around t
 - **Events** follow the [event editorial guide](../../../../docs/event-editorial-guide.md). Give every in-scope event a guide. Prioritise by time to attend, deadlines and programme changes.
 - **Blogs** follow [technical-blog-writing](../technical-blog-writing/SKILL.md) for deeper explanations and practical evidence. A substantial post about every ten days is a planning rhythm independent of the news schedule.
 
-Use [application-voice](../application-voice/SKILL.md) for prose and attribution, [seo-optimization](../seo-optimization/SKILL.md) for the headline and summary, and [content-seo-publishing](../content-seo-publishing/SKILL.md) for repository changes and verification. For a pitch, stop after the proposed angle, evidence and priority. For an article, check the opening against the headline before delivery.
+Use [application-voice](../application-voice/SKILL.md) for prose and attribution, [seo-optimization](../seo-optimization/SKILL.md) for query research and the headline test, and [content-seo-publishing](../content-seo-publishing/SKILL.md) for repository changes and verification. For a pitch, stop after the proposed angle, evidence and priority. For an article, check the opening against the headline before delivery.
 
 When distribution copy is requested, extract a useful finding that stands on its own. Keep LinkedIn to at most one useful post per day, use referral tags only on distribution links, and preserve clean canonical references. Posting and scheduling require a separate request.
