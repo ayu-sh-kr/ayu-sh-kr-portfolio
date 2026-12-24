@@ -1,23 +1,21 @@
-# Strom runs Kotlin coroutine pipelines with bounded channels
+# Strom runs Kotlin coroutine pipelines with batching and backpressure
 
-[Strom](https://github.com/strom-kt/strom) is a Kotlin library for running multi-stage data processing jobs inside an application's coroutine scope. Presented on December 24, it focuses on throughput for I/O-heavy workloads on one machine, with independently configurable workers, batches and bounded queues between stages.
+[Strom](https://github.com/strom-kt/strom), a Kotlin library [presented on 24 December](https://news.ycombinator.com/item?id=51035908), runs high-throughput data pipelines inside an application's coroutine scope. It connects independently configurable stages in a directed acyclic graph (DAG), allowing a single machine to fetch, transform and batch data without accumulating the whole dataset in memory.
 
-## How a pipeline handles backpressure
+## Keeping concurrent stages in balance
 
-Strom connects stages through typed channels in a **directed acyclic graph (DAG)**. A stage can process items while earlier stages continue feeding it. Workers share the queue, so each delivered item goes to one consumer. A send to a full channel suspends until a consumer makes room.
+Stages have independent worker counts and dispatchers, with batching stages controlling how many items are grouped together. **Typed, bounded channels** connect stages and act as shared work queues: each delivered item goes to one consumer. When a channel fills, a producer suspends until a consumer makes room, applying backpressure to upstream work.
 
-In the project's [catalog example](https://github.com/strom-kt/strom#2-example-dag-with-branching-merging-and-batching), a lookup stage sends cached products straight to the output queue. Cache misses are grouped into requests of up to three IDs. Two fetch workers share those requests, and the final stage processes products in batches of four.
+In the project's [catalog example](https://github.com/strom-kt/strom#2-example-dag-with-branching-merging-and-batching), a lookup stage sends cached products straight to a shared output channel. Missed IDs are batched into groups of up to three for two fetch workers. When both paths merge, the final processor receives batches of up to four products.
 
 ![Isometric illustration of data flowing from a source along parallel and direct paths into a bounded channel, with animated matcha packets.](/news/assets/strom-kotlin-coroutine-dag-pipelines/catalog-pipeline.svg)
 
-Increasing the fetch worker count can overlap more remote requests without changing the downstream batch size. If the final stage cannot keep up, its input buffer eventually fills and slows the upstream producers. This lets an application stream a large catalog instead of first accumulating every result in memory.
+This separates two different throughput decisions. More fetch workers can overlap HTTP requests without changing the batch size used by the final processor. If the final processor consumes products more slowly than they arrive, its input channel fills and slows the producers. The example flushes its final partial batch when the channel closes.
 
 ## Running and monitoring a DAG
 
-Strom checks for cycles and unconnected channel ends before starting workers, and creates fresh channels for each execution. Once all producer stages finish successfully, Strom closes their channel so consumers can drain any remaining items. An unhandled worker exception cancels the other workers, including those in nested DAGs.
+Strom checks for cycles and unconnected channels before starting its workers, and creates fresh channels for each execution. When merging separate inputs, draining one to exhaustion before reading the other can [stall the graph](https://github.com/strom-kt/strom/tree/main/strom-core#how-do-i-merge-inputs-safely). A channel closes after all its producers finish successfully, allowing consumers to drain it. An unhandled worker failure cancels the remaining work, including nested DAGs. [Cleanup callbacks](https://github.com/strom-kt/strom/tree/main/strom-core#dag-stage-and-worker-cleanup) release resources at worker, stage and DAG level; completed external writes still follow the application's own transaction and retry policy.
 
-The [execution guide](https://github.com/strom-kt/strom/tree/main/strom-core) describes cleanup callbacks at worker, stage and DAG level. Cancellation does not roll back a completed external write, so retry and transaction policy remain with the application.
+Execution snapshots show queue depth, pending operations and worker progress. The optional [Micrometer integration](https://github.com/strom-kt/strom/tree/main/strom-micrometer) exposes metrics such as `strom.channel.depth` and `strom.channel.pending.sends`. A sustained full queue with pending sends points to a downstream bottleneck; individual snapshots help identify the affected execution.
 
-Live execution snapshots show channel depth, pending transfers and worker progress. The optional [Micrometer integration](https://github.com/strom-kt/strom/tree/main/strom-micrometer) exposes these as metrics, including `strom.channel.depth` and `strom.channel.pending.sends`. A persistently full queue with waiting senders gives an operator a place to investigate a bottleneck.
-
-Strom is MIT-licensed, requires Java 17 or later and is available through [Maven Central](https://central.sonatype.com/artifact/io.github.strom-kt/strom-core). Kotlin and Spring Boot applications can use it as an in-process pipeline without introducing a separate workflow service.
+The MIT-licensed library requires Java 17 or later. Version 0.2.0 of [`strom-core`](https://central.sonatype.com/artifact/io.github.strom-kt/strom-core) is available from Maven Central. The project's [Spring Boot example](https://github.com/strom-kt/strom#3-example-reusable-stage-with-spring-boot) shows how to reuse an injected client in a stage while supplying fresh channels on each run. For backend applications with I/O-heavy batch jobs, Strom keeps the concurrency and observability inside the existing JVM process.
