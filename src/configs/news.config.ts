@@ -90,6 +90,17 @@ export const newsNotes: readonly NewsNote[] = [
     reference: {label: "str project and technical documentation", href: "https://github.com/pg83/str"},
   },
   {
+    slug: "backtape-native-compiler-source-recovery",
+    date: "2026-12-24",
+    title: "BackTape compiles native programs that retain their original source",
+    summary: "BackTape embeds source in native binaries for exact recovery, manages memory with rewind blocks and reports fast builds without relying on LLVM.",
+    kind: "shipped",
+    document: "/news/backtape-native-compiler-source-recovery.md",
+    keywords: ["BackTape compiler", "BackTape programming language", "recover source code from executable", "native compiler source embedding", "arena memory management", "rewind blocks", "BackTape vs Clang", "native compilation without LLVM"],
+    minutes: 3.5,
+    reference: {label: "BackTape launch discussion", href: "https://news.ycombinator.com/item?id=51035345"},
+  },
+  {
     slug: "chronon-live-python-native-profiler",
     date: "2026-12-23",
     title: "HRT open-sources Chronon, a profiler for live Python and native code",

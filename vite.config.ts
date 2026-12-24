@@ -45,6 +45,7 @@ const showcaseRoutes = [
 const newsRoutes = [
   "/news/strom-kotlin-coroutine-dag-pipelines",
   "/news/str-x86-64-simd-libc-memory-functions",
+  "/news/backtape-native-compiler-source-recovery",
   "/news/chronon-live-python-native-profiler",
   "/news/paraph-self-hosted-markdown-editor",
   "/news/lone-lisp-linux-pid-1-init",
