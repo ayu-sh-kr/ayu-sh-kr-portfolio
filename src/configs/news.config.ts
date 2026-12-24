@@ -68,6 +68,17 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "dockyard-rust-docker-dashboard",
+    date: "2026-12-25",
+    title: "Dockyard 0.3.0 brings a lightweight Rust dashboard to Docker",
+    summary: "Built with Rust and GPUI, Dockyard switches between container engines and migrates local data. Its author measured 93 MB of dashboard memory and a 0.52-second window startup on an Apple M5.",
+    kind: "shipped",
+    document: "/news/dockyard-rust-docker-dashboard.md",
+    keywords: ["Dockyard 0.3.0", "Dockyard Rust GPUI", "lightweight Docker dashboard", "Docker Desktop alternative UI", "Docker Desktop memory usage", "native Rust desktop app", "Docker GUI Colima", "Docker engine switching"],
+    minutes: 2.3,
+    reference: {label: "Dockyard 0.3.0 changelog", href: "https://github.com/Dipendra-creator/dockyard/blob/v0.3.0/CHANGELOG.md"},
+  },
+  {
     slug: "strom-kotlin-coroutine-dag-pipelines",
     date: "2026-12-24",
     title: "Strom runs Kotlin coroutine pipelines with batching and backpressure",
