@@ -68,6 +68,17 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "strom-kotlin-coroutine-dag-pipelines",
+    date: "2026-12-24",
+    title: "Strom runs Kotlin coroutine pipelines with bounded channels",
+    summary: "Strom connects typed stages in a DAG, lets each stage tune its concurrency and batching, and exposes queue pressure and worker progress through snapshots and Micrometer.",
+    kind: "infra",
+    document: "/news/strom-kotlin-coroutine-dag-pipelines.md",
+    keywords: ["Strom Kotlin", "Kotlin coroutine pipeline", "Kotlin DAG execution engine", "Kotlin channels backpressure", "bounded channels", "concurrent data processing", "Kotlin batch processing", "Spring Boot data pipelines", "Micrometer metrics"],
+    minutes: 1.8,
+    reference: {label: "Strom project and documentation", href: "https://github.com/strom-kt/strom"},
+  },
+  {
     slug: "str-x86-64-simd-libc-memory-functions",
     date: "2026-12-24",
     title: "str tunes memcpy and libc string functions for each x86-64 CPU",

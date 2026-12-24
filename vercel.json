@@ -14,6 +14,11 @@
   ],
   "redirects": [
     {
+      "source": "/news/strom-kotlin-coroutine-dag-pipelines",
+      "destination": "/news/strom-kotlin-coroutine-dag-pipelines/",
+      "permanent": true
+    },
+    {
       "source": "/news/str-x86-64-simd-libc-memory-functions",
       "destination": "/news/str-x86-64-simd-libc-memory-functions/",
       "permanent": true
