@@ -14,13 +14,17 @@ The [architecture](https://github.com/Dipendra-creator/dockyard/blob/v0.3.0/docs
 
 Dipendra Bhardwaj's [benchmark](https://github.com/Dipendra-creator/dockyard/blob/v0.3.0/docs/COMPARISON.md) used an Apple M5 with 16 GB RAM, macOS 27.2.1 and Docker Desktop 4.57.0. Both apps used Docker Desktop's engine, with no containers running. Memory is summed resident set size (RSS), measured 20 seconds after launch. Window startup measures when a window appears, with one run per app and a warm file cache.
 
+<div class="dependency-table" role="region" aria-label="Dockyard and Docker Desktop benchmark comparison" tabindex="0">
+
 | Metric | Docker Desktop | Dockyard setup |
-| --- | --- | --- |
+| :--- | :--- | :--- |
 | Window startup (cold app) | 2.54 s | **0.52 s** |
 | Dashboard app RSS | 518 MB | **93 MB** |
 | Full UI layer RSS | 518 MB | 330 MB |
 | Engine ready | 3.21 s | 2.71 s |
 | Total RSS | 1,840 MB | 1,931 MB |
+
+</div>
 
 Dockyard's own process used **82% less RSS** than Docker Desktop's dashboard group and its window appeared about five times as quickly. The UI layer still includes a 237 MB Docker Desktop helper. The engine services and Linux VM registered a higher RSS in the Dockyard run, outweighing the UI savings. VM memory varies between boots.
 
