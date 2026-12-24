@@ -8,7 +8,7 @@ Strom connects stages through typed channels in a **directed acyclic graph (DAG)
 
 In the project's [catalog example](https://github.com/strom-kt/strom#2-example-dag-with-branching-merging-and-batching), a lookup stage sends cached products straight to the output queue. Cache misses are grouped into requests of up to three IDs. Two fetch workers share those requests, and the final stage processes products in batches of four.
 
-![Strom's catalog DAG. Cached products bypass fetching; missed IDs are batched and shared by two fetch workers. Both paths merge at a bounded queue before four-product batches reach processing. Animated packets show a sender waiting at a full queue; timing and capacity are schematic.](/news/assets/strom-kotlin-coroutine-dag-pipelines/catalog-pipeline.svg)
+![Isometric illustration of data flowing from a source along parallel and direct paths into a bounded channel, with animated matcha packets.](/news/assets/strom-kotlin-coroutine-dag-pipelines/catalog-pipeline.svg)
 
 Increasing the fetch worker count can overlap more remote requests without changing the downstream batch size. If the final stage cannot keep up, its input buffer eventually fills and slows the upstream producers. This lets an application stream a large catalog instead of first accumulating every result in memory.
 
