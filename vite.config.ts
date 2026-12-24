@@ -43,6 +43,7 @@ const showcaseRoutes = [
   "/showcase/dota-rest",
 ];
 const newsRoutes = [
+  "/news/backtape-native-compiler-source-recovery",
   "/news/chronon-live-python-native-profiler",
   "/news/paraph-self-hosted-markdown-editor",
   "/news/lone-lisp-linux-pid-1-init",
