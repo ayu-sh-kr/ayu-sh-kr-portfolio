@@ -132,6 +132,7 @@
 
 ## Recent Dispatch notes
 
+- [str tunes memcpy and libc string functions for each x86-64 CPU](https://www.ayu-sh-kr.com/news/str-x86-64-simd-libc-memory-functions/): The MIT-licensed str library builds 26 string and memory routines with its own SIMD compiler and uses a compact model trained on 58 CPU configurations to select implementations. [Article Markdown](https://www.ayu-sh-kr.com/news/str-x86-64-simd-libc-memory-functions.md).
 - [HRT open-sources Chronon, a profiler for live Python and native code](https://www.ayu-sh-kr.com/news/chronon-live-python-native-profiler/): Chronon reconstructs hybrid Python and native call stacks, follows worker processes and streams profiles to Grafana Pyroscope without requiring application restarts. [Article Markdown](https://www.ayu-sh-kr.com/news/chronon-live-python-native-profiler.md).
 - [Paraph brings tracked changes to self-hosted Markdown editing](https://www.ayu-sh-kr.com/news/paraph-self-hosted-markdown-editor/): Paraph combines live Markdown co-editing, version-specific approvals and MCP access that lets AI agents propose changes without rewriting accepted text. [Article Markdown](https://www.ayu-sh-kr.com/news/paraph-self-hosted-markdown-editor.md).
 - [Lone Lisp now runs as Linux PID 1 without libc](https://www.ayu-sh-kr.com/news/lone-lisp-linux-pid-1-init/): The freestanding Lisp interpreter boots as Linux init in QEMU, mounts procfs and sysfs, and reaps a child process through direct system calls. [Article Markdown](https://www.ayu-sh-kr.com/news/lone-lisp-linux-pid-1-init.md).

@@ -68,6 +68,17 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "str-x86-64-simd-libc-memory-functions",
+    date: "2026-12-24",
+    title: "str tunes memcpy and libc string functions for each x86-64 CPU",
+    summary: "The MIT-licensed str library builds 26 string and memory routines with its own SIMD compiler and uses a compact model trained on 58 CPU configurations to select implementations.",
+    kind: "infra",
+    document: "/news/str-x86-64-simd-libc-memory-functions.md",
+    keywords: ["pg83 str", "x86-64 SIMD string library", "memcpy optimization", "libc memory functions", "glibc alternative", "musl static linking", "CPU runtime dispatch", "formal verification"],
+    minutes: 1.7,
+    reference: {label: "str project and technical documentation", href: "https://github.com/pg83/str"},
+  },
+  {
     slug: "chronon-live-python-native-profiler",
     date: "2026-12-23",
     title: "HRT open-sources Chronon, a profiler for live Python and native code",

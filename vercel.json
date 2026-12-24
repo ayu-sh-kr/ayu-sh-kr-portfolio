@@ -14,6 +14,11 @@
   ],
   "redirects": [
     {
+      "source": "/news/str-x86-64-simd-libc-memory-functions",
+      "destination": "/news/str-x86-64-simd-libc-memory-functions/",
+      "permanent": true
+    },
+    {
       "source": "/news/chronon-live-python-native-profiler",
       "destination": "/news/chronon-live-python-native-profiler/",
       "permanent": true
