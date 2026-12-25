@@ -1,16 +1,16 @@
 # TGA AI Builder Summit Bengaluru 2027: Codex workshops and passes
 
-The Gen Academy’s **AI Builder Summit** brings AI developers, founders and product teams to Bengaluru on **Friday, 8 January 2027**, for workshops alongside keynotes and discussions at a summit supported by OpenAI. If you want to work directly with coding agents, evaluation tools or inference systems, the choice of pass matters as much as the choice of session.
+The Gen Academy’s **AI Builder Summit**, supported by OpenAI, brings developers, founders and product teams to Bengaluru on **Friday, 8 January 2027**, for a day of hands-on workshops, keynotes and discussions. If you want to work directly with coding agents, evaluation tools or inference systems, the choice of pass matters as much as the choice of session.
 
 The summit takes place at the Bangalore International Exhibition Centre (BIEC). Check-in begins at 08:30 and networking ends at 19:00 IST on the [organiser’s indicative programme](https://ai-builder-summit.thegenacademy.com/).
 
 ## Which ticket includes the workshops?
 
-On 25 December 2026, the organiser listed the following in-person prices.
+The organiser lists the Main Stage Plus Sundowner pass at **₹2,500** and the All Access pass at **₹5,000** through 26 December. Here are the announced price changes, checked on 25 December 2026.
 
 <div class="event-table" role="region" aria-label="AI Builder Summit ticket prices by booking date" tabindex="0">
 
-| Booking window | Main Stage + Sundowner | All Access |
+| Booking window | Main stage | All access |
 | :--- | :--- | :--- |
 | Through 26 Dec | ₹2,500 | ₹5,000 |
 | 27–31 Dec | ₹3,500 | ₹6,500 |
@@ -37,7 +37,8 @@ The announced speakers include **Prabhjeet Singh**, OpenAI’s India managing di
 | 08:30 | Registration and breakfast |
 | 09:30–11:30 | Opening and keynotes |
 | From 12:00 | Parallel workshops in Gulmohar, Cassia and Parijatha halls |
-| 12:00–13:00 and 14:00–16:30 | Fireside discussions |
+| 12:00–13:00 | Fireside discussions |
+| 14:00–16:30 | Afternoon fireside discussions |
 | 17:00–19:00 | Sundowner and networking |
 
 </div>
