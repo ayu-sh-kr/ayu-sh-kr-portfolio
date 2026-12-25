@@ -68,6 +68,17 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "swift-native-android-fabric",
+    date: "2026-12-25",
+    title: "Swift Native brings Swift to Android with React Native’s Fabric renderer",
+    summary: "Swift Native uses SwiftUI-style views, a compiled Swift engine and React Native’s Fabric renderer to share mobile screens across iOS and Android, with state-preserving hot reload.",
+    kind: "reading",
+    document: "/news/swift-native-android-fabric.md",
+    keywords: ["Swift Native", "Swift Android development", "Swift cross-platform mobile apps", "SwiftUI Android", "React Native Fabric", "Swift hot reload", "Swift Native vs Skip", "Expo Swift", "Compose Multiplatform"],
+    minutes: 3.7,
+    reference: {label: "Swift Native — source and documentation", href: "https://github.com/cl3m/swift-native"},
+  },
+  {
     slug: "dockyard-rust-docker-dashboard",
     date: "2026-12-25",
     title: "Dockyard 0.3.0 brings a lightweight Rust dashboard to Docker",
