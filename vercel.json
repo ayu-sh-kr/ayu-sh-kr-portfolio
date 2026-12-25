@@ -64,6 +64,31 @@
       "permanent": true
     },
     {
+      "source": "/events/tga-ai-builder-summit-bengaluru-2027",
+      "destination": "/events/tga-ai-builder-summit-bengaluru-2027/",
+      "permanent": true
+    },
+    {
+      "source": "/events/gdg-cdmx-devin-meetup-2027",
+      "destination": "/events/gdg-cdmx-devin-meetup-2027/",
+      "permanent": true
+    },
+    {
+      "source": "/events/ai-cloud-london-kargo-argo-cd-2027",
+      "destination": "/events/ai-cloud-london-kargo-argo-cd-2027/",
+      "permanent": true
+    },
+    {
+      "source": "/events/austin-developer-meetup-ai-agents-apis-2027",
+      "destination": "/events/austin-developer-meetup-ai-agents-apis-2027/",
+      "permanent": true
+    },
+    {
+      "source": "/events/devfest-london-2026",
+      "destination": "/events/devfest-london-2026/",
+      "permanent": true
+    },
+    {
       "source": "/events/cafe-em-codigo-sao-paulo-2027",
       "destination": "/events/cafe-em-codigo-sao-paulo-2027/",
       "permanent": true
