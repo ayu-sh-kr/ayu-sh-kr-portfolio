@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="423" viewBox="0 0 660 423" role="img" aria-labelledby="title desc">
+<title id="title">From shared Swift views to native mobile controls</title>
+<desc id="desc">A shared Swift view sends changes through the Swift engine, a TypeScript host and React Native Fabric. Two phone screens receive the updates: iOS and Android each render their own native controls. Matcha packets show the logical path, not network traffic or measured timing.</desc>
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-weight: 400; }
+  .title { font-size: 19px; letter-spacing: -.3px; fill: #fafaf8; }
+  .label { font-size: 15px; fill: #bdc0c3; }
+  .edge { stroke: #696b70; stroke-width: 1; stroke-linejoin: round; }
+  .trace { fill: none; stroke: #929598; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .seam { fill: none; stroke: #77797d; stroke-width: 1; stroke-linecap: round; }
+  .leader { fill: none; stroke: #8b8b88; stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; }
+  .port { fill: #161618; stroke: #92a951; stroke-width: 1.4; }
+  .packet { fill: #bed28a; stroke: #101011; stroke-width: 1.2; }
+  .screen { fill: #e8e8e6; }
+  .screen-line { fill: #5c5e62; }
+  .screen-muted { fill: #b7b8b8; }
+  .motion { pointer-events: none; }
+  @media (prefers-reduced-motion: reduce) { .motion { display: none; } }
+</style>
+<rect x="1" y="1" width="658" height="421" rx="17" fill="#161618" stroke="#404044"/>
+<text class="title" x="330" y="37" text-anchor="middle">One Swift interface, two native apps</text>
+<polygon points="87.51,239.00 330.00,379.00 330.00,388.00 87.51,248.00" fill="#191a1c" class="edge"/>
+<polygon points="572.49,239.00 330.00,379.00 330.00,388.00 572.49,248.00" fill="#2b2c30" class="edge"/>
+<polygon points="330.00,99.00 572.49,239.00 330.00,379.00 87.51,239.00" fill="#202124" class="edge"/>
+<circle cx="551.70" cy="239.00" r="2.1" fill="#65676a"/>
+<circle cx="108.30" cy="239.00" r="2.1" fill="#65676a"/>
+<circle cx="330.00" cy="367.00" r="2.1" fill="#65676a"/>
+<path class="trace" d="M310.95,188.00 L276.31,208.00 L310.95,228.00"/>
+<circle cx="310.95" cy="188.00" r="3.5" class="port"/>
+<circle cx="310.95" cy="228.00" r="3.5" class="port"/>
+<path class="trace" d="M302.29,265.00 L271.11,283.00 L208.76,247.00 L191.44,257.00"/>
+<circle cx="302.29" cy="265.00" r="3.5" class="port"/>
+<circle cx="191.44" cy="257.00" r="3.5" class="port"/>
+<path class="trace" d="M357.71,265.00 L388.89,283.00 L451.24,247.00 L468.56,257.00"/>
+<circle cx="357.71" cy="265.00" r="3.5" class="port"/>
+<circle cx="468.56" cy="257.00" r="3.5" class="port"/>
+<polygon points="290.16,169.00 330.00,192.00 330.00,199.00 290.16,176.00" fill="#222326" class="edge"/>
+<polygon points="369.84,169.00 330.00,192.00 330.00,199.00 369.84,176.00" fill="#2b2c30" class="edge"/>
+<polygon points="330.00,146.00 369.84,169.00 330.00,192.00 290.16,169.00" fill="#323337" class="edge"/>
+<polygon points="286.70,160.00 330.00,185.00 330.00,192.00 286.70,167.00" fill="#222326" class="edge"/>
+<polygon points="373.30,160.00 330.00,185.00 330.00,192.00 373.30,167.00" fill="#2b2c30" class="edge"/>
+<polygon points="330.00,135.00 373.30,160.00 330.00,185.00 286.70,160.00" fill="#45464a" class="edge"/>
+<polygon points="283.23,154.00 330.00,181.00 330.00,185.00 283.23,158.00" fill="#727477" class="edge"/>
+<polygon points="376.77,154.00 330.00,181.00 330.00,185.00 376.77,158.00" fill="#929497" class="edge"/>
+<polygon points="330.00,127.00 376.77,154.00 330.00,181.00 283.23,154.00" fill="#d3d4d2" class="edge"/>
+<path class="seam" d="M326.54,138.00 L354.25,154.00"/>
+<path class="seam" d="M319.61,142.00 L339.53,153.50"/>
+<path class="seam" d="M312.68,146.00 L340.39,162.00"/>
+<path class="seam" d="M305.75,150.00 L319.61,158.00"/>
+<path class="seam" d="M325.67,161.50 L335.20,167.00"/>
+<path class="trace" d="M326.54,138.00 L334.33,142.50"/>
+<polygon points="274.57,242.00 330.00,274.00 330.00,281.00 274.57,249.00" fill="#222326" class="edge"/>
+<polygon points="385.43,242.00 330.00,274.00 330.00,281.00 385.43,249.00" fill="#2b2c30" class="edge"/>
+<polygon points="330.00,210.00 385.43,242.00 330.00,274.00 274.57,242.00" fill="#3c3d42" class="edge"/>
+<polygon points="284.97,229.00 330.00,255.00 330.00,268.00 284.97,242.00" fill="#292a2f" class="edge"/>
+<polygon points="375.03,229.00 330.00,255.00 330.00,268.00 375.03,242.00" fill="#333439" class="edge"/>
+<polygon points="330.00,203.00 375.03,229.00 330.00,255.00 284.97,229.00" fill="#48494f" class="edge"/>
+<path class="seam" d="M287.56,229.50 L283.23,232.00"/>
+<path class="seam" d="M372.44,229.50 L376.77,232.00"/>
+<path class="seam" d="M296.23,234.50 L291.89,237.00"/>
+<path class="seam" d="M363.77,234.50 L368.11,237.00"/>
+<path class="seam" d="M304.89,239.50 L300.56,242.00"/>
+<path class="seam" d="M355.11,239.50 L359.44,242.00"/>
+<path class="seam" d="M313.55,244.50 L309.22,247.00"/>
+<path class="seam" d="M346.45,244.50 L350.78,247.00"/>
+<path class="seam" d="M322.21,249.50 L317.88,252.00"/>
+<path class="seam" d="M337.79,249.50 L342.12,252.00"/>
+<polygon points="302.29,223.00 330.00,239.00 330.00,245.00 302.29,229.00" fill="#383b39" class="edge"/>
+<polygon points="357.71,223.00 330.00,239.00 330.00,245.00 357.71,229.00" fill="#50534e" class="edge"/>
+<polygon points="330.00,207.00 357.71,223.00 330.00,239.00 302.29,223.00" fill="#747773" class="edge"/>
+<polygon points="330.00,210.80 350.78,222.80 330.00,234.80 309.22,222.80" fill="#2c3128" class="edge"/>
+<polygon points="330.00,216.60 340.39,222.60 330.00,228.60 319.61,222.60" fill="#92a951" class="edge"/>
+<polygon class="motion" points="330.00,210.70 350.78,222.70 330.00,234.70 309.22,222.70" fill="#bed28a" opacity="0">
+  <animate attributeName="opacity" values="0;0;.85;.85;0;0" keyTimes="0;.28;.34;.43;.50;1" dur="8s" repeatCount="indefinite"/>
+</polygon>
+<polygon points="143.80,109.50 219.15,153.00 219.15,285.00 143.80,241.50" fill="#27282b" class="edge"/>
+<polygon points="229.54,147.00 219.15,153.00 219.15,285.00 229.54,279.00" fill="#56575b" class="edge"/>
+<polygon points="154.20,103.50 229.54,147.00 219.15,153.00 143.80,109.50" fill="#6e6e73" class="edge"/><g transform="matrix(0.866025 .5 0 1 143.80 109.50)">
+      <rect width="87" height="132" rx="10" fill="#17181a" stroke="#86888b" stroke-width="1.2"/>
+      <rect x="4" y="4" width="79" height="124" rx="7.5" class="screen"/>
+      <rect x="31" y="8" width="25" height="5" rx="2.5" fill="#242527"/><rect x="13" y="22" width="27" height="4" rx="2" class="screen-line"/><rect x="63" y="22" width="11" height="3.5" rx="1.75" fill="#707371"/>
+      <rect x="10" y="35" width="67" height="57" rx="5" fill="#fafaf8"/>
+      <rect x="16" y="42" width="34" height="4" rx="2" class="screen-line"/>
+      <rect x="16" y="54" width="25" height="3" rx="1.5" class="screen-muted"/>
+      <rect x="48" y="50" width="23" height="12" rx="6" fill="#92a951"/><circle cx="65" cy="56" r="5" fill="#fafaf8"/>
+      <path d="M16 69H71" stroke="#d0d0cd" stroke-width=".8"/>
+      <rect x="16" y="77" width="32" height="3.5" rx="1.75" class="screen-line"/>
+      <path d="M65 76l4 4-4 4" fill="none" stroke="#8b8b88" stroke-width="1.25"/>
+      <rect x="11" y="99" width="65" height="16" rx="8" fill="#d2d3d0"/><circle cx="25" cy="107" r="3" fill="#777b76"/><circle cx="44" cy="107" r="3" fill="#92a951"/><circle cx="63" cy="107" r="3" fill="#777b76"/><rect x="31" y="120" width="25" height="2.8" rx="1.4" fill="#494b4d"/>
+      <rect class="motion" x="11" y="47" width="65" height="18" rx="5" fill="#92a951" opacity="0">
+        <animate attributeName="opacity" values="0;0;.34;.12;0;0" keyTimes="0;.64;.70;.86;.95;1" dur="8s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+<polygon points="430.46,147.00 440.85,153.00 440.85,285.00 430.46,279.00" fill="#56575b" class="edge"/>
+<polygon points="516.20,109.50 440.85,153.00 440.85,285.00 516.20,241.50" fill="#27282b" class="edge"/>
+<polygon points="505.80,103.50 516.20,109.50 440.85,153.00 430.46,147.00" fill="#6e6e73" class="edge"/><g transform="matrix(0.866025 -.5 0 1 440.85 153.00)">
+      <rect width="87" height="132" rx="10" fill="#17181a" stroke="#86888b" stroke-width="1.2"/>
+      <rect x="4" y="4" width="79" height="124" rx="7.5" class="screen"/>
+      <circle cx="43.5" cy="10" r="2.6" fill="#242527"/><path d="M14 24h9m-4 -4 -4 4 4 4" fill="none" stroke="#4f5154" stroke-width="1.5" stroke-linecap="round"/><rect x="29" y="22" width="27" height="4" rx="2" class="screen-line"/>
+      <rect x="10" y="35" width="67" height="57" rx="5" fill="#fafaf8"/>
+      <rect x="16" y="42" width="34" height="4" rx="2" class="screen-line"/>
+      <rect x="16" y="54" width="25" height="3" rx="1.5" class="screen-muted"/>
+      <rect x="48" y="49" width="24" height="14" rx="7" fill="#b2be9b" stroke="#657551" stroke-width=".8"/><circle cx="65" cy="56" r="5.5" fill="#64783c"/>
+      <path d="M16 69H71" stroke="#d0d0cd" stroke-width=".8"/>
+      <rect x="16" y="77" width="32" height="3.5" rx="1.75" class="screen-line"/>
+      <path d="M65 76l4 4-4 4" fill="none" stroke="#8b8b88" stroke-width="1.25"/>
+      <rect x="10" y="99" width="67" height="17" rx="2" fill="#d2d3d0"/><rect x="18" y="102" width="15" height="10" rx="4" fill="#b2be9b"/><path d="M23 108h5m15 -3v5m18 -5h5v5h-5z" fill="none" stroke="#626462" stroke-width="1.4" stroke-linecap="round"/><rect x="30" y="120" width="27" height="2.8" rx="1.4" fill="#494b4d"/>
+      <rect class="motion" x="11" y="47" width="65" height="18" rx="5" fill="#92a951" opacity="0">
+        <animate attributeName="opacity" values="0;0;.34;.12;0;0" keyTimes="0;.64;.70;.86;.95;1" dur="8s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+<path d="M330 90v36" class="leader"/>
+<text class="label" x="330" y="82" text-anchor="middle">Swift</text>
+<path d="M330 282v8" class="leader"/>
+<text class="label" x="330" y="306" text-anchor="middle">Fabric</text>
+<text class="label" x="185" y="82" text-anchor="middle">iOS</text>
+<text class="label" x="475" y="82" text-anchor="middle">Android</text>
+<g class="motion"><circle r="4.7" class="packet" opacity="0">
+      <animateMotion dur="8s" repeatCount="indefinite" path="M310.95,188.00 L276.31,208.00 L310.95,228.00" keyPoints="0;0;1;1" keyTimes="0;0.0875;0.2750;1" calcMode="linear"/>
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0875;0.1125;0.2500;0.2750;1" dur="8s" repeatCount="indefinite"/>
+    </circle></g>
+<g class="motion"><circle r="4.7" class="packet" opacity="0">
+      <animateMotion dur="8s" repeatCount="indefinite" path="M302.29,265.00 L271.11,283.00 L208.76,247.00 L191.44,257.00" keyPoints="0;0;1;1" keyTimes="0;0.4250;0.6500;1" calcMode="linear"/>
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4250;0.4500;0.6250;0.6500;1" dur="8s" repeatCount="indefinite"/>
+    </circle></g>
+<g class="motion"><circle r="4.7" class="packet" opacity="0">
+      <animateMotion dur="8s" repeatCount="indefinite" path="M357.71,265.00 L388.89,283.00 L451.24,247.00 L468.56,257.00" keyPoints="0;0;1;1" keyTimes="0;0.4250;0.6500;1" calcMode="linear"/>
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4250;0.4500;0.6250;0.6500;1" dur="8s" repeatCount="indefinite"/>
+    </circle></g>
+</svg>
