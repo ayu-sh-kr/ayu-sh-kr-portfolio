@@ -43,6 +43,7 @@ const showcaseRoutes = [
   "/showcase/dota-rest",
 ];
 const newsRoutes = [
+  "/news/freenet-1-0-decentralized-web-apps",
   "/news/tailnative-go-macos-tailwind",
   "/news/swift-native-android-fabric",
   "/news/dockyard-rust-docker-dashboard",
