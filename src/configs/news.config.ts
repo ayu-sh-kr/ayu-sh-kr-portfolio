@@ -68,6 +68,17 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "tailnative-go-macos-tailwind",
+    date: "2026-12-26",
+    title: "TailNative brings Tailwind to native macOS apps written in Go",
+    summary: "TailNative turns HTML and Tailwind utility classes into AppKit controls without a WebView. Its author’s Apple M4 benchmark measured 18 MiB of memory footprint for a small Go app.",
+    kind: "reading",
+    document: "/news/tailnative-go-macos-tailwind.md",
+    keywords: ["TailNative", "Go GUI framework", "native macOS apps in Go", "Go desktop apps without WebView", "Tailwind native macOS", "Go AppKit", "TailNative vs WKWebView", "Go UI framework without CGO", "Wails alternative macOS"],
+    minutes: 3.3,
+    reference: {label: "TailNative — source and documentation", href: "https://github.com/akapril/tailnative"},
+  },
+  {
     slug: "swift-native-android-fabric",
     date: "2026-12-25",
     title: "Swift Native brings Swift to Android with React Native’s Fabric renderer",
