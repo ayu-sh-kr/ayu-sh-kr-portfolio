@@ -68,6 +68,17 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "freenet-1-0-decentralized-web-apps",
+    date: "2026-12-26",
+    title: "Freenet 1.0 moves decentralized web apps out of alpha",
+    summary: "Freenet 1.0 commits to backward compatibility for decentralized apps. User-operated peers host application state and validate updates with WebAssembly contracts, without a central server or blockchain.",
+    kind: "shipped",
+    document: "/news/freenet-1-0-decentralized-web-apps.md",
+    keywords: ["Freenet 1.0", "Freenet decentralized web", "peer-to-peer web apps", "decentralized application hosting", "WebAssembly contracts", "Freenet vs IPFS", "Freenet vs Hyphanet", "Freenet vs Tor", "Freenet River", "distributed hash table", "eventual consistency"],
+    minutes: 5.5,
+    reference: {label: "Freenet 1.0 announcement", href: "https://freenet.org/about/news/freenet-1-0/"},
+  },
+  {
     slug: "tailnative-go-macos-tailwind",
     date: "2026-12-26",
     title: "TailNative brings Tailwind to native macOS apps written in Go",
