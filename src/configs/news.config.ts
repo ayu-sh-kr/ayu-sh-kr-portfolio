@@ -68,6 +68,17 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "wholechip-fp8-training-apple-m6",
+    date: "2026-12-27",
+    title: "WholeChip brings FP8 training to small language models on Apple M6",
+    summary: "On a 16 GB Mac mini, Ravenscar AI reports 2.09–2.40× the training throughput of compiled MLX in BF16 across three Stories110M batch sizes.",
+    kind: "shipped",
+    document: "/news/wholechip-fp8-training-apple-m6.md",
+    keywords: ["WholeChip", "FP8 training on Apple silicon", "Apple M6 Mac mini", "WholeChip vs MLX", "Stories110M benchmark", "Swift Metal 4.1", "MLX BF16"],
+    minutes: 1.6,
+    reference: {label: "WholeChip training benchmarks and reproduction instructions", href: "https://github.com/RavenscarAI/WholeChip"},
+  },
+  {
     slug: "kite-kafka-cli-benchmark",
     date: "2026-12-27",
     title: "Kafka CLI benchmark: Kite vs kcat, Java AOT and Native Image",
