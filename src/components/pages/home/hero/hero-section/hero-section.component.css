@@ -1,25 +1,28 @@
-/* The art and its print screen share a local frame. The copy never scrolls under the artwork. */
+/* Home-page hero; complements the shared pinned-hero layout and its reduced-motion fallback. */
 portfolio-hero {
   display: block;
-  padding-block: calc(var(--layout-stick) + var(--layout-space-5)) var(--layout-section-sm);
+}
+
+.hero-stage {
+  text-align: center;
 }
 
 portfolio-hero .hero-intro {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  inline-size: 100%;
   align-items: center;
   gap: var(--layout-space-5);
-  text-align: center;
 }
 
 portfolio-hero .hero-art {
+  inline-size: min(42vw, 24svh, 12rem);
   position: relative;
   isolation: isolate;
-  inline-size: min(44vw, 22svh, 12rem);
   justify-self: center;
 }
 
 portfolio-hero .hero-portrait {
-  display: block;
   inline-size: 100%;
   block-size: auto;
   border-radius: var(--layout-radius-lg);
@@ -29,87 +32,76 @@ portfolio-hero .hero-summary {
   max-inline-size: 44ch;
   margin-inline: auto;
   text-wrap: pretty;
-  color: var(--muted-color);
 }
 
 portfolio-hero .hero-summary .app-link {
   font-size: inherit;
-  white-space: nowrap;
 }
 
-portfolio-hero .hero-actions,
-portfolio-hero .hero-sections {
+portfolio-hero .hero-actions {
   justify-content: center;
 }
 
-portfolio-hero .hero-sections {
-  gap: var(--layout-space-1) var(--layout-space-5);
-  margin-block-start: var(--layout-space-3);
-}
-
-portfolio-hero .hero-sections a:hover {
-  text-decoration: underline;
-  text-underline-offset: var(--layout-space-1);
-}
-
-@media (max-width: 699px) {
-  portfolio-hero .layout-stack {
-    --layout-stack-gap: var(--layout-space-4);
-  }
-
-  portfolio-hero .hero-actions .app-link {
-    padding-inline: var(--layout-space-4);
-  }
-
-  portfolio-hero .hero-sections {
-    column-gap: var(--layout-space-4);
-  }
-}
-
-@media (max-width: 360px) {
-  portfolio-hero .motion-display {
-    font-size: min(var(--type-display-size), 12.5vw);
-  }
-
-  portfolio-hero .hero-actions .app-link {
-    font-size: var(--type-compact-size);
-    padding-inline: var(--layout-space-2);
-  }
-
-  portfolio-hero .hero-sections {
-    column-gap: var(--layout-space-3);
-  }
-
-  portfolio-hero .hero-sections .app-link {
-    font-size: var(--type-eyebrow-size);
-  }
-}
-
-@media (min-width: 700px) {
-  portfolio-hero {
-    padding-block: calc(var(--layout-nav-h) + var(--layout-section-md)) var(--layout-section-md);
-  }
-
+@media (min-width: 48rem) {
   portfolio-hero .hero-intro {
-    grid-template-columns: 36% minmax(0, 1fr);
-    gap: var(--layout-section-sm);
+    grid-template-columns: min(32%, 36svh) minmax(0, 1fr);
+    gap: clamp(var(--layout-space-7), 7vw, var(--layout-space-10));
     text-align: start;
   }
 
   portfolio-hero .hero-art {
-    inline-size: min(73%, 20rem);
+    inline-size: 100%;
   }
 
   portfolio-hero .motion-display {
-    font-size: min(var(--type-display-size), 8vw, 6.5rem);
+    font-size: min(var(--type-display-size), 8vw);
   }
 
   portfolio-hero .hero-summary {
     margin-inline: 0;
   }
 
-  portfolio-hero .hero-actions,
-  portfolio-hero .hero-sections {
+  portfolio-hero .hero-actions {
     justify-content: start;
+  }
+}
+
+@media (max-width: 47.999rem) and (max-height: 46rem) {
+  portfolio-hero .layout-stack {
+    --layout-stack-gap: var(--layout-space-4);
+  }
+
+  portfolio-hero .hero-art {
+    inline-size: min(36vw, 20svh);
+  }
+}
+
+@media (max-width: 24rem) {
+  portfolio-hero .hero-actions .app-link {
+    padding-inline: var(--layout-space-3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce), (max-height: 40rem) {
+  #hero-wrap {
+    block-size: auto;
+  }
+
+  .hero-stage {
+    position: static;
+    min-block-size: auto;
+    padding-block: max(var(--layout-stick), 14svh);
+    overflow: visible;
+  }
+
+  #hero-inner {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+@media (max-height: 40rem) {
+  portfolio-hero scroll-hint {
+    display: none;
   }
 }

@@ -4,9 +4,7 @@
  * Keep body copy and controls off the dense part of the texture.
  */
 app-home {
-  --home-halftone-accent: color-mix(in srgb, var(--primary-color) 58%, transparent);
   --home-halftone-field: url("/images/home-halftone.svg");
-  --home-halftone-rule: radial-gradient(circle closest-side, var(--primary-color) 76%, transparent 100%);
 }
 
 /* Keep the same theme-aware ink for the static fallback and animated dots. */
@@ -30,84 +28,8 @@ app-home .hero-art canvas:not([data-painted]) {
   mask: var(--home-halftone-field) center / contain no-repeat;
 }
 
-/* Dotted markers echo the portrait and follow the editorial headers' reveal timing. */
-app-home :is(
-  #journey-title,
-  .work-heading .motion-eyebrow,
-  .editorial-header > .motion-eyebrow,
-  .speaking-heading .motion-eyebrow,
-  #skills > header .motion-eyebrow,
-  .service-heading .motion-eyebrow,
-  #contact > header .motion-eyebrow
-)::after {
-  content: "";
-  display: inline-block;
-  vertical-align: middle;
-  inline-size: var(--home-rule-width, 2.75rem);
-  block-size: 0.55rem;
-  margin-inline-start: var(--layout-space-3);
-  background: var(--home-halftone-rule) left center / 0.44rem 0.44rem repeat-x;
-  mask: linear-gradient(90deg, #000 35%, transparent);
-  pointer-events: none;
-}
-
-@media (max-width: 360px) {
-  app-home .work-heading {
-    --home-rule-width: 1.75rem;
-  }
-}
-
-/* Keep the corner print within the inset above the reading time and the actions. */
-app-home :is(.work-card-cta, .home-blog-featured, .sp-invite) {
-  position: relative;
-  isolation: isolate;
-}
-
-app-home :is(.work-card-cta, .home-blog-featured, .sp-invite)::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: var(--home-halftone-accent);
-  mask: var(--home-halftone-field) right -4rem top -5.5rem / 10.5rem auto no-repeat;
-  opacity: 0.34;
-  pointer-events: none;
-  z-index: var(--layout-z-under);
-}
-
-app-home :is(.home-blog-featured, .sp-invite)::after {
-  block-size: var(--layout-space-5);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    app-home :is(.work-card-cta, .home-blog-featured, .sp-invite)::after {
-      animation: home-print-in linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 32%;
-    }
-  }
-}
-
-@keyframes home-print-in {
-  from {
-    opacity: 0;
-    mask-position: right -7rem top -6.5rem;
-  }
-  to {
-    opacity: 0.34;
-    mask-position: right -4rem top -5.5rem;
-  }
-}
-
 @media (forced-colors: active) {
-  app-home {
-    --home-halftone-rule: none;
-  }
-
-  app-home .hero-art canvas,
-  app-home :is(.work-card-cta, .home-blog-featured, .sp-invite)::after,
-  app-home .motion-eyebrow::after {
+  app-home .hero-art canvas {
     display: none;
   }
 }

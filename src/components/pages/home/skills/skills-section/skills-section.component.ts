@@ -15,16 +15,18 @@ export class PortfolioSkillsComponent extends BaseElement {
   /** Lists every skill group with its associated technologies. */
   render(): TemplateResult {
     return html`
-      <section id="skills" class="layout-page layout-section-sm" aria-labelledby="skills-title">
-        <header class="layout-stack layout-stack-sm">
+      <section id="skills" class="layout-page layout-section" aria-labelledby="skills-title">
+        <header class="layout-stack layout-rail">
           <p class="motion-eyebrow motion-reveal">Skills</p>
           <h2 id="skills-title" class="motion-title motion-reveal">Tools I work with</h2>
         </header>
-        <dl class="skills-list layout-grid-3">
+        <dl class="skills-list">
           ${portfolioContent.skills.map((group) => html`
             <div class="skill-group motion-reveal">
               <dt>${group.name}</dt>
-              <dd>${group.items.join(" · ")}</dd>
+              <dd class="layout-row layout-row-tight">
+                ${group.items.map((item) => html`<span class="motion-chip">${item}</span>`)}
+              </dd>
             </div>
           `)}
         </dl>

@@ -34,24 +34,8 @@ portfolio-services .app-link {
   }
 }
 
-@media (max-width: 699px) {
-  portfolio-services .service-grid {
-    margin-block: var(--layout-space-5) var(--layout-space-3);
-  }
-
+@media (max-width: 26rem) {
   portfolio-services .service-row {
-    padding: var(--layout-space-4) 0 0;
-    border: 0;
-    border-block-start: 1px solid var(--border-color);
-    border-radius: 0;
-    background: transparent;
-  }
-
-  portfolio-services .service-row h3 {
-    font-size: 1.25rem;
-  }
-
-  portfolio-services .service-row .layout-stack {
-    --layout-stack-gap: var(--layout-space-2);
+    grid-template-columns: minmax(0, 1fr);
   }
 }

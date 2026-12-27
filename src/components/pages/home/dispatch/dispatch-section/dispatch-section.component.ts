@@ -6,61 +6,77 @@ import { portfolioContent } from "@app/data/portfolio-content.ts";
 const { dispatch } = portfolioContent.editorial;
 const countFormat = new Intl.NumberFormat("en");
 
-/** Presents the curated Dispatch stories together, with a separate sponsorship invitation. */
+/**
+ * Presents curated Dispatch coverage and sponsorship on the homepage.
+ * The homepage motion controller pins the desktop story track using the #dispatch anchor.
+ */
 @Component({
   selector: "portfolio-dispatch",
   shadow: false,
 })
 export class PortfolioDispatchComponent extends BaseElement {
-  /** Keep reading estimates and the archive count tied to the live news catalog. */
+  /** Renders curated stories with their published reading estimates, plus archive and sponsor actions. */
   render(): TemplateResult {
-    const { partnership } = dispatch;
-
     return html`
-      <section id="dispatch" class="editorial-section layout-page" aria-labelledby="dispatch-title">
-        <header class="dispatch-heading motion-reveal">
-          <div class="editorial-header">
-            <p class="motion-eyebrow">${dispatch.eyebrow}</p>
-            <h2 id="dispatch-title" class="motion-title">${dispatch.title}</h2>
-            <p class="editorial-summary">${dispatch.summary}</p>
-          </div>
-          <div class="dispatch-actions">
-            <span>${countFormat.format(newsNotes.length)} ${dispatch.countLabel}</span>
-            <a class="app-link app-link--text" href="${dispatch.archive.href}">${dispatch.archive.label}</a>
-          </div>
-        </header>
+      <section id="dispatch" class="editorial-section dispatch-section layout-page" aria-labelledby="dispatch-title">
+        <div class="pin-wrap dispatch-track" style="--dispatch-panel-count: ${dispatch.stories.length + 1}">
+          <div class="pin-stage dispatch-stage">
+            <header class="editorial-header motion-reveal">
+              <p class="motion-eyebrow">${dispatch.eyebrow}</p>
+              <h2 id="dispatch-title" class="motion-title">${dispatch.title}</h2>
+              <p class="editorial-summary">${dispatch.summary}</p>
+            </header>
 
-        <ol class="dispatch-stories" aria-label="${dispatch.compactStoriesLabel}" role="list">
-          ${dispatch.stories.map((story, index) => {
-            const note = getNewsNote(story.slug);
+            <div class="dispatch-actions">
+              <span class="dispatch-count">${countFormat.format(newsNotes.length)} ${dispatch.countLabel}</span>
+              <a class="app-link app-link--text" href="${dispatch.archive.href}">${dispatch.archive.label}</a>
+            </div>
 
-            return html`
-              <li id="dispatch-story-${index + 1}" class="dispatch-story motion-reveal">
-                <article>
-                  <p class="motion-eyebrow">${story.topic}</p>
-                  <h3>
-                    <a class="app-link app-link--card" href="/news/${story.slug}/">${story.title}</a>
-                  </h3>
-                  ${note ? html`
-                    <span class="dispatch-read-time">${note.minutes} ${dispatch.readTimeLabel}</span>
-                  ` : null}
-                  <p class="editorial-summary">${story.summary}</p>
-                </article>
-              </li>
-            `;
-          })}
-        </ol>
+            <div class="dispatch-ledger">
+              <p class="motion-eyebrow dispatch-compact-stories-label">${dispatch.compactStoriesLabel}</p>
+              <nav class="dispatch-picker" aria-label="${dispatch.storyPickerLabel}">
+                ${dispatch.stories.map((story, index) => html`
+                  <button type="button" data-dispatch-step="${index}" aria-label="${story.title}" aria-controls="dispatch-story-${index + 1}">
+                    ${story.pickerLabel}
+                  </button>
+                `)}
+                <button type="button" class="dispatch-sponsor-step" data-dispatch-step="${dispatch.stories.length}" aria-controls="dispatch-sponsor">
+                  ${dispatch.partnership.stepLabel}
+                </button>
+              </nav>
+              <ol class="dispatch-stories" role="list">
+                ${dispatch.stories.map((story, index) => {
+                  const note = getNewsNote(story.slug);
 
-        <aside id="dispatch-sponsor" class="dispatch-sponsor layout-row layout-row-split" aria-labelledby="sponsor-title">
-          <div class="layout-stack layout-stack-xs">
-            <p class="motion-eyebrow">${partnership.eyebrow}</p>
-            <h3 id="sponsor-title">${partnership.title}</h3>
-            <p class="editorial-summary">${partnership.body}</p>
+                  return html`
+                    <li id="dispatch-story-${index + 1}" class="dispatch-panel dispatch-story">
+                      <article class="dispatch-story-copy motion-reveal">
+                        <p class="dispatch-story-label motion-eyebrow">${story.topic}</p>
+                        <h3>
+                          <a class="app-link app-link--card" href="/news/${story.slug}/">${story.title}</a>
+                        </h3>
+                        ${note ? html`
+                          <span class="dispatch-read-time">${note.minutes} ${dispatch.readTimeLabel}</span>
+                        ` : null}
+                        <p class="editorial-summary">${story.summary}</p>
+                      </article>
+                    </li>
+                  `;
+                })}
+                <li id="dispatch-sponsor" class="dispatch-panel dispatch-sponsor">
+                  <div class="dispatch-story-copy">
+                    <p class="motion-eyebrow">${dispatch.partnership.eyebrow}</p>
+                    <h3>${dispatch.partnership.title}</h3>
+                    <p class="editorial-summary">${dispatch.partnership.body}</p>
+                    <a class="app-link app-link--button app-link--accent app-link--compact" href="${dispatch.partnership.link.href}">
+                      ${dispatch.partnership.link.label}
+                    </a>
+                  </div>
+                </li>
+              </ol>
+            </div>
           </div>
-          <a class="app-link app-link--button app-link--accent app-link--compact" href="${partnership.link.href}">
-            ${partnership.link.label}
-          </a>
-        </aside>
+        </div>
       </section>
     `;
   }

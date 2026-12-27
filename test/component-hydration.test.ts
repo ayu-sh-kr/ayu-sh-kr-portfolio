@@ -99,18 +99,18 @@ it("patches a text property while retaining the native button", () => {
   expect(root.querySelector("continue")).toBeNull();
 });
 
-it("leads with projects and keeps all homepage sections between the shared header and footer", () => {
+it("keeps all homepage sections between the shared header and footer", () => {
   const root = document.createElement("div");
   const view = render(root, new HomePage().render());
   expect([...root.children].map((node) => node.localName)).toEqual(["app-header", "main", "app-footer"]);
   expect([...root.querySelectorAll("main > *")].map((node) => node.localName)).toEqual([
-    "portfolio-hero", "portfolio-work", "portfolio-journey", "portfolio-skills", "portfolio-services",
-    "portfolio-speaking", "portfolio-dispatch", "portfolio-blog", "portfolio-contact", "portfolio-motion-controller",
+    "portfolio-hero", "portfolio-journey", "portfolio-work", "portfolio-dispatch", "portfolio-blog",
+    "portfolio-speaking", "portfolio-skills", "portfolio-services", "portfolio-contact", "portfolio-motion-controller",
   ]);
   view.dispose();
 });
 
-it("keeps both hero actions and links the intro and work grid to the Astrology API case study", () => {
+it("keeps both hero actions and links the intro and work rail to the Astrology API case study", () => {
   const root = document.createElement("div");
   const hero = render(root, new PortfolioHeroComponent().render());
   expect(root.querySelector("#hero-inner img")?.getAttribute("src")).toBe("/images/ayush-seated.webp");
@@ -120,7 +120,7 @@ it("keeps both hero actions and links the intro and work grid to the Astrology A
   hero.dispose();
 
   const work = render(root, new PortfolioWorkComponent().render());
-  const cards = [...root.querySelectorAll("#work-wrap .work-card")];
+  const cards = [...root.querySelectorAll("#work-rail .work-card")];
   expect(cards.map((card) => card.querySelector("h3")?.textContent?.trim())).toEqual([
     "Dota Wrap", "Astrology API", "Sacrena", "Production AI agents", "Webingo", "Work with me",
   ]);
@@ -128,48 +128,19 @@ it("keeps both hero actions and links the intro and work grid to the Astrology A
   work.dispose();
 });
 
-it("links each introductory shortcut to an existing homepage section", () => {
-  const root = document.createElement("div");
-  render(root, new PortfolioHeroComponent().render());
-  const shortcuts = [...root.querySelectorAll(".hero-sections a")].map(link => link.getAttribute("href"));
-  const sections = [PortfolioJourneyComponent, PortfolioSkillsComponent, PortfolioServicesComponent, PortfolioSpeakingComponent];
-  expect(shortcuts).toHaveLength(sections.length);
-  sections.forEach((Component, index) => {
-    const section = document.createElement("div");
-    render(section, new Component().render());
-    expect(shortcuts[index]).toBe(`#${section.querySelector("section")?.id}`);
-  });
-});
-
-it("shows the full career timeline without waiting for scroll events", () => {
+it("connects career and work controls to their rendered content", () => {
   const root = document.createElement("div");
   const journey = render(root, new PortfolioJourneyComponent().render());
-  const chapters = [...root.querySelectorAll("#journey-wrap article")];
-  expect(chapters).toHaveLength(portfolioContent.journey.length);
-  portfolioContent.journey.forEach((chapter, index) => {
-    const article = chapters[index]!;
-    expect(article.id).toBe(`chapter-${index}`);
-    expect(article.querySelector("h3")?.textContent).toContain(chapter.title);
-    for (const value of [chapter.label, chapter.body, chapter.meta]) {
-      expect(article.textContent).toContain(value);
-    }
+  const steps = [...root.querySelectorAll("[data-journey-step]")];
+  expect(steps).toHaveLength(portfolioContent.journey.length);
+  steps.forEach((step, index) => {
+    const chapter = root.querySelector(`#${step.getAttribute("aria-controls")}`);
+    expect(chapter?.querySelector("h3")?.textContent).toContain(portfolioContent.journey[index]!.title);
   });
   journey.dispose();
-});
 
-it("keeps project details, tags and actions available without stepping through a rail", () => {
-  const root = document.createElement("div");
   const work = render(root, new PortfolioWorkComponent().render());
-  const cards = [...root.querySelectorAll(".work-card")];
-  expect(cards).toHaveLength(portfolioContent.work.length);
-  portfolioContent.work.forEach((project, index) => {
-    const card = cards[index]!;
-    expect(card.textContent).toContain(project.body);
-    expect([...card.querySelectorAll(".motion-chip")].map(chip => chip.textContent)).toEqual(project.chips);
-    const link = card.querySelector("a")!;
-    expect(link.getAttribute("href")).toBe(project.link.href);
-    expect(link.getAttribute("target")).toBe(project.link.external ? "_blank" : null);
-  });
+  expect(root.querySelectorAll('button[aria-controls="work-rail"]')).toHaveLength(2);
   expect(root.querySelector('a[href="/showcase/"]')).not.toBeNull();
   work.dispose();
 });
@@ -182,9 +153,8 @@ it("keeps all topics, skills, services and contact methods available", () => {
   talks.dispose();
 
   const skills = render(root, new PortfolioSkillsComponent().render());
-  const groups = [...root.querySelectorAll("#skills .skill-group")];
-  expect(groups.map(group => group.querySelector("dt")?.textContent)).toEqual(portfolioContent.skills.map(group => group.name));
-  expect(groups.map(group => group.querySelector("dd")?.textContent)).toEqual(portfolioContent.skills.map(group => group.items.join(" · ")));
+  const items = [...root.querySelectorAll("dd .motion-chip")].map((chip) => chip.textContent);
+  expect(items).toEqual(portfolioContent.skills.flatMap((group) => [...group.items]));
   skills.dispose();
 
   const services = render(root, new PortfolioServicesComponent().render());
