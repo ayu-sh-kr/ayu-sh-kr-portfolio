@@ -68,6 +68,17 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "kite-kafka-cli-benchmark",
+    date: "2026-12-27",
+    title: "Kite 0.6.2 vs kcat and Kafka CLI: one-million-record benchmark",
+    summary: "On an Apple M4, Kite consumed one million Kafka records in 0.68 seconds. Compare Zig, kcat, the stock Java CLI and Java 25 AOT across startup, throughput and peak memory.",
+    kind: "infra",
+    document: "/news/kite-kafka-cli-benchmark.md",
+    keywords: ["Kite 0.6.2", "Kite Kafka CLI", "Kite vs kcat", "Kafka console consumer benchmark", "Kafka CLI startup time", "Kafka CLI memory usage", "Zig Kafka client", "Apple Silicon Kafka benchmark", "Kafka producer throughput", "Java 25 AOT cache Kafka"],
+    minutes: 5.2,
+    reference: {label: "Kite 0.6.2 release notes", href: "https://github.com/addisonhuddy/kite/releases/tag/v0.6.2"},
+  },
+  {
     slug: "tailnative-go-macos-tailwind",
     date: "2026-12-26",
     title: "TailNative brings Tailwind to native macOS apps written in Go",

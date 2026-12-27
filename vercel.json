@@ -14,6 +14,11 @@
   ],
   "redirects": [
     {
+      "source": "/news/kite-kafka-cli-benchmark",
+      "destination": "/news/kite-kafka-cli-benchmark/",
+      "permanent": true
+    },
+    {
       "source": "/news/tailnative-go-macos-tailwind",
       "destination": "/news/tailnative-go-macos-tailwind/",
       "permanent": true

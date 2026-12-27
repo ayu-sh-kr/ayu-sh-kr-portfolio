@@ -1,0 +1,87 @@
+# Reproducing the Kite Kafka CLI benchmark
+
+Measurements were collected on December 27, 2026, on an Apple M4 Mac mini (10 CPU cores, 24 GiB unified memory; macOS 26.7.3). Docker Engine 29.8.1 ran an ARM64 Apache Kafka 4.4.0 broker, constrained to two CPUs and 2 GiB RAM. The container image ID was sha256:833b867a9585a141da455dc2b57431c65cbccb27f11c91f694444cca9f777e0f. The console consumer ran using GraalVM CE 25.0.2 in JVM mode with its script's default heap limit. The host was not dedicated exclusively to the benchmark.
+
+## Setup
+
+Use a new empty directory for the following. Download the official release binary and pin the source versions. No global package installation is required. The kcat build is a minimal native build for this plaintext TSV workload, without optional Avro or JSON formatting. Its librdkafka build used the host's available libraries (no SSL or Zstd support detected); Kite and Kafka's additional protocol features were not exercised.
+
+```sh
+curl -fL https://github.com/addisonhuddy/kite/releases/download/v0.6.2/kite-macos-aarch64 -o kite
+echo 'a08d943e9aa492d968176e175c600eec2f7414866b738287b464efaa94ec507d  kite' | shasum -a 256 -c
+chmod +x kite
+
+curl -fL https://codeload.github.com/confluentinc/librdkafka/tar.gz/refs/tags/v2.16.0 -o librdkafka.tar.gz
+curl -fL https://codeload.github.com/edenhill/kcat/tar.gz/refs/tags/1.7.0 -o kcat.tar.gz
+echo 'e6b61de61d3282879a88e4ee3d9f634a8b05bf78a9198dfc25c4820c0c9ed231  librdkafka.tar.gz' | shasum -a 256 -c
+echo 'baaed3cb6f5ade6a01355edb8819365e263a325375bee50727e009810e49cb38  kcat.tar.gz' | shasum -a 256 -c
+tar -xzf librdkafka.tar.gz
+tar -xzf kcat.tar.gz
+D="$PWD"
+(cd librdkafka-2.16.0 && ./configure --prefix="$D/prefix" --disable-lz4-ext && make -j4 && make install)
+(cd kcat-1.7.0 && PKG_CONFIG_PATH="$D/prefix/lib/pkgconfig" CFLAGS="-I$D/prefix/include" LDFLAGS="-L$D/prefix/lib -Wl,-rpath,$D/prefix/lib" ./configure --prefix="$D/prefix" --disable-avro --disable-json && make -j4)
+
+docker pull apache/kafka:4.4.0
+docker run -d --name kitebench-dec27 --label experiment=kitebench-dec27 \
+  -p 127.0.0.1:19092:9092 --memory 2g --cpus 2 \
+  -e KAFKA_NODE_ID=1 -e KAFKA_PROCESS_ROLES=broker,controller \
+  -e KAFKA_LISTENERS=PLAINTEXT://0.0.0.0:9092,CONTROLLER://0.0.0.0:9093 \
+  -e KAFKA_ADVERTISED_LISTENERS=PLAINTEXT://127.0.0.1:19092 \
+  -e KAFKA_LISTENER_SECURITY_PROTOCOL_MAP=PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT \
+  -e KAFKA_CONTROLLER_LISTENER_NAMES=CONTROLLER \
+  -e KAFKA_INTER_BROKER_LISTENER_NAME=PLAINTEXT \
+  -e KAFKA_CONTROLLER_QUORUM_VOTERS=1@localhost:9093 \
+  -e KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR=1 \
+  -e KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR=1 \
+  -e KAFKA_TRANSACTION_STATE_LOG_MIN_ISR=1 apache/kafka:4.4.0
+docker cp kitebench-dec27:/opt/kafka ./kafka
+```
+
+Wait for the broker to report that it has started. The following commands generate identical deterministic fixtures and produce them once to fresh topics.
+
+```sh
+kafka/bin/kafka-topics.sh --bootstrap-server 127.0.0.1:19092 --create --topic kitebench --partitions 1 --replication-factor 1
+kafka/bin/kafka-topics.sh --bootstrap-server 127.0.0.1:19092 --create --topic kitebench-large --partitions 1 --replication-factor 1
+python3 -c 'for i in range(100):print(f"key-{i:04d}\tvalue-{i:04d}-"+"x"*100)' > records.tsv
+python3 -c 'for i in range(10000):print(f"key-{i:04d}\tvalue-{i:04d}-"+"x"*100)' > records-large.tsv
+kafka/bin/kafka-console-producer.sh --bootstrap-server 127.0.0.1:19092 --topic kitebench --reader-property parse.key=true --reader-property key.separator=$'\t' < records.tsv
+kafka/bin/kafka-console-producer.sh --bootstrap-server 127.0.0.1:19092 --topic kitebench-large --reader-property parse.key=true --reader-property key.separator=$'\t' < records-large.tsv
+```
+
+Copy benchmark.py into the same directory and run it with Python 3. It uses macOS /usr/bin/time -l for peak resident set size, a monotonic clock around process launch, and captures first complete stdout record and process exit. It verifies every stdout stream exactly against the fixture and records SHA-256, bytes and exit code. The three clients have the same partition, starting offset, record count and read-uncommitted isolation. kcat uses unbuffered output; Kite and Kafka use their usual output paths. Two warm-up invocations per client and workload are excluded. Read sizes are tested in consecutive groups, with client order shuffled by a fixed seed per round. Percentiles use the nearest-rank method (p95 is the maximum in the ten-trial series).
+
+```sh
+python3 benchmark.py
+```
+
+The original CSV contains 90 measured rows, 20 small and 10 larger reads per client. The 100-record fixture has 12,100 bytes and SHA-256 731f5871b65841c66bbacada5fde587d750acf24411ab26ed556323e9777b2b1. The 10,000-record fixture has 1,210,000 bytes and SHA-256 ff6e9bca6aa44194a80aa8d898c20a0e032eae86503eb00007cac7df74a3a087. The broker and file caches were already warm. This experiment measures invocation-level reads, not sustained broker throughput, group rebalancing, writes, TLS or cross-network conditions.
+
+## Java 25 AOT and million-record extension
+
+Use independent record and assembly phases to build separate producer and consumer caches, outside the measured window. The matching root modules are important for this GraalVM JVMCI build. The one-step assembly initially reported a module mismatch; explicitly matching the modules enabled the full module graph. The JVM reported a small number of adapter-stub linking fallbacks, but opened the archive and used AOT-linked classes. Disabling default logging before directing diagnostics to stderr preserves byte-exact stdout.
+
+```sh
+F="-Xlog:disable -Xlog:all=warning:stderr -Xlog:aot=info:stderr --add-modules=jdk.internal.vm.ci,jdk.management.agent"
+KAFKA_OPTS="$F -XX:AOTMode=record -XX:AOTConfiguration=$PWD/consumer.config" \
+  kafka/bin/kafka-console-consumer.sh --bootstrap-server 127.0.0.1:19092 --topic kitebench-large --partition 0 --offset earliest --max-messages 10000 --timeout-ms 10000 --formatter-property print.key=true --formatter-property key.separator=$'\t' --command-property isolation.level=read_uncommitted > consumer-training.tsv
+KAFKA_OPTS="$F -XX:AOTMode=create -XX:AOTConfiguration=$PWD/consumer.config -XX:AOTCache=$PWD/consumer-tuned.aot" \
+  kafka/bin/kafka-console-consumer.sh --version
+
+kafka/bin/kafka-topics.sh --bootstrap-server 127.0.0.1:19092 --create --topic kitebench-aot-training2 --partitions 1 --replication-factor 1
+KAFKA_OPTS="$F -XX:AOTMode=record -XX:AOTConfiguration=$PWD/producer.config" \
+  kafka/bin/kafka-console-producer.sh --bootstrap-server 127.0.0.1:19092 --topic kitebench-aot-training2 --reader-property parse.key=true --reader-property key.separator=$'\t' --command-property acks=all --command-property enable.idempotence=true --command-property compression.type=none --command-property batch.size=65536 --command-property linger.ms=5 < records-large.tsv
+KAFKA_OPTS="$F -XX:AOTMode=create -XX:AOTConfiguration=$PWD/producer.config -XX:AOTCache=$PWD/producer-tuned.aot" \
+  kafka/bin/kafka-console-producer.sh --version
+
+python3 -c 'for i in range(1000000):print(f"key-{i:07d}\tvalue-{i:07d}-"+"x"*100)' > records-million.tsv
+printf 'acks=all\nenable.idempotence=true\ncompression.type=none\nbatch.size=65536\nlinger.ms=5\n' > kite-producer.properties
+python3 benchmark-million.py
+```
+
+Keep the paths and JDK version unchanged after training, because the archive is tied to the classpath and JVM configuration. Measured AOT runs use fail-fast -XX:AOTMode=on. The caches were 50,069,504 bytes (producer) and 50,970,624 bytes (consumer). Training logs are not benchmark results.
+
+The extension first repeats 100 and 10,000 record reads for all four variants (10 randomized rounds each, after two warm-ups), using unbuffered kcat output as in the first pass. It then runs three randomized rounds of one million records produced to fresh topics and immediately consumed by the matching CLI. Producer settings are equal: acks=all, idempotence enabled, compression none, batch size 65,536 bytes, linger 5 ms. The stock Java scripts use their standard performance settings and 512 MiB maximum Java heap; the AOT variant adds the cache and matching module/log settings. In the million-record workload kcat uses its default buffered output. Producer time ends when the CLI exits after flushing; the harness verifies the broker end offset exactly equals one million before reading. Every read must match the fixture in byte count, SHA-256, record count and successful exit. No consumer group is used.
+
+The million-record fixture contains 127,000,000 output bytes and SHA-256 da768b892493e05b2b051b2c4c8248532592754fe9babf7f5345e6d7250518b2. All 12 measured pairs passed the end-offset and exact-output checks (12 million records produced and consumed). The three-trial table uses medians and min/max rather than a percentile; displayed records/s equal one million divided by median whole-invocation seconds. All four producers were faster in the final round; the ranges show run-to-run variation. This is an end-to-end CLI experiment on a local broker, not a maximum broker throughput measurement.
+
+After finishing, remove the named experiment container and its anonymous volumes. Remove the image only if it was downloaded specifically for this experiment and is not used elsewhere. Delete only the temporary benchmark directory.
