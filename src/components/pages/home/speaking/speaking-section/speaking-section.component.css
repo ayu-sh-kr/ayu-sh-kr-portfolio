@@ -16,3 +16,21 @@ portfolio-speaking .sp-invite {
 portfolio-speaking .sp-invite a {
   margin-block-start: var(--layout-space-3);
 }
+
+@media (min-width: 46rem) {
+  .home-section .sp-invite {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--layout-space-7);
+  }
+
+  .home-entry.sp-invite > :is(h3, p) {
+    grid-column: 1;
+  }
+
+  .home-entry.sp-invite > a {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: center;
+    margin-block-start: 0;
+  }
+}
