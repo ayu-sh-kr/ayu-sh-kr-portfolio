@@ -165,7 +165,7 @@ it("connects all career milestones and renders each project with its original li
 it("keeps all topics, skills, services and contact methods available", () => {
   const root = document.createElement("div");
   const talks = render(root, new PortfolioSpeakingComponent().render());
-  expect(root.querySelectorAll("[data-tilt]")).toHaveLength(portfolioContent.speaking.topics.length);
+  expect(root.querySelectorAll('.topic a[href="#contact"]')).toHaveLength(portfolioContent.speaking.topics.length);
   expect(root.querySelector(".sp-invite a")?.getAttribute("href")).toBe(portfolioContent.speaking.invite.primaryCta.href);
   talks.dispose();
 
