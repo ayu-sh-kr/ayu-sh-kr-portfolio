@@ -13,7 +13,7 @@ export class PortfolioSkillsComponent extends BaseElement {
         ${homeHeading("skills-title", "Skills", "Tools I work with", "waves")}
         <dl class="skills-list">
           ${portfolioContent.skills.map(group => html`
-            <div class="skill-group motion-reveal">
+            <div class="skill-group">
               <dt>${group.name}</dt>
               <dd class="home-meta">
                 ${group.items.map(item => html`<span>${item}</span>`)}

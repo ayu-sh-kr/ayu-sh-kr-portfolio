@@ -35,7 +35,7 @@ export class PortfolioDispatchComponent extends BaseElement {
           ${dispatch.stories.map((story, index) => {
             const note = getNewsNote(story.slug);
             return html`
-              <article id="dispatch-story-${index + 1}" class="dispatch-story home-entry motion-reveal">
+              <article id="dispatch-story-${index + 1}" class="dispatch-story home-entry">
                 <p class="home-label">${story.topic}</p>
                 <h3><a class="app-link app-link--card" href="/news/${story.slug}/">${story.title}</a></h3>
                 ${note ? html`<span class="dispatch-read-time home-meta">${note.minutes} ${dispatch.readTimeLabel}</span>` : null}
@@ -43,7 +43,7 @@ export class PortfolioDispatchComponent extends BaseElement {
               </article>
             `;
           })}
-          <article id="dispatch-sponsor" class="dispatch-sponsor home-entry motion-reveal">
+          <article id="dispatch-sponsor" class="dispatch-sponsor home-entry">
             <p class="home-label">${partnership.eyebrow}</p>
             <h3>${partnership.title}</h3>
             <p class="home-body">${partnership.body}</p>

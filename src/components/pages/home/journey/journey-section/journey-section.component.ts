@@ -9,7 +9,7 @@ export class PortfolioJourneyComponent extends BaseElement {
   /** Lead with current work while keeping the original chapter IDs for incoming links. */
   render(): TemplateResult {
     const chapters = portfolioContent.journey.map((entry, index) => html`
-      <article id="chapter-${index}" class="journey-chapter home-entry motion-reveal">
+      <article id="chapter-${index}" class="journey-chapter home-entry">
         <p class="home-label">${entry.label}</p>
         <h3>${entry.title}</h3>
         <p class="home-body">${entry.body}</p>

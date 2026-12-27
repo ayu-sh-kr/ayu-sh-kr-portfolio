@@ -25,35 +25,3 @@ portfolio-motion-controller {
   line-height: var(--type-section-leading);
   text-wrap: balance;
 }
-
-.motion-chip {
-  display: inline-flex;
-  align-items: center;
-  border-radius: 999px;
-  padding: 0.32rem 0.7rem;
-  background: var(--primary-color-subtle);
-  color: var(--primary-color-strong);
-  font-size: var(--type-compact-size);
-  font-weight: var(--type-control-weight);
-}
-
-.motion-reveal {
-  opacity: 0;
-  transform: translateY(0.75rem);
-  transition: opacity 360ms ease, transform 360ms cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.motion-reveal.is-in,
-app-home .motion-reveal:not([data-reveal-observed]),
-app-home .motion-reveal:focus-within {
-  opacity: 1;
-  transform: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .motion-reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-}

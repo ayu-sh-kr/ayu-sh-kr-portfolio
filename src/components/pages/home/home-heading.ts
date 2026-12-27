@@ -10,7 +10,7 @@ export function homeHeading(
   intro?: TemplateResult,
 ): TemplateResult {
   return html`
-    <header class="home-heading motion-reveal">
+    <header class="home-heading">
       <div>
         <p class="motion-eyebrow">${eyebrow}</p>
         <h2 id="${id}" class="motion-title">${title}</h2>

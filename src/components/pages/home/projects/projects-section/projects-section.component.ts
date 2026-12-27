@@ -16,7 +16,7 @@ export class PortfolioWorkComponent extends BaseElement {
         ${homeHeading("work-title", "Selected work", "Projects I’ve shipped", "layers", archive)}
         <div id="work-rail" class="home-list">
           ${portfolioContent.work.map((project, index) => html`
-            <article class="work-card home-entry motion-reveal">
+            <article class="work-card home-entry">
               <div class="work-heading">
                 <h3>${project.title}</h3>
                 <span class="work-number" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span>

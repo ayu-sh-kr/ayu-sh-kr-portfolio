@@ -26,7 +26,7 @@ export class PortfolioBlogComponent extends BaseElement {
         ${homeHeading("home-blog-title", blog.eyebrow, blog.title, "sheet", intro)}
         <div class="home-list">
           ${featuredPost ? html`
-            <article class="home-blog-featured home-entry motion-reveal">
+            <article class="home-blog-featured home-entry">
               <p class="home-label">${blog.featuredLabel}</p>
               <h3><a class="app-link app-link--card" href="${getBlogPath(featuredPost.slug)}">${featuredPost.header}</a></h3>
               <p class="home-body">${featuredPost.description}</p>
@@ -40,7 +40,7 @@ export class PortfolioBlogComponent extends BaseElement {
             <h3 class="home-label">${blog.readingLabel}</h3>
             <ul class="home-list">
               ${latestPosts.map(post => html`
-                <li class="home-entry motion-reveal">
+                <li class="home-entry">
                   <h4><a class="app-link app-link--card" href="${getBlogPath(post.slug)}">${post.header}</a></h4>
                   <p class="home-meta">
                     <time datetime="${post.date}">${formatBlogDate(post.date, true)}</time>

@@ -21,7 +21,7 @@ export class PortfolioServicesComponent extends BaseElement {
         ${homeHeading("services-title", services.eyebrow, services.title, "loop", intro)}
         <div class="home-list">
           ${services.items.map(service => html`
-            <article class="home-entry motion-reveal">
+            <article class="home-entry">
               <h3>${service.title}</h3>
               <span class="service-number" aria-hidden="true">${service.number}</span>
               <p class="home-body">${service.body}</p>
