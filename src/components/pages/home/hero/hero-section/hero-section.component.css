@@ -101,7 +101,7 @@ portfolio-hero .hero-sections a:hover {
   }
 
   portfolio-hero .motion-display {
-    font-size: min(var(--type-display-size), 8vw);
+    font-size: min(var(--type-display-size), 8vw, 6.5rem);
   }
 
   portfolio-hero .hero-summary {
