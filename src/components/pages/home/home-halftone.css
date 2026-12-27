@@ -43,7 +43,7 @@ app-home :is(
   content: "";
   display: inline-block;
   vertical-align: middle;
-  inline-size: 2.75rem;
+  inline-size: var(--home-rule-width, 2.75rem);
   block-size: 0.55rem;
   margin-inline-start: var(--layout-space-3);
   background: var(--home-halftone-rule) left center / 0.44rem 0.44rem repeat-x;
@@ -52,9 +52,8 @@ app-home :is(
 }
 
 @media (max-width: 360px) {
-  app-home .work-heading .motion-eyebrow::after {
-    margin-inline-start: var(--layout-space-2);
-    inline-size: 1.75rem;
+  app-home .work-heading {
+    --home-rule-width: 1.75rem;
   }
 }
 
