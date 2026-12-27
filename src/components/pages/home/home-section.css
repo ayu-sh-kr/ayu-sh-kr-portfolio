@@ -81,6 +81,7 @@ app-home .footer-eyebrow::before {
 
 .home-entry {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   align-content: start;
   align-items: start;
@@ -109,11 +110,11 @@ app-home .footer-eyebrow::before {
 
 .home-meta {
   color: var(--muted-color);
+  overflow-wrap: anywhere;
 }
 
 .home-meta > span + span::before {
   content: " · ";
-  white-space: pre;
 }
 
 .home-section .app-link--text {
