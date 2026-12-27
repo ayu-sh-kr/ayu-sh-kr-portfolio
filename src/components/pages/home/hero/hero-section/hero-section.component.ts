@@ -19,6 +19,7 @@ export class PortfolioHeroComponent extends BaseElement {
   /** Enhance the static print only in a browser with viewport observation. */
   @OnEvent("connected", true)
   initializePortrait(): void {
+    if (import.meta.env.SSR) return;
     const canvas = this.querySelector("canvas");
     if (canvas && typeof IntersectionObserver !== "undefined") {
       this.stopHalftone = startPortraitHalftone(canvas);
@@ -70,7 +71,7 @@ export class PortfolioHeroComponent extends BaseElement {
                   >${hero.primaryCta.label}</a
                 >
                 <a class="app-link app-link--text" href="${hero.secondaryCta.href}"
-                  >${hero.secondaryCta.label} <span aria-hidden="true">↓</span></a
+                  >${hero.secondaryCta.label}</a
                 >
               </div>
             </div>

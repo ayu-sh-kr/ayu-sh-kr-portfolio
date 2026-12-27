@@ -77,12 +77,6 @@ portfolio-hero .hero-actions {
   }
 }
 
-@media (max-width: 24rem) {
-  portfolio-hero .hero-actions .app-link {
-    padding-inline: var(--layout-space-3);
-  }
-}
-
 @media (prefers-reduced-motion: reduce), (max-height: 40rem) {
   #hero-wrap {
     block-size: auto;
@@ -100,7 +94,7 @@ portfolio-hero .hero-actions {
   }
 }
 
-@media (max-height: 40rem) {
+@media (max-height: 43rem) {
   portfolio-hero scroll-hint {
     display: none;
   }
@@ -114,7 +108,7 @@ portfolio-hero .hero-actions {
   }
 
   portfolio-hero .hero-actions .app-link--button {
-    padding-inline: var(--layout-space-4);
+    padding-inline: var(--layout-space-3);
   }
 
   portfolio-hero .motion-display {
@@ -149,4 +143,36 @@ portfolio-hero .hero-actions {
     opacity: 0;
     transform: translateY(var(--layout-space-4));
   }
+}
+
+/* Let the portrait recede as the work index enters, without pinning a blank frame. */
+@media (prefers-reduced-motion: no-preference) and (min-height: 40.01rem) {
+  @supports (animation-timeline: view()) {
+    portfolio-hero #hero-wrap {
+      view-timeline-name: --intro;
+    }
+
+    portfolio-hero #hero-inner {
+      animation: hero-exit linear both;
+      animation-timeline: --intro;
+      animation-range: cover 47% cover 83%;
+    }
+
+    portfolio-hero scroll-hint {
+      animation: cue-exit linear both;
+      animation-timeline: --intro;
+      animation-range: cover 46% cover 54%;
+    }
+  }
+}
+
+@keyframes hero-exit {
+  to {
+    opacity: 0;
+    transform: scale(0.92) translateY(-8%);
+  }
+}
+
+@keyframes cue-exit {
+  to { opacity: 0; }
 }
