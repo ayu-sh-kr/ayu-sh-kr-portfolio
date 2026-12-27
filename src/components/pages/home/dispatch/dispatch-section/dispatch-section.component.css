@@ -19,3 +19,44 @@
 .dispatch-story .dispatch-read-time {
   order: 1;
 }
+
+.home-list > .dispatch-index {
+  grid-column: 1 / -1;
+  align-items: center;
+  border: none;
+  padding-block: 0;
+}
+
+@media (min-width: 46rem) {
+  .dispatch-index p {
+    flex-basis: auto;
+    margin: 0 auto 0 0;
+  }
+}
+
+@media (min-width: 46rem) and (max-width: 69.999rem) {
+  @supports (grid-template-rows: subgrid) {
+    .dispatch-sponsor {
+      grid-row: span 4;
+      grid-template-rows: subgrid;
+      padding-block: var(--layout-space-6);
+    }
+  }
+}
+
+@media (min-width: 70rem) {
+  .dispatch-sponsor {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-column: 1 / -1;
+    column-gap: var(--layout-space-7);
+  }
+
+  .dispatch-sponsor > :is(h3, p) {
+    grid-column: 1;
+  }
+
+  .dispatch-sponsor a {
+    grid-area: 1 / 2 / 4;
+    align-self: center;
+  }
+}
