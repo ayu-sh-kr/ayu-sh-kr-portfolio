@@ -22,6 +22,8 @@ export class PortfolioMotionControllerComponent extends BaseElement {
   /** Resolve incoming fragments after the route's lazy components have rendered. */
   @OnEvent("connected", true)
   initializeMotion(): void {
+    // Static output must expose every panel, even if hydration never runs.
+    if (import.meta.env.SSR) return;
     this.motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
     this.motionPreference.addEventListener("change", this.setupReveals);
     this.setupReveals();
