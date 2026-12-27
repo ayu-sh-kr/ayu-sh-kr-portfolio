@@ -103,3 +103,27 @@ The first series compares six configurations in three randomized rounds (seed 12
 The final series (seed 130, three pairs; the random order happened to put non-AOT first in each round) packages the compiled program in a JAR, enables compact headers and G1, matches module flags, records one full million-record training workload per role and assembles separate caches (48,365,568 and 48,037,888 bytes). Measured AOT runs require `-XX:AOTMode=on`; the archives are not included with the article. Training and the exploratory runs are excluded. The results capture the exact producer and consumer elapsed times, median peak resident memory and SHA-256 checks; all 24 measured pairs plus 12 earlier bulk pairs had one million produced and consumed per pair. The two series are separate cohorts; the prior native-tool trials were not repeated during this follow-up.
 
 The new programs are focused benchmark clients, not drop-in replacements for the Kafka CLI. This comparison does not isolate the contribution of each I/O improvement, measure application processing latency, test multiple partitions or prove a broker capacity ceiling.
+
+## Native Image follow-up
+
+A separate matched cohort on the same Mac used a fresh loopback broker, the same Kafka 4.4.0 ARM64 image ID and the same two-CPU, 2 GiB limits. Repeat the Docker setup above with container name `kite-native-dec27`, label `experiment=kite-native-dec27`, and host/advertised listener port 19093 instead of 19092. Only the buffered Java program is required; the Kite and kcat binaries are not used. Kafka's distribution supplies all client JARs. Use GraalVM CE 25.0.2+10.1 (JDK 25.0.2+10) with Native Image installed, and a fresh working directory with the copied Kafka distribution and the million-record fixture.
+
+Copy `KafkaBuffered.java`, `tuning.py` and `native-buffered.py` from these assets. The only Java source change is the dedicated broker port; the native harness derives the existing timing helpers without executing the earlier tuning rounds.
+
+```sh
+export JAVA_HOME=$(/usr/libexec/java_home -v 25)
+mkdir -p home
+python3 -c 'from pathlib import Path; p=Path("KafkaBuffered.java"); p.write_text(p.read_text().replace("127.0.0.1:19092","127.0.0.1:19093")); Path("tuning-helpers.py").write_text(Path("tuning.py").read_text().split("rng=random.Random(129)")[0].replace("127.0.0.1:19092","127.0.0.1:19093"))'
+"$JAVA_HOME/bin/javac" -cp 'kafka/libs/*' KafkaBuffered.java
+"$JAVA_HOME/bin/jar" --create --file buffered.jar KafkaBuffered.class
+kafka/bin/kafka-topics.sh --bootstrap-server 127.0.0.1:19093 --create --topic native-training --partitions 1 --replication-factor 1
+python3 native-buffered.py prep build smoke measure
+```
+
+Preparation traces one million records through each producer/consumer role with the Native Image tracing agent, merging both roles' metadata; it also trains independent JVM AOT caches with compact object headers. Both training reads are checked for byte-exact output and the topics for exact end offset. The recorded Native Image reachability metadata is in `native-metadata/reachability-metadata.json`; the `prep` command regenerates it in the working directory. The native executable is built with optimization level 3, host CPU targeting, Serial GC, no fallback, four compiler threads and a 6 GiB compiler Java heap. The compiler took 65.08 seconds and generated an ARM64 executable of 85,191,416 bytes (81.25 MiB). Build parameters, digest and exact duration are in `native-build.json`; the executable and AOT archives are not included.
+
+Both measured clients use the same Java byte-array input/output, platform worker, batching, partition, acknowledgement/idempotence, compression, fetch and polling settings. Both use a 32 MiB initial and 512 MiB maximum heap; the JVM uses G1 with compact headers and mandatory AOT caches. Native Image uses Serial GC and its own object layout rather than JVM-specific GC or compact-header flags. Hence the comparison is of two optimized executable configurations, not an isolated GC or object-layout experiment.
+
+After a full-million-record native smoke run, five randomized rounds (seed 20261227) ran two pairs per round, each with a fresh topic. The 10 measured pairs produced and consumed exactly 10 million records in each direction. Every pair checked the broker end offset (1,000,000), consumer record count, output bytes (127,000,000), SHA-256 (da768b892493e05b2b051b2c4c8248532592754fe9babf7f5345e6d7250518b2) and both exit codes. The CSV contains time to first complete stdout record, time to last output, whole-command elapsed times and peak RSS in bytes. Compilation, training and the smoke run are excluded from the measured rows. The producer time ranges overlap, and both configurations had a slower producer trial; compare medians together with ranges. The matched cohort does not repeat Kite or kcat.
+
+After preserving the CSV and build metadata, remove the named experiment container and its anonymous volumes; remove the image only if downloaded specifically for this experiment and unused elsewhere. Delete only the fresh experiment directory.
