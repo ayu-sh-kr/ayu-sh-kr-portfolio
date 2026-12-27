@@ -99,13 +99,13 @@ it("patches a text property while retaining the native button", () => {
   expect(root.querySelector("continue")).toBeNull();
 });
 
-it("keeps all homepage sections between the shared header and footer", () => {
+it("leads with projects and keeps all homepage sections between the shared header and footer", () => {
   const root = document.createElement("div");
   const view = render(root, new HomePage().render());
   expect([...root.children].map((node) => node.localName)).toEqual(["app-header", "main", "app-footer"]);
   expect([...root.querySelectorAll("main > *")].map((node) => node.localName)).toEqual([
-    "portfolio-hero", "portfolio-journey", "portfolio-work", "portfolio-dispatch", "portfolio-blog",
-    "portfolio-speaking", "portfolio-skills", "portfolio-services", "portfolio-contact", "portfolio-motion-controller",
+    "portfolio-hero", "portfolio-work", "portfolio-journey", "portfolio-skills", "portfolio-services",
+    "portfolio-speaking", "portfolio-dispatch", "portfolio-blog", "portfolio-contact", "portfolio-motion-controller",
   ]);
   view.dispose();
 });
