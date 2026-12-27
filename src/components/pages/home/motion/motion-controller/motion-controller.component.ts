@@ -45,11 +45,10 @@ export class PortfolioMotionControllerComponent extends BaseElement {
     this.motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
     this.reducedMotion = this.motionPreference.matches;
     this.motionPreference.addEventListener("change", this.updateMotionPreference);
-    this.sizeTracks();
     this.setupReveals();
     this.alignEditorialAnchor();
     void document.fonts?.ready?.then(() => {
-      if (this.isConnected) this.resizeTracks();
+      if (this.isConnected) this.scheduleRender();
     });
   }
 
@@ -70,32 +69,8 @@ export class PortfolioMotionControllerComponent extends BaseElement {
     this.ticking = false;
   }
 
-  /** Pin only when every panel fits below the fixed navigation. */
-  private sizeTracks(): void {
-    const journey = document.getElementById("journey-wrap");
-    const wide = window.matchMedia("(min-width: 52rem) and (min-height: 38rem)").matches;
-    journey?.toggleAttribute("data-pinned", wide && !this.reducedMotion);
-
-    const content = journey?.querySelector<HTMLElement>(".journey-content");
-    if (journey?.hasAttribute("data-pinned") && content && content.offsetHeight > window.innerHeight * 0.8) {
-      journey.removeAttribute("data-pinned");
-    }
-
-    if (!journey?.hasAttribute("data-pinned")) {
-      journey?.querySelectorAll<HTMLElement>(".journey-chapter").forEach((chapter) => {
-        chapter.removeAttribute("inert");
-      });
-    }
-  }
-
-  /** Recalculate track geometry when the available viewport changes. */
-  @WindowListener({ event: "resize" })
-  private resizeTracks(): void {
-    this.sizeTracks();
-    this.scheduleRender();
-  }
-
   /** Requests the next animation-frame render for scroll and viewport changes. */
+  @WindowListener({ event: "resize" })
   @WindowListener({ event: "scroll" })
   private scheduleRender(): void {
     if (this.ticking) {
@@ -125,35 +100,15 @@ export class PortfolioMotionControllerComponent extends BaseElement {
   /** Rebuilds reveal behavior when the user's reduced-motion preference changes. */
   private readonly updateMotionPreference = (event: MediaQueryListEvent): void => {
     this.reducedMotion = event.matches;
-    this.sizeTracks();
     this.setupReveals();
     this.scheduleRender();
   };
 
-  /** Converts a chapter position into the same page offset used on scroll. */
-  private seekTrack(wrapper: HTMLElement, progress: number): void {
-    const start = window.scrollY + wrapper.getBoundingClientRect().top;
-    const travel = wrapper.offsetHeight - window.innerHeight;
-    window.scrollTo({ top: start + travel * clamp(progress, 0, 1), behavior: "instant" });
-  }
-
-  /** Jump to a milestone or Dispatch story while keeping focus on the control. */
+  /** Align the story picker with the matching desktop panel. */
   @DocumentListener({ event: "click" })
-  private moveTrack(event: MouseEvent): void {
-    const button = (event.target as Element | null)?.closest<HTMLButtonElement>(
-      "[data-journey-step], [data-dispatch-step]",
-    );
-    if (!button || button.getAttribute("aria-disabled") === "true") return;
-    if (button.dataset.dispatchStep !== undefined) {
-      this.jumpToDispatchStory(button);
-      return;
-    }
-
-    const wrapper = button.closest<HTMLElement>("[data-pinned]");
-    if (!wrapper) return;
-
-    const count = wrapper.querySelectorAll("[data-journey-step]").length;
-    this.seekTrack(wrapper, (Number(button.dataset.journeyStep) + 0.5) / count);
+  private selectStory(event: MouseEvent): void {
+    const button = (event.target as Element | null)?.closest<HTMLButtonElement>("[data-dispatch-step]");
+    if (button) this.jumpToDispatchStory(button);
   }
 
   /** Lets keyboard and pointer users select the same panel positions as scrolling. */
@@ -242,13 +197,6 @@ export class PortfolioMotionControllerComponent extends BaseElement {
     });
   }
 
-  /** Converts a wrapper's viewport position into clamped scroll progress. */
-  private progressOf(wrapper: HTMLElement): number {
-    const rect = wrapper.getBoundingClientRect();
-    const distance = rect.height - window.innerHeight;
-    return distance <= 0 ? 0 : clamp(-rect.top / distance, 0, 1);
-  }
-
   /**
    * Reads the current section geometry and applies all scroll-driven transforms.
    * Layout reads are grouped before style writes to keep one animation frame from
@@ -260,18 +208,12 @@ export class PortfolioMotionControllerComponent extends BaseElement {
       return;
     }
 
-    const journeyWrap = document.querySelector<HTMLElement>("#journey-wrap");
-    const journeyChapters = Array.from(document.querySelectorAll<HTMLElement>(".journey-chapter"));
-    const journeyGhost = document.querySelector<HTMLElement>("#journey-ghost");
-    const journeyCurrent = document.querySelector<HTMLElement>("#journey-current");
-    const journeySpine = document.querySelector<HTMLElement>("#journey-spine-fill");
     const speakingHeadWrap = document.querySelector<HTMLElement>("#sp-head-wrap");
     const speakingHeadInner = document.querySelector<HTMLElement>("#sp-head-inner");
     const speakingLead = document.querySelector<HTMLElement>("#speaking-title");
     const speakingFills = Array.from(document.querySelectorAll<HTMLElement>("#speaking-title .sp-fill"));
 
     if (
-      !journeyWrap ||
       !speakingHeadWrap ||
       !speakingHeadInner ||
       !speakingLead
@@ -280,29 +222,8 @@ export class PortfolioMotionControllerComponent extends BaseElement {
     }
 
     // Read every layout value before writing styles to avoid layout thrashing.
-    const journeyProgress = this.progressOf(journeyWrap);
     const speakingTop = speakingHeadWrap.getBoundingClientRect().top;
     const speakingProgress = clamp(0.65 - speakingTop / window.innerHeight, 0, 1);
-    const chapterCount = journeyChapters.length;
-    const activeChapter = clamp(Math.floor(journeyProgress * chapterCount), 0, chapterCount - 1);
-
-    if (journeyWrap.hasAttribute("data-pinned")) {
-      const chapterNumber = String(activeChapter + 1).padStart(2, "0");
-      for (const indicator of [journeyGhost, journeyCurrent]) {
-        if (indicator && indicator.textContent !== chapterNumber) indicator.textContent = chapterNumber;
-      }
-      if (journeySpine) journeySpine.style.transform = `scaleX(${journeyProgress})`;
-
-      const steps = journeyWrap.querySelectorAll<HTMLButtonElement>("[data-journey-step]");
-      journeyChapters.forEach((chapter, index) => {
-        const active = index === activeChapter;
-        const step = steps[index];
-        if (active && !step?.hasAttribute("aria-current")) step?.setAttribute("aria-current", "step");
-        if (!active) step?.removeAttribute("aria-current");
-        chapter.toggleAttribute("inert", !active);
-      });
-    }
-
     const speakingFillProgress = speakingProgress * 100;
     const speakingScale = 0.9 + speakingProgress * 0.1;
     speakingFills.forEach((fill) => fill.style.setProperty("--fill-progress", `${speakingFillProgress}%`));

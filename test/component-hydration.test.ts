@@ -128,14 +128,18 @@ it("keeps both hero actions and links the intro and work grid to the Astrology A
   work.dispose();
 });
 
-it("connects career controls to their rendered content", () => {
+it("shows the full career timeline without waiting for scroll events", () => {
   const root = document.createElement("div");
   const journey = render(root, new PortfolioJourneyComponent().render());
-  const steps = [...root.querySelectorAll("[data-journey-step]")];
-  expect(steps).toHaveLength(portfolioContent.journey.length);
-  steps.forEach((step, index) => {
-    const chapter = root.querySelector(`#${step.getAttribute("aria-controls")}`);
-    expect(chapter?.querySelector("h3")?.textContent).toContain(portfolioContent.journey[index]!.title);
+  const chapters = [...root.querySelectorAll("#journey-wrap article")];
+  expect(chapters).toHaveLength(portfolioContent.journey.length);
+  portfolioContent.journey.forEach((chapter, index) => {
+    const article = chapters[index]!;
+    expect(article.id).toBe(`chapter-${index}`);
+    expect(article.querySelector("h3")?.textContent).toContain(chapter.title);
+    for (const value of [chapter.label, chapter.body, chapter.meta]) {
+      expect(article.textContent).toContain(value);
+    }
   });
   journey.dispose();
 });

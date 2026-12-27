@@ -68,6 +68,7 @@ export const portfolioContent = {
       ogDescription: "The requested portfolio page could not be found.",
     } satisfies PageSeoContent,
   },
+  journeyTitle: "Career journey",
   journey: [
     {
       label: "01 · Education",
