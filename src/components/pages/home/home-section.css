@@ -1,5 +1,5 @@
 /* The title, print and reading column share the same edges in every chapter. */
-app-home main > :has(> .home-section) {
+app-home main > :not(portfolio-motion-controller) {
   display: block;
 }
 
@@ -8,7 +8,7 @@ app-home main > :has(> .home-section) {
   grid-template-columns: minmax(0, 1fr);
   align-items: start;
   gap: var(--layout-section-sm);
-  padding-block: var(--layout-section-lg);
+  padding-block: clamp(var(--layout-space-8), 7vw, var(--layout-space-9));
   border-block-start: 1px solid var(--border-color);
   scroll-margin-block-start: var(--layout-nav-h);
 }
@@ -22,7 +22,7 @@ app-home main > :has(> .home-section) {
 
 .home-heading .motion-title {
   margin-block-start: var(--layout-space-3);
-  font-size: clamp(1.85rem, 8.5vw, var(--type-section-size));
+  font-size: clamp(1.625rem, 8.5vw, var(--type-section-size));
   line-height: 1.08;
   max-inline-size: 16ch;
 }
@@ -60,10 +60,6 @@ app-home .footer-eyebrow::before {
   gap: var(--layout-space-4);
 }
 
-.home-intro:empty {
-  display: none;
-}
-
 .home-intro > p,
 .home-body {
   color: var(--muted-color);
@@ -72,15 +68,22 @@ app-home .footer-eyebrow::before {
   text-wrap: pretty;
 }
 
-.home-list > * + * {
-  margin-block-start: var(--layout-space-6);
+.home-list {
+  display: grid;
+  gap: var(--layout-space-6);
+}
+
+.home-list > * {
+  min-inline-size: 0;
   border-block-start: 1px solid var(--border-color);
-  padding-block-start: var(--layout-space-6);
+  padding-block-start: var(--layout-space-5);
 }
 
 .home-entry {
   display: grid;
   justify-items: start;
+  align-content: start;
+  align-items: start;
   gap: var(--layout-space-3);
 }
 
@@ -120,55 +123,91 @@ app-home .footer-eyebrow::before {
   gap: var(--layout-space-2);
   font-size: var(--type-compact-size);
   text-decoration-thickness: 1px;
+  text-decoration-skip-ink: auto;
 }
 
 .home-section .app-link--text span {
   color: var(--primary-color);
 }
 
-@media (max-width: 57.999rem) {
+/* Headings scroll with their entries. There is no pinned or snapping track. */
+@media (max-width: 45.999rem) {
   .home-section {
     max-inline-size: var(--layout-form-max);
   }
 }
 
-@media (min-width: 58rem) {
-  .home-section {
-    grid-template-columns: 38% minmax(0, 1fr);
-    column-gap: 12%;
+@media (min-width: 46rem) {
+  .home-heading {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    column-gap: 6%;
+    align-content: center;
   }
 
-  .home-heading {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--layout-space-5);
+  .home-heading:has(.home-intro) > div:first-child {
+    align-self: end;
+  }
+
+  .home-heading:has(.home-intro) canvas {
+    grid-row: 1 / 3;
   }
 
   .home-heading .motion-title {
-    font-size: min(4.25vw, var(--type-section-size));
+    font-size: min(4.85vw, var(--type-section-size));
     margin-block-start: var(--layout-space-4);
+    max-inline-size: none;
   }
 
   .home-heading canvas {
-    order: 1;
-    inline-size: min(75%, 36svh);
-    margin-inline-start: -6%;
+    grid-column: 2;
+    justify-self: end;
+    inline-size: min(100%, 19rem);
   }
 
-  .home-list > * + * {
-    margin-block-start: var(--layout-section-sm);
-    padding-block-start: var(--layout-section-sm);
+  .home-intro {
+    grid-column: 1;
+    align-self: start;
   }
 
   .home-intro > p {
     font-size: var(--type-lede-size);
   }
+
+  .home-section > .home-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(var(--layout-space-6), 5vw, var(--layout-space-8));
+  }
+
+  /* Align corresponding lines even when a title or description wraps. */
+  @supports (grid-template-rows: subgrid) {
+    .home-section > .home-list {
+      row-gap: var(--layout-space-3);
+    }
+
+    .home-section > .home-list > :is(.work-card, .journey-chapter, .topic, .dispatch-story),
+    portfolio-services .home-list > .home-entry {
+      grid-row: span var(--entry-rows, 4);
+      grid-template-rows: subgrid;
+      padding-block: var(--layout-space-6);
+    }
+
+    portfolio-work {
+      --entry-rows: 5;
+    }
+
+    portfolio-services {
+      --entry-rows: 2;
+    }
+
+    .home-list > .sp-invite {
+      margin-block-start: var(--layout-space-3);
+    }
+  }
 }
 
-/* Short viewports need to scroll past the whole introduction. */
-@media (min-width: 58rem) and (min-height: 48rem) {
-  .home-heading {
-    position: sticky;
-    inset-block-start: calc(var(--layout-nav-h) + var(--layout-section-sm));
+@media (min-width: 70rem) {
+  :is(portfolio-work, portfolio-dispatch) .home-section > .home-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -178,7 +217,6 @@ app-home .footer-eyebrow::before {
   }
 
   .home-heading {
-    position: static;
     grid-template-columns: 1fr;
   }
 }
