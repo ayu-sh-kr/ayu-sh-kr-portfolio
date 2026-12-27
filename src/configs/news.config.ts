@@ -70,12 +70,12 @@ export const newsNotes: readonly NewsNote[] = [
   {
     slug: "kite-kafka-cli-benchmark",
     date: "2026-12-27",
-    title: "Kite 0.6.2 vs kcat and Kafka CLI: one-million-record benchmark",
-    summary: "On an Apple M4, Kite consumed one million Kafka records in 0.68 seconds. Compare Zig, kcat and the Java Kafka CLI, plus compact headers, virtual threads, GC tuning and a buffered Java 25 AOT client.",
+    title: "Kite reads 100 Kafka records before kcat prints its first",
+    summary: "Kite 0.6.2 raced through short Kafka reads on an Apple M4. At one million records, kcat caught up, and a buffered Java client exposed the cost of console output.",
     kind: "infra",
     document: "/news/kite-kafka-cli-benchmark.md",
     keywords: ["Kite 0.6.2", "Kite Kafka CLI", "Kite vs kcat", "Kafka console consumer benchmark", "Kafka CLI startup time", "Kafka CLI memory usage", "Zig Kafka client", "Apple Silicon Kafka benchmark", "Kafka producer throughput", "Java 25 AOT cache Kafka", "Kafka Java client performance", "Kafka virtual threads", "Java compact object headers"],
-    minutes: 7.6,
+    minutes: 6.9,
     reference: {label: "Kite 0.6.2 release notes", href: "https://github.com/addisonhuddy/kite/releases/tag/v0.6.2"},
   },
   {
