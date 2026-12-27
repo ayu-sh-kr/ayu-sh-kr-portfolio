@@ -1,31 +1,22 @@
-import {TemplateResult, html} from "@ayu-sh-kr/dota-wrap/rendering";
+import { html, type TemplateResult } from "@ayu-sh-kr/dota-wrap/rendering";
 import { BaseElement, Component } from "@ayu-sh-kr/dota-wrap/core";
 import { portfolioContent } from "@app/data/portfolio-content.ts";
+import { homeHeading } from "../../home-heading.ts";
 
-/** Groups the tools used across client and open-source work. */
-@Component({
-  selector: "portfolio-skills",
-  shadow: false,
-})
+/** Render the skill groups as a compact, searchable glossary. */
+@Component({ selector: "portfolio-skills", shadow: false })
 export class PortfolioSkillsComponent extends BaseElement {
-  constructor() {
-    super();
-  }
-
-  /** Lists every skill group with its associated technologies. */
+  /** Keep each technology with the group it belongs to. */
   render(): TemplateResult {
     return html`
-      <section id="skills" class="layout-page layout-section" aria-labelledby="skills-title">
-        <header class="layout-stack layout-rail">
-          <p class="motion-eyebrow motion-reveal">Skills</p>
-          <h2 id="skills-title" class="motion-title motion-reveal">Tools I work with</h2>
-        </header>
+      <section id="skills" class="layout-page home-section" aria-labelledby="skills-title">
+        ${homeHeading("skills-title", "Skills", "Tools I work with", "waves")}
         <dl class="skills-list">
-          ${portfolioContent.skills.map((group) => html`
+          ${portfolioContent.skills.map(group => html`
             <div class="skill-group motion-reveal">
               <dt>${group.name}</dt>
-              <dd class="layout-row layout-row-tight">
-                ${group.items.map((item) => html`<span class="motion-chip">${item}</span>`)}
+              <dd class="home-meta">
+                ${group.items.map(item => html`<span>${item}</span>`)}
               </dd>
             </div>
           `)}

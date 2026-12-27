@@ -170,7 +170,7 @@ it("keeps all topics, skills, services and contact methods available", () => {
   talks.dispose();
 
   const skills = render(root, new PortfolioSkillsComponent().render());
-  const items = [...root.querySelectorAll("dd .motion-chip")].map((chip) => chip.textContent);
+  const items = [...root.querySelectorAll("dd span")].map((chip) => chip.textContent);
   expect(items).toEqual(portfolioContent.skills.flatMap((group) => [...group.items]));
   skills.dispose();
 
