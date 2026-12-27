@@ -4,14 +4,14 @@ portfolio-skills {
 
 portfolio-skills #skills {
   display: grid;
-  gap: var(--layout-space-7);
+  gap: var(--layout-space-6);
 }
 
 portfolio-skills .skill-group {
   display: grid;
   align-items: baseline;
   gap: var(--layout-space-3);
-  padding-block: var(--layout-space-5);
+  padding-block: var(--layout-space-4);
   border-block-start: 1px solid var(--border-color);
 }
 
@@ -29,6 +29,12 @@ portfolio-skills .motion-chip {
 @media (min-width: 40rem) {
   portfolio-skills .skill-group {
     grid-template-columns: 12rem minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 58rem) {
+  portfolio-skills .skills-list {
+    margin-block-start: var(--layout-space-8);
   }
 }
 
