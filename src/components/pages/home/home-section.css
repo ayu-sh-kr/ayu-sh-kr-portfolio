@@ -1,0 +1,194 @@
+/* The title, print and reading column share the same edges in every chapter. */
+app-home main > :has(> .home-section) {
+  display: block;
+}
+
+.home-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--layout-section-sm);
+  padding-block: var(--layout-section-lg);
+  border-block-start: 1px solid var(--border-color);
+  scroll-margin-block-start: var(--layout-nav-h);
+}
+
+.home-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 31%;
+  align-items: center;
+  gap: var(--layout-space-5) var(--layout-space-2);
+}
+
+.home-heading .motion-title {
+  margin-block-start: var(--layout-space-3);
+  font-size: clamp(1.85rem, 8.5vw, var(--type-section-size));
+  line-height: 1.08;
+  max-inline-size: 16ch;
+}
+
+.home-heading .motion-eyebrow,
+app-home .footer-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--layout-space-3);
+  font-size: var(--type-label-size);
+}
+
+.home-heading .motion-eyebrow::before,
+app-home .footer-eyebrow::before {
+  content: "";
+  inline-size: var(--layout-space-5);
+  block-size: 2px;
+  background: var(--primary-color);
+}
+
+.home-heading canvas {
+  inline-size: 100%;
+  color: var(--primary-color);
+  pointer-events: none;
+}
+
+.home-heading canvas:not([data-painted]) {
+  visibility: hidden;
+}
+
+.home-intro {
+  display: grid;
+  grid-column: 1 / -1;
+  justify-items: start;
+  gap: var(--layout-space-4);
+}
+
+.home-intro:empty {
+  display: none;
+}
+
+.home-intro > p,
+.home-body {
+  color: var(--muted-color);
+  line-height: var(--type-lede-leading);
+  max-inline-size: 56ch;
+  text-wrap: pretty;
+}
+
+.home-list > * + * {
+  margin-block-start: var(--layout-space-6);
+  border-block-start: 1px solid var(--border-color);
+  padding-block-start: var(--layout-space-6);
+}
+
+.home-entry {
+  display: grid;
+  justify-items: start;
+  gap: var(--layout-space-3);
+}
+
+.home-entry :is(h3, h4) {
+  font-weight: var(--type-card-title-weight);
+  font-size: clamp(1.25rem, 1rem + 0.8vw, 1.75rem);
+  line-height: 1.25;
+  letter-spacing: var(--type-card-title-tracking);
+  text-wrap: pretty;
+}
+
+.home-label,
+.home-meta {
+  font-size: var(--type-compact-size);
+  line-height: var(--type-compact-leading);
+  text-wrap: pretty;
+}
+
+.home-label {
+  color: var(--primary-color-strong);
+  font-weight: var(--type-control-weight);
+}
+
+.home-meta {
+  color: var(--muted-color);
+}
+
+.home-meta > span + span::before {
+  content: " · ";
+  white-space: pre;
+}
+
+.home-section .app-link--text {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: calc(var(--layout-space-6) + var(--layout-space-3));
+  gap: var(--layout-space-2);
+  font-size: var(--type-compact-size);
+  text-decoration-thickness: 1px;
+}
+
+.home-section .app-link--text span {
+  color: var(--primary-color);
+}
+
+@media (max-width: 57.999rem) {
+  .home-section {
+    max-inline-size: var(--layout-form-max);
+  }
+}
+
+@media (min-width: 58rem) {
+  .home-section {
+    grid-template-columns: 38% minmax(0, 1fr);
+    column-gap: 12%;
+  }
+
+  .home-heading {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--layout-space-5);
+  }
+
+  .home-heading .motion-title {
+    font-size: min(4.25vw, var(--type-section-size));
+    margin-block-start: var(--layout-space-4);
+  }
+
+  .home-heading canvas {
+    order: 1;
+    inline-size: min(75%, 36svh);
+    margin-inline-start: -6%;
+  }
+
+  .home-list > * + * {
+    margin-block-start: var(--layout-section-sm);
+    padding-block-start: var(--layout-section-sm);
+  }
+
+  .home-intro > p {
+    font-size: var(--type-lede-size);
+  }
+}
+
+/* Short viewports need to scroll past the whole introduction. */
+@media (min-width: 58rem) and (min-height: 48rem) {
+  .home-heading {
+    position: sticky;
+    inset-block-start: calc(var(--layout-nav-h) + var(--layout-section-sm));
+  }
+}
+
+@media (forced-colors: active), print {
+  .home-heading canvas {
+    display: none;
+  }
+
+  .home-heading {
+    position: static;
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-section .app-link--text span {
+    transition: translate 220ms ease;
+  }
+
+  .home-section .app-link--text:is(:hover, :focus-visible) span {
+    translate: var(--layout-space-1);
+  }
+}
