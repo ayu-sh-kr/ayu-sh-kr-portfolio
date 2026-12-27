@@ -69,6 +69,11 @@ export class PortfolioHeroComponent extends BaseElement {
               >${hero.secondaryCta.label}</a
             >
           </div>
+          <nav class="hero-sections layout-row" aria-label="${hero.sectionNav.label}">
+            ${hero.sectionNav.links.map(link => html`
+              <a class="app-link app-link--nav" href="${link.href}">${link.label}</a>
+            `)}
+          </nav>
         </div>
       </section>
     `;

@@ -128,6 +128,19 @@ it("keeps both hero actions and links the intro and work grid to the Astrology A
   work.dispose();
 });
 
+it("links each introductory shortcut to an existing homepage section", () => {
+  const root = document.createElement("div");
+  render(root, new PortfolioHeroComponent().render());
+  const shortcuts = [...root.querySelectorAll(".hero-sections a")].map(link => link.getAttribute("href"));
+  const sections = [PortfolioJourneyComponent, PortfolioSkillsComponent, PortfolioServicesComponent, PortfolioSpeakingComponent];
+  expect(shortcuts).toHaveLength(sections.length);
+  sections.forEach((Component, index) => {
+    const section = document.createElement("div");
+    render(section, new Component().render());
+    expect(shortcuts[index]).toBe(`#${section.querySelector("section")?.id}`);
+  });
+});
+
 it("shows the full career timeline without waiting for scroll events", () => {
   const root = document.createElement("div");
   const journey = render(root, new PortfolioJourneyComponent().render());

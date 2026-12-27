@@ -37,8 +37,19 @@ portfolio-hero .hero-summary .app-link {
   white-space: nowrap;
 }
 
-portfolio-hero .hero-actions {
+portfolio-hero .hero-actions,
+portfolio-hero .hero-sections {
   justify-content: center;
+}
+
+portfolio-hero .hero-sections {
+  gap: var(--layout-space-1) var(--layout-space-5);
+  margin-block-start: var(--layout-space-3);
+}
+
+portfolio-hero .hero-sections a:hover {
+  text-decoration: underline;
+  text-underline-offset: var(--layout-space-1);
 }
 
 @media (max-width: 699px) {
@@ -47,7 +58,11 @@ portfolio-hero .hero-actions {
   }
 
   portfolio-hero .hero-actions .app-link {
-    padding-inline: var(--layout-space-2);
+    padding-inline: var(--layout-space-4);
+  }
+
+  portfolio-hero .hero-sections {
+    column-gap: var(--layout-space-4);
   }
 }
 
@@ -58,6 +73,15 @@ portfolio-hero .hero-actions {
 
   portfolio-hero .hero-actions .app-link {
     font-size: var(--type-compact-size);
+    padding-inline: var(--layout-space-2);
+  }
+
+  portfolio-hero .hero-sections {
+    column-gap: var(--layout-space-3);
+  }
+
+  portfolio-hero .hero-sections .app-link {
+    font-size: var(--type-eyebrow-size);
   }
 }
 
@@ -84,7 +108,8 @@ portfolio-hero .hero-actions {
     margin-inline: 0;
   }
 
-  portfolio-hero .hero-actions {
+  portfolio-hero .hero-actions,
+  portfolio-hero .hero-sections {
     justify-content: start;
   }
 }

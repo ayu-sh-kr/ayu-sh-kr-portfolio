@@ -58,6 +58,15 @@ export const portfolioContent = {
     ],
     primaryCta: { label: "View selected work", href: "#work-wrap" },
     secondaryCta: { label: "Contact me", href: "#contact" },
+    sectionNav: {
+      label: "Portfolio sections",
+      links: [
+        { label: "Experience", href: "#journey-wrap" },
+        { label: "Skills", href: "#skills" },
+        { label: "Services", href: "#services" },
+        { label: "Speaking", href: "#speaking" },
+      ],
+    },
   },
   error: {
     seo: {
