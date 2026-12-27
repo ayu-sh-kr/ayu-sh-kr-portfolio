@@ -12,6 +12,7 @@ export class PortfolioWorkComponent extends BaseElement {
   /** Start the print after the work index has been rendered. */
   @OnEvent("connected", true)
   connectPrint(): void {
+    if (import.meta.env.SSR) return;
     this.release = startProjectPrints(this);
   }
 

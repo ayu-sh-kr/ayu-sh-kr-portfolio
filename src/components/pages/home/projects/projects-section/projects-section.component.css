@@ -40,7 +40,7 @@ portfolio-work summary {
   display: grid;
   grid-template-columns: var(--work-indent) minmax(0, 1fr) var(--layout-space-5);
   align-items: center;
-  padding-block: var(--layout-space-5);
+  padding-block: clamp(var(--layout-space-4), 2.2svh, var(--layout-space-5));
   cursor: pointer;
   list-style: none;
 }
@@ -123,6 +123,12 @@ portfolio-work .work-description {
 
   portfolio-work .work-description {
     padding-inline-start: 0;
+  }
+}
+
+@media (max-width: 24rem) {
+  portfolio-work .motion-title {
+    font-size: min(var(--type-section-size), 9vw);
   }
 }
 

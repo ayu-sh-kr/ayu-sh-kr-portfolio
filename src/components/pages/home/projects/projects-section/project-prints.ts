@@ -84,25 +84,38 @@ export function startProjectPrints(section: HTMLElement): () => void {
   const canvas = section.querySelector("canvas");
   if (!canvas || typeof IntersectionObserver === "undefined") return () => {};
   let stop: (() => void) | undefined;
+  const compact = window.matchMedia("(max-width: 51.999rem)");
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)");
   let activeTitle = "";
 
   /** Repaint even when reduced motion disables the frame loop. */
   const selectPrint = () => {
     const title = section.querySelector("details[open] h3")?.textContent?.trim();
     if (!title || title === activeTitle) return;
+    const previous = studies[activeTitle];
     activeTitle = title;
     const study = studies[title] ?? layers;
     stop?.();
     stop = animateHalftone(canvas, (context, phase) => {
       const { width, height } = canvas;
-      const pitch = width / 86;
+      // Coarser screens keep the small mobile illustration from aliasing.
+      const columns = compact.matches ? 36 : 86;
+      const pitch = width / columns;
+      const rows = Math.round(height / pitch);
       context.clearRect(0, 0, width, height);
       context.beginPath();
-      for (let row = 0; row < 64; row++) {
+      for (let row = 0; row < rows; row++) {
         const y = pitch * (row + 0.5);
-        for (let column = 0; column < 86; column++) {
+        for (let column = 0; column < columns; column++) {
           const x = pitch * (column + (row % 2) / 2);
-          const shade = study((x - width / 2) / (height / 2), 2 * y / height - 1, phase);
+          const u = (2 * x - width) / height;
+          const v = 2 * y / height - 1;
+          let shade = study(u, v, phase);
+          // Hand the dot field to the next project from left to right.
+          if (previous && !still.matches && phase < 0.4) {
+            const mix = Math.min(1, Math.max(0, phase * 5 - x / width));
+            shade = shade * mix + previous(u, v, phase) * (1 - mix);
+          }
           if (shade <= 0) continue;
           const radius = pitch * 0.47 * Math.min(1, shade);
           context.moveTo(x + radius, y);
