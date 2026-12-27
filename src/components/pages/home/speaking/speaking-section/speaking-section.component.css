@@ -1,76 +1,27 @@
-/* Home-page speaking section; owns the pinned headline reveal and topic-card surface. */
+/* Keep the speaking headline, session formats and topics in one reading flow. */
 portfolio-speaking {
   display: block;
 }
 
-#speaking {
-  position: relative;
-}
-
-#sp-head-wrap {
-  position: relative;
-  height: 136svh;
-}
-
-#sp-head-stage {
-  position: sticky;
-  top: 0;
-  display: flex;
-  height: 100vh;
-  height: 100svh;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  overflow: hidden;
-}
-
 #sp-head-inner {
-  width: 100%;
   display: grid;
-  align-items: center;
-  gap: var(--layout-space-6);
-  will-change: transform;
+  align-items: end;
+  gap: var(--layout-space-5);
+  margin-block-end: var(--layout-space-6);
 }
 
 .sp-lead {
-  max-width: 16ch;
-  font-size: clamp(2.25rem, 5vw, 4.5rem);
-  font-weight: 700;
-  letter-spacing: -0.035em;
-  line-height: 1.04;
-  transform-origin: left center;
-  will-change: transform;
-}
-
-.sp-fill {
-  color: transparent;
-  background-image: linear-gradient(
-    90deg,
-    var(--foreground-color) 0%,
-    var(--foreground-color) calc(var(--fill-progress, 100%) - 6%),
-    var(--primary-color) calc(var(--fill-progress, 100%) - 6%),
-    var(--primary-color) var(--fill-progress, 100%),
-    color-mix(in srgb, var(--foreground-color) 14%, transparent) var(--fill-progress, 100%),
-    color-mix(in srgb, var(--foreground-color) 14%, transparent) 100%
-  );
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  font-size: var(--type-section-size);
+  font-weight: var(--type-section-weight);
+  letter-spacing: var(--type-section-tracking);
+  line-height: var(--type-section-leading);
+  text-wrap: balance;
 }
 
 .sp-sub {
-  max-width: 34rem;
+  max-inline-size: 54ch;
   text-wrap: pretty;
   color: var(--muted-color);
-  font-size: clamp(1rem, 2vw, 1.2rem);
-  line-height: 1.6;
-  opacity: 1;
-  transition: opacity 600ms ease, transform 600ms ease;
-}
-
-#sp-head-inner.is-entering :is(.sp-sub, .sp-proof) {
-  opacity: 0;
-  transform: translateY(0.75rem);
 }
 
 .sp-proof {
@@ -78,13 +29,11 @@ portfolio-speaking {
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.5rem 1.1rem;
-  margin-top: 1.4rem;
+  margin-block-start: var(--layout-space-4);
   color: var(--muted-color);
   font-size: 0.9rem;
   font-weight: 500;
   letter-spacing: 0.01em;
-  opacity: 1;
-  transition: opacity 600ms ease 100ms, transform 600ms ease 100ms;
 }
 
 .sp-proof li {
@@ -99,13 +48,19 @@ portfolio-speaking {
   }
 }
 
+@media (min-width: 58rem) {
+  #sp-head-inner > :last-child {
+    padding-block-start: var(--layout-space-8);
+  }
+}
+
 .topic {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--layout-space-4);
+  gap: var(--layout-space-3);
   overflow: hidden;
-  padding: var(--layout-pad-card);
+  padding: var(--layout-space-5);
   border: 1px solid var(--border-color);
   border-radius: var(--layout-radius-lg);
   background: var(--surface-color);
@@ -205,38 +160,6 @@ portfolio-speaking {
 }
 
 @media (prefers-reduced-motion: reduce), (max-width: 51.99rem), (max-height: 37.99rem), (forced-colors: active) {
-  #sp-head-wrap {
-    height: auto;
-  }
-
-  #sp-head-stage {
-    position: static;
-    display: block;
-    height: auto;
-    overflow: visible;
-    padding-block-end: var(--layout-space-7);
-  }
-
-  #sp-head-inner {
-    transform: none !important;
-  }
-
-  #sp-head-inner.is-entering :is(.sp-sub, .sp-proof) {
-    opacity: 1;
-    transform: none;
-  }
-
-  .sp-lead {
-    font-size: var(--type-section-size);
-    transform: none !important;
-  }
-
-  .sp-fill {
-    color: var(--foreground-color);
-    background: none;
-    -webkit-text-fill-color: var(--foreground-color);
-  }
-
   .topic,
   .topic-arrow {
     transition: none;

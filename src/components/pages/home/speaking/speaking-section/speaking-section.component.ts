@@ -220,24 +220,18 @@ export class PortfolioSpeakingComponent extends BaseElement {
 
     return html`
       <section id="speaking" class="layout-section" aria-labelledby="speaking-title">
-        <div id="sp-head-wrap">
-          <div id="sp-head-stage">
-            <div id="sp-head-inner" class="layout-page">
-              <div>
-                <p class="motion-eyebrow mb-5">${speaking.eyebrow}</p>
-                <h2 id="speaking-title" class="sp-lead">
-                  <span class="sp-fill">${speaking.headline}</span>
-                </h2>
-              </div>
-              <div>
-                <p class="sp-sub">${speaking.summary}</p>
-                <ul class="sp-proof">
-                  ${speaking.formats.map((format) => html`<li>${format}</li>`)}
-                </ul>
-              </div>
-            </div>
+        <header id="sp-head-inner" class="layout-page">
+          <div>
+            <p class="motion-eyebrow mb-4">${speaking.eyebrow}</p>
+            <h2 id="speaking-title" class="sp-lead">${speaking.headline}</h2>
           </div>
-        </div>
+          <div>
+            <p class="sp-sub">${speaking.summary}</p>
+            <ul class="sp-proof">
+              ${speaking.formats.map((format) => html`<li>${format}</li>`)}
+            </ul>
+          </div>
+        </header>
 
         <div class="speaking-content layout-page">
           <div class="sp-topics layout-grid-2">
