@@ -5,7 +5,7 @@ import { portfolioContent } from "@app/data/portfolio-content.ts";
 /**
  * Renders the services section that describes the kinds of outcomes the author
  * delivers. It is a pure home-page section: the authored service list supplies
- * the cards, and no runtime setup or event handling is required here.
+ * the rows, and no runtime setup or event handling is required here.
  *
  * Selector: `portfolio-services`.
  */
@@ -28,7 +28,7 @@ export class PortfolioServicesComponent extends BaseElement {
     return html`
       <section
         id="services"
-        class="layout-page layout-section border-y border-(--border-color)"
+        class="layout-page layout-section"
         aria-labelledby="services-title"
       >
         <div class="service-heading layout-stack layout-stack-sm">
@@ -37,23 +37,23 @@ export class PortfolioServicesComponent extends BaseElement {
             ${services.title}
           </h2>
           <p class="motion-reveal max-w-xl leading-7 text-(--muted-color)">${services.summary}</p>
+          <a class="app-link app-link--text motion-reveal" href="/pricing/">
+            See pricing and project options <span aria-hidden="true">→</span>
+          </a>
         </div>
-        <div class="service-grid layout-grid-2">
+        <div class="service-grid">
           ${services.items.map(
             (service) => html`
               <article class="service-row motion-reveal">
                 <span class="motion-eyebrow">${service.number}</span>
-                <div class="layout-stack layout-stack-sm">
-                  <h3 class="text-2xl font-semibold leading-tight tracking-[-0.02em]">${service.title}</h3>
+                <div class="layout-stack layout-stack-xs">
+                  <h3>${service.title}</h3>
                   <p class="leading-7 text-(--muted-color)">${service.body}</p>
                 </div>
               </article>
             `
           )}
         </div>
-        <a class="app-link app-link--text motion-reveal" href="/pricing/">
-          See pricing and project options <span aria-hidden="true">→</span>
-        </a>
       </section>
     `;
   }
