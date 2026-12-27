@@ -1,4 +1,4 @@
-import { connectHomeTabs } from "./home-tabs.ts";
+import { startSectionPrints } from "../../section-prints.ts";
 import { BaseElement, Component } from "@ayu-sh-kr/dota-wrap/core";
 import { OnEvent } from "@ayu-sh-kr/dota-wrap/event";
 
@@ -13,7 +13,8 @@ import { OnEvent } from "@ayu-sh-kr/dota-wrap/event";
 export class PortfolioMotionControllerComponent extends BaseElement {
   private revealObserver: IntersectionObserver | null = null;
   private motionPreference: MediaQueryList | null = null;
-  private releaseTabs?: () => void;
+  private releasePrints?: () => void;
+  private fragmentFrame?: number;
 
   constructor() {
     super();
@@ -22,13 +23,17 @@ export class PortfolioMotionControllerComponent extends BaseElement {
   /** Resolve incoming fragments after the route's lazy components have rendered. */
   @OnEvent("connected", true)
   initializeMotion(): void {
-    // Static output must expose every panel, even if hydration never runs.
-    if (import.meta.env.SSR) return;
+    const root = this.parentElement;
+    if (import.meta.env.SSR || !root) return;
     this.motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
     this.motionPreference.addEventListener("change", this.setupReveals);
     this.setupReveals();
 
-    if (this.parentElement) this.releaseTabs = connectHomeTabs(this.parentElement);
+    this.releasePrints = startSectionPrints(root);
+    this.fragmentFrame = requestAnimationFrame(() => {
+      const target = document.getElementById(window.location.hash.slice(1));
+      if (target && root.contains(target)) target.scrollIntoView({ behavior: "instant" });
+    });
   }
 
   /** Stop watching the old route when navigating away or reconnecting. */
@@ -38,8 +43,9 @@ export class PortfolioMotionControllerComponent extends BaseElement {
     this.motionPreference = null;
     this.revealObserver?.disconnect();
     this.revealObserver = null;
-    this.releaseTabs?.();
-    this.releaseTabs = undefined;
+    this.releasePrints?.();
+    this.releasePrints = undefined;
+    if (this.fragmentFrame !== undefined) cancelAnimationFrame(this.fragmentFrame);
   }
 
   /** Reveal each section once. A motion preference change never hides content already seen. */
