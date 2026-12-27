@@ -1,31 +1,22 @@
-/*
- * Home-only print texture. Dot diameter varies in the SVG alpha mask, while
- * semantic ink and accent colors come from the active light/dark palette.
- * Keep body copy and controls off the dense part of the texture.
- */
-app-home {
-  --home-halftone-field: url("/images/home-halftone.svg");
-}
-
-/* Keep the same theme-aware ink for the static fallback and animated dots. */
+/* Print only inside the portrait frame. No texture crosses the reading column. */
 app-home .hero-art canvas {
   position: absolute;
-  inset-inline-start: 50%;
-  inset-block-start: 42%;
+  inset-inline-start: 46%;
+  inset-block-start: 45%;
   translate: -50% -50%;
-  rotate: -12deg;
-  inline-size: 148%;
+  inline-size: 155%;
   max-inline-size: none;
   aspect-ratio: 1;
   color: var(--primary-color);
-  opacity: 0.78;
+  opacity: 0.72;
   pointer-events: none;
   z-index: var(--layout-z-under);
 }
 
+/* A static, theme-aware screen also works in prerendered HTML without JS. */
 app-home .hero-art canvas:not([data-painted]) {
   background: currentColor;
-  mask: var(--home-halftone-field) center / contain no-repeat;
+  mask: url("/images/home-halftone.svg") center / contain no-repeat;
 }
 
 @media (forced-colors: active) {

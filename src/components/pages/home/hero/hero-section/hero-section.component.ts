@@ -37,7 +37,7 @@ export class PortfolioHeroComponent extends BaseElement {
     const { hero } = portfolioContent;
 
     return html`
-      <div id="hero-wrap" class="layout-hero-pin-wrap layout-hero-pin-wrap--long">
+      <div id="hero-wrap" class="layout-hero-pin-wrap">
         <section class="layout-hero-pin-stage hero-stage" aria-labelledby="hero-title">
           <div id="hero-inner" class="layout-page hero-intro">
             <div class="hero-art">
@@ -69,8 +69,8 @@ export class PortfolioHeroComponent extends BaseElement {
                 <a class="app-link app-link--button app-link--ink" href="${hero.primaryCta.href}"
                   >${hero.primaryCta.label}</a
                 >
-                <a class="app-link app-link--button app-link--ghost" href="${hero.secondaryCta.href}"
-                  >${hero.secondaryCta.label}</a
+                <a class="app-link app-link--text" href="${hero.secondaryCta.href}"
+                  >${hero.secondaryCta.label} <span aria-hidden="true">↓</span></a
                 >
               </div>
             </div>
