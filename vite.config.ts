@@ -44,6 +44,7 @@ const showcaseRoutes = [
 ];
 const newsRoutes = [
   "/news/kite-kafka-cli-benchmark",
+  "/news/undroid-run-android-apks-in-browser",
   "/news/freenet-1-0-decentralized-web-apps",
   "/news/tailnative-go-macos-tailwind",
   "/news/swift-native-android-fabric",
