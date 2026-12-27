@@ -14,7 +14,7 @@ const clamp = (value: number, min: number, max: number): number => Math.min(max,
  *
  * After connection, the controller observes reduced-motion changes, watches the
  * reveal elements, and schedules one animation-frame render for scroll/resize
- * updates. It also maps focused work cards to their horizontal scroll position.
+ * updates.
  * Disconnect cleanup removes observers and cancels pending frames. The component
  * renders no markup; it operates on the sections already composed by the page.
  *
@@ -73,33 +73,14 @@ export class PortfolioMotionControllerComponent extends BaseElement {
   /** Pin only when every panel fits below the fixed navigation. */
   private sizeTracks(): void {
     const journey = document.getElementById("journey-wrap");
-    const work = document.getElementById("work-wrap");
     const wide = window.matchMedia("(min-width: 52rem) and (min-height: 38rem)").matches;
-    const tall = window.matchMedia("(min-width: 24rem) and (min-height: 46rem)").matches;
     journey?.toggleAttribute("data-pinned", wide && !this.reducedMotion);
-    work?.toggleAttribute("data-pinned", (wide || tall) && !this.reducedMotion);
 
     const content = journey?.querySelector<HTMLElement>(".journey-content");
     if (journey?.hasAttribute("data-pinned") && content && content.offsetHeight > window.innerHeight * 0.8) {
       journey.removeAttribute("data-pinned");
     }
 
-    const stage = document.getElementById("work-stage");
-    const rail = document.getElementById("work-rail");
-    if (work?.hasAttribute("data-pinned") && stage && rail) {
-      const heading = stage.querySelector<HTMLElement>(".work-heading");
-      const controls = stage.querySelector<HTMLElement>(".work-controls");
-      if (heading && controls) {
-        const style = getComputedStyle(stage);
-        const required = heading.offsetHeight + rail.offsetHeight + controls.offsetHeight
-          + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom) + 2 * parseFloat(style.rowGap);
-        if (required > stage.clientHeight || rail.scrollWidth <= stage.clientWidth) {
-          work.removeAttribute("data-pinned");
-        }
-      }
-    }
-
-    if (!work?.hasAttribute("data-pinned")) rail?.style.removeProperty("transform");
     if (!journey?.hasAttribute("data-pinned")) {
       journey?.querySelectorAll<HTMLElement>(".journey-chapter").forEach((chapter) => {
         chapter.removeAttribute("inert");
@@ -149,43 +130,18 @@ export class PortfolioMotionControllerComponent extends BaseElement {
     this.scheduleRender();
   };
 
-  /**
-   * Scrolls a focused work card into the matching horizontal position so keyboard
-   * users can follow the same project sequence as pointer users.
-   */
-  @DocumentListener({ event: "focusin" })
-  private scrollToFocusedWorkCard(event: FocusEvent): void {
-    if (this.reducedMotion) {
-      return;
-    }
-
-    const card = (event.target as HTMLElement | null)?.closest<HTMLElement>(".work-card");
-    const workWrap = document.querySelector<HTMLElement>("#work-wrap");
-    const workRail = document.querySelector<HTMLElement>("#work-rail");
-    if (!card || !workWrap?.hasAttribute("data-pinned") || !workRail) {
-      return;
-    }
-
-    if (!event.target || !(event.target as HTMLElement).matches(":focus-visible")) return;
-    const distance = workRail.scrollWidth - workWrap.clientWidth;
-    if (distance <= 0) return;
-
-    const center = card.offsetLeft + card.offsetWidth / 2 - workWrap.clientWidth / 2;
-    this.seekTrack(workWrap, center / distance);
-  }
-
-  /** Converts a chapter or rail position into the same page offset used on scroll. */
+  /** Converts a chapter position into the same page offset used on scroll. */
   private seekTrack(wrapper: HTMLElement, progress: number): void {
     const start = window.scrollY + wrapper.getBoundingClientRect().top;
     const travel = wrapper.offsetHeight - window.innerHeight;
     window.scrollTo({ top: start + travel * clamp(progress, 0, 1), behavior: "instant" });
   }
 
-  /** Jump to a milestone or advance by one card while keeping focus on the control. */
+  /** Jump to a milestone or Dispatch story while keeping focus on the control. */
   @DocumentListener({ event: "click" })
   private moveTrack(event: MouseEvent): void {
     const button = (event.target as Element | null)?.closest<HTMLButtonElement>(
-      "[data-journey-step], [data-work-direction], [data-dispatch-step]",
+      "[data-journey-step], [data-dispatch-step]",
     );
     if (!button || button.getAttribute("aria-disabled") === "true") return;
     if (button.dataset.dispatchStep !== undefined) {
@@ -196,19 +152,8 @@ export class PortfolioMotionControllerComponent extends BaseElement {
     const wrapper = button.closest<HTMLElement>("[data-pinned]");
     if (!wrapper) return;
 
-    if (button.dataset.journeyStep !== undefined) {
-      const count = wrapper.querySelectorAll("[data-journey-step]").length;
-      this.seekTrack(wrapper, (Number(button.dataset.journeyStep) + 0.5) / count);
-      return;
-    }
-
-    const rail = wrapper.querySelector<HTMLElement>("#work-rail");
-    const card = rail?.querySelector<HTMLElement>(".work-card");
-    if (!rail || !card) return;
-    const step = card.offsetWidth + parseFloat(getComputedStyle(rail).columnGap);
-    const distance = rail.scrollWidth - wrapper.clientWidth;
-    if (distance <= 0) return;
-    this.seekTrack(wrapper, this.progressOf(wrapper) + Number(button.dataset.workDirection) * step / distance);
+    const count = wrapper.querySelectorAll("[data-journey-step]").length;
+    this.seekTrack(wrapper, (Number(button.dataset.journeyStep) + 0.5) / count);
   }
 
   /** Lets keyboard and pointer users select the same panel positions as scrolling. */
@@ -320,9 +265,6 @@ export class PortfolioMotionControllerComponent extends BaseElement {
     const journeyGhost = document.querySelector<HTMLElement>("#journey-ghost");
     const journeyCurrent = document.querySelector<HTMLElement>("#journey-current");
     const journeySpine = document.querySelector<HTMLElement>("#journey-spine-fill");
-    const workWrap = document.querySelector<HTMLElement>("#work-wrap");
-    const workStage = document.querySelector<HTMLElement>("#work-stage");
-    const workRail = document.querySelector<HTMLElement>("#work-rail");
     const speakingHeadWrap = document.querySelector<HTMLElement>("#sp-head-wrap");
     const speakingHeadInner = document.querySelector<HTMLElement>("#sp-head-inner");
     const speakingLead = document.querySelector<HTMLElement>("#speaking-title");
@@ -330,9 +272,6 @@ export class PortfolioMotionControllerComponent extends BaseElement {
 
     if (
       !journeyWrap ||
-      !workWrap ||
-      !workStage ||
-      !workRail ||
       !speakingHeadWrap ||
       !speakingHeadInner ||
       !speakingLead
@@ -342,10 +281,8 @@ export class PortfolioMotionControllerComponent extends BaseElement {
 
     // Read every layout value before writing styles to avoid layout thrashing.
     const journeyProgress = this.progressOf(journeyWrap);
-    const workProgress = this.progressOf(workWrap);
     const speakingTop = speakingHeadWrap.getBoundingClientRect().top;
     const speakingProgress = clamp(0.65 - speakingTop / window.innerHeight, 0, 1);
-    const railDistance = Math.max(0, workRail.scrollWidth - workStage.clientWidth);
     const chapterCount = journeyChapters.length;
     const activeChapter = clamp(Math.floor(journeyProgress * chapterCount), 0, chapterCount - 1);
 
@@ -363,17 +300,6 @@ export class PortfolioMotionControllerComponent extends BaseElement {
         if (active && !step?.hasAttribute("aria-current")) step?.setAttribute("aria-current", "step");
         if (!active) step?.removeAttribute("aria-current");
         chapter.toggleAttribute("inert", !active);
-      });
-    }
-
-    if (workWrap.hasAttribute("data-pinned")) {
-      workRail.style.transform = `translate3d(${-workProgress * railDistance}px, 0, 0)`;
-      workWrap.style.setProperty("--work-progress", String(workProgress));
-      workWrap.querySelectorAll<HTMLButtonElement>("[data-work-direction]").forEach((button) => {
-        const atEdge = Number(button.dataset.workDirection) < 0 ? workProgress <= 0.001 : workProgress >= 0.999;
-        if (button.getAttribute("aria-disabled") !== String(atEdge)) {
-          button.setAttribute("aria-disabled", String(atEdge));
-        }
       });
     }
 

@@ -110,7 +110,7 @@ it("keeps all homepage sections between the shared header and footer", () => {
   view.dispose();
 });
 
-it("keeps both hero actions and links the intro and work rail to the Astrology API case study", () => {
+it("keeps both hero actions and links the intro and work grid to the Astrology API case study", () => {
   const root = document.createElement("div");
   const hero = render(root, new PortfolioHeroComponent().render());
   expect(root.querySelector("#hero-inner img")?.getAttribute("src")).toBe("/images/ayush-seated.webp");
@@ -120,7 +120,7 @@ it("keeps both hero actions and links the intro and work rail to the Astrology A
   hero.dispose();
 
   const work = render(root, new PortfolioWorkComponent().render());
-  const cards = [...root.querySelectorAll("#work-rail .work-card")];
+  const cards = [...root.querySelectorAll("#work-wrap .work-card")];
   expect(cards.map((card) => card.querySelector("h3")?.textContent?.trim())).toEqual([
     "Dota Wrap", "Astrology API", "Sacrena", "Production AI agents", "Webingo", "Work with me",
   ]);
@@ -128,7 +128,7 @@ it("keeps both hero actions and links the intro and work rail to the Astrology A
   work.dispose();
 });
 
-it("connects career and work controls to their rendered content", () => {
+it("connects career controls to their rendered content", () => {
   const root = document.createElement("div");
   const journey = render(root, new PortfolioJourneyComponent().render());
   const steps = [...root.querySelectorAll("[data-journey-step]")];
@@ -138,9 +138,21 @@ it("connects career and work controls to their rendered content", () => {
     expect(chapter?.querySelector("h3")?.textContent).toContain(portfolioContent.journey[index]!.title);
   });
   journey.dispose();
+});
 
+it("keeps project details, tags and actions available without stepping through a rail", () => {
+  const root = document.createElement("div");
   const work = render(root, new PortfolioWorkComponent().render());
-  expect(root.querySelectorAll('button[aria-controls="work-rail"]')).toHaveLength(2);
+  const cards = [...root.querySelectorAll(".work-card")];
+  expect(cards).toHaveLength(portfolioContent.work.length);
+  portfolioContent.work.forEach((project, index) => {
+    const card = cards[index]!;
+    expect(card.textContent).toContain(project.body);
+    expect([...card.querySelectorAll(".motion-chip")].map(chip => chip.textContent)).toEqual(project.chips);
+    const link = card.querySelector("a")!;
+    expect(link.getAttribute("href")).toBe(project.link.href);
+    expect(link.getAttribute("target")).toBe(project.link.external ? "_blank" : null);
+  });
   expect(root.querySelector('a[href="/showcase/"]')).not.toBeNull();
   work.dispose();
 });

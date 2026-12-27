@@ -94,10 +94,16 @@ export const portfolioContent = {
       meta: "Freelance · open source · web & product · IST (UTC+5:30)",
     },
   ],
+  workHeading: {
+    eyebrow: "Selected work",
+    title: "Projects I’ve shipped",
+    archive: { label: "All projects", href: "/showcase/" },
+  },
   work: [
     {
       eyebrow: "Open source · maintainer",
       title: "Dota Wrap",
+      mark: "layers",
       body: "I built this site with Dota Wrap, the TypeScript toolkit I maintain for building apps with native web components.",
       chips: ["Web Components", "TypeScript", "Vite"],
       link: { label: "View on npm", href: "https://www.npmjs.com/package/@ayu-sh-kr/dota-wrap", external: true },
@@ -105,6 +111,7 @@ export const portfolioContent = {
     {
       eyebrow: "Melman Labs · Developer API",
       title: "Astrology API",
+      mark: "planet",
       body: "Give the API a birth date, time and place. It returns the planetary positions an app needs to draw a Vedic or Western birth chart.",
       chips: ["HTTP", "JSON", "Astronomy"],
       link: { label: "Read the case study", href: "/showcase/astrology-api/", external: false },
@@ -112,6 +119,7 @@ export const portfolioContent = {
     {
       eyebrow: "Product platform",
       title: "Sacrena",
+      mark: "chat",
       body: "For this dating app, I built sign-in and scheduled notifications, designed the database and managed security and deployments on AWS.",
       chips: ["Product platform", "Kotlin", "AWS", "PostgreSQL", "Redis"],
       link: { label: "Discuss a similar project", href: "#contact", external: false },
@@ -119,6 +127,7 @@ export const portfolioContent = {
     {
       eyebrow: "AI integrations",
       title: "Production AI agents",
+      mark: "network",
       body: "I connect language models to product features and internal tools, with limits on the actions each agent can take.",
       chips: ["Spring AI", "LangChain", "AWS"],
       link: { label: "Ask about AI agents", href: "#contact", external: false },
@@ -126,6 +135,7 @@ export const portfolioContent = {
     {
       eyebrow: "Brand website",
       title: "Webingo",
+      mark: "window",
       body: "I built Webingo’s website and the interfaces visitors use to explore its products, carrying the brand through both.",
       chips: ["Brand website", "Product", "Web"],
       link: { label: "Visit Webingo", href: "https://webingo-frontend-six.vercel.app/", external: true },
@@ -133,6 +143,7 @@ export const portfolioContent = {
     {
       eyebrow: "Freelance",
       title: "Work with me",
+      mark: "plane",
       body: "I build websites, dashboards and event forms, integrate Meta apps and add AI features. I also build the backend that runs them.",
       chips: ["Web & product", "Integrations", "Fixed scope", "Retainer"],
       link: { label: "Tell me about your project", href: "#contact", external: false },
