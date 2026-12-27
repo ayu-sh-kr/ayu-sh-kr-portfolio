@@ -132,3 +132,16 @@ html[data-consent-state="settled"] consent-notice .consent-notice {
     transition: none;
   }
 }
+
+/* Reserve more of the first screen for the homepage introduction on small devices. */
+body:has(app-home) .consent-notice {
+  row-gap: var(--layout-space-2);
+  padding: clamp(var(--layout-space-3), min(3.8vw, 3.5svh), var(--layout-pad-card));
+  border-radius: var(--layout-radius-lg);
+}
+
+body:has(app-home) .consent-notice__description {
+  margin-block-start: var(--layout-space-1);
+  font-size: clamp(var(--type-eyebrow-size), 3.5vw, var(--type-compact-size));
+  line-height: 1.45;
+}
