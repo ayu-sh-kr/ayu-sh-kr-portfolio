@@ -128,19 +128,35 @@ it("keeps both hero actions and links the intro and work rail to the Astrology A
   work.dispose();
 });
 
-it("connects career and work controls to their rendered content", () => {
+it("connects all career milestones and renders every work disclosure with its original links and technologies", () => {
   const root = document.createElement("div");
   const journey = render(root, new PortfolioJourneyComponent().render());
   const steps = [...root.querySelectorAll("[data-journey-step]")];
   expect(steps).toHaveLength(portfolioContent.journey.length);
   steps.forEach((step, index) => {
     const chapter = root.querySelector(`#${step.getAttribute("aria-controls")}`);
-    expect(chapter?.querySelector("h3")?.textContent).toContain(portfolioContent.journey[index]!.title);
+    const entry = portfolioContent.journey[index]!;
+    expect(chapter?.querySelector("h3")?.textContent).toContain(entry.title);
+    expect(chapter?.textContent).toContain(entry.body);
+    expect(chapter?.textContent).toContain(entry.meta);
+    expect(step.textContent).toContain(entry.label);
   });
   journey.dispose();
 
   const work = render(root, new PortfolioWorkComponent().render());
-  expect(root.querySelectorAll('button[aria-controls="work-rail"]')).toHaveLength(2);
+  const items = [...root.querySelectorAll("details[name='selected-work']")];
+  expect(items).toHaveLength(portfolioContent.work.length);
+  portfolioContent.work.forEach((project, index) => {
+    const item = items[index]!;
+    expect(item.hasAttribute("open")).toBe(index === 0);
+    expect(item.querySelector("summary")?.textContent).toContain(project.title);
+    expect(item.textContent).toContain(project.eyebrow);
+    expect(item.textContent).toContain(project.body);
+    expect([...item.querySelectorAll(".motion-chip")].map(chip => chip.textContent)).toEqual(project.chips);
+    const link = item.querySelector("a")!;
+    expect(link.getAttribute("href")).toBe(project.link.href);
+    expect(link.getAttribute("target")).toBe(project.link.external ? "_blank" : null);
+  });
   expect(root.querySelector('a[href="/showcase/"]')).not.toBeNull();
   work.dispose();
 });
