@@ -1,35 +1,26 @@
 import { html, type TemplateResult } from "@ayu-sh-kr/dota-wrap/rendering";
 import { BaseElement, Component } from "@ayu-sh-kr/dota-wrap/core";
 import { portfolioContent } from "@app/data/portfolio-content.ts";
+import { homeHeading } from "../../home-heading.ts";
 
-/** Lead with current work and keep each career chapter directly addressable. */
+/** Keep every career milestone in the document, including in static HTML. */
 @Component({ selector: "portfolio-journey", shadow: false })
 export class PortfolioJourneyComponent extends BaseElement {
-  /** Display all chapters in chronological order until the shared tabs are available. */
+  /** Lead with current work while keeping the original chapter IDs for incoming links. */
   render(): TemplateResult {
-    const { journey } = portfolioContent;
+    const chapters = portfolioContent.journey.map((entry, index) => html`
+      <article id="chapter-${index}" class="journey-chapter home-entry motion-reveal">
+        <p class="home-label">${entry.label}</p>
+        <h3>${entry.title}</h3>
+        <p class="home-body">${entry.body}</p>
+        <p class="home-meta">${entry.meta}</p>
+      </article>
+    `);
 
     return html`
-      <section id="journey-wrap" class="layout-page layout-section motion-reveal" aria-labelledby="journey-title">
-        <h2 id="journey-title" class="motion-eyebrow">Career journey</h2>
-        <div class="journey-index" data-home-tabs data-latest aria-label="Career milestones">
-          ${journey.map((chapter, index) => html`
-            <button type="button" data-journey-step="${index}" aria-controls="chapter-${index}">
-              ${chapter.label}
-            </button>
-          `)}
-        </div>
-        ${journey.map((chapter, index) => html`
-          <article id="chapter-${index}" class="journey-chapter">
-            <div class="journey-ghost" aria-hidden="true">${String(index + 1).padStart(2, "0")}</div>
-            <div class="layout-stack">
-              <p class="journey-label motion-eyebrow">${chapter.label}</p>
-              <h3 class="motion-title">${chapter.title}</h3>
-              <p class="journey-body">${chapter.body}</p>
-              <p class="journey-meta">${chapter.meta}</p>
-            </div>
-          </article>
-        `)}
+      <section id="journey-wrap" class="layout-page home-section" aria-labelledby="journey-title">
+        ${homeHeading("journey-title", "Experience", "Career journey", "orbit")}
+        <div class="home-list">${chapters.reverse()}</div>
       </section>
     `;
   }

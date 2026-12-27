@@ -131,15 +131,16 @@ it("keeps both hero actions and links the intro and work rail to the Astrology A
 it("connects all career milestones and renders each project with its original links and technologies", () => {
   const root = document.createElement("div");
   const journey = render(root, new PortfolioJourneyComponent().render());
-  const steps = [...root.querySelectorAll("[data-journey-step]")];
-  expect(steps).toHaveLength(portfolioContent.journey.length);
-  steps.forEach((step, index) => {
-    const chapter = root.querySelector(`#${step.getAttribute("aria-controls")}`);
-    const entry = portfolioContent.journey[index]!;
+  const chapters = [...root.querySelectorAll("article.journey-chapter")];
+  expect(chapters).toHaveLength(portfolioContent.journey.length);
+  expect(chapters[0]?.id).toBe(`chapter-${portfolioContent.journey.length - 1}`);
+  portfolioContent.journey.forEach((entry, index) => {
+    const chapter = root.querySelector(`#chapter-${index}`);
+    expect(chapter?.closest("details, [hidden]")).toBeNull();
     expect(chapter?.querySelector("h3")?.textContent).toContain(entry.title);
     expect(chapter?.textContent).toContain(entry.body);
     expect(chapter?.textContent).toContain(entry.meta);
-    expect(step.textContent).toContain(entry.label);
+    expect(chapter?.textContent).toContain(entry.label);
   });
   journey.dispose();
 
