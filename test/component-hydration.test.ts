@@ -185,3 +185,71 @@ it("keeps all topics, skills, services and contact methods available", () => {
     .toEqual([emailHref, resumeHref, github, linkedin]);
   contact.dispose();
 });
+
+it("keeps each homepage section readable without opening a panel or starting an animation", () => {
+  const root = document.createElement("div");
+  const sections = [
+    PortfolioWorkComponent,
+    PortfolioJourneyComponent,
+    PortfolioServicesComponent,
+    PortfolioSkillsComponent,
+    PortfolioSpeakingComponent,
+    PortfolioBlogComponent,
+    PortfolioDispatchComponent,
+    PortfolioContactComponent,
+  ];
+  const prints = new Set<string>();
+  for (const Section of sections) {
+    const view = render(root, new Section().render());
+    const section = root.querySelector("section.home-section")!;
+    const headingId = section.getAttribute("aria-labelledby");
+    expect(section.querySelector("h2")?.id).toBe(headingId);
+    const canvas = section.querySelector<HTMLCanvasElement>("canvas[data-print]")!;
+    expect(canvas.getAttribute("aria-hidden")).toBe("true");
+    prints.add(canvas.dataset.print!);
+    expect(section.querySelector("[hidden], details, [role='tabpanel'], [inert]")).toBeNull();
+    view.dispose();
+  }
+  expect(prints.size).toBe(sections.length);
+});
+
+it("keeps the descriptions, technology lists and targets of all service and talk entries", () => {
+  const root = document.createElement("div");
+  const services = render(root, new PortfolioServicesComponent().render());
+  const offers = [...root.querySelectorAll("#services article")];
+  portfolioContent.services.items.forEach((item, index) => {
+    expect(offers[index]?.textContent).toContain(item.title);
+    expect(offers[index]?.textContent).toContain(item.body);
+  });
+  services.dispose();
+
+  const talks = render(root, new PortfolioSpeakingComponent().render());
+  const topics = [...root.querySelectorAll(".topic")];
+  portfolioContent.speaking.topics.forEach((topic, index) => {
+    const entry = topics[index]!;
+    expect(entry.textContent).toContain(topic.title);
+    expect(entry.textContent).toContain(topic.body);
+    expect([...entry.querySelectorAll(".home-meta span")].map(chip => chip.textContent)).toEqual(topic.chips);
+    expect(entry.querySelector("a")?.getAttribute("href")).toBe(portfolioContent.speaking.topicLink.href);
+  });
+  talks.dispose();
+});
+
+it("links directly to every full Dispatch story summary and the sponsorship invitation", () => {
+  const root = document.createElement("div");
+  const view = render(root, new PortfolioDispatchComponent().render());
+  const { stories, partnership } = portfolioContent.editorial.dispatch;
+  const links = [...root.querySelectorAll(".dispatch-index a")];
+  expect(links).toHaveLength(stories.length + 1);
+  stories.forEach((story, index) => {
+    const target = root.querySelector(links[index]!.getAttribute("href")!)!;
+    expect(target.textContent).toContain(story.title);
+    expect(target.textContent).toContain(story.topic);
+    expect(target.textContent).toContain(story.summary);
+    expect(target.querySelector("a")?.getAttribute("href")).toBe(`/news/${story.slug}/`);
+  });
+  const sponsor = root.querySelector(links.at(-1)!.getAttribute("href")!)!;
+  expect(sponsor.textContent).toContain(partnership.body);
+  expect(sponsor.querySelector("a")?.getAttribute("href")).toBe(partnership.link.href);
+  view.dispose();
+});
