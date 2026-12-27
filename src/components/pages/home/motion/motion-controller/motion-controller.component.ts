@@ -1,246 +1,80 @@
-import {
-  BaseElement,
-  Component,
-  DocumentListener,
-  WindowListener,
-} from "@ayu-sh-kr/dota-wrap/core";
+import { BaseElement, Component } from "@ayu-sh-kr/dota-wrap/core";
 import { OnEvent } from "@ayu-sh-kr/dota-wrap/event";
 
-/** Clamps section progress before it is converted into visual transforms or opacity. */
-const clamp = (value: number, min: number, max: number): number => Math.min(max, Math.max(min, value));
-
 /**
- * Coordinates scroll-driven motion and viewport reveals across the home page.
- *
- * After connection, the controller observes reduced-motion changes, watches the
- * reveal elements, and schedules one animation-frame render for scroll/resize
- * updates.
- * Disconnect cleanup removes observers and cancels pending frames. The component
- * renders no markup; it operates on the sections already composed by the page.
- *
- * Selector: `portfolio-motion-controller`.
+ * Observes the homepage sections for one-time entrances. The page owns the
+ * reading order and anchors, so no scroll handler needs to position content.
  */
 @Component({
   selector: "portfolio-motion-controller",
   shadow: false,
 })
 export class PortfolioMotionControllerComponent extends BaseElement {
-  private ticking = false;
-  private frameId: number | null = null;
   private revealObserver: IntersectionObserver | null = null;
   private motionPreference: MediaQueryList | null = null;
-  private reducedMotion = false;
-  private editorialAnchor: "dispatch" | "blog" | null = null;
+  private anchorFrame: number | null = null;
 
   constructor() {
     super();
   }
 
-  /**
-   * Initializes motion preference tracking, reveal observation, and the first render
-   * after the page sections have been inserted by the home-page shell.
-   */
+  /** Resolve incoming fragments after the route's lazy components have rendered. */
   @OnEvent("connected", true)
   initializeMotion(): void {
     this.motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    this.reducedMotion = this.motionPreference.matches;
-    this.motionPreference.addEventListener("change", this.updateMotionPreference);
+    this.motionPreference.addEventListener("change", this.setupReveals);
     this.setupReveals();
-    this.alignEditorialAnchor();
-    void document.fonts?.ready?.then(() => {
-      if (this.isConnected) this.scheduleRender();
+
+    const hash = window.location.hash;
+    if (!hash) return;
+    this.anchorFrame = requestAnimationFrame(() => {
+      this.anchorFrame = null;
+      if (window.location.hash !== hash) return;
+      const target = document.getElementById(hash.slice(1));
+      if (target && this.parentElement?.contains(target)) {
+        target.scrollIntoView({ behavior: "instant" });
+      }
     });
   }
 
-  /**
-   * Stops external motion work so a disconnected page cannot keep mutating the DOM.
-   * The internal frame state is reset so a later reconnect can schedule normally.
-   */
+  /** Stop watching the old route when navigating away or reconnecting. */
   @OnEvent("disconnected", true)
   cleanupMotion(): void {
-    this.motionPreference?.removeEventListener("change", this.updateMotionPreference);
+    this.motionPreference?.removeEventListener("change", this.setupReveals);
     this.motionPreference = null;
     this.revealObserver?.disconnect();
     this.revealObserver = null;
-    if (this.frameId !== null) {
-      cancelAnimationFrame(this.frameId);
-    }
-    this.frameId = null;
-    this.ticking = false;
+    if (this.anchorFrame !== null) cancelAnimationFrame(this.anchorFrame);
+    this.anchorFrame = null;
   }
 
-  /** Requests the next animation-frame render for scroll and viewport changes. */
-  @WindowListener({ event: "resize" })
-  @WindowListener({ event: "scroll" })
-  private scheduleRender(): void {
-    if (this.ticking) {
-      return;
-    }
-
-    this.ticking = true;
-    this.frameId = requestAnimationFrame(() => {
-      this.renderDispatch();
-      if (this.editorialAnchor && window.location.hash === `#${this.editorialAnchor}`) {
-        document.getElementById(this.editorialAnchor)?.scrollIntoView({ behavior: "instant" });
-      }
-      this.editorialAnchor = null;
-      this.ticking = false;
-      this.frameId = null;
-    });
-  }
-
-  /** Resolves editorial fragments after the client renders and sizes the Dispatch stage. */
-  @WindowListener({ event: "hashchange" })
-  private alignEditorialAnchor(): void {
-    const hash = window.location.hash;
-    this.editorialAnchor = hash === "#dispatch" ? "dispatch" : hash === "#blog" ? "blog" : null;
-    this.scheduleRender();
-  }
-
-  /** Rebuilds reveal behavior when the user's reduced-motion preference changes. */
-  private readonly updateMotionPreference = (event: MediaQueryListEvent): void => {
-    this.reducedMotion = event.matches;
-    this.setupReveals();
-    this.scheduleRender();
-  };
-
-  /** Align the story picker with the matching desktop panel. */
-  @DocumentListener({ event: "click" })
-  private selectStory(event: MouseEvent): void {
-    const button = (event.target as Element | null)?.closest<HTMLButtonElement>("[data-dispatch-step]");
-    if (button) this.jumpToDispatchStory(button);
-  }
-
-  /** Lets keyboard and pointer users select the same panel positions as scrolling. */
-  private jumpToDispatchStory(button: HTMLButtonElement): void {
-    const section = button.closest<HTMLElement>("[data-dispatch-stepped]");
-    const track = section?.querySelector<HTMLElement>(".dispatch-track");
-    const stage = section?.querySelector<HTMLElement>(".dispatch-stage");
-
-    if (!track || !stage) return;
-
-    const count = track.querySelectorAll(".dispatch-panel").length;
-    const index = Number(button.dataset.dispatchStep);
-    const travel = track.offsetHeight - stage.offsetHeight;
-    const stickyTop = Number.parseFloat(getComputedStyle(stage).top) || 0;
-    const midpoint = (index + 0.5) / count;
-    const start = window.scrollY + track.getBoundingClientRect().top - stickyTop;
-
-    window.scrollTo({ top: start + travel * midpoint, behavior: "instant" });
-  }
-
-  /** Reveals the active Dispatch story in its fixed slot as the page scrolls. */
-  private renderDispatch(): void {
-    const section = document.querySelector<HTMLElement>("#dispatch");
-    const track = section?.querySelector<HTMLElement>(".dispatch-track");
-    const stage = section?.querySelector<HTMLElement>(".dispatch-stage");
-    if (!section || !track || !stage) return;
-
-    const stories = track.querySelector<HTMLOListElement>(".dispatch-stories");
-    const panels = Array.from(track.querySelectorAll<HTMLElement>(".dispatch-panel"));
-    if (!stories || panels.length === 0) return;
-
-    const controls = Array.from(track.querySelectorAll<HTMLButtonElement>("[data-dispatch-step]"));
-    const canPin = window.matchMedia("(min-width: 72rem) and (min-height: 42rem) and (hover: hover) and (pointer: fine)").matches;
-    const stepped = canPin && !this.reducedMotion;
-    section.toggleAttribute("data-dispatch-stepped", stepped);
-
-    if (!stepped) {
-      if (!track.querySelector(".dispatch-panel.is-current")) return;
-
-      stories.style.removeProperty("--dispatch-reveal-x");
-      stories.style.removeProperty("--dispatch-reveal-scale");
-      stories.style.removeProperty("--dispatch-reveal-opacity");
-      panels.forEach((panel) => {
-        panel.inert = false;
-        panel.classList.remove("is-current");
-      });
-      controls.forEach((control) => control.removeAttribute("aria-current"));
-      return;
-    }
-
-    const stickyTop = Number.parseFloat(getComputedStyle(stage).top) || 0;
-    const travel = track.offsetHeight - stage.offsetHeight;
-    const offset = stickyTop - track.getBoundingClientRect().top;
-    const progress = travel > 0 ? clamp(offset / travel, 0, 1) : 0;
-    const position = progress * panels.length;
-    const active = Math.min(panels.length - 1, Math.floor(position));
-    const phase = position - active;
-
-    // The first story finishes entering before the stage pins, so deep links start readable.
-    const entry = clamp(active === 0 ? 1 + offset / (window.innerHeight * 0.27) : phase / 0.39, 0, 1);
-    const remaining = clamp(active === panels.length - 1 ? 1 : (1 - phase) / 0.21, 0, 1);
-    const reveal = Math.min(entry, remaining);
-    const opacity = reveal * reveal * (3 - 2 * reveal);
-
-    // Let the fade carry the handoff. Keep both the shift and the scale change local.
-    const shift = (1 - entry) * 16 - (1 - remaining) * 9;
-    const scale = 1 - (1 - entry) * 0.035 - (1 - remaining) * 0.012;
-
-    stories.style.setProperty("--dispatch-reveal-x", `${shift}px`);
-    stories.style.setProperty("--dispatch-reveal-scale", String(scale));
-    stories.style.setProperty("--dispatch-reveal-opacity", String(opacity));
-
-    const previous = track.querySelector(".dispatch-panel.is-current");
-    if (previous === panels[active]) return;
-
-    if (previous?.contains(document.activeElement)) {
-      controls[active]?.focus({ preventScroll: true });
-    }
-    panels.forEach((panel, index) => {
-      panel.inert = index !== active;
-      panel.classList.toggle("is-current", index === active);
-    });
-    controls.forEach((control, index) => {
-      if (index === active) control.setAttribute("aria-current", "true");
-      else control.removeAttribute("aria-current");
-    });
-  }
-
-  /**
-   * Rebuilds the intersection observer for current `.motion-reveal` elements.
-   * Reduced-motion users receive the final visible state immediately instead of
-   * waiting for observer callbacks.
-   */
-  private setupReveals(): void {
+  /** Reveal each section once. A motion preference change never hides content already seen. */
+  private readonly setupReveals = (): void => {
     this.revealObserver?.disconnect();
     this.revealObserver = null;
-    const reveals = Array.from(document.querySelectorAll<HTMLElement>(".motion-reveal"));
+    const reveals = this.parentElement?.querySelectorAll<HTMLElement>(".motion-reveal:not(.is-in)");
+    if (!reveals?.length) return;
 
-    if (this.reducedMotion || typeof IntersectionObserver === "undefined") {
-      reveals.forEach((element) => element.classList.add("is-in"));
+    if (this.motionPreference?.matches || typeof IntersectionObserver === "undefined") {
+      reveals.forEach(element => element.classList.add("is-in"));
       return;
     }
 
-    this.revealObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) {
-            return;
-          }
+    this.revealObserver = new IntersectionObserver((entries, observer) => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        target.classList.add("is-in");
+        observer.unobserve(target);
+      }
+    }, { rootMargin: "0px 0px 48px" });
 
-          const element = entry.target as HTMLElement;
-          const siblings = element.parentElement
-            ? Array.from(element.parentElement.querySelectorAll<HTMLElement>(".motion-reveal"))
-            : [];
-          element.style.transitionDelay = `${Math.max(0, siblings.indexOf(element)) * 60}ms`;
-          element.classList.add("is-in");
-          this.revealObserver?.unobserve(element);
-        });
-      },
-      { threshold: 0.15 },
-    );
-
-    reveals.forEach((element) => {
+    reveals.forEach(element => {
       element.setAttribute("data-reveal-observed", "");
       this.revealObserver?.observe(element);
     });
-  }
+  };
 
-  /**
-   * Leaves the host empty because this controller coordinates markup rendered by
-   * the home-page sections rather than owning a visual subtree of its own.
-   */
+  /** This controller observes sibling content and has no visible output. */
   render(): string {
     return "";
   }

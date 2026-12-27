@@ -6,7 +6,7 @@
   display: grid;
   gap: clamp(1.5rem, 4vw, 3rem);
   align-content: center;
-  padding-block: var(--layout-section-md);
+  padding-block: var(--layout-section-sm);
   scroll-margin-top: var(--layout-nav-h);
 }
 
@@ -27,22 +27,6 @@
   color: var(--primary-color-strong);
   text-decoration: underline;
   text-underline-offset: 0.18em;
-}
-
-:is(portfolio-dispatch, portfolio-blog) .motion-reveal:not([data-reveal-observed]),
-:is(portfolio-dispatch, portfolio-blog) .motion-reveal:focus-within {
-  opacity: 1;
-  transform: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  :is(portfolio-dispatch, portfolio-blog) .motion-reveal {
-    transition: opacity 420ms ease, transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  :is(portfolio-dispatch, portfolio-blog) .motion-reveal[data-reveal-observed]:not(.is-in, :focus-within) {
-    transform: translateY(0.7rem);
-  }
 }
 
 /* Each chapter owns its own timeline. Browsers without scroll timelines keep the viewport reveal. */
