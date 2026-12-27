@@ -14,6 +14,11 @@
   ],
   "redirects": [
     {
+      "source": "/news/wholechip-fp8-training-apple-m6",
+      "destination": "/news/wholechip-fp8-training-apple-m6/",
+      "permanent": true
+    },
+    {
       "source": "/news/kite-kafka-cli-benchmark",
       "destination": "/news/kite-kafka-cli-benchmark/",
       "permanent": true
