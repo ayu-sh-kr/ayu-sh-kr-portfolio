@@ -96,7 +96,9 @@ Five matched, randomized rounds compared that executable with the optimized Java
 
 Native Image delivered the first record almost three times as quickly and used less than half the consumer memory. The full-million-record read was much closer, at around 700,000 records per second for both. Native's median producer reached 1.16 million records per second; producer timings varied across both configurations. The [run data](/news/assets/kite-kafka-cli-benchmark/benchmark-native-buffered.csv) and [build details](/news/assets/kite-kafka-cli-benchmark/native-build.json) are available to reproduce those results.
 
-Kite's strength is short-lived commands: a small binary with fast startup and very little memory. kcat remains a capable choice for sustained Kafka reads. Java narrows the gap by improving its data path. For a command that starts often, Native Image reduces startup time and memory further; during the million-record read, the two optimized Java builds achieved similar overall rates.
+Kite read 100 records and exited before kcat printed its first, yet both consumed more than 1.4 million records per second in the longer test. For everyday Kafka tasks, an existing client is usually all that’s needed. Install Kite for lightweight Kafka 4.x scripts, kcat for compatibility with older brokers, or use Kafka’s own administrative tools for cluster management.
+
+A custom Java client makes more sense when an application needs its own processing, integrations or output. Buffered I/O delivered the biggest improvement in this experiment; AOT and Native Image help when that custom program starts frequently. A native build adds compilation time and an 81 MiB executable, while its bulk read time remained close to JVM AOT. If the work is already covered by an existing CLI, there’s little reason to build and tune one from scratch.
 
 ### Reproduce the benchmark
 
