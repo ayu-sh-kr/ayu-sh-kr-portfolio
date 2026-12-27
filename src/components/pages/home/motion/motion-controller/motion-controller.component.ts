@@ -315,8 +315,6 @@ export class PortfolioMotionControllerComponent extends BaseElement {
       return;
     }
 
-    const heroWrap = document.querySelector<HTMLElement>("#hero-wrap");
-    const heroInner = document.querySelector<HTMLElement>("#hero-inner");
     const journeyWrap = document.querySelector<HTMLElement>("#journey-wrap");
     const journeyChapters = Array.from(document.querySelectorAll<HTMLElement>(".journey-chapter"));
     const journeyGhost = document.querySelector<HTMLElement>("#journey-ghost");
@@ -331,8 +329,6 @@ export class PortfolioMotionControllerComponent extends BaseElement {
     const speakingFills = Array.from(document.querySelectorAll<HTMLElement>("#speaking-title .sp-fill"));
 
     if (
-      !heroWrap ||
-      !heroInner ||
       !journeyWrap ||
       !workWrap ||
       !workStage ||
@@ -345,7 +341,6 @@ export class PortfolioMotionControllerComponent extends BaseElement {
     }
 
     // Read every layout value before writing styles to avoid layout thrashing.
-    const heroProgress = this.progressOf(heroWrap);
     const journeyProgress = this.progressOf(journeyWrap);
     const workProgress = this.progressOf(workWrap);
     const speakingTop = speakingHeadWrap.getBoundingClientRect().top;
@@ -353,10 +348,6 @@ export class PortfolioMotionControllerComponent extends BaseElement {
     const railDistance = Math.max(0, workRail.scrollWidth - workStage.clientWidth);
     const chapterCount = journeyChapters.length;
     const activeChapter = clamp(Math.floor(journeyProgress * chapterCount), 0, chapterCount - 1);
-
-    heroInner.style.opacity = String(clamp(1 - heroProgress * 1.4, 0, 1));
-    heroInner.style.transform = `scale(${1 - heroProgress * 0.12}) translate3d(0, ${heroProgress * -40}px, 0)`;
-    heroWrap.querySelector<HTMLElement>("scroll-hint")?.setAttribute("progress", String(heroProgress));
 
     if (journeyWrap.hasAttribute("data-pinned")) {
       const chapterNumber = String(activeChapter + 1).padStart(2, "0");

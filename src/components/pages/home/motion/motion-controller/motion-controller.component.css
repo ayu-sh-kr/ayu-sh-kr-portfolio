@@ -58,7 +58,6 @@ portfolio-motion-controller {
   overflow: hidden;
 }
 
-#hero-inner,
 .work-rail {
   will-change: transform;
 }

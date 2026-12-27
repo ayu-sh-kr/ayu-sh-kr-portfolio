@@ -10,47 +10,25 @@ app-home {
   --home-halftone-rule: radial-gradient(circle closest-side, var(--primary-color) 76%, transparent 100%);
 }
 
-/* The portrait already has a transparent background. The halftone becomes
- * an asymmetric printed backdrop without modifying the photograph. */
-app-home .hero-intro::before {
-  content: "";
+/* Keep the same theme-aware ink for the static fallback and animated dots. */
+app-home .hero-art canvas {
   position: absolute;
-  grid-area: 1 / 1;
-  align-self: center;
-  justify-self: center;
-  inline-size: 132%;
+  inset-inline-start: 50%;
+  inset-block-start: 42%;
+  translate: -50% -50%;
+  rotate: -12deg;
+  inline-size: 148%;
+  max-inline-size: none;
   aspect-ratio: 1;
-  background: var(--home-halftone-accent);
-  mask: var(--home-halftone-field) center / contain no-repeat;
+  color: var(--primary-color);
+  opacity: 0.78;
   pointer-events: none;
-  transform: translate(-5%, -9%) rotate(-12deg);
-  z-index: -1;
+  z-index: var(--layout-z-under);
 }
 
-app-home .hero-intro {
-  position: relative;
-  isolation: isolate;
-}
-
-app-home .hero-portrait {
-  grid-area: 1 / 1;
-}
-
-app-home .hero-intro > .layout-stack {
-  grid-area: 2 / 1;
-}
-
-@media (min-width: 48rem) {
-  app-home .hero-intro > .layout-stack {
-    grid-area: 1 / 2;
-  }
-}
-
-@media (max-width: 47.999rem) {
-  app-home .hero-intro::before {
-    inline-size: min(64vw, calc(25svh + 4rem), 18rem);
-    transform: translate(-4%, -6%) rotate(-12deg);
-  }
+app-home .hero-art canvas:not([data-painted]) {
+  background: currentColor;
+  mask: var(--home-halftone-field) center / contain no-repeat;
 }
 
 /* Small editorial signatures repeat the texture rather than a page-wide wash.
@@ -91,7 +69,7 @@ app-home :is(.work-card-cta, .home-blog-featured, .sp-invite)::after {
   mask: var(--home-halftone-field) right -4.5rem top -5rem / 13rem auto no-repeat;
   opacity: 0.34;
   pointer-events: none;
-  z-index: -1;
+  z-index: var(--layout-z-under);
 }
 
 /* A low-contrast field adds depth behind the existing chapter numeral. */
@@ -109,7 +87,7 @@ app-home [data-pinned] .journey-ghost {
     --home-halftone-rule: none;
   }
 
-  app-home .hero-intro::before,
+  app-home .hero-art canvas,
   app-home :is(.work-card-cta, .home-blog-featured, .sp-invite)::after,
   app-home .motion-eyebrow::after {
     display: none;
