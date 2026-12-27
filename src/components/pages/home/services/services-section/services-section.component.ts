@@ -28,7 +28,7 @@ export class PortfolioServicesComponent extends BaseElement {
     return html`
       <section
         id="services"
-        class="layout-page layout-section border-y border-(--border-color)"
+        class="layout-page layout-section-sm border-y border-(--border-color)"
         aria-labelledby="services-title"
       >
         <div class="service-heading layout-stack layout-stack-sm">
