@@ -19,6 +19,11 @@
       "permanent": true
     },
     {
+      "source": "/news/freenet-1-0-decentralized-web-apps",
+      "destination": "/news/freenet-1-0-decentralized-web-apps/",
+      "permanent": true
+    },
+    {
       "source": "/news/tailnative-go-macos-tailwind",
       "destination": "/news/tailnative-go-macos-tailwind/",
       "permanent": true
