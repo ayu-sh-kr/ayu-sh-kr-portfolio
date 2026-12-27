@@ -14,6 +14,11 @@
   ],
   "redirects": [
     {
+      "source": "/news/kite-kafka-cli-benchmark",
+      "destination": "/news/kite-kafka-cli-benchmark/",
+      "permanent": true
+    },
+    {
       "source": "/news/freenet-1-0-decentralized-web-apps",
       "destination": "/news/freenet-1-0-decentralized-web-apps/",
       "permanent": true

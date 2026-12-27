@@ -68,6 +68,17 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "kite-kafka-cli-benchmark",
+    date: "2026-12-27",
+    title: "Kafka CLI benchmark: Kite vs kcat, Java AOT and Native Image",
+    summary: "A million-record Kafka CLI benchmark on Apple M4: Kite, kcat and three phases of Java optimization, from the console to buffered JVM AOT and GraalVM Native Image.",
+    kind: "infra",
+    document: "/news/kite-kafka-cli-benchmark.md",
+    keywords: ["Kite 0.6.2", "Kite Kafka CLI", "Kite vs kcat", "Kafka console consumer benchmark", "Kafka CLI startup time", "Kafka CLI memory usage", "Zig Kafka client", "Apple Silicon Kafka benchmark", "Kafka producer throughput", "Java 25 AOT cache Kafka", "Kafka Java client performance", "Kafka virtual threads", "Java compact object headers", "GraalVM Native Image Kafka client", "JVM AOT vs Native Image", "Kafka native CLI benchmark"],
+    minutes: 7.8,
+    reference: {label: "Kite 0.6.2 release notes", href: "https://github.com/addisonhuddy/kite/releases/tag/v0.6.2"},
+  },
+  {
     slug: "freenet-1-0-decentralized-web-apps",
     date: "2026-12-26",
     title: "Freenet 1.0 moves decentralized web apps out of alpha",
