@@ -89,3 +89,48 @@ footer-index {
     transition: none;
   }
 }
+
+/* The home index shares its outer edges with the preceding chapters. */
+app-home .footer-index-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--layout-space-6) var(--layout-space-4);
+}
+
+app-home .footer-index-group-head {
+  gap: var(--layout-space-2);
+  margin-block-end: var(--layout-space-2);
+}
+
+app-home .footer-index-link {
+  font-size: var(--type-compact-size);
+  min-block-size: calc(var(--layout-space-6) + var(--layout-space-2));
+  align-items: center;
+}
+
+app-home .footer-index-tick {
+  display: none;
+}
+
+@media (max-width: 39.999rem) {
+  app-home .footer-index-group:last-child {
+    grid-column: 1 / -1;
+  }
+
+  app-home .footer-index-group:last-child nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--layout-space-4);
+  }
+}
+
+@media (min-width: 40rem) {
+  app-home .footer-index-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 72rem) {
+  app-home .footer-index-grid {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+}
