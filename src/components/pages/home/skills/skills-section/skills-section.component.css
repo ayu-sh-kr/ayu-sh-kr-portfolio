@@ -2,16 +2,14 @@ portfolio-skills {
   display: block;
 }
 
-portfolio-skills #skills {
-  display: grid;
-  gap: var(--layout-space-7);
+portfolio-skills .skills-list {
+  margin-block-start: var(--layout-space-6);
+  row-gap: var(--layout-space-4);
 }
 
 portfolio-skills .skill-group {
-  display: grid;
-  align-items: baseline;
-  gap: var(--layout-space-3);
-  padding-block: var(--layout-space-5);
+  min-inline-size: 0;
+  padding-block-start: var(--layout-space-4);
   border-block-start: 1px solid var(--border-color);
 }
 
@@ -21,19 +19,15 @@ portfolio-skills dt {
   letter-spacing: var(--type-card-title-tracking);
 }
 
-portfolio-skills .motion-chip {
-  max-inline-size: 100%;
-  overflow-wrap: anywhere;
+portfolio-skills dd {
+  margin-block-start: var(--layout-space-1);
+  font-size: var(--type-control-size);
+  color: var(--muted-color);
+  text-wrap: pretty;
 }
 
-@media (min-width: 40rem) {
-  portfolio-skills .skill-group {
-    grid-template-columns: 12rem minmax(0, 1fr);
-  }
-}
-
-@media (min-width: 1100px) {
-  portfolio-skills #skills {
-    grid-template-columns: 30% minmax(0, 1fr);
+@media (min-width: 520px) and (max-width: 1099px) {
+  portfolio-skills .skills-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
