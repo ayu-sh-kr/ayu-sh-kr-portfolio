@@ -1,22 +1,26 @@
 # Kafka CLI benchmark: Kite vs kcat, Java AOT and Native Image
 
-[Kite 0.6.2](https://github.com/addisonhuddy/kite/releases/tag/v0.6.2), a Kafka command-line client written in Zig, adds producer recovery, incremental consumer fetches and transaction support. Its macOS ARM64 binary weighs **0.90 MiB**.
+[Kite 0.6.2](https://github.com/addisonhuddy/kite/releases/tag/v0.6.2), a Kafka command-line client written in Zig, adds safer producer retries and more efficient consumer fetches. The macOS ARM64 binary is just **0.90 MiB**.
 
-On an Apple M4 Mac mini, an [earlier ten-round short-read test](/news/assets/kite-kafka-cli-benchmark/benchmark-aot.csv) saw Kite print **100 records and exit in 20.3 ms**, before kcat printed its first at 92.3 ms. The question changes with a million records: how much of the difference is in the client itself, and how much can Java recover through a different data path and runtime?
+In an [earlier ten-round test](/news/assets/kite-kafka-cli-benchmark/benchmark-aot.csv) on an Apple M4 Mac mini, Kite printed **100 records and exited in 20.3 ms**. In the same test, kcat took 92.3 ms just to print its first record. Both times are medians.
 
-## A Kafka client built for the terminal
+What happens when that small inspection becomes a million-record export? A longer benchmark revealed two different problems: **getting the first record out** and moving the rest of the data. That distinction led to a closer look at the Java client, from its standard console tools to a compiled native executable.
 
-Addison Huddy [introduced Kite](https://news.ycombinator.com/item?id=51067065) for shell pipelines and agents. It speaks Kafka directly, allowing a script to inspect a topic, publish records or check consumer lag with a new process for each command.
+## A Kafka client that starts on demand
 
-Version 0.6.2 adds recovery for idempotent producers when a broker rejects a sequence number or epoch. Incremental fetch sessions let consumers reuse the broker's partition state across fetches. The release also supports classic consumer groups, topic-pattern subscriptions and Transactions v2 on compatible brokers.
+Addison Huddy [introduced Kite](https://news.ycombinator.com/item?id=51067065) for shell pipelines and agents. It speaks the Kafka protocol directly, so a script can inspect a topic, publish a message or check consumer lag **without launching a JVM**.
 
-Kite targets Kafka 4.0 and later, and ships for macOS and Linux on ARM64 and x86-64. It supports compression with gzip, Snappy, LZ4 and Zstandard, as well as mutual TLS and SASL OAUTHBEARER.
+Version 0.6.2 gives that lightweight client more of the behaviour found in Kafka's established tools. A producer can recover when Kafka rejects an outdated sequence number or epoch. With **incremental fetches**, consumers can reuse the partition state already held by the broker rather than repeatedly sending the full list.
 
-## One million Kafka records with Kite, kcat and Java AOT
+The release also adds classic consumer groups, topic-pattern subscriptions and Transactions v2 for compatible brokers. Kite targets Kafka 4.0 and newer, runs on ARM64 and x86-64 versions of macOS and Linux, and supports common compression formats, mutual TLS and SASL OAUTHBEARER.
 
-The earlier 33-run bulk benchmark covered eleven configurations in three randomized rounds against the same local Kafka 4.4.0 broker in Docker (two CPUs and 2 GiB of memory). Each client published the same 127 MB file of one million keyed records to a fresh topic and read it back in order. All producers used full acknowledgements, idempotence, 64 KiB batches, a 5 ms linger and no compression.
+## From 100 records to a million
 
-The three-client overview below uses the medians from that experiment: Kite 0.6.2, [kcat 1.7.0](https://github.com/edenhill/kcat) with librdkafka 2.16.0, and an optimized buffered Java client on GraalVM CE 25.0.2 with a trained AOT cache.
+When a script only needs a few records, starting and closing the client can take longer than reading them. In a bigger export, the cost of moving each record becomes more visible.
+
+The next experiment used a **127 MB file with a million keyed records**. Each client had to publish the file to a fresh Kafka topic, then read it back in order. The 33-run test covered eleven configurations in randomised order over three rounds against the same local Kafka 4.4.0 broker in Docker, with two CPUs and 2 GiB of memory.
+
+The three-client overview compares Kite, [kcat 1.7.0](https://github.com/edenhill/kcat) with librdkafka 2.16.0, and a buffered Java client on GraalVM CE 25.0.2 with a trained ahead-of-time (AOT) cache. Producers used identical settings: all acknowledgements and idempotence, 64 KiB batches, a 5 ms linger and no compression.
 
 ![Median throughput for one million Kafka records across Kite, kcat and buffered Java AOT.](/news/assets/kite-kafka-cli-benchmark/million-throughput.svg)
 
@@ -32,19 +36,27 @@ The three-client overview below uses the medians from that experiment: Kite 0.6.
 
 </div>
 
-Kite and the buffered JVM producer both approached one million records per second. kcat recorded the fastest median bulk read, while Kite kept its memory footprint near **3 MiB** for both operations.
+Kite and buffered Java came much closer when producing messages, both approaching one million records per second. kcat recorded the **fastest median bulk read** at 0.723 seconds. Kite's start was still quicker, and its memory footprint stayed close to **3 MiB** throughout.
 
-> **Note:** First-record latency measures the wait for a complete line on standard output. Consume time includes reading all records, startup and shutdown. Peak RSS (resident set size) is the largest amount of memory resident in the process.
+> **Note:** **First-record latency** is the wait for one complete line of output. Consume time covers the whole command, from launch to exit. **Peak RSS** (resident set size) tracks the largest amount of memory resident in the process.
 
-## Three ways to run the Kafka Java client
+The Java consumer took about twice as long as the other clients. Even so, it already improved on Kafka's standard console tools. The next comparison started with what the console does to every message.
 
-Java's advantage is that an application can use the Kafka client directly, putting its own processing and integrations between the records and the output. The standard console tools expose a broad interface for formatting messages. That flexibility is useful for administration, but every record has to pass through the formatter. The JVM also loads classes and warms up when the command starts.
+## The cost of printing a record
 
-For a custom reader, the [KafkaBuffered.java](/news/assets/kite-kafka-cli-benchmark/KafkaBuffered.java) program reads keys and values as byte arrays and writes them through a **64 KiB output buffer**. It increases the maximum partition fetch to 4 MiB and accepts up to 10,000 records per poll, so more of the work can be done together.
+Kafka's console consumer is a general-purpose tool. Its **message formatter** can present keys, values and other information in different forms depending on the command options. Each record passes through that path before appearing in the terminal. Starting the command also means starting a JVM and loading the necessary classes.
 
-[Earlier Java runs](/news/assets/kite-kafka-cli-benchmark/benchmark-java-ladder-summary.csv) compared G1 and Parallel GC, compact headers and platform and virtual threads. The latest experiment brought forward the fastest console and buffered JVM configurations, then tested eight Native Image configurations across different builds and runtime settings. The console and buffered JVM use GraalVM CE 25.0.2 with compact headers. The three rows below are the selected console and buffered JVM controls and the native configuration with the fastest median consume time in the new matched three-round run.
+A program that simply streams records to standard output has much less to do. The custom [KafkaBuffered.java](/news/assets/kite-kafka-cli-benchmark/KafkaBuffered.java) program writes keys and values as byte arrays through a **64 KiB output buffer**. It increases the maximum partition fetch to 4 MiB and accepts up to 10,000 records in a poll.
 
-> **Note:** [**Compact object headers**](https://openjdk.org/jeps/519) reduce the metadata stored alongside Java objects. [**AOT caching**](/blog/java-native-builds-graalvm-vs-leyden/) lets a new JVM reuse work from an earlier startup, including class loading and linking. **Native Image** compiles the Java application into a native executable ahead of time, avoiding runtime JIT compilation. G1, Parallel GC and Serial GC are garbage collectors that reclaim heap memory.
+Fetching and writing in larger blocks lets the client do the work in fewer operations. It retains the standard Kafka producer and consumer libraries, while giving the data a simpler path from the broker to the output.
+
+[Earlier Java experiments](/news/assets/kite-kafka-cli-benchmark/benchmark-java-ladder-summary.csv) also explored compact object headers, G1 and Parallel garbage collection, and platform versus virtual threads. Those experiments led to two JVM configurations for a further test: the fastest-reading console setup and the optimized buffered program with AOT.
+
+## Three steps towards a faster Java client
+
+A new 30-run experiment measured those two JVM setups alongside eight Native Image configurations, again over three randomised rounds. Both JVM clients used GraalVM CE 25.0.2. Here are the console, buffered JVM and the native configuration with the fastest median read in that experiment.
+
+> **Note:** [**Compact object headers**](https://openjdk.org/jeps/519) reduce the metadata stored with Java objects. An [**AOT cache**](/blog/java-native-builds-graalvm-vs-leyden/) lets a JVM reuse class-loading and linking work from a previous run. Native Image goes a step further and compiles Java into an executable ahead of time.
 
 <div class="dependency-table" role="region" aria-label="Three Java Kafka client configurations, matched million-record benchmark" tabindex="0">
 
@@ -56,24 +68,38 @@ For a custom reader, the [KafkaBuffered.java](/news/assets/kite-kafka-cli-benchm
 
 </div>
 
-### From console to buffered JVM
+### 1. From the console to buffered Java
 
-The selected console configuration takes nearly five seconds to read the million records. With the buffered program, compact headers, G1 and its trained AOT cache, the read completes in **1.688 seconds**, around 65% less time. Batching the output and fetching more records per poll reduces the work needed for each record. Together, those changes move the first line forward from 979 ms to 313 ms.
+The console took 4.810 seconds to read the million records. The buffered client with G1 and an AOT cache completed the same job in **1.688 seconds**, about 65% less time.
 
-### From buffered JVM to native executable
+The changes work at different stages. Buffering and larger fetches reduce the work done while moving the records. The AOT cache helps with the cost of launching the JVM. Together, they moved the first line forward from 979 ms to 313 ms.
 
-The Native Image build uses **exactly the same buffered JAR and platform worker** as the optimized JVM. It was compiled with GraalVM CE 25.6.5.1, O3, host CPU targeting and Serial GC. A [fresh build](/news/assets/kite-kafka-cli-benchmark/native-opt-builds.json) of the selected executable took 150.7 seconds, producing a 110.69 MB binary; with its emitted companion runtime libraries, the deployable bundle is 115.69 MB.
+### 2. From a JVM to a native executable
 
-The selected runtime uses `-Xmn128m`, setting a 128 MiB young-generation limit (the part of the heap used for newly allocated objects), with the same 512 MiB maximum heap as the other native configurations. Across three measured runs, its producer median was 754 ms, compared with 1.712 seconds for the default latest CE native runtime. Consumer medians were much closer, 1.249 versus 1.259 seconds. Both use the same executable and libraries. In a separate [GC diagnostic run](/news/assets/kite-kafka-cli-benchmark/native-opt-gc-summary.csv), GC logged 119 ms of producer pauses with 128 MiB, down from 151 ms, with the same 26 pauses. The consumer timings overlapped between the two settings.
+GraalVM Native Image compiled **the exact same buffered JAR** used by the optimized JVM, with the same single platform worker. The selected build used GraalVM CE 25.6.5.1, optimisation level 3, host CPU targeting and the Serial garbage collector.
 
-Native's larger advantage over the optimized JVM comes before the first record: 88 ms rather than 313 ms. It completes the whole consumer run sooner by about 26%, while using less than half the peak memory. The compiled producer also reached **1.33 million records per second** at its median elapsed time in this cohort.
+The first record arrived in **88 ms**, compared with the buffered JVM's 313 ms. Reading the whole million took 1.249 seconds, a further 26% reduction. Peak consumer memory fell from 227.19 MiB to **106.42 MiB**.
 
-## Choosing a Kafka client
+That performance comes with a different build process. Compiling the [native executable](/news/assets/kite-kafka-cli-benchmark/native-opt-builds.json) took 150.7 seconds. The resulting binary was 110.69 MB, or 115.69 MB when packaged with its companion runtime libraries.
 
-Kite's original 20 ms short read illustrates why a tiny executable is attractive for a shell script. The bulk tests show that kcat remains fast when there's a lot of data to move. For ordinary tasks such as sampling a topic, producing records, or inspecting a broker, installing an existing CLI is usually all that's needed. Kite serves Kafka 4.x, kcat supports older brokers, and Kafka has its own administrative tools for cluster management.
+### 3. Tuning the native process
 
-A custom Java client makes more sense when an application needs its own processing, integrations or output. Start with the data path, then consider AOT or Native Image when repeated startup or memory usage matters. If the existing CLI handles the workflow, there is little reason to build and tune one from scratch.
+The selected native build uses Serial GC. The experiments varied the size of the part of the heap that holds recently allocated objects, known as the **young generation**.
+
+The quickest measured configuration used `-Xmn128m` to set that region's limit to 128 MiB. Its maximum heap remained 512 MiB. It reused the same executable and libraries. With the 128 MiB setting, the median producer time fell from 1.712 seconds to **0.754 seconds**, equivalent to 1.33 million records per second. The two median consumer times were much closer, 1.259 and 1.249 seconds.
+
+A separate [garbage collection diagnostic](/news/assets/kite-kafka-cli-benchmark/native-opt-gc-summary.csv) recorded the same 26 producer pauses under both settings. Their combined duration fell from 151 ms to 119 ms. Consumer timing ranges overlapped across the two settings.
+
+For the consumer, the clearest gain from native compilation was **a shorter wait for the first record and lower memory usage**. The fastest producer median came from the 128 MiB setting.
+
+## When an existing Kafka client is enough
+
+Kite's 20 ms short read explains the appeal of a tiny CLI for scripts that repeatedly sample a topic. A bulk export is different: kcat is equally useful there, especially when working with older Kafka brokers.
+
+For routine reads, writes and administration, **installing an existing tool** is usually the simplest choice. Kite and kcat already handle common data operations, and Kafka's own tools cover a broader set of administrative tasks.
+
+For a developer who needs custom processing, integrations or output, the Java client offers that flexibility. Begin with the way data is fetched and written. AOT and Native Image are useful next steps when repeated startup or memory usage matters. For a service that stays running, the way it processes every record may matter more than the wait for its first.
 
 ### Reproduce the benchmark
 
-Across the original and follow-up bulk runs, **109 million records were produced and 109 million consumed**. Every measured pair reached the expected broker offset and matched the input byte count and SHA-256. The [reproduction notes](/news/assets/kite-kafka-cli-benchmark/method.md) include settings, code and cache training. The [33-run client benchmark](/news/assets/kite-kafka-cli-benchmark/benchmark-java-ladder.csv), [30-run extended native benchmark](/news/assets/kite-kafka-cli-benchmark/benchmark-native-optimize.csv) and [complete native results summary](/news/assets/kite-kafka-cli-benchmark/benchmark-native-optimize-summary.csv) contain every measured configuration.
+Across all measured bulk experiments, **109 million records were produced and 109 million consumed**. Every pair matched the broker's expected end offset, output byte count and SHA-256. The [reproduction notes](/news/assets/kite-kafka-cli-benchmark/method.md), [33-run client benchmark](/news/assets/kite-kafka-cli-benchmark/benchmark-java-ladder.csv), [30-run native benchmark](/news/assets/kite-kafka-cli-benchmark/benchmark-native-optimize.csv) and [full native results summary](/news/assets/kite-kafka-cli-benchmark/benchmark-native-optimize-summary.csv) provide the complete evidence.
