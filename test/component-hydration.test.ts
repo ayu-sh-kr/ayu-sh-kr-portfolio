@@ -128,7 +128,7 @@ it("keeps both hero actions and links the intro and work rail to the Astrology A
   work.dispose();
 });
 
-it("connects all career milestones and renders every work disclosure with its original links and technologies", () => {
+it("connects all career milestones and renders each project with its original links and technologies", () => {
   const root = document.createElement("div");
   const journey = render(root, new PortfolioJourneyComponent().render());
   const steps = [...root.querySelectorAll("[data-journey-step]")];
@@ -144,15 +144,15 @@ it("connects all career milestones and renders every work disclosure with its or
   journey.dispose();
 
   const work = render(root, new PortfolioWorkComponent().render());
-  const items = [...root.querySelectorAll("details[name='selected-work']")];
+  const items = [...root.querySelectorAll("article.work-card")];
   expect(items).toHaveLength(portfolioContent.work.length);
   portfolioContent.work.forEach((project, index) => {
     const item = items[index]!;
-    expect(item.hasAttribute("open")).toBe(index === 0);
-    expect(item.querySelector("summary")?.textContent).toContain(project.title);
+    expect(item.closest("details, [hidden]")).toBeNull();
+    expect(item.querySelector("h3")?.textContent).toContain(project.title);
     expect(item.textContent).toContain(project.eyebrow);
     expect(item.textContent).toContain(project.body);
-    expect([...item.querySelectorAll(".motion-chip")].map(chip => chip.textContent)).toEqual(project.chips);
+    expect([...item.querySelectorAll(".home-meta span")].map(chip => chip.textContent)).toEqual(project.chips);
     const link = item.querySelector("a")!;
     expect(link.getAttribute("href")).toBe(project.link.href);
     expect(link.getAttribute("target")).toBe(project.link.external ? "_blank" : null);
