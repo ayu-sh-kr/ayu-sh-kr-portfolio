@@ -1,5 +1,4 @@
 portfolio-blog .editorial-blog {
-  border-block-start: 1px solid var(--border-color);
   min-block-size: 0;
   padding-block: var(--layout-section-md);
 }
