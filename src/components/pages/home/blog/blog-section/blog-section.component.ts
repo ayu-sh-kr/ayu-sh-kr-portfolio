@@ -7,7 +7,7 @@ const { blog } = portfolioContent.editorial;
 const countFormat = new Intl.NumberFormat("en");
 
 /**
- * Presents the latest writing on the homepage, independently of the Dispatch track.
+ * Presents the latest writing on the homepage, alongside the Dispatch section.
  * The blog catalog supplies the posts in publication order.
  */
 @Component({
