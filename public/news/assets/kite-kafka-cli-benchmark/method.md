@@ -127,3 +127,37 @@ Both measured clients use the same Java byte-array input/output, platform worker
 After a full-million-record native smoke run, five randomized rounds (seed 20261227) ran two pairs per round, each with a fresh topic. The 10 measured pairs produced and consumed exactly 10 million records in each direction. Every pair checked the broker end offset (1,000,000), consumer record count, output bytes (127,000,000), SHA-256 (da768b892493e05b2b051b2c4c8248532592754fe9babf7f5345e6d7250518b2) and both exit codes. The CSV contains time to first complete stdout record, time to last output, whole-command elapsed times and peak RSS in bytes. Compilation, training and the smoke run are excluded from the measured rows. The producer time ranges overlap, and both configurations had a slower producer trial; compare medians together with ranges. The matched cohort does not repeat Kite or kcat.
 
 After preserving the CSV and build metadata, remove the named experiment container and its anonymous volumes; remove the image only if downloaded specifically for this experiment and unused elsewhere. Delete only the fresh experiment directory.
+
+## Unified Java optimization ladder
+
+On December 27, 2026 the pinned Kite release was downloaded again, kcat and the buffered Java program were freshly built, and all variants were measured together in a fresh, randomized cohort on the same Apple M4 Mac. Follow the original setup above to obtain Kite 0.6.2 and build kcat 1.7.0 with librdkafka 2.16.0 from the same pinned artifacts and build options. Use the same Kafka 4.4.0 image digest and Docker limits, but choose the dedicated container `kite-java-ladder-dec27` and substitute host/advertised port 19094.
+
+Follow the Native Image setup above in the fresh directory, substituting 19094 for 19093 (the source and timing helper both need that port). The new source differs from the published `KafkaBuffered.java` only in the loopback port. Copy `native-buffered.py` to `native_buffered.py` for importing the preparation and measurement functions, and copy `java-ladder.py` into the same directory. Generate the exact million-record fixture and the Kite producer properties described above. Compile and package one buffered program JAR, then train both AOT caches, trace reachability for both native roles, compile the native executable, and verify the full million-record native smoke workload:
+
+```sh
+cp native-buffered.py native_buffered.py
+python3 native-buffered.py prep build smoke
+python3 java-ladder.py --peers
+```
+
+The nine Java variants use the same Kafka client version. The two peer CLI implementations use the pinned versions in the original setup. The measured configuration ladder is:
+
+| Identifier | Runtime and implementation | JVM/GC configuration |
+| --- | --- | --- |
+| console-g1 | Stock Kafka console scripts | Default Kafka performance flags: G1, 20 ms pause target, 35% initiating occupancy, concurrent explicit GC and MaxInlineLevel=15; max heap 512 MiB |
+| console-compact | Same scripts | Stock G1 flags plus compact object headers |
+| console-compact-parallel | Same scripts | Compact object headers and Parallel GC; MaxInlineLevel=15 replaces the G1-specific options |
+| buffered-platform-g1 | Same custom Java JAR, platform worker | G1 default, 32–512 MiB Java heap |
+| buffered-platform-compact-parallel | Same custom Java JAR, platform worker | Compact headers, Parallel GC, 32–512 MiB heap |
+| buffered-virtual-compact-parallel | Same custom Java JAR, virtual worker | Same compact-header/Parallel GC flags |
+| buffered-platform-compact-g1 | Same custom Java JAR, platform worker | Compact headers, default G1, matched module/log flags, 32–512 MiB heap |
+| buffered-jvm-aot | Same custom Java JAR, platform worker | Same compact G1 flags and mandatory role-specific AOT cache |
+| buffered-native | Native executable compiled from that exact JAR, platform worker | Native Image O3, host CPU, Serial GC, 32–512 MiB runtime heap, no JVM cache |
+| kite | Kite 0.6.2, native | Pinned binary, matching producer configuration |
+| kcat | kcat 1.7.0 / librdkafka 2.16.0 | Default buffered consume output, matching producer configuration |
+
+The stock scripts default to a 512 MiB maximum heap but do not set the same initial heap as the programmatic variants. The buffered implementation alters parsing/formatting, buffering, fetch and poll parameters together; those changes are intentionally not individually isolated. Native does not inherit compact-header or G1 flags. Training and compilation (outside timing) produce one executable from the same freshly compiled JAR used by all buffered JVM variants. No native-only changes are made to the Java implementation.
+
+For each round, shuffle all eleven client variants using seed 2026122702; produce exactly one million records to a fresh partition, verify the end offset and consume exactly one million in the same invocation style. The three rounds provide 33 measured pairs from the same cohort. The raw CSV captures first complete stdout record, last output, wall time, peak resident bytes, zero exit status, one-million end offset and byte-exact SHA-256. The summary CSV reports median, minimum and maximum for each timing and memory field, plus throughput calculated as one million records divided by the median whole-command duration. The source and JAR hashes, native build flags, duration, exact binary size and hash, AOT cache sizes, and peer binary hashes are available in `java-ladder-build.json`; the captured reachability metadata is in `ladder-native-metadata/`. Live broker, caches and downloaded binaries are not included in the published evidence.
+
+This matched rerun replaces the older bulk cohort as the like-for-like comparison across the Java ladder and peer tools. Earlier 100- and 10,000-record read trials and earlier million-record cohorts remain independently reproducible from their original CSVs.
