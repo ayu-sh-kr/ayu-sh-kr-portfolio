@@ -90,6 +90,17 @@ export const newsNotes: readonly NewsNote[] = [
     reference: {label: "Kite 0.6.2 release notes", href: "https://github.com/addisonhuddy/kite/releases/tag/v0.6.2"},
   },
   {
+    slug: "undroid-run-android-apks-in-browser",
+    date: "2026-12-27",
+    title: "Undroid lets you test Android APKs locally in a browser",
+    summary: "Undroid boots Android 17 in Chrome and opens an app from a shared APK link. Each session reserves 2 GiB of RAM and runs without Google Play services.",
+    kind: "shipped",
+    document: "/news/undroid-run-android-apks-in-browser.md",
+    keywords: ["Undroid", "run APK in browser", "Android 17 emulator", "test Android apps in Chrome", "ARM64 APK", "Unkernel", "WebAssembly", "WebGL 2"],
+    minutes: 1.5,
+    reference: {label: "Undroid source and setup guide", href: "https://github.com/michidk/undroid"},
+  },
+  {
     slug: "freenet-1-0-decentralized-web-apps",
     date: "2026-12-26",
     title: "Freenet 1.0 moves decentralized web apps out of alpha",

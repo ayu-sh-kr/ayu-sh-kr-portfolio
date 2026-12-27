@@ -24,6 +24,11 @@
       "permanent": true
     },
     {
+      "source": "/news/undroid-run-android-apks-in-browser",
+      "destination": "/news/undroid-run-android-apks-in-browser/",
+      "permanent": true
+    },
+    {
       "source": "/news/freenet-1-0-decentralized-web-apps",
       "destination": "/news/freenet-1-0-decentralized-web-apps/",
       "permanent": true
