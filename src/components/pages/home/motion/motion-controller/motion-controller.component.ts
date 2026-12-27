@@ -79,7 +79,7 @@ export class PortfolioMotionControllerComponent extends BaseElement {
 
     this.ticking = true;
     this.frameId = requestAnimationFrame(() => {
-      this.renderAll();
+      this.renderDispatch();
       if (this.editorialAnchor && window.location.hash === `#${this.editorialAnchor}`) {
         document.getElementById(this.editorialAnchor)?.scrollIntoView({ behavior: "instant" });
       }
@@ -195,40 +195,6 @@ export class PortfolioMotionControllerComponent extends BaseElement {
       if (index === active) control.setAttribute("aria-current", "true");
       else control.removeAttribute("aria-current");
     });
-  }
-
-  /**
-   * Reads the current section geometry and applies all scroll-driven transforms.
-   * Layout reads are grouped before style writes to keep one animation frame from
-   * forcing repeated layout recalculation.
-   */
-  private renderAll(): void {
-    this.renderDispatch();
-    if (this.reducedMotion) {
-      return;
-    }
-
-    const speakingHeadWrap = document.querySelector<HTMLElement>("#sp-head-wrap");
-    const speakingHeadInner = document.querySelector<HTMLElement>("#sp-head-inner");
-    const speakingLead = document.querySelector<HTMLElement>("#speaking-title");
-    const speakingFills = Array.from(document.querySelectorAll<HTMLElement>("#speaking-title .sp-fill"));
-
-    if (
-      !speakingHeadWrap ||
-      !speakingHeadInner ||
-      !speakingLead
-    ) {
-      return;
-    }
-
-    // Read every layout value before writing styles to avoid layout thrashing.
-    const speakingTop = speakingHeadWrap.getBoundingClientRect().top;
-    const speakingProgress = clamp(0.65 - speakingTop / window.innerHeight, 0, 1);
-    const speakingFillProgress = speakingProgress * 100;
-    const speakingScale = 0.9 + speakingProgress * 0.1;
-    speakingFills.forEach((fill) => fill.style.setProperty("--fill-progress", `${speakingFillProgress}%`));
-    speakingLead.style.transform = `scale(${speakingScale})`;
-    speakingHeadInner.classList.toggle("is-entering", speakingProgress <= 0.06);
   }
 
   /**
