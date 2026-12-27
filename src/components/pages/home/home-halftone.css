@@ -1,0 +1,117 @@
+/*
+ * Home-only print texture. Dot diameter varies in the SVG alpha mask, while
+ * semantic ink and accent colors come from the active light/dark palette.
+ * Keep body copy and controls off the dense part of the texture.
+ */
+app-home {
+  --home-halftone-ink: color-mix(in srgb, var(--foreground-color) 29%, transparent);
+  --home-halftone-accent: color-mix(in srgb, var(--primary-color) 58%, transparent);
+  --home-halftone-field: url("/images/home-halftone.svg");
+  --home-halftone-rule: radial-gradient(circle closest-side, var(--primary-color) 76%, transparent 100%);
+}
+
+/* The portrait already has a transparent background. The halftone becomes
+ * an asymmetric printed backdrop without modifying the photograph. */
+app-home .hero-intro::before {
+  content: "";
+  position: absolute;
+  grid-area: 1 / 1;
+  align-self: center;
+  justify-self: center;
+  inline-size: 132%;
+  aspect-ratio: 1;
+  background: var(--home-halftone-accent);
+  mask: var(--home-halftone-field) center / contain no-repeat;
+  pointer-events: none;
+  transform: translate(-5%, -9%) rotate(-12deg);
+  z-index: -1;
+}
+
+app-home .hero-intro {
+  position: relative;
+  isolation: isolate;
+}
+
+app-home .hero-portrait {
+  grid-area: 1 / 1;
+}
+
+app-home .hero-intro > .layout-stack {
+  grid-area: 2 / 1;
+}
+
+@media (min-width: 48rem) {
+  app-home .hero-intro > .layout-stack {
+    grid-area: 1 / 2;
+  }
+}
+
+@media (max-width: 47.999rem) {
+  app-home .hero-intro::before {
+    inline-size: min(64vw, calc(25svh + 4rem), 18rem);
+    transform: translate(-4%, -6%) rotate(-12deg);
+  }
+}
+
+/* Small editorial signatures repeat the texture rather than a page-wide wash.
+ * Existing Dispatch/Blog scroll-reveal timing still applies to their rules. */
+app-home :is(
+  #journey-title,
+  .work-heading .motion-eyebrow,
+  .editorial-header > .motion-eyebrow,
+  #sp-head-inner .motion-eyebrow,
+  #skills > header .motion-eyebrow,
+  .service-heading .motion-eyebrow,
+  #contact > header .motion-eyebrow
+)::after {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  inline-size: 2.75rem;
+  block-size: 0.55rem;
+  margin-inline-start: var(--layout-space-3);
+  background: var(--home-halftone-rule) left center / 0.44rem 0.44rem repeat-x;
+  mask: linear-gradient(90deg, #000 35%, transparent);
+  pointer-events: none;
+}
+
+/* Larger fields are reserved for the end of a reading surface or a call to
+ * action. The dense dots stay in the upper corner; the copy keeps its ground. */
+app-home :is(.work-card-cta, .home-blog-featured, .sp-invite) {
+  position: relative;
+  isolation: isolate;
+}
+
+app-home :is(.work-card-cta, .home-blog-featured, .sp-invite)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--home-halftone-accent);
+  mask: var(--home-halftone-field) right -4.5rem top -5rem / 13rem auto no-repeat;
+  opacity: 0.34;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* A low-contrast field adds depth behind the existing chapter numeral. */
+app-home [data-pinned] .journey-ghost {
+  color: transparent;
+  background: var(--home-halftone-ink);
+  background-clip: text;
+  -webkit-background-clip: text;
+  mask: radial-gradient(circle closest-side, #000 72%, transparent) 0 0 / 0.48rem 0.48rem repeat;
+  opacity: 0.65;
+}
+
+@media (forced-colors: active) {
+  app-home {
+    --home-halftone-rule: none;
+  }
+
+  app-home .hero-intro::before,
+  app-home :is(.work-card-cta, .home-blog-featured, .sp-invite)::after,
+  app-home .motion-eyebrow::after {
+    display: none;
+  }
+}
