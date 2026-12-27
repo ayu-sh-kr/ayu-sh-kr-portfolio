@@ -85,3 +85,21 @@ The extension first repeats 100 and 10,000 record reads for all four variants (1
 The million-record fixture contains 127,000,000 output bytes and SHA-256 da768b892493e05b2b051b2c4c8248532592754fe9babf7f5345e6d7250518b2. All 12 measured pairs passed the end-offset and exact-output checks (12 million records produced and consumed). The three-trial table uses medians and min/max rather than a percentile; displayed records/s equal one million divided by median whole-invocation seconds. All four producers were faster in the final round; the ranges show run-to-run variation. This is an end-to-end CLI experiment on a local broker, not a maximum broker throughput measurement.
 
 After finishing, remove the named experiment container and its anonymous volumes. Remove the image only if it was downloaded specifically for this experiment and is not used elsewhere. Delete only the temporary benchmark directory.
+
+## Java 25 tuning follow-up
+
+The follow-up rebuilt the same isolated Kafka 4.4.0 broker on the same Mac after the original experiment had been cleaned up. Generate the same million-record fixture as above, and copy `KafkaBuffered.java`, `tuning.py` and `aot-buffered.py` into the directory containing `kafka/` and the fixture.
+
+```sh
+export JAVA_HOME=$(/usr/libexec/java_home -v 25)
+"$JAVA_HOME/bin/java" -XX:+PrintFlagsFinal -version 2>&1 | grep UseCompactObjectHeaders
+"$JAVA_HOME/bin/javac" -cp 'kafka/libs/*' KafkaBuffered.java
+python3 tuning.py
+python3 aot-buffered.py
+```
+
+The first series compares six configurations in three randomized rounds (seed 129). The standard console script sets G1, a 512 MiB max heap and other Kafka defaults. The compact-header variant adds `-XX:+UseCompactObjectHeaders`; the Parallel GC variant replaces the G1 performance flags with `-server -XX:+UseParallelGC -XX:MaxInlineLevel=15`. The programmatic variants use a 32 MiB initial and 512 MiB maximum heap and JVM defaults except the named options. They change input parsing and consumer formatting, use byte arrays, a 64 KiB buffered output, 4 MiB partition fetch maximum and 10,000-record polling. The same asynchronous producer settings and TSV data apply. The virtual and platform worker variants use equal Kafka and GC configuration; there is still one worker, not a thread per record.
+
+The final series (seed 130, three pairs; the random order happened to put non-AOT first in each round) packages the compiled program in a JAR, enables compact headers and G1, matches module flags, records one full million-record training workload per role and assembles separate caches (48,365,568 and 48,037,888 bytes). Measured AOT runs require `-XX:AOTMode=on`; the archives are not included with the article. Training and the exploratory runs are excluded. The results capture the exact producer and consumer elapsed times, median peak resident memory and SHA-256 checks; all 24 measured pairs plus 12 earlier bulk pairs had one million produced and consumed per pair. The two series are separate cohorts; the prior native-tool trials were not repeated during this follow-up.
+
+The new programs are focused benchmark clients, not drop-in replacements for the Kafka CLI. This comparison does not isolate the contribution of each I/O improvement, measure application processing latency, test multiple partitions or prove a broker capacity ceiling.
