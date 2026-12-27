@@ -46,7 +46,59 @@ The Java consumer took about twice as long as the other clients. Even so, it alr
 
 Kafka's console consumer is a general-purpose tool. Its **message formatter** can present keys, values and other information in different forms depending on the command options. Each record passes through that path before appearing in the terminal. Starting the command also means starting a JVM and loading the necessary classes.
 
-A program that simply streams records to standard output has much less to do. The custom [KafkaBuffered.java](/news/assets/kite-kafka-cli-benchmark/KafkaBuffered.java) program writes keys and values as byte arrays through a **64 KiB output buffer**. It increases the maximum partition fetch to 4 MiB and accepts up to 10,000 records in a poll.
+The [benchmark harness](/news/assets/kite-kafka-cli-benchmark/tuning.py) invokes Kafka's standard console consumer with the following arguments, shown here in shell form. The selected console configuration uses compact headers and Parallel GC. The formatter places a tab between each message's key and value. `$topic` is the populated benchmark topic, and the local broker uses port 19095.
+
+<div data-code-variant="focus" data-filename="kafka-console-consumer.sh" data-highlight-lines="1-2,6-7">
+
+```bash
+KAFKA_OPTS="-XX:+UseCompactObjectHeaders" \
+KAFKA_JVM_PERFORMANCE_OPTS="-server -XX:+UseParallelGC -XX:MaxInlineLevel=15" \
+kafka/bin/kafka-console-consumer.sh \
+  --bootstrap-server 127.0.0.1:19095 --topic "$topic" \
+  --partition 0 --offset earliest --max-messages 1000000 \
+  --timeout-ms 30000 --formatter-property print.key=true \
+  --formatter-property key.separator=$'\t' \
+  --command-property isolation.level=read_uncommitted
+```
+
+</div>
+
+This produces a tab-separated output stream that can be compared byte for byte with the original file.
+
+A program that simply streams records to standard output has much less to do. The custom [KafkaBuffered.java](/news/assets/kite-kafka-cli-benchmark/KafkaBuffered.java) program writes keys and values as byte arrays through a **64 KiB output buffer**. The excerpt below shows the relevant fetch settings and consumer loop; broker properties, partition assignment and the deadline setup remain in the linked source.
+
+<div data-code-variant="focus" data-filename="KafkaBuffered.java" data-highlight-lines="1-4,9,16-19">
+
+```java
+p.put("max.poll.records", "10000");
+p.put("fetch.min.bytes", "1");
+p.put("max.partition.fetch.bytes", "4194304");
+p.put("fetch.max.bytes", "52428800");
+
+try (var consumer = new KafkaConsumer<byte[], byte[]>(
+        p, new ByteArrayDeserializer(),
+        new ByteArrayDeserializer());
+     var out = new BufferedOutputStream(System.out, 65536)) {
+    // Partition assignment, count and deadline setup omitted.
+    while (count < N) {
+        if (System.nanoTime() > until) throw new IOException("poll timeout");
+        for (var r : consumer.poll(Duration.ofMillis(500))) {
+            if (count >= N) throw new IOException("extra records");
+            if (r.offset() != count) throw new IOException("unexpected offset");
+            out.write(r.key());
+            out.write('\t');
+            out.write(r.value());
+            out.write('\n');
+            count++;
+        }
+    }
+    out.flush();
+}
+```
+
+</div>
+
+Each poll can return up to 10,000 records, and the maximum fetch per partition is 4 MiB. The key, tab, value and newline are written directly to the buffer; the format stays the same.
 
 Fetching and writing in larger blocks lets the client do the work in fewer operations. It retains the standard Kafka producer and consumer libraries, while giving the data a simpler path from the broker to the output.
 
@@ -72,11 +124,56 @@ A new 30-run experiment measured those two JVM setups alongside eight Native Ima
 
 The console took 4.810 seconds to read the million records. The buffered client with G1 and an AOT cache completed the same job in **1.688 seconds**, about 65% less time.
 
-The changes work at different stages. Buffering and larger fetches reduce the work done while moving the records. The AOT cache helps with the cost of launching the JVM. Together, they moved the first line forward from 979 ms to 313 ms.
+The changes work at different stages. Buffering and larger fetches reduce the work done while moving the records. The AOT cache helps with the cost of launching the JVM.
+
+The [AOT harness](/news/assets/kite-kafka-cli-benchmark/native-buffered.py) trains one cache per role, then requires it during the measured run. Here is the consumer invocation, with `$JAVA_HOME` pointing to GraalVM CE 25.0.2 and paths relative to the benchmark directory.
+
+<div data-code-variant="focus" data-filename="Buffered JVM · timed consumer" data-highlight-lines="2,6-7">
+
+```bash
+"$JAVA_HOME/bin/java" -Xms32m -Xmx512m \
+  -XX:+UseCompactObjectHeaders \
+  --add-modules=jdk.internal.vm.ci,jdk.management.agent \
+  -Xlog:disable -Xlog:all=warning:stderr \
+  -Xlog:aot=info:stderr \
+  -XX:AOTMode=on \
+  -XX:AOTCache="$PWD/consume-buffered.aot" \
+  -cp "$PWD/buffered.jar:$PWD/kafka/libs/*" \
+  KafkaBuffered consume "$topic" platform
+```
+
+</div>
+
+This runs the custom client on one platform worker with a 512 MiB maximum heap and G1, the JVM's default collector in this test. Together, the data-path changes and cached startup moved the first line from 979 ms to 313 ms.
 
 ### 2. From a JVM to a native executable
 
 GraalVM Native Image compiled **the exact same buffered JAR** used by the optimized JVM, with the same single platform worker. The selected build used GraalVM CE 25.6.5.1, optimisation level 3, host CPU targeting and the Serial garbage collector.
+
+The [native build harness](/news/assets/kite-kafka-cli-benchmark/native-optimize.py) generated the executable using reachability metadata collected by tracing both producer and consumer. This gives the compiler information about dynamically accessed code and resources. These shell equivalents show its build and the selected 128 MiB young-generation run. `$CE_HOME` is the extracted GraalVM 25.6.5.1 Home; the topic is created empty before producing the million-record fixture.
+
+<div data-code-variant="focus" data-filename="GraalVM Native Image · build and run" data-highlight-lines="4-5,11,14">
+
+```bash
+native="$PWD/images/ce25i6-default/ce25i6-default"
+mkdir -p "$(dirname "$native")"
+"$CE_HOME/bin/native-image" --no-fallback \
+  -O3 -march=native --gc=serial \
+  --parallelism=4 -J-Xmx6g \
+  -H:ConfigurationFileDirectories="$PWD/metadata" \
+  -cp "$PWD/buffered.jar:$PWD/kafka/libs/*" \
+  KafkaBuffered -o "$native"
+
+"$native" -Xms32m -Xmx512m \
+  -Xmn128m produce "$topic" platform < records-million.tsv
+
+"$native" -Xms32m -Xmx512m \
+  -Xmn128m consume "$topic" platform
+```
+
+</div>
+
+The byte-array consumer stays intact. What changes is how the Java program is built and launched, and how its runtime manages memory.
 
 The first record arrived in **88 ms**, compared with the buffered JVM's 313 ms. Reading the whole million took 1.249 seconds, a further 26% reduction. Peak consumer memory fell from 227.19 MiB to **106.42 MiB**.
 

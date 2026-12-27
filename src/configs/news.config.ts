@@ -75,7 +75,7 @@ export const newsNotes: readonly NewsNote[] = [
     kind: "infra",
     document: "/news/kite-kafka-cli-benchmark.md",
     keywords: ["Kite 0.6.2", "Kite Kafka CLI", "Kite vs kcat", "Kafka console consumer benchmark", "Kafka CLI startup time", "Kafka CLI memory usage", "Zig Kafka client", "Apple Silicon Kafka benchmark", "Kafka producer throughput", "Java 25 AOT cache Kafka", "Kafka Java client performance", "Kafka virtual threads", "Java compact object headers", "GraalVM Native Image Kafka client", "JVM AOT vs Native Image", "Kafka native CLI benchmark"],
-    minutes: 6.2,
+    minutes: 7.8,
     reference: {label: "Kite 0.6.2 release notes", href: "https://github.com/addisonhuddy/kite/releases/tag/v0.6.2"},
   },
   {
