@@ -33,30 +33,11 @@ export class HomePage extends DotaPageElement {
         <portfolio-hero data-analytics-section="home_hero"></portfolio-hero>
         <portfolio-work data-analytics-section="home_work"></portfolio-work>
         <portfolio-journey data-analytics-section="home_journey"></portfolio-journey>
-        <div class="home-group">
-          <div class="layout-page home-switch">
-            <div class="segmented-control" data-home-tabs aria-label="Working together">
-              <segment-thumb aria-hidden="true"></segment-thumb>
-              <button type="button" aria-controls="panel-services">Services</button>
-              <button type="button" aria-controls="panel-skills">Skills</button>
-              <button type="button" aria-controls="panel-speaking">Speaking</button>
-            </div>
-          </div>
-          <portfolio-services id="panel-services" data-analytics-section="home_services"></portfolio-services>
-          <portfolio-skills id="panel-skills" data-analytics-section="home_skills"></portfolio-skills>
-          <portfolio-speaking id="panel-speaking" data-analytics-section="home_speaking"></portfolio-speaking>
-        </div>
-        <div class="home-group">
-          <div class="layout-page home-switch">
-            <div class="segmented-control" data-home-tabs aria-label="Writing">
-              <segment-thumb aria-hidden="true"></segment-thumb>
-              <button type="button" aria-controls="panel-blog">Blog</button>
-              <button type="button" aria-controls="panel-dispatch">The Dispatch</button>
-            </div>
-          </div>
-          <portfolio-blog id="panel-blog"></portfolio-blog>
-          <portfolio-dispatch id="panel-dispatch"></portfolio-dispatch>
-        </div>
+        <portfolio-services id="panel-services" data-analytics-section="home_services"></portfolio-services>
+        <portfolio-skills id="panel-skills" data-analytics-section="home_skills"></portfolio-skills>
+        <portfolio-speaking id="panel-speaking" data-analytics-section="home_speaking"></portfolio-speaking>
+        <portfolio-blog id="panel-blog"></portfolio-blog>
+        <portfolio-dispatch id="panel-dispatch"></portfolio-dispatch>
         <portfolio-contact data-analytics-section="home_contact"></portfolio-contact>
         <portfolio-motion-controller></portfolio-motion-controller>
       </main>
