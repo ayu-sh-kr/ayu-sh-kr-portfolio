@@ -161,3 +161,51 @@ The stock scripts default to a 512 MiB maximum heap but do not set the same init
 For each round, shuffle all eleven client variants using seed 2026122702; produce exactly one million records to a fresh partition, verify the end offset and consume exactly one million in the same invocation style. The three rounds provide 33 measured pairs from the same cohort. The raw CSV captures first complete stdout record, last output, wall time, peak resident bytes, zero exit status, one-million end offset and byte-exact SHA-256. The summary CSV reports median, minimum and maximum for each timing and memory field, plus throughput calculated as one million records divided by the median whole-command duration. The source and JAR hashes, native build flags, duration, exact binary size and hash, AOT cache sizes, and peer binary hashes are available in `java-ladder-build.json`; the captured reachability metadata is in `ladder-native-metadata/`. Live broker, caches and downloaded binaries are not included in the published evidence.
 
 This matched rerun replaces the older bulk cohort as the like-for-like comparison across the Java ladder and peer tools. Earlier 100- and 10,000-record read trials and earlier million-record cohorts remain independently reproducible from their original CSVs.
+
+## Native Image optimization follow-up
+
+A fresh matched cohort on the same Mac and Kafka 4.4.0 broker image (same digest, two CPUs and 2 GiB) compares the earlier stock-console compact/Parallel configuration, the optimized buffered JVM AOT, the original CE 25.0.2 native executable and the newer Native Image builds. All buffered variants use the exact same freshly compiled Java class and JAR, one platform worker, byte-array serializers/deserializers and identical protocol, fetch, polling, batching and acknowledgement settings. The only change to the published Java source is port 19095 for the isolated broker. The same one-million-record TSV fixture and expected digest apply.
+
+Repeat the previous Native Image setup with a fresh directory, container `kite-native-opt-dec27`, and host/advertised listener port 19095 instead of 19093. Generate the same fixture, adjust the source and timing helper to port 19095, prepare the old-version AOT caches and traced metadata, compile and smoke-test the old native executable, and isolate its standalone binary.
+
+```sh
+cp native-buffered.py native_buffered.py
+python3 native-buffered.py prep build smoke
+mkdir -p images/kafka-buffered-native
+cp kafka-buffered-native images/kafka-buffered-native/
+```
+
+The newer open-source [GraalVM Community 25.6.5.1](https://github.com/graalvm/graalvm-ce-builds/releases/tag/graal-25.6.5.1) distribution is based on JDK 25.0.5.1. Download the official macOS AArch64 release archive and corresponding checksum, verify the checksum, and unpack it in the working directory (its extracted Home is `graalvm-community-25.6.5.1+2.1/Contents/Home`). The [Oracle GraalVM downloads page](https://www.graalvm.org/downloads/) documents the public archive URL format; the Oracle 25.6.5.1+4.1 build was downloaded from `https://gds.oracle.com/download/graal/25i6/archive/graalvm-jdk-25i6-25.0.5.1_macos-aarch64_bin.tar.gz` under the published free terms, without credentials. Its checksum URL returned 404, so the downloaded archive's SHA-256 is recorded without an independently retrieved publisher digest. Unpack it into `oracle-jdk/`. No system-wide JDK installation is required. The same trained reachability metadata was used by every native build.
+
+```sh
+python3 native-optimize.py ce
+python3 native-optimize.py oracle
+python3 native-optimize.py measure
+python3 native-optimize.py diagnostic
+python3 native-opt-finalize.py
+```
+
+The build harness uses -O3, -march=native, a 6 GiB compiler Java heap and four compiler threads. Native layouts and runtime caps:
+
+| Configuration | Compiler and options |
+| --- | --- |
+| console-compact-parallel | Stock Kafka 4.4.0 console scripts, old JDK 25.0.2, compact object headers, Parallel GC |
+| jvm-aot-ce25.0.2 | Same optimized buffered Java program, compact object headers, G1 and required producer/consumer AOT caches |
+| native-ce25.0.2 | Old CE native compiler, Serial GC |
+| ce25i6-default | Latest CE compiler, Serial GC, default compressed references and optional identity hashes |
+| ce25i6-no-optional-identity | Same CE build except -H:-OptionalIdentityHashCodes |
+| ce25i6-no-compressed-refs | Same CE build except -H:-UseCompressedReferences |
+| ce25i6-young128m | Reuse exact ce25i6-default executable and libraries, runtime -Xmn128m only |
+| ce25i6-young256m | Reuse exact ce25i6-default executable and libraries, runtime -Xmn256m only |
+| oracle25i6-serial | Oracle 25.6.5.1+4.1, default ML-inferred profile, Serial GC |
+| oracle25i6-g1 | Same Oracle compiler and default ML-inferred profile, --gc=G1 |
+
+All buffered native/JVM runs retained the 32 MiB initial/minimum and 512 MiB maximum heap flags. The new CE `PrintFlagsFinal` showed a configured default MaxNewSize=0 (ergonomic) and MaximumYoungGenerationSizePercent=10. Runtime `-Xmn128m` and `-Xmn256m` changed the configured maximum young-generation size to exactly 134,217,728 and 268,435,456 bytes respectively. The default Serial GC policy remains Adaptive2. These are configured caps, not evidence that either cap was reached; the GC adjusts actual generation sizes. The [release notes](https://www.graalvm.org/release-notes/25.4/) document optional identity hashes becoming the Serial GC default, and [the memory guide](https://www.graalvm.org/jdk25.6/reference-manual/native-image/optimizations-and-performance/MemoryManagement/) documents the heap and GC options. Oracle builds additionally use their default ML-inferred profile, so CE versus Oracle is not solely a GC comparison; the two Oracle variants share that compiler/profile setting.
+
+The newer compilers emitted companion JDK dylibs (including awt, fontmanager, java and jvm) in addition to the executable. The recorded inventory counts all emitted companion files, not just the executable; it is the full as-built package size, not a minimal dependency analysis. Old CE output was standalone. Builds were kept in separate directories for execution to prevent cross-version library replacement; the exact commands and SHA-256 of each output file, total byte sizes, source and JAR hashes are in `native-opt-builds.json`. The published harness builds directly into separate directories; the actual CE 25i6 builds first emitted their files in the experiment root and were copied with their own matching companion libraries into distinct directories before measured execution.
+
+Three randomized rounds (seed 2026122703) ran the 10 configurations on fresh single-partition topics, for 30 measured pairs. Each pair verified broker end offset, exact consumer records, byte length, fixture SHA-256 and exit codes. The two old-version preparation pairs, six native smoke pairs and ten separate GC diagnostic pairs are not included in the timed cohort. The earlier Kite/kcat matched 33-pair cohort is independent of these ten variants, and peer tools were not retimed in this extension.
+
+GC diagnostics logged only separate full verified pairs with no timing claims taken from those runs. JVM uses `-Xlog:gc=info:stderr`, native Serial uses `-XX:+PrintGC`; Oracle native G1 printed tagged GC logs on stdout. Its diagnostic harness therefore separates only lines beginning with the GC tag and verifies the remaining output exactly against the fixture. An older native LogFile switch and a native G1 unified-logging retry were unsupported; those attempts were excluded. The final diagnostic summaries count logged pause events (not necessarily collections or cycles, because G1 can emit multiple pause events per cycle), and report sums and maxima of logged pause durations. The observations from one diagnostic pair per configuration are not repeat-run pause distributions. The 128 MiB cap did not reduce observed pause counts versus the default CE build (26 producer, 13 consumer in both); total logged pause durations were lower in that one diagnostic. The measured producer timings have substantial variation, and the consumer ranges overlap. Do not infer all speed differences from the cap or the GC log. Raw pause event logs (only GC-tagged lines), summary CSV and exact measured data are included.
+
+After saving the results and hashes, remove only the dedicated benchmark container and volumes, the unused image if downloaded just for this benchmark, and the temporary directory containing all downloaded JDKs, caches, executable bundles and fixture.

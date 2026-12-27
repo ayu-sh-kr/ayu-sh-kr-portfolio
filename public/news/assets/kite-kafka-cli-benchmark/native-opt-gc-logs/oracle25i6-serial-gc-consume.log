@@ -1,0 +1,13 @@
+[0.110s] GC(0) Pause Incremental GC (Collect on allocation) 51.54M->9.03M 2.678ms
+[0.188s] GC(1) Pause Incremental GC (Collect on allocation) 57.06M->11.03M 3.070ms
+[0.266s] GC(2) Pause Incremental GC (Collect on allocation) 62.07M->10.03M 1.353ms
+[0.320s] GC(3) Pause Incremental GC (Collect on allocation) 58.06M->11.53M 2.192ms
+[0.401s] GC(4) Pause Incremental GC (Collect on allocation) 62.57M->10.03M 1.934ms
+[0.455s] GC(5) Pause Incremental GC (Collect on allocation) 58.06M->11.53M 2.928ms
+[0.524s] GC(6) Pause Incremental GC (Collect on allocation) 62.07M->14.04M 1.445ms
+[0.581s] GC(7) Pause Incremental GC (Collect on allocation) 62.07M->15.54M 2.469ms
+[0.655s] GC(8) Pause Incremental GC (Collect on allocation) 66.59M->13.54M 1.969ms
+[0.709s] GC(9) Pause Incremental GC (Collect on allocation) 61.57M->15.04M 1.386ms
+[0.759s] GC(10) Pause Incremental GC (Collect on allocation) 65.59M->17.56M 0.583ms
+[0.821s] GC(11) Pause Incremental GC (Collect on allocation) 65.59M->15.04M 1.190ms
+[0.883s] GC(12) Pause Incremental GC (Collect on allocation) 63.45M->10.40M 1.031ms
