@@ -30,8 +30,7 @@ app-home .hero-art canvas:not([data-painted]) {
   mask: var(--home-halftone-field) center / contain no-repeat;
 }
 
-/* Small editorial signatures repeat the texture rather than a page-wide wash.
- * Existing Dispatch/Blog scroll-reveal timing still applies to their rules. */
+/* Dotted markers echo the portrait and follow the editorial headers' reveal timing. */
 app-home :is(
   #journey-title,
   .work-heading .motion-eyebrow,
@@ -52,8 +51,14 @@ app-home :is(
   pointer-events: none;
 }
 
-/* Larger fields are reserved for the end of a reading surface or a call to
- * action. The dense dots stay in the upper corner; the copy keeps its ground. */
+@media (max-width: 360px) {
+  app-home .work-heading .motion-eyebrow::after {
+    margin-inline-start: var(--layout-space-2);
+    inline-size: 1.75rem;
+  }
+}
+
+/* Keep the corner print within the inset above the reading time and the actions. */
 app-home :is(.work-card-cta, .home-blog-featured, .sp-invite) {
   position: relative;
   isolation: isolate;
@@ -65,10 +70,35 @@ app-home :is(.work-card-cta, .home-blog-featured, .sp-invite)::after {
   inset: 0;
   border-radius: inherit;
   background: var(--home-halftone-accent);
-  mask: var(--home-halftone-field) right -4.5rem top -5rem / 13rem auto no-repeat;
+  mask: var(--home-halftone-field) right -4rem top -5.5rem / 10.5rem auto no-repeat;
   opacity: 0.34;
   pointer-events: none;
   z-index: var(--layout-z-under);
+}
+
+app-home :is(.home-blog-featured, .sp-invite)::after {
+  block-size: var(--layout-space-5);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    app-home :is(.work-card-cta, .home-blog-featured, .sp-invite)::after {
+      animation: home-print-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 32%;
+    }
+  }
+}
+
+@keyframes home-print-in {
+  from {
+    opacity: 0;
+    mask-position: right -7rem top -6.5rem;
+  }
+  to {
+    opacity: 0.34;
+    mask-position: right -4rem top -5.5rem;
+  }
 }
 
 @media (forced-colors: active) {
