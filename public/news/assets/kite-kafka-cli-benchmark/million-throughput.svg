@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 476" role="img" aria-labelledby="title desc">
+<title id="title">One million records: Kafka CLI throughput</title>
+<desc id="desc">Median records per second across three matched rounds. Kite: produce 847730, consume 1279797; kcat: produce 465952, consume 1383577; Java AOT: produce 823452, consume 629990. Java AOT is the buffered client. Higher is better.</desc>
+<rect x="1" y="1" width="658" height="474" rx="18" fill="#101011" stroke="#3e3e41" stroke-width="1.5"/>
+<g font-family="-apple-system,BlinkMacSystemFont,Inter,Segoe UI,sans-serif">
+<text x="30" y="40" fill="#f7f7f6" font-size="25" font-weight="600">One million records</text>
+<text x="30" y="66" fill="#afafac" font-size="17">Median records/s · three matched rounds</text>
+<text x="30" y="112" fill="#f7f7f6" font-size="22" font-weight="600">Produce</text>
+<path d="M168.0 128V242" stroke="#3e3e41" stroke-width="1"/>
+<text x="168.0" y="264" fill="#afafac" font-size="16" text-anchor="middle">0</text>
+<path d="M288.7 128V242" stroke="#3e3e41" stroke-width="1"/>
+<text x="288.7" y="264" fill="#afafac" font-size="16" text-anchor="middle">500k</text>
+<path d="M409.3 128V242" stroke="#3e3e41" stroke-width="1"/>
+<text x="409.3" y="264" fill="#afafac" font-size="16" text-anchor="middle">1.00M</text>
+<path d="M530.0 128V242" stroke="#3e3e41" stroke-width="1"/>
+<text x="530.0" y="264" fill="#afafac" font-size="16" text-anchor="middle">1.50M</text>
+<text x="30" y="154" font-size="20" fill="#f7f7f6">Kite</text>
+<rect x="168" y="135" width="204.6" height="25" rx="4" fill="#bdce8a"/>
+<text x="381.6" y="154" font-size="18" fill="#f7f7f6">848k</text>
+<text x="30" y="190" font-size="20" fill="#f7f7f6">kcat</text>
+<rect x="168" y="171" width="112.4" height="25" rx="4" fill="#afafac"/>
+<text x="289.4" y="190" font-size="18" fill="#f7f7f6">466k</text>
+<text x="30" y="226" font-size="20" fill="#f7f7f6">Java AOT</text>
+<rect x="168" y="207" width="198.7" height="25" rx="4" fill="#d0d0cd"/>
+<text x="375.7" y="226" font-size="18" fill="#f7f7f6">823k</text>
+<text x="30" y="286" fill="#f7f7f6" font-size="22" font-weight="600">Consume</text>
+<path d="M168.0 302V416" stroke="#3e3e41" stroke-width="1"/>
+<text x="168.0" y="438" fill="#afafac" font-size="16" text-anchor="middle">0</text>
+<path d="M288.7 302V416" stroke="#3e3e41" stroke-width="1"/>
+<text x="288.7" y="438" fill="#afafac" font-size="16" text-anchor="middle">500k</text>
+<path d="M409.3 302V416" stroke="#3e3e41" stroke-width="1"/>
+<text x="409.3" y="438" fill="#afafac" font-size="16" text-anchor="middle">1.00M</text>
+<path d="M530.0 302V416" stroke="#3e3e41" stroke-width="1"/>
+<text x="530.0" y="438" fill="#afafac" font-size="16" text-anchor="middle">1.50M</text>
+<text x="30" y="328" font-size="20" fill="#f7f7f6">Kite</text>
+<rect x="168" y="309" width="308.9" height="25" rx="4" fill="#bdce8a"/>
+<text x="485.9" y="328" font-size="18" fill="#f7f7f6">1.28M</text>
+<text x="30" y="364" font-size="20" fill="#f7f7f6">kcat</text>
+<rect x="168" y="345" width="333.9" height="25" rx="4" fill="#afafac"/>
+<text x="510.9" y="364" font-size="18" fill="#f7f7f6">1.38M</text>
+<text x="30" y="400" font-size="20" fill="#f7f7f6">Java AOT</text>
+<rect x="168" y="381" width="152.0" height="25" rx="4" fill="#d0d0cd"/>
+<text x="329.0" y="400" font-size="18" fill="#f7f7f6">630k</text>
+<text x="330" y="462" font-size="16" text-anchor="middle" fill="#afafac">Apple M4 · Kafka 4.4 · process-to-exit rates</text>
+</g></svg>

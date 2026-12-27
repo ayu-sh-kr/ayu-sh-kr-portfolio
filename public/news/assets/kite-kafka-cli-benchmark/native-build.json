@@ -1,0 +1,25 @@
+{
+  "command": [
+    "$JAVA_HOME/bin/native-image",
+    "--no-fallback",
+    "-O3",
+    "-march=native",
+    "--gc=serial",
+    "--parallelism=4",
+    "-J-Xmx6g",
+    "-H:ConfigurationFileDirectories=$PWD/metadata",
+    "-cp",
+    "$PWD/buffered.jar:$PWD/kafka/libs/*",
+    "KafkaBuffered",
+    "kafka-buffered-native"
+  ],
+  "build_wall_seconds": 65.076326125,
+  "exit_code": 0,
+  "binary_bytes": 85191416,
+  "binary_sha256": "68b2f36f2e9a098fd6e70d3642d0caf7e09d08407b8acb8a5790751107ef1fd9",
+  "jdk": "GraalVM CE 25.0.2+10.1 (JDK 25.0.2+10)",
+  "c_compiler": "Apple cc arm64 21.0.0",
+  "target": "macOS arm64, host CPU features",
+  "producer_aot_cache_bytes": 48414720,
+  "consumer_aot_cache_bytes": 48005120
+}

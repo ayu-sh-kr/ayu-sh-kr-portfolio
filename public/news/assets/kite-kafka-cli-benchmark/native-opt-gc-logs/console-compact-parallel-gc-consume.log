@@ -1,0 +1,9 @@
+[0.003s][info][gc] Using Parallel
+[0.385s][info][gc] GC(0) Pause Full (Metadata GC Threshold) 39M->6M(368M) 4.491ms
+[0.660s][info][gc] GC(1) Pause Full (Metadata GC Threshold) 49M->9M(368M) 5.649ms
+[1.740s][info][gc] GC(2) Pause Young (Allocation Failure) 105M->16M(368M) 0.961ms
+[2.896s][info][gc] GC(3) Pause Young (Allocation Failure) 112M->12M(368M) 0.636ms
+[3.973s][info][gc] GC(4) Pause Young (Allocation Failure) 108M->14M(368M) 0.537ms
+[5.324s][info][gc] GC(5) Pause Young (Allocation Failure) 110M->11M(368M) 0.468ms
+[6.555s][info][gc] GC(6) Pause Young (Allocation Failure) 107M->11M(353M) 0.466ms
+[7.720s][info][gc] GC(7) Pause Young (Allocation Failure) 105M->12M(352M) 0.495ms

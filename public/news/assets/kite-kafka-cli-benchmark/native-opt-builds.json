@@ -1,0 +1,520 @@
+{
+  "broker_image": "sha256:833b867a9585a141da455dc2b57431c65cbccb27f11c91f694444cca9f777e0f",
+  "old_jdk": "GraalVM CE 25.0.2+10.1",
+  "ce_jdk": "GraalVM CE 25.6.5.1+2.1 (OpenJDK 25.0.5.1+2)",
+  "oracle_jdk": "Oracle GraalVM 25.6.5.1+4.1 (Oracle JDK 25.0.5.1+4-LTS)",
+  "ce_download_sha256": "19ef5175f18fe2a957a5ec4cc3dd263a164e88ae621cf80ee1c715ede72469f0",
+  "oracle_download_sha256": "5c0182f80bff02da9266a9928606e65ea2ac53a8cdb195fb3680972378e4e192",
+  "oracle_publisher_checksum_available": false,
+  "source_sha256": "90abaa0edd6ef7511864da597b280ec600acc13f20a57d65c593b83becb8d9d9",
+  "source_change": "Only hard-coded loopback port 19092 -> 19095",
+  "jar_sha256": "57e602de48768a3fdc212a02e5f47c31add32d6381caa8b9c669492cac75401f",
+  "fixture_sha256": "da768b892493e05b2b051b2c4c8248532592754fe9babf7f5345e6d7250518b2",
+  "fixture_bytes": 127000000,
+  "producer_aot_cache_bytes": 48414720,
+  "consumer_aot_cache_bytes": 48021504,
+  "random_seed": 2026122703,
+  "rounds": 3,
+  "builds": {
+    "ce25i6-default": {
+      "command": [
+        "$PWD/graalvm-community-25.6.5.1+2.1/Contents/Home/bin/native-image",
+        "--no-fallback",
+        "-O3",
+        "-march=native",
+        "--gc=serial",
+        "--parallelism=4",
+        "-J-Xmx6g",
+        "-H:ConfigurationFileDirectories=$PWD/metadata",
+        "-cp",
+        "$PWD/buffered.jar:$PWD/kafka/libs/*",
+        "KafkaBuffered",
+        "-o",
+        "ce25i6-default"
+      ],
+      "build_wall_seconds": 150.739493167,
+      "exit_code": 0,
+      "binary_bytes": 110694368,
+      "binary_sha256": "9276d5dd3b29424ee2344a4d7ff0f1eb2da6030ea1afd68c439e44b605c13426",
+      "bundle_components": [
+        {
+          "name": "ce25i6-default",
+          "bytes": 110694368,
+          "sha256": "9276d5dd3b29424ee2344a4d7ff0f1eb2da6030ea1afd68c439e44b605c13426"
+        },
+        {
+          "name": "libawt.dylib",
+          "bytes": 530272,
+          "sha256": "27c6e3d53390d344ecf28c6a453d8bc45f8ca27b7282db162211892b271617eb"
+        },
+        {
+          "name": "libawt_lwawt.dylib",
+          "bytes": 1199840,
+          "sha256": "1b8822ee85d72bedfaf6c1617be475508801df34db9b82265de191072a1ae6c6"
+        },
+        {
+          "name": "libfontmanager.dylib",
+          "bytes": 1089520,
+          "sha256": "cfbad84672c3507df8b71479efdfc598ee44cb8b545f2de1a99b61695e8796e7"
+        },
+        {
+          "name": "libfreetype.dylib",
+          "bytes": 657888,
+          "sha256": "c6cab653c8462a34a6cf866018015c94018419b0fd0e3577285d94f961ff94c4"
+        },
+        {
+          "name": "libjava.dylib",
+          "bytes": 37600,
+          "sha256": "eb218b7e2bf0ceb61b949a7263e68034a9d988c316d083f06f6288d8643c3a60"
+        },
+        {
+          "name": "libjavajpeg.dylib",
+          "bytes": 245344,
+          "sha256": "ce00f9fee6b238af238634597db1f283d3326bc5fcc07000c09bcc3c8a2f3905"
+        },
+        {
+          "name": "libjsound.dylib",
+          "bytes": 133072,
+          "sha256": "55b18be364a62f9f9707eab3d50fc3b3bb9f5b5ac02b766f2210b5cf2b52dca7"
+        },
+        {
+          "name": "libjvm.dylib",
+          "bytes": 59888,
+          "sha256": "11a50780f4d1b32f3fa68db695d8a9fedab63cad3271b48bd6c71cf14c1d0f76"
+        },
+        {
+          "name": "liblcms.dylib",
+          "bytes": 296608,
+          "sha256": "c79ab332658bdabd395697c9562a7261e7e9e2ce492c8c831b5d14c2edae9a96"
+        },
+        {
+          "name": "libmlib_image.dylib",
+          "bytes": 486160,
+          "sha256": "5bb803bb5deeb2fa68448185e24faa713f8d97b3bb8996e584526e5428146b50"
+        },
+        {
+          "name": "libosxapp.dylib",
+          "bytes": 187392,
+          "sha256": "2045fa9076077ec13982ea8eaaa131f8ea5bfe4ab3a21aee2a8b33fe84915a28"
+        },
+        {
+          "name": "libosxkrb5.dylib",
+          "bytes": 72880,
+          "sha256": "7b211803a32ff69d64c2a5d953e8054831878143981a518045c046e31661b634"
+        }
+      ],
+      "total_bundle_bytes": 115690832
+    },
+    "ce25i6-no-compressed-refs": {
+      "command": [
+        "$PWD/graalvm-community-25.6.5.1+2.1/Contents/Home/bin/native-image",
+        "--no-fallback",
+        "-O3",
+        "-march=native",
+        "--gc=serial",
+        "--parallelism=4",
+        "-J-Xmx6g",
+        "-H:ConfigurationFileDirectories=$PWD/metadata",
+        "-H:+UnlockExperimentalVMOptions",
+        "-H:-UseCompressedReferences",
+        "-H:-UnlockExperimentalVMOptions",
+        "-cp",
+        "$PWD/buffered.jar:$PWD/kafka/libs/*",
+        "KafkaBuffered",
+        "-o",
+        "ce25i6-no-compressed-refs"
+      ],
+      "build_wall_seconds": 142.265535208,
+      "exit_code": 0,
+      "binary_bytes": 118389448,
+      "binary_sha256": "3638faa40626b62a53417b2df5aafd31d957ae8a677c4f3c7d98866296fc2eaf",
+      "bundle_components": [
+        {
+          "name": "ce25i6-no-compressed-refs",
+          "bytes": 118389448,
+          "sha256": "3638faa40626b62a53417b2df5aafd31d957ae8a677c4f3c7d98866296fc2eaf"
+        },
+        {
+          "name": "libawt.dylib",
+          "bytes": 530272,
+          "sha256": "27c6e3d53390d344ecf28c6a453d8bc45f8ca27b7282db162211892b271617eb"
+        },
+        {
+          "name": "libawt_lwawt.dylib",
+          "bytes": 1199840,
+          "sha256": "1b8822ee85d72bedfaf6c1617be475508801df34db9b82265de191072a1ae6c6"
+        },
+        {
+          "name": "libfontmanager.dylib",
+          "bytes": 1089520,
+          "sha256": "cfbad84672c3507df8b71479efdfc598ee44cb8b545f2de1a99b61695e8796e7"
+        },
+        {
+          "name": "libfreetype.dylib",
+          "bytes": 657888,
+          "sha256": "c6cab653c8462a34a6cf866018015c94018419b0fd0e3577285d94f961ff94c4"
+        },
+        {
+          "name": "libjava.dylib",
+          "bytes": 37600,
+          "sha256": "d1d5f04751bb052780e95ea2bfff20120e996c3265ee4f1e3941c7c92e7699c8"
+        },
+        {
+          "name": "libjavajpeg.dylib",
+          "bytes": 245344,
+          "sha256": "ce00f9fee6b238af238634597db1f283d3326bc5fcc07000c09bcc3c8a2f3905"
+        },
+        {
+          "name": "libjsound.dylib",
+          "bytes": 133072,
+          "sha256": "55b18be364a62f9f9707eab3d50fc3b3bb9f5b5ac02b766f2210b5cf2b52dca7"
+        },
+        {
+          "name": "libjvm.dylib",
+          "bytes": 59888,
+          "sha256": "d77de7f6705f5c33a754cee92de7ab7ac81a0789f1dea9d4d5c27ebdb906454c"
+        },
+        {
+          "name": "liblcms.dylib",
+          "bytes": 296608,
+          "sha256": "c79ab332658bdabd395697c9562a7261e7e9e2ce492c8c831b5d14c2edae9a96"
+        },
+        {
+          "name": "libmlib_image.dylib",
+          "bytes": 486160,
+          "sha256": "5bb803bb5deeb2fa68448185e24faa713f8d97b3bb8996e584526e5428146b50"
+        },
+        {
+          "name": "libosxapp.dylib",
+          "bytes": 187392,
+          "sha256": "2045fa9076077ec13982ea8eaaa131f8ea5bfe4ab3a21aee2a8b33fe84915a28"
+        },
+        {
+          "name": "libosxkrb5.dylib",
+          "bytes": 72880,
+          "sha256": "7b211803a32ff69d64c2a5d953e8054831878143981a518045c046e31661b634"
+        }
+      ],
+      "total_bundle_bytes": 123385912
+    },
+    "ce25i6-no-optional-identity": {
+      "command": [
+        "$PWD/graalvm-community-25.6.5.1+2.1/Contents/Home/bin/native-image",
+        "--no-fallback",
+        "-O3",
+        "-march=native",
+        "--gc=serial",
+        "--parallelism=4",
+        "-J-Xmx6g",
+        "-H:ConfigurationFileDirectories=$PWD/metadata",
+        "-H:+UnlockExperimentalVMOptions",
+        "-H:-OptionalIdentityHashCodes",
+        "-H:-UnlockExperimentalVMOptions",
+        "-cp",
+        "$PWD/buffered.jar:$PWD/kafka/libs/*",
+        "KafkaBuffered",
+        "-o",
+        "ce25i6-no-optional-identity"
+      ],
+      "build_wall_seconds": 156.059567542,
+      "exit_code": 0,
+      "binary_bytes": 110628312,
+      "binary_sha256": "3c2fec82afeca3c8620d64cf0ac0e12acf3b806eb2927416c43cdc57cbbc9f59",
+      "bundle_components": [
+        {
+          "name": "ce25i6-no-optional-identity",
+          "bytes": 110628312,
+          "sha256": "3c2fec82afeca3c8620d64cf0ac0e12acf3b806eb2927416c43cdc57cbbc9f59"
+        },
+        {
+          "name": "libawt.dylib",
+          "bytes": 530272,
+          "sha256": "27c6e3d53390d344ecf28c6a453d8bc45f8ca27b7282db162211892b271617eb"
+        },
+        {
+          "name": "libawt_lwawt.dylib",
+          "bytes": 1199840,
+          "sha256": "1b8822ee85d72bedfaf6c1617be475508801df34db9b82265de191072a1ae6c6"
+        },
+        {
+          "name": "libfontmanager.dylib",
+          "bytes": 1089520,
+          "sha256": "cfbad84672c3507df8b71479efdfc598ee44cb8b545f2de1a99b61695e8796e7"
+        },
+        {
+          "name": "libfreetype.dylib",
+          "bytes": 657888,
+          "sha256": "c6cab653c8462a34a6cf866018015c94018419b0fd0e3577285d94f961ff94c4"
+        },
+        {
+          "name": "libjava.dylib",
+          "bytes": 37600,
+          "sha256": "c88331049af6986fb1767e14207a97f9eb9d581f8ad79fcea7fd1b6f22c0d4b6"
+        },
+        {
+          "name": "libjavajpeg.dylib",
+          "bytes": 245344,
+          "sha256": "ce00f9fee6b238af238634597db1f283d3326bc5fcc07000c09bcc3c8a2f3905"
+        },
+        {
+          "name": "libjsound.dylib",
+          "bytes": 133072,
+          "sha256": "55b18be364a62f9f9707eab3d50fc3b3bb9f5b5ac02b766f2210b5cf2b52dca7"
+        },
+        {
+          "name": "libjvm.dylib",
+          "bytes": 59888,
+          "sha256": "f5d28392f787a46030e609290c950d44e0b102a0bf45241c13daa384122b1b6a"
+        },
+        {
+          "name": "liblcms.dylib",
+          "bytes": 296608,
+          "sha256": "c79ab332658bdabd395697c9562a7261e7e9e2ce492c8c831b5d14c2edae9a96"
+        },
+        {
+          "name": "libmlib_image.dylib",
+          "bytes": 486160,
+          "sha256": "5bb803bb5deeb2fa68448185e24faa713f8d97b3bb8996e584526e5428146b50"
+        },
+        {
+          "name": "libosxapp.dylib",
+          "bytes": 187392,
+          "sha256": "2045fa9076077ec13982ea8eaaa131f8ea5bfe4ab3a21aee2a8b33fe84915a28"
+        },
+        {
+          "name": "libosxkrb5.dylib",
+          "bytes": 72880,
+          "sha256": "7b211803a32ff69d64c2a5d953e8054831878143981a518045c046e31661b634"
+        }
+      ],
+      "total_bundle_bytes": 115624776
+    },
+    "kafka-buffered-native": {
+      "command": [
+        "$JAVA_HOME_CE25_0_2/bin/native-image",
+        "--no-fallback",
+        "-O3",
+        "-march=native",
+        "--gc=serial",
+        "--parallelism=4",
+        "-J-Xmx6g",
+        "-H:ConfigurationFileDirectories=$PWD/metadata",
+        "-cp",
+        "$PWD/buffered.jar:$PWD/kafka/libs/*",
+        "KafkaBuffered",
+        "kafka-buffered-native"
+      ],
+      "build_wall_seconds": 62.754972333,
+      "exit_code": 0,
+      "binary_bytes": 85191416,
+      "binary_sha256": "4ba1282afad280403f67d71eb676c89cdb720311af38c6acb5fce52734b0fadf",
+      "bundle_components": [
+        {
+          "name": "kafka-buffered-native",
+          "bytes": 85191416,
+          "sha256": "4ba1282afad280403f67d71eb676c89cdb720311af38c6acb5fce52734b0fadf"
+        }
+      ],
+      "total_bundle_bytes": 85191416
+    },
+    "oracle25i6-g1": {
+      "command": [
+        "$PWD/oracle-jdk/graalvm-25.6.5.1+4.1/Contents/Home/bin/native-image",
+        "--no-fallback",
+        "-O3",
+        "-march=native",
+        "--gc=G1",
+        "--parallelism=4",
+        "-J-Xmx6g",
+        "-H:ConfigurationFileDirectories=$PWD/metadata",
+        "-cp",
+        "$PWD/buffered.jar:$PWD/kafka/libs/*",
+        "KafkaBuffered",
+        "-o",
+        "$PWD/images/oracle25i6-g1/oracle25i6-g1"
+      ],
+      "build_wall_seconds": 167.71474125,
+      "exit_code": 0,
+      "binary_bytes": 130917744,
+      "binary_sha256": "bc44f14a38925bf5469ae735e3f8515bbe9e58e4df8964dedc03396861154212",
+      "bundle_components": [
+        {
+          "name": "libawt.dylib",
+          "bytes": 530608,
+          "sha256": "cc8ac59ae86b844b5704ae6e67c60d90e8c6def03fd61c08406ac0313306c0a8"
+        },
+        {
+          "name": "libawt_lwawt.dylib",
+          "bytes": 1229856,
+          "sha256": "fac09b909f0cddf40f57ea5cc4b1e5cca6fc60411bd79a27ffe02a973552c7f3"
+        },
+        {
+          "name": "libfontmanager.dylib",
+          "bytes": 1489216,
+          "sha256": "52bc8d77a891f1425b23c3dcc2d6c80ff3ac088ed8e33226b9cdae8eb864541e"
+        },
+        {
+          "name": "libfreetype.dylib",
+          "bytes": 641728,
+          "sha256": "ea6dca2acb5ce7f94dd8216b4bf1bbdb634fa07ca456adfbfdb4a3875e8b3d39"
+        },
+        {
+          "name": "libjava.dylib",
+          "bytes": 37600,
+          "sha256": "07060fb314f259a11d61494d10831c5b038dec31b4ab45490294d24b11845bb1"
+        },
+        {
+          "name": "libjavajpeg.dylib",
+          "bytes": 262304,
+          "sha256": "c801784ebf288ec8a36b8df3b587a1267639b8610848470ba7906904cbbf0b7a"
+        },
+        {
+          "name": "libjsound.dylib",
+          "bytes": 134000,
+          "sha256": "dbbbccce5b3ba091aecf01796b188f28b70926a4b05b14719e653ce6c4153684"
+        },
+        {
+          "name": "libjvm.dylib",
+          "bytes": 59808,
+          "sha256": "b4cb91e101e3649e23f18dfb0942cfa17c9f2e50055fea6ea594a70efc3b3b72"
+        },
+        {
+          "name": "liblcms.dylib",
+          "bytes": 406832,
+          "sha256": "9c5fac28af4f6b72f66bb05651e43b9857bb3ffa9cce5044e352f08651d1e49c"
+        },
+        {
+          "name": "libmlib_image.dylib",
+          "bytes": 503696,
+          "sha256": "235b68fb75a88467ab8e08169af914429056528528daa0ef86b0de02a220bd7f"
+        },
+        {
+          "name": "libosxapp.dylib",
+          "bytes": 154560,
+          "sha256": "2701fe81acd7ece7e8033543ff13512168a3086beac826183bff77b668242bd3"
+        },
+        {
+          "name": "libosxkrb5.dylib",
+          "bytes": 72912,
+          "sha256": "61c502b956f2bd60d97fef44539c661d6f37da9995fd74548dd858336b3e5eb9"
+        },
+        {
+          "name": "oracle25i6-g1",
+          "bytes": 130917744,
+          "sha256": "bc44f14a38925bf5469ae735e3f8515bbe9e58e4df8964dedc03396861154212"
+        }
+      ],
+      "total_bundle_bytes": 136440864
+    },
+    "oracle25i6-serial": {
+      "command": [
+        "$PWD/oracle-jdk/graalvm-25.6.5.1+4.1/Contents/Home/bin/native-image",
+        "--no-fallback",
+        "-O3",
+        "-march=native",
+        "--gc=serial",
+        "--parallelism=4",
+        "-J-Xmx6g",
+        "-H:ConfigurationFileDirectories=$PWD/metadata",
+        "-cp",
+        "$PWD/buffered.jar:$PWD/kafka/libs/*",
+        "KafkaBuffered",
+        "-o",
+        "$PWD/images/oracle25i6-serial/oracle25i6-serial"
+      ],
+      "build_wall_seconds": 169.392668333,
+      "exit_code": 0,
+      "binary_bytes": 115534512,
+      "binary_sha256": "69bba553089e805cbf373a4ba866adf3eacce8788fd1553959c345f60664aac2",
+      "bundle_components": [
+        {
+          "name": "libawt.dylib",
+          "bytes": 530608,
+          "sha256": "cc8ac59ae86b844b5704ae6e67c60d90e8c6def03fd61c08406ac0313306c0a8"
+        },
+        {
+          "name": "libawt_lwawt.dylib",
+          "bytes": 1229856,
+          "sha256": "fac09b909f0cddf40f57ea5cc4b1e5cca6fc60411bd79a27ffe02a973552c7f3"
+        },
+        {
+          "name": "libfontmanager.dylib",
+          "bytes": 1489216,
+          "sha256": "52bc8d77a891f1425b23c3dcc2d6c80ff3ac088ed8e33226b9cdae8eb864541e"
+        },
+        {
+          "name": "libfreetype.dylib",
+          "bytes": 641728,
+          "sha256": "ea6dca2acb5ce7f94dd8216b4bf1bbdb634fa07ca456adfbfdb4a3875e8b3d39"
+        },
+        {
+          "name": "libjava.dylib",
+          "bytes": 37600,
+          "sha256": "903017ada8eda6c160671547c62b0506ea461c2bdea8004aaee3794304d9c157"
+        },
+        {
+          "name": "libjavajpeg.dylib",
+          "bytes": 262304,
+          "sha256": "c801784ebf288ec8a36b8df3b587a1267639b8610848470ba7906904cbbf0b7a"
+        },
+        {
+          "name": "libjsound.dylib",
+          "bytes": 134000,
+          "sha256": "dbbbccce5b3ba091aecf01796b188f28b70926a4b05b14719e653ce6c4153684"
+        },
+        {
+          "name": "libjvm.dylib",
+          "bytes": 59808,
+          "sha256": "7b1eb84897763c25f01ea23821ee83101ac2e082d74d1c81d98045189c1bad44"
+        },
+        {
+          "name": "liblcms.dylib",
+          "bytes": 406832,
+          "sha256": "9c5fac28af4f6b72f66bb05651e43b9857bb3ffa9cce5044e352f08651d1e49c"
+        },
+        {
+          "name": "libmlib_image.dylib",
+          "bytes": 503696,
+          "sha256": "235b68fb75a88467ab8e08169af914429056528528daa0ef86b0de02a220bd7f"
+        },
+        {
+          "name": "libosxapp.dylib",
+          "bytes": 154560,
+          "sha256": "2701fe81acd7ece7e8033543ff13512168a3086beac826183bff77b668242bd3"
+        },
+        {
+          "name": "libosxkrb5.dylib",
+          "bytes": 72912,
+          "sha256": "61c502b956f2bd60d97fef44539c661d6f37da9995fd74548dd858336b3e5eb9"
+        },
+        {
+          "name": "oracle25i6-serial",
+          "bytes": 115534512,
+          "sha256": "69bba553089e805cbf373a4ba866adf3eacce8788fd1553959c345f60664aac2"
+        }
+      ],
+      "total_bundle_bytes": 121057632
+    }
+  },
+  "ce_publisher_sha256": "19ef5175f18fe2a957a5ec4cc3dd263a164e88ae621cf80ee1c715ede72469f0",
+  "verified_measured_pairs": 30,
+  "verified_build_smoke_pairs": 6,
+  "verified_preparation_pairs": 2,
+  "verified_diagnostic_pairs": 10,
+  "diagnostic_attempt_notes": [
+    "Older CE rejected LogFile; reran PrintGC alone without changing measured dataset.",
+    "Oracle native G1 logs to stdout, unlike Serial: strictly tagged log lines were separated and remaining exact output independently verified. A unified Xlog retry did not work.",
+    "Extra failed/mixed diagnostic attempts are not included in the 10 verified diagnostics or timed measurements."
+  ],
+  "young_generation": {
+    "ce_default_MaxNewSize": 0,
+    "ce_default_MaximumYoungGenerationSizePercent": 10,
+    "ce_128m_MaxNewSize": 134217728,
+    "ce_256m_MaxNewSize": 268435456,
+    "MaxHeapSize": 536870912,
+    "minimum_heap_command": "-Xms32m",
+    "note": "Configured values from PrintFlagsFinal; actual Adaptive2 generation size is not established by the configured cap."
+  },
+  "oracle_pgo": "ML-inferred default on both Oracle Serial and G1",
+  "ce_serial_policy": "Adaptive2 default"
+}
