@@ -71,11 +71,11 @@ export const newsNotes: readonly NewsNote[] = [
     slug: "kite-kafka-cli-benchmark",
     date: "2026-12-27",
     title: "Kafka CLI benchmark: Kite vs kcat, Java AOT and Native Image",
-    summary: "A million-record Kafka CLI benchmark on Apple M4, comparing Kite 0.6.2, kcat and Java 25 AOT, followed by GraalVM Native Image for the optimized Java client.",
+    summary: "A million-record Kafka CLI benchmark on Apple M4: Kite, kcat and nine Java configurations, including buffered I/O, Java 25 AOT and GraalVM Native Image.",
     kind: "infra",
     document: "/news/kite-kafka-cli-benchmark.md",
     keywords: ["Kite 0.6.2", "Kite Kafka CLI", "Kite vs kcat", "Kafka console consumer benchmark", "Kafka CLI startup time", "Kafka CLI memory usage", "Zig Kafka client", "Apple Silicon Kafka benchmark", "Kafka producer throughput", "Java 25 AOT cache Kafka", "Kafka Java client performance", "Kafka virtual threads", "Java compact object headers", "GraalVM Native Image Kafka client", "JVM AOT vs Native Image", "Kafka native CLI benchmark"],
-    minutes: 6.0,
+    minutes: 4.7,
     reference: {label: "Kite 0.6.2 release notes", href: "https://github.com/addisonhuddy/kite/releases/tag/v0.6.2"},
   },
   {
