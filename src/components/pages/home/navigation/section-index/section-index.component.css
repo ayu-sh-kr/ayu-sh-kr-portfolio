@@ -1,0 +1,121 @@
+/* The trigger sits next to the brand. The index opens outside the document flow. */
+portfolio-index {
+  display: none;
+  margin-inline-end: auto;
+}
+
+@supports selector(:popover-open) {
+  portfolio-index {
+    display: block;
+  }
+}
+
+portfolio-index button {
+  display: flex;
+  gap: var(--layout-space-2);
+  align-items: center;
+  justify-content: center;
+  min-block-size: 2.75rem;
+  min-inline-size: 2.75rem;
+  padding-inline: var(--layout-space-2);
+  font-size: var(--type-compact-size);
+  font-weight: var(--type-control-weight);
+  border-radius: var(--layout-radius-pill);
+  color: var(--muted-color);
+  cursor: pointer;
+}
+
+portfolio-index button:hover,
+portfolio-index:has(:popover-open) button {
+  color: var(--primary-color-strong);
+}
+
+portfolio-index .index-mark {
+  inline-size: 0.9375rem;
+  aspect-ratio: 1;
+  background: radial-gradient(circle closest-side, currentColor 56%, transparent 70%) 0 0 / calc(100% / 3) calc(100% / 3);
+}
+
+portfolio-index #section-index {
+  position: fixed;
+  inset: calc(var(--layout-nav-h) + var(--layout-space-2)) auto auto max(var(--layout-gutter), (100vw - var(--layout-page-max)) / 2 + var(--layout-gutter));
+  inline-size: min(22rem, 100vw - 2 * var(--layout-gutter));
+  max-block-size: calc(100dvh - var(--layout-stick) - var(--layout-space-4));
+  overflow-y: auto;
+  margin: 0;
+  padding: var(--layout-space-3);
+  border: 1px solid var(--border-color);
+  border-radius: var(--layout-radius-lg);
+  background: var(--background-color);
+  color: var(--foreground-color);
+  box-shadow: var(--shadow-pop);
+}
+
+portfolio-index #section-index:popover-open {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--layout-space-1);
+}
+
+portfolio-index .app-link {
+  display: grid;
+  place-items: center;
+  gap: var(--layout-space-2);
+  padding-block: var(--layout-space-3);
+  font-size: var(--type-eyebrow-size);
+  font-weight: var(--type-control-weight);
+  border-radius: var(--layout-radius-md);
+}
+
+portfolio-index :is(canvas, img) {
+  block-size: clamp(2rem, 7svh, 3rem);
+  inline-size: auto;
+}
+
+portfolio-index img {
+  mask-image: linear-gradient(currentColor 70%, transparent);
+}
+
+portfolio-index .app-link[aria-current] {
+  background: var(--primary-color-wash);
+  color: var(--primary-color-strong);
+}
+
+portfolio-index .app-link:is(:hover, :focus-visible) {
+  background: var(--surface-hover-color);
+}
+
+@media (max-width: 22.5rem), (min-width: 700px) and (max-width: 53rem) {
+  portfolio-index .index-label {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  portfolio-index #section-index:popover-open {
+    animation: index-appear 180ms ease-out;
+  }
+}
+
+@keyframes index-appear {
+  from {
+    opacity: 0;
+    translate: 0 calc(-1 * var(--layout-space-2));
+  }
+}
+
+@media (forced-colors: active) {
+  portfolio-index .index-mark,
+  portfolio-index :is(canvas, img) {
+    display: none;
+  }
+
+  portfolio-index .index-label {
+    display: inline;
+    font-size: var(--type-label-size);
+  }
+
+  portfolio-index .app-link[aria-current] {
+    outline: 1px solid currentColor;
+  }
+}
