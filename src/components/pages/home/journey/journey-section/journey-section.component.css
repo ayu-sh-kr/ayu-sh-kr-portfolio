@@ -51,29 +51,15 @@
   portfolio-journey .home-section > .home-list {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     column-gap: var(--layout-space-7);
+    background: linear-gradient(var(--border-strong-color) 0 0) 0 0.68rem / 100% 1px no-repeat;
   }
 
   portfolio-journey .home-section > .home-list > .journey-chapter {
-    position: relative;
     padding-block-start: 0;
     border: 0;
   }
 
-  .journey-chapter::before {
-    position: absolute;
-    content: "";
-    inset-block-start: 0.68rem;
-    inset-inline: 0 calc(-1 * var(--layout-space-7));
-    block-size: 1px;
-    background: var(--border-strong-color);
-  }
-
-  .journey-chapter:last-child::before {
-    inset-inline-end: 0;
-  }
-
   .journey-chapter .home-label {
-    position: relative;
     background: var(--background-color);
     padding-inline-end: var(--layout-space-4);
     margin-block-end: var(--layout-space-3);
