@@ -2,80 +2,53 @@ import { BaseElement, Component } from "@ayu-sh-kr/dota-wrap/core";
 import { html, type TemplateResult } from "@ayu-sh-kr/dota-wrap/rendering";
 import { getNewsNote, newsNotes } from "@app/configs/news.config.ts";
 import { portfolioContent } from "@app/data/portfolio-content.ts";
+import { homeHeading } from "../../home-heading.ts";
 
 const { dispatch } = portfolioContent.editorial;
 const countFormat = new Intl.NumberFormat("en");
 
-/**
- * Presents curated Dispatch coverage and sponsorship on the homepage.
- * The homepage motion controller pins the desktop story track using the #dispatch anchor.
- */
-@Component({
-  selector: "portfolio-dispatch",
-  shadow: false,
-})
+/** Keep all three Dispatch stories and their sponsorship disclosure together. */
+@Component({ selector: "portfolio-dispatch", shadow: false })
 export class PortfolioDispatchComponent extends BaseElement {
-  /** Renders curated stories with their published reading estimates, plus archive and sponsor actions. */
+  /** Use the catalog for the archive count and the reading time of each curated story. */
   render(): TemplateResult {
+    const { partnership } = dispatch;
+    const intro = html`
+      <p>${dispatch.summary}</p>
+      <div class="editorial-archive">
+        <a class="app-link app-link--text" href="${dispatch.archive.href}">${dispatch.archive.label}</a>
+        <span class="home-meta">${countFormat.format(newsNotes.length)} ${dispatch.countLabel}</span>
+      </div>
+    `;
+
     return html`
-      <section id="dispatch" class="editorial-section dispatch-section layout-page" aria-labelledby="dispatch-title">
-        <div class="pin-wrap dispatch-track" style="--dispatch-panel-count: ${dispatch.stories.length + 1}">
-          <div class="pin-stage dispatch-stage">
-            <header class="editorial-header motion-reveal">
-              <p class="motion-eyebrow">${dispatch.eyebrow}</p>
-              <h2 id="dispatch-title" class="motion-title">${dispatch.title}</h2>
-              <p class="editorial-summary">${dispatch.summary}</p>
-            </header>
-
-            <div class="dispatch-actions">
-              <span class="dispatch-count">${countFormat.format(newsNotes.length)} ${dispatch.countLabel}</span>
-              <a class="app-link app-link--text" href="${dispatch.archive.href}">${dispatch.archive.label}</a>
-            </div>
-
-            <div class="dispatch-ledger">
-              <p class="motion-eyebrow dispatch-compact-stories-label">${dispatch.compactStoriesLabel}</p>
-              <nav class="dispatch-picker" aria-label="${dispatch.storyPickerLabel}">
-                ${dispatch.stories.map((story, index) => html`
-                  <button type="button" data-dispatch-step="${index}" aria-label="${story.title}" aria-controls="dispatch-story-${index + 1}">
-                    ${story.pickerLabel}
-                  </button>
-                `)}
-                <button type="button" class="dispatch-sponsor-step" data-dispatch-step="${dispatch.stories.length}" aria-controls="dispatch-sponsor">
-                  ${dispatch.partnership.stepLabel}
-                </button>
-              </nav>
-              <ol class="dispatch-stories" role="list">
-                ${dispatch.stories.map((story, index) => {
-                  const note = getNewsNote(story.slug);
-
-                  return html`
-                    <li id="dispatch-story-${index + 1}" class="dispatch-panel dispatch-story">
-                      <article class="dispatch-story-copy motion-reveal">
-                        <p class="dispatch-story-label motion-eyebrow">${story.topic}</p>
-                        <h3>
-                          <a class="app-link app-link--card" href="/news/${story.slug}/">${story.title}</a>
-                        </h3>
-                        ${note ? html`
-                          <span class="dispatch-read-time">${note.minutes} ${dispatch.readTimeLabel}</span>
-                        ` : null}
-                        <p class="editorial-summary">${story.summary}</p>
-                      </article>
-                    </li>
-                  `;
-                })}
-                <li id="dispatch-sponsor" class="dispatch-panel dispatch-sponsor">
-                  <div class="dispatch-story-copy">
-                    <p class="motion-eyebrow">${dispatch.partnership.eyebrow}</p>
-                    <h3>${dispatch.partnership.title}</h3>
-                    <p class="editorial-summary">${dispatch.partnership.body}</p>
-                    <a class="app-link app-link--button app-link--accent app-link--compact" href="${dispatch.partnership.link.href}">
-                      ${dispatch.partnership.link.label}
-                    </a>
-                  </div>
-                </li>
-              </ol>
-            </div>
-          </div>
+      <section id="dispatch" class="layout-page home-section" aria-labelledby="dispatch-title">
+        ${homeHeading("dispatch", dispatch.eyebrow, dispatch.title, intro)}
+        <div class="home-list">
+          <nav class="dispatch-index" aria-label="${dispatch.storyPickerLabel}">
+            <p class="home-label">${dispatch.compactStoriesLabel}</p>
+            ${dispatch.stories.map((story, index) => html`
+              <a class="app-link app-link--nav" href="#dispatch-story-${index + 1}">${story.pickerLabel}</a>
+            `)}
+            <a class="app-link app-link--nav" href="#dispatch-sponsor">${partnership.stepLabel}</a>
+          </nav>
+          ${dispatch.stories.map((story, index) => {
+            const note = getNewsNote(story.slug);
+            return html`
+              <article id="dispatch-story-${index + 1}" class="dispatch-story home-entry">
+                <p class="home-label">${story.topic}</p>
+                <h3><a class="app-link app-link--card" href="/news/${story.slug}/">${story.title}</a></h3>
+                ${note ? html`<span class="dispatch-read-time home-meta">${note.minutes} ${dispatch.readTimeLabel}</span>` : null}
+                <p class="home-body">${story.summary}</p>
+              </article>
+            `;
+          })}
+          <article id="dispatch-sponsor" class="dispatch-sponsor home-entry">
+            <p class="home-label">${partnership.eyebrow}</p>
+            <h3>${partnership.title}</h3>
+            <p class="home-body">${partnership.body}</p>
+            <a class="app-link app-link--text" href="${partnership.link.href}">${partnership.link.label}</a>
+          </article>
         </div>
       </section>
     `;

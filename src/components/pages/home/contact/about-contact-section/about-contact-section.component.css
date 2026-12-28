@@ -1,31 +1,11 @@
-portfolio-contact {
-  display: block;
-}
-
-portfolio-contact #contact {
-  display: grid;
-  align-items: center;
-  gap: var(--layout-space-6);
-}
-
-portfolio-contact .motion-display {
-  font-size: min(var(--type-display-size), 5rem);
-  max-inline-size: 13ch;
-}
-
 portfolio-contact .contact-elsewhere {
-  gap: var(--layout-space-4) var(--layout-space-5);
-  border-block-start: 1px solid var(--border-color);
-  padding-block-start: var(--layout-space-5);
+  gap: var(--layout-space-2) var(--layout-space-5);
   color: var(--muted-color);
   font-size: var(--type-compact-size);
 }
 
-@media (min-width: 58rem) {
-  portfolio-contact #contact {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-    gap: var(--layout-space-7);
-  }
+portfolio-contact .home-intro > .layout-row {
+  inline-size: 100%;
 }
 
 @media (max-width: 30rem) {

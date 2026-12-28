@@ -28,16 +28,16 @@ export class HomePage extends DotaPageElement {
   /** Renders the home shell and its composed sections. */
   render(): TemplateResult {
     return html`
-      <app-header></app-header>
+      <app-header section-index="home"></app-header>
       <main>
         <portfolio-hero data-analytics-section="home_hero"></portfolio-hero>
-        <portfolio-journey data-analytics-section="home_journey"></portfolio-journey>
         <portfolio-work data-analytics-section="home_work"></portfolio-work>
-        <portfolio-dispatch></portfolio-dispatch>
-        <portfolio-blog></portfolio-blog>
-        <portfolio-speaking data-analytics-section="home_speaking"></portfolio-speaking>
-        <portfolio-skills data-analytics-section="home_skills"></portfolio-skills>
-        <portfolio-services data-analytics-section="home_services"></portfolio-services>
+        <portfolio-journey data-analytics-section="home_journey"></portfolio-journey>
+        <portfolio-services id="panel-services" data-analytics-section="home_services"></portfolio-services>
+        <portfolio-skills id="panel-skills" data-analytics-section="home_skills"></portfolio-skills>
+        <portfolio-speaking id="panel-speaking" data-analytics-section="home_speaking"></portfolio-speaking>
+        <portfolio-blog id="panel-blog"></portfolio-blog>
+        <portfolio-dispatch id="panel-dispatch"></portfolio-dispatch>
         <portfolio-contact data-analytics-section="home_contact"></portfolio-contact>
         <portfolio-motion-controller></portfolio-motion-controller>
       </main>

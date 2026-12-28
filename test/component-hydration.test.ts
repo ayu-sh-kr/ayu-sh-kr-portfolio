@@ -12,6 +12,7 @@ import {PortfolioServicesComponent} from "@app/components/pages/home/services/se
 import {PortfolioContactComponent} from "@app/components/pages/home/contact/about-contact-section/about-contact-section.component.ts";
 import {portfolioContent} from "@app/data/portfolio-content.ts";
 import {getShowcaseProject} from "@app/data/showcase-content.ts";
+import {PortfolioIndexComponent} from "@app/components/pages/home/navigation/section-index/section-index.component.ts";
 import {HomePage} from "@app/pages/home.page.ts";
 import {AppHeaderComponent} from "@app/components/utils/header/app-header/app-header.component.ts";
 import {BlogListComponent} from "@app/components/pages/blog/index/archive/blog-list/blog-list.component.ts";
@@ -26,6 +27,7 @@ import {PricingProjectIdeaFormComponent} from "@app/components/pages/pricing/sta
 
 const components = [
   HomePage,
+  PortfolioIndexComponent,
   PortfolioHeroComponent,
   PortfolioJourneyComponent,
   PortfolioWorkComponent,
@@ -104,8 +106,8 @@ it("keeps all homepage sections between the shared header and footer", () => {
   const view = render(root, new HomePage().render());
   expect([...root.children].map((node) => node.localName)).toEqual(["app-header", "main", "app-footer"]);
   expect([...root.querySelectorAll("main > *")].map((node) => node.localName)).toEqual([
-    "portfolio-hero", "portfolio-journey", "portfolio-work", "portfolio-dispatch", "portfolio-blog",
-    "portfolio-speaking", "portfolio-skills", "portfolio-services", "portfolio-contact", "portfolio-motion-controller",
+    "portfolio-hero", "portfolio-work", "portfolio-journey", "portfolio-services", "portfolio-skills",
+    "portfolio-speaking", "portfolio-blog", "portfolio-dispatch", "portfolio-contact", "portfolio-motion-controller",
   ]);
   view.dispose();
 });
@@ -128,19 +130,40 @@ it("keeps both hero actions and links the intro and work rail to the Astrology A
   work.dispose();
 });
 
-it("connects career and work controls to their rendered content", () => {
+it("connects all career milestones and renders each project with its original links and technologies", () => {
   const root = document.createElement("div");
   const journey = render(root, new PortfolioJourneyComponent().render());
-  const steps = [...root.querySelectorAll("[data-journey-step]")];
-  expect(steps).toHaveLength(portfolioContent.journey.length);
-  steps.forEach((step, index) => {
-    const chapter = root.querySelector(`#${step.getAttribute("aria-controls")}`);
-    expect(chapter?.querySelector("h3")?.textContent).toContain(portfolioContent.journey[index]!.title);
+  const chapters = [...root.querySelectorAll("article.journey-chapter")];
+  expect(chapters).toHaveLength(portfolioContent.journey.length);
+  expect(chapters[0]?.id).toBe(`chapter-${portfolioContent.journey.length - 1}`);
+  portfolioContent.journey.forEach((entry, index) => {
+    const chapter = root.querySelector(`#chapter-${index}`);
+    expect(chapter?.closest("details, [hidden]")).toBeNull();
+    expect(chapter?.querySelector("h3")?.textContent).toContain(entry.title);
+    expect(chapter?.textContent).toContain(entry.body);
+    expect(chapter?.textContent).toContain(entry.meta);
+    expect(chapter?.textContent).toContain(entry.label);
   });
   journey.dispose();
 
   const work = render(root, new PortfolioWorkComponent().render());
-  expect(root.querySelectorAll('button[aria-controls="work-rail"]')).toHaveLength(2);
+  const items = [...root.querySelectorAll("article.work-card")];
+  expect(items).toHaveLength(portfolioContent.work.length);
+  portfolioContent.work.forEach((project, index) => {
+    const item = items[index]!;
+    expect(item.closest("details, [hidden]")).toBeNull();
+    expect(item.querySelector("h3")?.textContent).toContain(project.title);
+    expect(item.querySelectorAll("a")).toHaveLength(1);
+    const icon = item.querySelector("a .app-icon-circle svg.app-icon[aria-hidden='true']");
+    expect(icon?.getAttribute("viewBox")).toBe("0 0 24 24");
+    expect(icon?.querySelector("path")?.getAttribute("d")).toBeTruthy();
+    expect(item.textContent).toContain(project.eyebrow);
+    expect(item.textContent).toContain(project.body);
+    expect([...item.querySelectorAll(".home-meta span")].map(chip => chip.textContent)).toEqual(project.chips);
+    const link = item.querySelector("a")!;
+    expect(link.getAttribute("href")).toBe(project.link.href);
+    expect(link.getAttribute("target")).toBe(project.link.external ? "_blank" : null);
+  });
   expect(root.querySelector('a[href="/showcase/"]')).not.toBeNull();
   work.dispose();
 });
@@ -148,12 +171,12 @@ it("connects career and work controls to their rendered content", () => {
 it("keeps all topics, skills, services and contact methods available", () => {
   const root = document.createElement("div");
   const talks = render(root, new PortfolioSpeakingComponent().render());
-  expect(root.querySelectorAll("[data-tilt]")).toHaveLength(portfolioContent.speaking.topics.length);
+  expect(root.querySelectorAll('.topic a[href="#contact"]')).toHaveLength(portfolioContent.speaking.topics.length);
   expect(root.querySelector(".sp-invite a")?.getAttribute("href")).toBe(portfolioContent.speaking.invite.primaryCta.href);
   talks.dispose();
 
   const skills = render(root, new PortfolioSkillsComponent().render());
-  const items = [...root.querySelectorAll("dd .motion-chip")].map((chip) => chip.textContent);
+  const items = [...root.querySelectorAll("dd span")].map((chip) => chip.textContent);
   expect(items).toEqual(portfolioContent.skills.flatMap((group) => [...group.items]));
   skills.dispose();
 
@@ -167,4 +190,102 @@ it("keeps all topics, skills, services and contact methods available", () => {
   expect([...root.querySelectorAll("[data-analytics-contact]")].map((link) => link.getAttribute("href")))
     .toEqual([emailHref, resumeHref, github, linkedin]);
   contact.dispose();
+});
+
+it("keeps each homepage section readable without opening a panel or starting an animation", () => {
+  const root = document.createElement("div");
+  const sections = [
+    PortfolioWorkComponent,
+    PortfolioJourneyComponent,
+    PortfolioServicesComponent,
+    PortfolioSkillsComponent,
+    PortfolioSpeakingComponent,
+    PortfolioBlogComponent,
+    PortfolioDispatchComponent,
+    PortfolioContactComponent,
+  ];
+  const navigation = document.createElement("div");
+  const index = render(navigation, new PortfolioIndexComponent().render());
+  const prints = new Set<string>();
+  for (const Section of sections) {
+    const view = render(root, new Section().render());
+    const section = root.querySelector("section.home-section")!;
+    const headingId = section.getAttribute("aria-labelledby");
+    expect(section.querySelector("h2")?.id).toBe(headingId);
+    const canvas = section.querySelector<HTMLCanvasElement>("canvas[data-print]")!;
+    expect(canvas.getAttribute("aria-hidden")).toBe("true");
+    const icon = navigation.querySelector(`a[href="#${section.id}"] .app-icon-circle svg path`);
+    const drawing = section.querySelector(".home-print svg[aria-hidden='true'] path")?.getAttribute("d");
+    expect(drawing).toBeTruthy();
+    expect(icon?.getAttribute("d")).toBe(drawing);
+    prints.add(drawing!);
+    expect(section.querySelector("[hidden], details, [role='tabpanel'], [inert]")).toBeNull();
+    view.dispose();
+  }
+  expect(prints.size).toBe(sections.length);
+  index.dispose();
+});
+
+it("keeps the descriptions, technology lists and targets of all service and talk entries", () => {
+  const root = document.createElement("div");
+  const services = render(root, new PortfolioServicesComponent().render());
+  const offers = [...root.querySelectorAll("#services article")];
+  portfolioContent.services.items.forEach((item, index) => {
+    expect(offers[index]?.textContent).toContain(item.title);
+    expect(offers[index]?.textContent).toContain(item.body);
+  });
+  services.dispose();
+
+  const talks = render(root, new PortfolioSpeakingComponent().render());
+  const topics = [...root.querySelectorAll(".topic")];
+  portfolioContent.speaking.topics.forEach((topic, index) => {
+    const entry = topics[index]!;
+    expect(entry.textContent).toContain(topic.title);
+    expect(entry.textContent).toContain(topic.body);
+    expect([...entry.querySelectorAll(".home-meta span")].map(chip => chip.textContent)).toEqual(topic.chips);
+    expect(entry.querySelector("a")?.getAttribute("href")).toBe(portfolioContent.speaking.topicLink.href);
+  });
+  talks.dispose();
+});
+
+it("links directly to every full Dispatch story summary and the sponsorship invitation", () => {
+  const root = document.createElement("div");
+  const view = render(root, new PortfolioDispatchComponent().render());
+  const { stories, partnership } = portfolioContent.editorial.dispatch;
+  const links = [...root.querySelectorAll(".dispatch-index a")];
+  expect(links).toHaveLength(stories.length + 1);
+  stories.forEach((story, index) => {
+    const target = root.querySelector(links[index]!.getAttribute("href")!)!;
+    expect(target.textContent).toContain(story.title);
+    expect(target.textContent).toContain(story.topic);
+    expect(target.textContent).toContain(story.summary);
+    expect(target.querySelector("a")?.getAttribute("href")).toBe(`/news/${story.slug}/`);
+  });
+  const sponsor = root.querySelector(links.at(-1)!.getAttribute("href")!)!;
+  expect(sponsor.textContent).toContain(partnership.body);
+  expect(sponsor.querySelector("a")?.getAttribute("href")).toBe(partnership.link.href);
+  view.dispose();
+});
+
+it("offers the chapter index on the home route only and targets every section once", () => {
+  const root = document.createElement("div");
+  const header = new AppHeaderComponent();
+  const other = render(root, header.render());
+  expect(root.querySelector("portfolio-index")).toBeNull();
+  other.dispose();
+
+  const home = render(root, new HomePage().render());
+  header.sectionIndex = root.querySelector("app-header")!.getAttribute("section-index")!;
+  home.dispose();
+  const view = render(root, header.render());
+  expect(root.querySelector("portfolio-index")).not.toBeNull();
+  view.dispose();
+
+  const index = render(root, new PortfolioIndexComponent().render());
+  const target = root.querySelector("button")!.getAttribute("popovertarget");
+  const links = root.querySelectorAll(`#${target} a`);
+  expect([...links].map(link => link.getAttribute("href"))).toEqual([
+    "#hero-wrap", "#work-wrap", "#journey-wrap", "#services", "#skills", "#speaking", "#blog", "#dispatch", "#contact",
+  ]);
+  index.dispose();
 });

@@ -1,30 +1,42 @@
-/* Home-page hero; complements the shared pinned-hero layout and its reduced-motion fallback. */
-portfolio-hero {
-  display: block;
-}
-
-.hero-stage {
-  text-align: center;
+/* The intro moves with the document, including in short landscape viewports. */
+portfolio-hero .hero-stage {
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-block-size: min(96svh, 88vw, 62rem);
+  gap: var(--layout-space-5);
+  padding-block: calc(var(--layout-nav-h) + var(--layout-section-sm)) var(--layout-section-sm);
+  overflow: clip;
 }
 
 portfolio-hero .hero-intro {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: min(35%, 42svh) minmax(0, 1fr);
   inline-size: 100%;
   align-items: center;
-  gap: var(--layout-space-5);
+  gap: clamp(var(--layout-space-7), 7vw, var(--layout-space-10));
+}
+
+portfolio-hero .hero-art {
+  inline-size: 90%;
+  position: relative;
+  isolation: isolate;
+  justify-self: center;
 }
 
 portfolio-hero .hero-portrait {
-  inline-size: min(42vw, 24svh, 12rem);
+  inline-size: 100%;
   block-size: auto;
-  justify-self: center;
-  border-radius: var(--layout-radius-lg);
+  mask-image: radial-gradient(ellipse 73% 69% at 50% 31%, currentColor 73%, transparent 100%);
+}
+
+portfolio-hero .motion-display {
+  font-size: min(var(--type-display-size), 8vw, 5.875rem);
 }
 
 portfolio-hero .hero-summary {
   max-inline-size: 44ch;
-  margin-inline: auto;
   text-wrap: pretty;
 }
 
@@ -33,69 +45,102 @@ portfolio-hero .hero-summary .app-link {
 }
 
 portfolio-hero .hero-actions {
-  justify-content: center;
+  column-gap: var(--layout-space-4);
 }
 
-@media (min-width: 48rem) {
+@media (max-width: 45.999rem) {
+  portfolio-hero .hero-stage {
+    min-block-size: auto;
+    padding-block: calc(var(--layout-nav-h) + clamp(var(--layout-space-5), 5svh, var(--layout-space-8))) var(--layout-space-6);
+  }
+
   portfolio-hero .hero-intro {
-    grid-template-columns: min(32%, 36svh) minmax(0, 1fr);
-    gap: clamp(var(--layout-space-7), 7vw, var(--layout-space-10));
-    text-align: start;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(var(--layout-space-7), 14svh - var(--layout-space-7), var(--layout-space-8));
+    max-inline-size: var(--layout-form-max);
   }
 
-  portfolio-hero .hero-portrait {
-    inline-size: 100%;
+  portfolio-hero .hero-art {
+    inline-size: min(58vw, 28svh, 18rem);
   }
 
-  portfolio-hero .motion-display {
-    font-size: min(var(--type-display-size), 8vw);
-  }
-
-  portfolio-hero .hero-summary {
-    margin-inline: 0;
-  }
-
-  portfolio-hero .hero-actions {
-    justify-content: start;
-  }
-}
-
-@media (max-width: 47.999rem) and (max-height: 46rem) {
   portfolio-hero .layout-stack {
+    grid-row: 1;
     --layout-stack-gap: var(--layout-space-4);
   }
 
-  portfolio-hero .hero-portrait {
-    inline-size: min(36vw, 20svh);
+  portfolio-hero .motion-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: var(--layout-space-3);
+    font-size: var(--type-label-size);
+  }
+
+  portfolio-hero .motion-eyebrow::before {
+    content: "";
+    inline-size: var(--layout-space-5);
+    block-size: 2px;
+    background: var(--primary-color);
+  }
+
+  portfolio-hero .motion-display {
+    font-size: min(13vw, 4.75rem);
+  }
+
+  portfolio-hero .hero-summary {
+    font-size: clamp(var(--type-body-size), 4.22vw, var(--type-lede-size));
+    text-wrap: balance;
+  }
+
+  portfolio-hero .hero-actions {
+    gap: var(--layout-space-3);
+    margin-block-start: var(--layout-space-5);
+  }
+
+  portfolio-hero .hero-actions .app-link--button {
+    padding-inline: clamp(var(--layout-space-3), 9vw - var(--layout-space-4), var(--layout-space-5));
   }
 }
 
-@media (max-width: 24rem) {
-  portfolio-hero .hero-actions .app-link {
+@media (max-width: 22rem) {
+  portfolio-hero .hero-actions {
+    gap: var(--layout-space-2);
+  }
+
+  portfolio-hero .hero-actions .app-link--button {
+    font-size: var(--type-compact-size);
     padding-inline: var(--layout-space-3);
   }
 }
 
-@media (prefers-reduced-motion: reduce), (max-height: 40rem) {
-  #hero-wrap {
-    block-size: auto;
-  }
-
-  .hero-stage {
-    position: static;
-    min-block-size: auto;
-    padding-block: max(var(--layout-stick), 14svh);
-    overflow: visible;
-  }
-
-  #hero-inner {
-    opacity: 1 !important;
-    transform: none !important;
+@media (max-width: 45.999rem), (max-height: 43rem) {
+  portfolio-hero scroll-hint {
+    display: none;
   }
 }
 
-@media (max-height: 40rem) {
-  portfolio-hero scroll-hint {
-    display: none;
+/* Leave room for the first-visit notice on a landscape phone. */
+@media (min-width: 46rem) and (max-height: 32rem) {
+  portfolio-hero .hero-stage {
+    align-content: start;
+    padding-block-start: calc(var(--layout-nav-h) + var(--layout-space-3));
+  }
+
+  portfolio-hero .layout-stack {
+    --layout-stack-gap: var(--layout-space-2);
+  }
+
+  portfolio-hero .hero-summary {
+    font-size: var(--type-body-size);
+    line-height: 1.5;
+    max-inline-size: 58ch;
+  }
+
+  portfolio-hero .motion-display {
+    font-size: 2.75rem;
+  }
+
+  portfolio-hero .hero-actions .app-link {
+    min-block-size: calc(var(--layout-space-6) + var(--layout-space-3));
   }
 }

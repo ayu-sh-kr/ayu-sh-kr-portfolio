@@ -1,33 +1,57 @@
-import {TemplateResult, html} from "@ayu-sh-kr/dota-wrap/rendering";
+import {html, type TemplateResult} from "@ayu-sh-kr/dota-wrap/rendering";
 import { BaseElement, Component } from "@ayu-sh-kr/dota-wrap/core";
+import { OnEvent } from "@ayu-sh-kr/dota-wrap/event";
+import { startPortraitHalftone } from "./portrait-halftone.ts";
 import { portfolioContent } from "@app/data/portfolio-content.ts";
 
-/** Introduces Ayush inside the shared scroll-driven hero. */
+/** Introduces Ayush and keeps the decorative print animation local to the portrait. */
 @Component({
   selector: "portfolio-hero",
   shadow: false,
 })
 export class PortfolioHeroComponent extends BaseElement {
+  private stopHalftone?: () => void;
+
   constructor() {
     super();
   }
 
-  /** Keeps the portrait, introduction and actions together as the hero scrolls. */
+  /** Enhance the static print only in a browser with viewport observation. */
+  @OnEvent("connected", true)
+  initializePortrait(): void {
+    if (import.meta.env.SSR) return;
+    const canvas = this.querySelector("canvas");
+    if (canvas && typeof IntersectionObserver !== "undefined") {
+      this.stopHalftone = startPortraitHalftone(canvas);
+    }
+  }
+
+  /** Release the frame loop and its observers when navigating away. */
+  @OnEvent("disconnected", true)
+  cleanupPortrait(): void {
+    this.stopHalftone?.();
+    this.stopHalftone = undefined;
+  }
+
+  /** The image, project links and actions are available in the prerendered page. */
   render(): TemplateResult {
     const { hero } = portfolioContent;
 
     return html`
-      <div id="hero-wrap" class="layout-hero-pin-wrap layout-hero-pin-wrap--long">
-        <section class="layout-hero-pin-stage hero-stage" aria-labelledby="hero-title">
+      <div id="hero-wrap">
+        <section class="hero-stage" aria-labelledby="hero-title">
           <div id="hero-inner" class="layout-page hero-intro">
-            <img
-              class="hero-portrait"
-              src="/images/ayush-seated.webp"
-              alt="Illustrated portrait of Ayush Kumar Jaiswal"
-              width="600"
-              height="750"
-              fetchpriority="high"
-            />
+            <div class="hero-art">
+              <canvas width="1120" height="868" aria-hidden="true"></canvas>
+              <img
+                class="hero-portrait"
+                src="/images/ayush-seated.webp"
+                alt="Illustrated portrait of Ayush Kumar Jaiswal"
+                width="600"
+                height="750"
+                fetchpriority="high"
+              />
+            </div>
             <div class="layout-stack layout-stack-lg">
               <p class="motion-eyebrow">${hero.eyebrow}</p>
               <h1 id="hero-title" class="motion-display">

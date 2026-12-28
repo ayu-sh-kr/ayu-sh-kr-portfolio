@@ -1,5 +1,5 @@
 import {TemplateResult, html} from "@ayu-sh-kr/dota-wrap/rendering";
-import { BaseElement, Component, WindowListener } from "@ayu-sh-kr/dota-wrap/core";
+import { BaseElement, Component, Property, String, WindowListener } from "@ayu-sh-kr/dota-wrap/core";
 import { OnEvent } from "@ayu-sh-kr/dota-wrap/event";
 import { portfolioContent } from "@app/data/portfolio-content.ts";
 
@@ -19,6 +19,10 @@ const SCROLLED_NAV_THRESHOLD = 40;
   shadow: false,
 })
 export class AppHeaderComponent extends BaseElement {
+  /** Opt in to the local section picker on the portfolio route only. */
+  @Property({ name: "section-index", type: String })
+  sectionIndex = "";
+
   constructor() {
     super();
   }
@@ -61,6 +65,7 @@ export class AppHeaderComponent extends BaseElement {
       <nav id="site-nav" aria-label="Primary navigation">
         <div class="app-header-inner layout-page layout-row layout-row-split">
           <app-brand></app-brand>
+          ${this.sectionIndex === "home" ? html`<portfolio-index></portfolio-index>` : null}
           <div class="app-header-actions layout-row">
             <div class="app-header-desktop-links layout-row layout-row-loose">
               ${nav.links.map(

@@ -1,0 +1,32 @@
+/* Print only inside the portrait frame. No texture crosses the reading column. */
+app-home .hero-art canvas {
+  position: absolute;
+  inset-inline-start: 50%;
+  inset-block-start: 50%;
+  translate: -50% -50%;
+  inline-size: 185%;
+  max-inline-size: none;
+  color: var(--primary-color);
+  opacity: 0.82;
+  z-index: var(--layout-z-under);
+}
+
+@media (max-width: 45.999rem) {
+  app-home .hero-art canvas {
+    inline-size: min(198%, 120vw);
+  }
+}
+
+/* A static, theme-aware screen also works in prerendered HTML without JS. */
+app-home .hero-art canvas:not([data-painted]) {
+  aspect-ratio: 1;
+  inline-size: 155%;
+  background: currentColor;
+  mask: url("/images/home-halftone.svg") center / contain no-repeat;
+}
+
+@media (forced-colors: active) {
+  app-home .hero-art canvas {
+    display: none;
+  }
+}

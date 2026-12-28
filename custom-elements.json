@@ -3380,6 +3380,39 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/pages/home/navigation/section-index/section-index.component.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "PortfolioIndexComponent",
+          "customElement": true,
+          "tagName": "portfolio-index",
+          "superclass": {
+            "name": "BaseElement"
+          },
+          "members": [],
+          "attributes": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "PortfolioIndexComponent",
+          "declaration": {
+            "name": "PortfolioIndexComponent"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "portfolio-index",
+          "declaration": {
+            "name": "PortfolioIndexComponent"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/pages/home/projects/projects-section/projects-section.component.js",
       "declarations": [
         {
@@ -6864,8 +6897,27 @@
           "superclass": {
             "name": "BaseElement"
           },
-          "members": [],
-          "attributes": []
+          "members": [
+            {
+              "kind": "field",
+              "name": "sectionIndex",
+              "attribute": "section-index",
+              "type": {
+                "text": "string"
+              },
+              "default": ""
+            }
+          ],
+          "attributes": [
+            {
+              "name": "section-index",
+              "fieldName": "sectionIndex",
+              "type": {
+                "text": "string"
+              },
+              "default": ""
+            }
+          ]
         }
       ],
       "exports": [
