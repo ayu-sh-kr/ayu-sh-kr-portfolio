@@ -104,6 +104,36 @@
       "permanent": true
     },
     {
+      "source": "/events/apache-kafka-meetup-lucknow-2027",
+      "destination": "/events/apache-kafka-meetup-lucknow-2027/",
+      "permanent": true
+    },
+    {
+      "source": "/events/azure-hpc-ai-agents-slurm-pytorch-2027",
+      "destination": "/events/azure-hpc-ai-agents-slurm-pytorch-2027/",
+      "permanent": true
+    },
+    {
+      "source": "/events/cafe-em-codigo-experience-devin-sao-paulo-2027",
+      "destination": "/events/cafe-em-codigo-experience-devin-sao-paulo-2027/",
+      "permanent": true
+    },
+    {
+      "source": "/events/cloud-native-vienna-harbor-2027",
+      "destination": "/events/cloud-native-vienna-harbor-2027/",
+      "permanent": true
+    },
+    {
+      "source": "/events/microsoft-nvidia-nemotron-research-agent-2027",
+      "destination": "/events/microsoft-nvidia-nemotron-research-agent-2027/",
+      "permanent": true
+    },
+    {
+      "source": "/events/cloud-native-computing-zurich-january-2027",
+      "destination": "/events/cloud-native-computing-zurich-january-2027/",
+      "permanent": true
+    },
+    {
       "source": "/events/tga-ai-builder-summit-bengaluru-2027",
       "destination": "/events/tga-ai-builder-summit-bengaluru-2027/",
       "permanent": true
