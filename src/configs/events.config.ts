@@ -45,6 +45,22 @@ export interface PortfolioEvent {
 /** Each event owns its schedule and article so both routes agree. */
 export const events: PortfolioEvent[] = [
   {
+    slug: "apache-kafka-meetup-lucknow-2027",
+    addedAt: "2026-12-28T18:14:44Z",
+    title: "Apache Kafka Meetup Lucknow 2027 at Kaleidoscope, Gomti Nagar",
+    format: "Developer meetup",
+    start: "2027-01-03T12:00:00+05:30",
+    end: "2027-01-03T15:00:00+05:30",
+    timeZone: "Asia/Kolkata",
+    venue: "Kaleidoscope, Gomti Nagar, Lucknow, India",
+    summary: "EtriqAI Developers and Confluent introduce event streaming in Lucknow on 3 January. Admission is free, subject to host approval.",
+    document: "/events/apache-kafka-meetup-lucknow-2027.md",
+    minutes: 2,
+    source: {label: "Request a place on Luma", href: "https://luma.com/9497iqly"},
+    relatedSlugs: ["apache-pinot-year-in-review-2026", "devfest-prayagraj-2026"],
+    keywords: ["Apache Kafka Meetup Lucknow 2027", "Kafka meetup Gomti Nagar", "EtriqAI Developers", "Confluent Lucknow", "event streaming for backend developers"],
+  },
+  {
     slug: "tga-ai-builder-summit-bengaluru-2027",
     addedAt: "2026-12-25T18:16:00Z",
     title: "TGA AI Builder Summit Bengaluru 2027: Codex workshops and passes",
