@@ -1,5 +1,86 @@
-/* Keep year counts and the UTC offset together when the metadata wraps. */
+/* The four milestones share a timeline, vertical on phones and across on wide screens. */
 .journey-chapter .home-meta {
-  text-wrap: balance;
+  text-wrap: pretty;
   font-variant-numeric: tabular-nums;
+}
+
+.journey-chapter .home-label {
+  display: inline-flex;
+  gap: var(--layout-space-3);
+  align-items: center;
+}
+
+.journey-chapter .home-label::before {
+  content: "";
+  inline-size: 0.625rem;
+  aspect-ratio: 1;
+  background: var(--background-color);
+  border: 2px solid var(--primary-color);
+  border-radius: var(--layout-radius-round);
+}
+
+.journey-chapter:first-child .home-label::before {
+  background: var(--primary-color);
+  box-shadow: 0 0 0 var(--layout-space-1) var(--primary-color-wash);
+}
+
+@media (max-width: 45.999rem) {
+  .home-list .journey-chapter {
+    position: relative;
+    padding-block-start: 0;
+    padding-inline-start: var(--layout-space-5);
+    border: 0;
+  }
+
+  .journey-chapter .home-label::before {
+    position: absolute;
+    inset-inline-start: 0;
+  }
+
+  .journey-chapter:not(:last-child)::before {
+    position: absolute;
+    content: "";
+    inline-size: 1px;
+    inset-inline-start: 0.3125rem;
+    inset-block: var(--layout-space-5) calc(-1 * var(--layout-space-6));
+    background: var(--border-strong-color);
+  }
+}
+
+@media (min-width: 74rem) {
+  portfolio-journey .home-section > .home-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: var(--layout-space-7);
+  }
+
+  portfolio-journey .home-section > .home-list > .journey-chapter {
+    position: relative;
+    padding-block-start: 0;
+    border: 0;
+  }
+
+  .journey-chapter::before {
+    position: absolute;
+    content: "";
+    inset-block-start: 0.68rem;
+    inset-inline: 0 calc(-1 * var(--layout-space-7));
+    block-size: 1px;
+    background: var(--border-strong-color);
+  }
+
+  .journey-chapter:last-child::before {
+    inset-inline-end: 0;
+  }
+
+  .journey-chapter .home-label {
+    position: relative;
+    background: var(--background-color);
+    padding-inline-end: var(--layout-space-4);
+    margin-block-end: var(--layout-space-3);
+  }
+
+  portfolio-journey .journey-chapter h3 {
+    font-size: clamp(1.25rem, 1.65vw, 1.35rem);
+    text-wrap: balance;
+  }
 }
