@@ -19,6 +19,7 @@
 @import "./components/design-showcases/ui-skeuomorphic-showcase/ui-skeuomorphic-showcase.component.css";
 @import "./components/utils/action-button/action-button.component.css";
 @import "./anchor-link.css";
+@import "./icon.css";
 @import "./components/utils/scroll-hint/scroll-hint.component.css";
 @import "./components/utils/header/app-brand/app-brand.component.css";
 @import "./components/utils/header/app-header/app-header.component.css";

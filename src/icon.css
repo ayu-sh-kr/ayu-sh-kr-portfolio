@@ -1,0 +1,49 @@
+/* The theme switch and compact link icons share a thin rim and a muted 24-unit drawing. */
+.app-icon-circle {
+  min-block-size: 2.5rem;
+  min-inline-size: 2.5rem;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  color: var(--muted-color);
+  background: transparent;
+  cursor: pointer;
+  transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+
+.app-icon-circle:hover,
+.app-link:is(:hover, :focus-visible) > .app-icon-circle {
+  color: var(--foreground-color);
+  border-color: var(--muted-color);
+  background: var(--surface-hover-color);
+  transform: translateY(-1px);
+}
+
+.app-icon-circle:active,
+.app-link:active > .app-icon-circle {
+  transform: scale(0.94);
+}
+
+.app-icon {
+  width: 1.05rem;
+  height: 1.05rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+@media (pointer: coarse) {
+  .app-icon-circle {
+    min-block-size: 2.75rem;
+    min-inline-size: 2.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-icon-circle {
+    transition: none;
+  }
+}
