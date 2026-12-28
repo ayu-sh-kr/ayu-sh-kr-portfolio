@@ -1,6 +1,7 @@
 import { html, type TemplateResult, unsafeHTML } from "@ayu-sh-kr/dota-wrap/rendering";
 import { BaseElement, Component } from "@ayu-sh-kr/dota-wrap/core";
 import { portfolioContent } from "@app/data/portfolio-content.ts";
+import { projectMark } from "./project-mark.ts";
 import { homeHeading } from "../../home-heading.ts";
 
 /** Keep the project descriptions, stacks and destinations visible together. */
@@ -17,11 +18,16 @@ export class PortfolioWorkComponent extends BaseElement {
         <div id="work-rail" class="home-list">
           ${portfolioContent.work.map((project, index) => html`
             <article class="work-card home-entry">
-              <div class="work-heading">
-                <h3>${project.title}</h3>
-                <span class="work-number" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span>
-              </div>
-              <p class="home-label">${project.eyebrow}</p>
+              <header class="work-heading">
+                <div>
+                  <h3>${project.title}</h3>
+                  <p class="home-label">
+                    <span class="work-number" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span>
+                    ${project.eyebrow}
+                  </p>
+                </div>
+                ${projectMark(project.title)}
+              </header>
               <p class="home-body">${project.body}</p>
               <p class="home-meta">
                 ${project.chips.map(chip => html`<span>${chip}</span>`)}

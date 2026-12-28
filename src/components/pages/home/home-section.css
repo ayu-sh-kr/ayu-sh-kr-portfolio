@@ -192,10 +192,6 @@ app-home .footer-eyebrow::before {
       padding-block: var(--layout-space-6);
     }
 
-    portfolio-work {
-      --entry-rows: 5;
-    }
-
     portfolio-services {
       --entry-rows: 2;
     }

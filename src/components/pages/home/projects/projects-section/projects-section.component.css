@@ -1,16 +1,58 @@
 portfolio-work .work-heading {
-  display: flex;
+  display: grid;
   inline-size: 100%;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--layout-space-4);
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--layout-space-2);
+  align-items: center;
+}
+
+portfolio-work .work-heading h3 {
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  text-wrap: balance;
+}
+
+portfolio-work .home-label {
+  margin-block-start: var(--layout-space-1);
 }
 
 portfolio-work .work-number {
   color: var(--muted-color);
-  font: var(--type-compact-size) var(--font-mono);
+  font: var(--type-eyebrow-size) var(--font-mono);
+  margin-inline-end: var(--layout-space-1);
 }
 
-portfolio-work .home-label {
-  margin-block-start: calc(-1 * var(--layout-space-2));
+portfolio-work .work-card svg {
+  inline-size: clamp(3.75rem, 5.5vw, 5rem);
+  stroke: var(--foreground-color);
+  stroke-width: 1.9;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  fill: none;
+}
+
+portfolio-work .mark-paper {
+  fill: var(--background-color);
+}
+
+portfolio-work .mark-shade {
+  fill: var(--primary-color-ring);
+  stroke: none;
+}
+
+portfolio-work .mark-solid {
+  fill: var(--primary-color);
+}
+
+portfolio-work .mark-ink {
+  fill: var(--foreground-color);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  portfolio-work .mark-detail {
+    transition: translate 360ms cubic-bezier(0.2, 0.75, 0.2, 1);
+  }
+
+  portfolio-work .work-card:is(:hover, :focus-within) .mark-detail {
+    translate: 0 calc(-1 * var(--layout-space-1));
+  }
 }
