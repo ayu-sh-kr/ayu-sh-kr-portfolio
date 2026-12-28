@@ -268,11 +268,34 @@
           "name": "app-header",
           "source": {
             "file": "./src/components/utils/header/app-header/app-header.component.ts",
-            "offset": 721
+            "offset": 739
           },
-          "attributes": [],
+          "attributes": [
+            {
+              "name": "section-index",
+              "default": "",
+              "required": false,
+              "value": {
+                "type": "string"
+              },
+              "source": {
+                "file": "./src/components/utils/header/app-header/app-header.component.ts",
+                "offset": 908
+              }
+            }
+          ],
           "js": {
-            "properties": []
+            "properties": [
+              {
+                "name": "sectionIndex",
+                "type": "string",
+                "default": "",
+                "source": {
+                  "file": "./src/components/utils/header/app-header/app-header.component.ts",
+                  "offset": 908
+                }
+              }
+            ]
           }
         },
         {
@@ -2104,7 +2127,7 @@
           "name": "portfolio-blog",
           "source": {
             "file": "./src/components/pages/home/blog/blog-section/blog-section.component.ts",
-            "offset": 630
+            "offset": 606
           },
           "attributes": [],
           "js": {
@@ -2115,7 +2138,7 @@
           "name": "portfolio-contact",
           "source": {
             "file": "./src/components/pages/home/contact/about-contact-section/about-contact-section.component.ts",
-            "offset": 803
+            "offset": 856
           },
           "attributes": [],
           "js": {
@@ -2126,7 +2149,7 @@
           "name": "portfolio-dispatch",
           "source": {
             "file": "./src/components/pages/home/dispatch/dispatch-section/dispatch-section.component.ts",
-            "offset": 631
+            "offset": 591
           },
           "attributes": [],
           "js": {
@@ -2137,7 +2160,18 @@
           "name": "portfolio-hero",
           "source": {
             "file": "./src/components/pages/home/hero/hero-section/hero-section.component.ts",
-            "offset": 281
+            "offset": 492
+          },
+          "attributes": [],
+          "js": {
+            "properties": []
+          }
+        },
+        {
+          "name": "portfolio-index",
+          "source": {
+            "file": "./src/components/pages/home/navigation/section-index/section-index.component.ts",
+            "offset": 680
           },
           "attributes": [],
           "js": {
@@ -2148,7 +2182,7 @@
           "name": "portfolio-journey",
           "source": {
             "file": "./src/components/pages/home/journey/journey-section/journey-section.component.ts",
-            "offset": 646
+            "offset": 417
           },
           "attributes": [],
           "js": {
@@ -2159,7 +2193,7 @@
           "name": "portfolio-motion-controller",
           "source": {
             "file": "./src/components/pages/home/motion/motion-controller/motion-controller.component.ts",
-            "offset": 989
+            "offset": 349
           },
           "attributes": [],
           "js": {
@@ -2170,7 +2204,7 @@
           "name": "portfolio-services",
           "source": {
             "file": "./src/components/pages/home/services/services-section/services-section.component.ts",
-            "offset": 562
+            "offset": 408
           },
           "attributes": [],
           "js": {
@@ -2181,7 +2215,7 @@
           "name": "portfolio-skills",
           "source": {
             "file": "./src/components/pages/home/skills/skills-section/skills-section.component.ts",
-            "offset": 283
+            "offset": 404
           },
           "attributes": [],
           "js": {
@@ -2192,7 +2226,7 @@
           "name": "portfolio-speaking",
           "source": {
             "file": "./src/components/pages/home/speaking/speaking-section/speaking-section.component.ts",
-            "offset": 2359
+            "offset": 411
           },
           "attributes": [],
           "js": {
@@ -2203,7 +2237,7 @@
           "name": "portfolio-work",
           "source": {
             "file": "./src/components/pages/home/projects/projects-section/projects-section.component.ts",
-            "offset": 644
+            "offset": 477
           },
           "attributes": [],
           "js": {
