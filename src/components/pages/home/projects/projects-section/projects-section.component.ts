@@ -1,8 +1,17 @@
 import { html, type TemplateResult, unsafeHTML } from "@ayu-sh-kr/dota-wrap/rendering";
 import { BaseElement, Component } from "@ayu-sh-kr/dota-wrap/core";
 import { portfolioContent } from "@app/data/portfolio-content.ts";
-import { projectMark } from "./project-mark.ts";
 import { homeHeading } from "../../home-heading.ts";
+
+/** Use the site's local icon set without coupling the artwork to display order. */
+const projectIcons: Record<(typeof portfolioContent.work)[number]["title"], string> = {
+  "Dota Wrap": "lucide:component",
+  "Astrology API": "lucide:orbit",
+  "Sacrena": "lucide:heart",
+  "Production AI agents": "lucide:workflow",
+  "Webingo": "lucide:globe",
+  "Work with me": "lucide:handshake",
+};
 
 /** Keep the project descriptions, stacks and destinations visible together. */
 @Component({ selector: "portfolio-work", shadow: false })
@@ -26,7 +35,13 @@ export class PortfolioWorkComponent extends BaseElement {
                     ${project.eyebrow}
                   </p>
                 </div>
-                ${projectMark(project.title)}
+                <dota-icon
+                  name="${projectIcons[project.title]}"
+                  size="lg"
+                  color="none"
+                  variant="link"
+                  aria-hidden="true"
+                ></dota-icon>
               </header>
               <p class="home-body">${project.body}</p>
               <p class="home-meta">

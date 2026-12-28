@@ -2237,7 +2237,7 @@
           "name": "portfolio-work",
           "source": {
             "file": "./src/components/pages/home/projects/projects-section/projects-section.component.ts",
-            "offset": 477
+            "offset": 815
           },
           "attributes": [],
           "js": {

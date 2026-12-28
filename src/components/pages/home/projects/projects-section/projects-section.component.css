@@ -3,11 +3,13 @@ portfolio-work .work-heading {
   inline-size: 100%;
   grid-template-columns: minmax(0, 1fr) auto;
   column-gap: var(--layout-space-2);
-  align-items: center;
+  align-items: start;
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  line-height: 1.25;
 }
 
 portfolio-work .work-heading h3 {
-  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-size: inherit;
   text-wrap: balance;
 }
 
@@ -21,38 +23,18 @@ portfolio-work .work-number {
   margin-inline-end: var(--layout-space-1);
 }
 
-portfolio-work .work-card svg {
-  inline-size: clamp(3.75rem, 5.5vw, 5rem);
-  stroke: var(--foreground-color);
-  stroke-width: 1.9;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-  fill: none;
+/* Reserve one line of the title while the local SVG loads. */
+portfolio-work .work-heading dota-icon {
+  display: grid;
+  inline-size: 1.5rem;
+  block-size: 1lh;
+  place-items: center;
+  pointer-events: none;
 }
 
-portfolio-work .mark-paper {
-  fill: var(--background-color);
-}
-
-portfolio-work .mark-shade {
-  fill: var(--primary-color-ring);
-  stroke: none;
-}
-
-portfolio-work .mark-solid {
-  fill: var(--primary-color);
-}
-
-portfolio-work .mark-ink {
-  fill: var(--foreground-color);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  portfolio-work .mark-detail {
-    transition: translate 360ms cubic-bezier(0.2, 0.75, 0.2, 1);
-  }
-
-  portfolio-work .work-card:is(:hover, :focus-within) .mark-detail {
-    translate: 0 calc(-1 * var(--layout-space-1));
-  }
+portfolio-work .work-heading dota-icon svg {
+  inline-size: 1.375rem;
+  block-size: 1.375rem;
+  padding: 0;
+  color: var(--primary-color);
 }

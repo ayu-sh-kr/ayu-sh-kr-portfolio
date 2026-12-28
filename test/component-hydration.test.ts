@@ -153,6 +153,8 @@ it("connects all career milestones and renders each project with its original li
     const item = items[index]!;
     expect(item.closest("details, [hidden]")).toBeNull();
     expect(item.querySelector("h3")?.textContent).toContain(project.title);
+    const icon = item.querySelector(".work-heading dota-icon[aria-hidden='true']");
+    expect(icon?.getAttribute("name")).toMatch(/^lucide:/);
     expect(item.textContent).toContain(project.eyebrow);
     expect(item.textContent).toContain(project.body);
     expect([...item.querySelectorAll(".home-meta span")].map(chip => chip.textContent)).toEqual(project.chips);
