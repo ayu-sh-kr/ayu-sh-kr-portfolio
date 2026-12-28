@@ -85,7 +85,7 @@ export class PortfolioContactComponent extends BaseElement {
 
     return html`
       <section id="contact" class="layout-page home-section" aria-labelledby="contact-title">
-        ${homeHeading("contact-title", contact.eyebrow, title, "plane", intro)}
+        ${homeHeading("contact", contact.eyebrow, title, intro)}
       </section>
     `;
   }

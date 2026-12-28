@@ -18,7 +18,7 @@ export class PortfolioServicesComponent extends BaseElement {
 
     return html`
       <section id="services" class="layout-page home-section" aria-labelledby="services-title">
-        ${homeHeading("services-title", services.eyebrow, services.title, "loop", intro)}
+        ${homeHeading("services", services.eyebrow, services.title, intro)}
         <div class="home-list">
           ${services.items.map(service => html`
             <article class="home-entry">

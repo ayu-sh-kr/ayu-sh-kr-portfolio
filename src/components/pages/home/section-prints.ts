@@ -1,127 +1,66 @@
 import { animateHalftone } from "./animate-halftone.ts";
 
-/** Each study returns ink coverage at a point on the same normalized print screen. */
-type Study = (x: number, y: number, phase: number) => number;
+type PrintDot = { x: number; y: number; radius: number };
 
-/** Three separated planes with a moving highlight on each edge. */
-const layers: Study = (x, y, phase) => {
-  const gap = 0.32 + Math.sin(phase) * 0.045;
-  for (let layer = -1; layer <= 1; layer++) {
-    const slope = (y - gap * layer) / 0.49;
-    const edge = Math.abs(x) + Math.abs(slope);
-    if (edge < 1.1) {
-      if (edge >= 1) return 0;
-      return 0.59 - 0.25 * slope + 0.18 * Math.sin(x * 4 + phase + layer);
+/** Sample each stroke once on the portrait's staggered grid. Only the ink varies per frame. */
+function sampleIcon(image: HTMLImageElement, columns: number): PrintDot[] {
+  const mask = document.createElement("canvas");
+  mask.width = columns * 2;
+  mask.height = columns * 1.5;
+  const context = mask.getContext("2d");
+  const dots: PrintDot[] = [];
+  if (!context) return dots;
+
+  // Feather the stroke edges before measuring each pair of pixels for a dot.
+  const side = mask.height * 0.86;
+  context.shadowBlur = side * 0.055;
+  context.shadowColor = "currentColor";
+  context.drawImage(image, (mask.width - side) / 2, (mask.height - side) / 2, side, side);
+  const { data } = context.getImageData(0, 0, mask.width, mask.height);
+  for (let col = 0; col < columns; col++) {
+    for (let row = col % 2; row < mask.height; row += 2) {
+      const offset = (row * mask.width + col * 2) * 4;
+      const coverage = (data[offset + 3] + data[offset + 7]) / (2 * 255);
+      if (coverage > 0.015) dots.push({ x: col + 0.5, y: row / 2 + 0.25, radius: Math.sqrt(coverage) });
     }
   }
-  return 0;
-};
-
-/** Shade a sphere with a light moving across its visible hemisphere. */
-function sphere(x: number, y: number, phase: number): number {
-  const depth = 1 - x * x - y * y;
-  if (depth <= 0) return 0;
-  return 0.54 + 0.35 * Math.sqrt(depth) + 0.28 * x + 0.32 * y + 0.12 * Math.sin(phase + 3 * x);
+  return dots;
 }
 
-/** The near half of the orbital ring passes in front of the globe. */
-const orbit: Study = (x, y, phase) => {
-  const angle = -0.36 + Math.sin(phase) * 0.1;
-  const u = x * Math.cos(angle) + y * Math.sin(angle);
-  const v = y * Math.cos(angle) - x * Math.sin(angle);
-  const globe = sphere(x / 0.66, y / 0.66, phase);
-  const radius = Math.sqrt(u * u + 16 * v * v);
-  if (v < 0 && globe) return globe;
-  if (radius > 0.7 && radius < 1.12) return 0.92;
-  return radius > 0.52 && radius <= 0.7 ? 0 : globe;
-};
-
-/** A pair of intersecting fields leaves a lighter lens between them. */
-const pair: Study = (x, y, phase) => {
-  const offset = 0.4 + Math.sin(phase) * 0.07;
-  const left = sphere((x + offset) / 0.59, (y - 0.14) / 0.59, phase);
-  const right = sphere((x - offset) / 0.59, (y + 0.14) / 0.59, phase);
-  return Math.abs(left - right);
-};
-
-/** A continuous feedback loop, lit from the side. */
-const loop: Study = (x, y, phase) => {
-  const angle = Math.atan2(y, x);
-  const radius = Math.sqrt(x * x + y * y);
-  const ring = (radius - 0.61 - 0.1 * Math.cos(angle * 3 + phase)) / 0.3;
-  if (Math.abs(ring) > 1) return 0;
-  return 0.49 + 0.27 * Math.sqrt(1 - ring * ring) + 0.23 * Math.cos(angle * 2 + phase + ring);
-};
-
-/** Fold a printed sheet along a traveling wave. */
-const sheet: Study = (x, y, phase) => {
-  const fold = x * 4.5 + phase - y * 0.5;
-  if (Math.abs(x) > 0.95 || Math.abs(y - 0.23 * Math.sin(fold)) > 0.55) return 0;
-  return 0.61 + 0.34 * Math.cos(fold);
-};
-
-/** A paper plane pointing up and to the right. */
-const plane: Study = (x, y, phase) => {
-  const u = 0.92 - x;
-  const v = y + 0.8 - Math.sin(phase) * 0.06;
-  if (u < 0 || v < 0.35 * u || v > u * 2.9) return 0;
-  if (v < 0.84 * u && v < 1.33 - u * 0.34) return 0.48 + 0.26 * u;
-  if (v > u && u < 1.35 - v * 0.43) return 0.86 - 0.28 * u;
-  return 0;
-};
-
-/** Offset two ripples as if sound were spreading out from the centre. */
-const waves: Study = (x, y, phase) => {
-  const radius = Math.hypot(x, y);
-  if (radius >= 1) return 0;
-  return (0.54 + 0.46 * Math.cos(22 * radius - 2 * phase)) * Math.min(1, (1 - radius) * 4);
-};
-
-/** Vary the height of each column with a travelling pulse. */
-const pulse: Study = (x, y, phase) => {
-  if (Math.abs(x) > 1) return 0;
-  const column = Math.round(x * 6);
-  if (Math.abs(x * 6 - column) > 0.36) return 0;
-  const amplitude = 0.23 + 0.52 * Math.cos(column * 0.42 + phase) ** 2;
-  return Math.abs(y) < amplitude * (1 - 0.55 * x * x) ? 0.78 + y * 0.3 : 0;
-};
-
-const studies = { layers, orbit, loop, waves, pulse, sheet, plane, pair };
-
-/** The shape is independent of the displayed title and the order of sections. */
-export type SectionPrint = keyof typeof studies;
-
-/** Use a coarser screen on narrow headings to keep the dots distinct. */
-function paintStudy(canvas: HTMLCanvasElement, study: Study): () => void {
-  const compact = window.matchMedia("(max-width: 57.999rem)");
+/** Run a soft wave of ink along the original outline without moving the glyph. */
+function printIcon(canvas: HTMLCanvasElement, image: HTMLImageElement): () => void {
   const { width, height } = canvas;
+  const columns = 52;
+  const pitch = width / columns;
+  const dots = sampleIcon(image, columns);
+  if (!dots.length) return () => {};
   return animateHalftone(canvas, (context, phase, draw) => {
-    const columns = compact.matches ? 36 : 64;
-    const pitch = width / columns;
-    const rows = Math.round(height / pitch);
     context.clearRect(0, 0, width, height);
     context.beginPath();
-    for (let row = 0; row < rows; row++) {
-      const y = pitch * (row + 0.5);
-      for (let column = 0; column < columns; column++) {
-        const x = pitch * (column + (row % 2) / 2);
-        const shade = study((2 * x - width) / height, 2 * y / height - 1, phase);
-        if (shade <= 0) continue;
-        draw(x, y, pitch * 0.48 * Math.min(1, shade));
-      }
+    for (const { x, y, radius } of dots) {
+      const wave = Math.sin(x * 0.14 + y * 0.1 - phase * 1.65);
+      const tone = 0.41 + 0.08 * wave;
+      draw(x * pitch, y * pitch, pitch * tone * radius);
     }
     context.fill();
   });
 }
 
-/** Only visible illustrations schedule animation frames. Dispose all of them on route change. */
+/** Release both pending asset loads and visible animation frames on route change. */
 export function startSectionPrints(root: HTMLElement): () => void {
+  if (typeof IntersectionObserver === "undefined") return () => {};
   const cleanups: (() => void)[] = [];
-  if (typeof IntersectionObserver !== "undefined") {
-    root.querySelectorAll<HTMLCanvasElement>("canvas[data-print]").forEach(canvas => {
-      const study = studies[canvas.dataset.print as SectionPrint];
-      if (study) cleanups.push(paintStudy(canvas, study));
+  root.querySelectorAll<HTMLCanvasElement>("canvas[data-print]").forEach(canvas => {
+    const image = new Image();
+    let stop: (() => void) | undefined;
+    image.onload = () => {
+      stop = printIcon(canvas, image);
+    };
+    image.src = `${import.meta.env.BASE_URL}assets/icons/${canvas.dataset.print}.svg`;
+    cleanups.push(() => {
+      image.onload = null;
+      stop?.();
     });
-  }
+  });
   return () => cleanups.forEach(stop => stop());
 }

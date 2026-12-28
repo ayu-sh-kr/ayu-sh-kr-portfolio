@@ -23,7 +23,7 @@ export class PortfolioDispatchComponent extends BaseElement {
 
     return html`
       <section id="dispatch" class="layout-page home-section" aria-labelledby="dispatch-title">
-        ${homeHeading("dispatch-title", dispatch.eyebrow, dispatch.title, "pair", intro)}
+        ${homeHeading("dispatch", dispatch.eyebrow, dispatch.title, intro)}
         <div class="home-list">
           <nav class="dispatch-index" aria-label="${dispatch.storyPickerLabel}">
             <p class="home-label">${dispatch.compactStoriesLabel}</p>

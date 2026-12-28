@@ -10,7 +10,7 @@ export class PortfolioSkillsComponent extends BaseElement {
   render(): TemplateResult {
     return html`
       <section id="skills" class="layout-page home-section" aria-labelledby="skills-title">
-        ${homeHeading("skills-title", "Skills", "Tools I work with", "waves")}
+        ${homeHeading("skills", "Skills", "Tools I work with")}
         <dl class="skills-list">
           ${portfolioContent.skills.map(group => html`
             <div class="skill-group">

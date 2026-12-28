@@ -2171,7 +2171,7 @@
           "name": "portfolio-index",
           "source": {
             "file": "./src/components/pages/home/navigation/section-index/section-index.component.ts",
-            "offset": 680
+            "offset": 467
           },
           "attributes": [],
           "js": {

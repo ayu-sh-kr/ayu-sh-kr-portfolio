@@ -19,7 +19,7 @@ export class PortfolioJourneyComponent extends BaseElement {
 
     return html`
       <section id="journey-wrap" class="layout-page home-section" aria-labelledby="journey-title">
-        ${homeHeading("journey-title", "Experience", "Career journey", "orbit")}
+        ${homeHeading("journey-wrap", "Experience", "Career journey")}
         <div class="home-list">${chapters.reverse()}</div>
       </section>
     `;

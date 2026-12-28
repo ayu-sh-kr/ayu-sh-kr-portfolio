@@ -23,7 +23,7 @@ export class PortfolioWorkComponent extends BaseElement {
     `;
     return html`
       <section id="work-wrap" class="layout-page home-section" aria-labelledby="work-title">
-        ${homeHeading("work-title", "Selected work", "Projects I’ve shipped", "layers", archive)}
+        ${homeHeading("work-wrap", "Selected work", "Projects I’ve shipped", archive)}
         <div id="work-rail" class="home-list">
           ${portfolioContent.work.map((project, index) => html`
             <article class="work-card home-entry">

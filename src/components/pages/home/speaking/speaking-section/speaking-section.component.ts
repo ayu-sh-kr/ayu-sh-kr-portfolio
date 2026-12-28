@@ -18,7 +18,7 @@ export class PortfolioSpeakingComponent extends BaseElement {
 
     return html`
       <section id="speaking" class="layout-page home-section" aria-labelledby="speaking-title">
-        ${homeHeading("speaking-title", speaking.eyebrow, speaking.headline, "pulse", intro)}
+        ${homeHeading("speaking", speaking.eyebrow, speaking.headline, intro)}
         <div class="home-list">
           ${speaking.topics.map(topic => html`
             <article class="home-entry topic">

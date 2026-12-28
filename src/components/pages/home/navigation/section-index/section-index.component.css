@@ -67,9 +67,23 @@ portfolio-index .app-link {
   border-radius: var(--layout-radius-md);
 }
 
-portfolio-index :is(canvas, img) {
+portfolio-index :is(dota-icon, img) {
   block-size: clamp(2rem, 7svh, 3rem);
   inline-size: auto;
+}
+
+/* The full outline stays legible where the heading's dots would merge. */
+portfolio-index dota-icon {
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+portfolio-index dota-icon svg {
+  inline-size: 1.875rem;
+  block-size: 1.875rem;
+  padding: 0;
+  color: var(--primary-color);
 }
 
 portfolio-index img {
@@ -106,7 +120,7 @@ portfolio-index .app-link:is(:hover, :focus-visible) {
 
 @media (forced-colors: active) {
   portfolio-index .index-mark,
-  portfolio-index :is(canvas, img) {
+  portfolio-index :is(dota-icon, img) {
     display: none;
   }
 

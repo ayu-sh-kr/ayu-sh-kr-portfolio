@@ -23,7 +23,7 @@ export class PortfolioBlogComponent extends BaseElement {
 
     return html`
       <section id="blog" class="layout-page home-section" aria-labelledby="home-blog-title">
-        ${homeHeading("home-blog-title", blog.eyebrow, blog.title, "sheet", intro)}
+        ${homeHeading("blog", blog.eyebrow, blog.title, intro)}
         <div class="home-list">
           ${featuredPost ? html`
             <article class="home-blog-featured home-entry">

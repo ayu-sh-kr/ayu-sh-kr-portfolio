@@ -1,26 +1,15 @@
 import { BaseElement, Component } from "@ayu-sh-kr/dota-wrap/core";
 import { OnEvent } from "@ayu-sh-kr/dota-wrap/event";
 import { html, type TemplateResult } from "@ayu-sh-kr/dota-wrap/rendering";
+import { homeSections } from "../../home-sections.ts";
 import { connectSectionIndex } from "./section-index.ts";
-
-const sections = [
-  ["hero-wrap", "Intro"],
-  ["work-wrap", "Work"],
-  ["journey-wrap", "Journey"],
-  ["services", "Services"],
-  ["skills", "Skills"],
-  ["speaking", "Speaking"],
-  ["blog", "Blog"],
-  ["dispatch", "Dispatch"],
-  ["contact", "Contact"],
-] as const;
 
 /** An optional shortcut to any chapter without interrupting the reading order. */
 @Component({ selector: "portfolio-index", shadow: false })
 export class PortfolioIndexComponent extends BaseElement {
   private release?: () => void;
 
-  /** Take the thumbnails from the existing prints only when the index opens. */
+  /** Highlight the current section when the native popover opens. */
   @OnEvent("connected", true)
   connectIndex(): void {
     if (!import.meta.env.SSR) this.release = connectSectionIndex(this);
@@ -41,11 +30,13 @@ export class PortfolioIndexComponent extends BaseElement {
         <span class="index-label">Index</span>
       </button>
       <div id="section-index" popover="auto" role="group" aria-label="Homepage sections">
-        ${sections.map(([id, label]) => html`
+        <a class="app-link" href="#hero-wrap">
+          <img src="/images/ayush-seated.webp" width="40" height="50" alt="" />
+          Intro
+        </a>
+        ${Object.entries(homeSections).map(([id, { label, icon }]) => html`
           <a class="app-link" href="#${id}">
-            ${id === "hero-wrap"
-              ? html`<img src="/images/ayush-seated.webp" width="40" height="50" alt="" />`
-              : html`<canvas width="160" height="120" aria-hidden="true"></canvas>`}
+            <dota-icon name="${icon}" size="lg" color="none" variant="link" aria-hidden="true"></dota-icon>
             ${label}
           </a>
         `)}

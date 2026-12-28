@@ -1,4 +1,4 @@
-/** Mirror one frame per chapter, with no additional animation or scroll listeners. */
+/** Mark the current section when the index opens without listening to scroll events. */
 export function connectSectionIndex(root: HTMLElement): () => void {
   const panel = root.querySelector<HTMLElement>("#section-index");
   if (!panel || typeof panel.hidePopover !== "function") return () => {};
@@ -12,13 +12,6 @@ export function connectSectionIndex(root: HTMLElement): () => void {
       const target = document.getElementById(link.hash.slice(1));
       if (!target) continue;
       if (target.getBoundingClientRect().top <= window.innerHeight / 3) current = link;
-      const print = target.querySelector<HTMLCanvasElement>("canvas[data-painted]");
-      const thumbnail = link.querySelector("canvas");
-      if (print && thumbnail) {
-        const context = thumbnail.getContext("2d");
-        context?.clearRect(0, 0, thumbnail.width, thumbnail.height);
-        context?.drawImage(print, 0, 0, thumbnail.width, thumbnail.height);
-      }
     }
     current?.setAttribute("aria-current", "location");
   };

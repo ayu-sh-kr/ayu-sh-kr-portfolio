@@ -202,6 +202,8 @@ it("keeps each homepage section readable without opening a panel or starting an 
     PortfolioDispatchComponent,
     PortfolioContactComponent,
   ];
+  const navigation = document.createElement("div");
+  const index = render(navigation, new PortfolioIndexComponent().render());
   const prints = new Set<string>();
   for (const Section of sections) {
     const view = render(root, new Section().render());
@@ -210,11 +212,15 @@ it("keeps each homepage section readable without opening a panel or starting an 
     expect(section.querySelector("h2")?.id).toBe(headingId);
     const canvas = section.querySelector<HTMLCanvasElement>("canvas[data-print]")!;
     expect(canvas.getAttribute("aria-hidden")).toBe("true");
+    const icon = navigation.querySelector(`a[href="#${section.id}"] dota-icon[aria-hidden="true"]`);
+    expect(canvas.dataset.print).toMatch(/^lucide:/);
+    expect(icon?.getAttribute("name")).toBe(canvas.dataset.print);
     prints.add(canvas.dataset.print!);
     expect(section.querySelector("[hidden], details, [role='tabpanel'], [inert]")).toBeNull();
     view.dispose();
   }
   expect(prints.size).toBe(sections.length);
+  index.dispose();
 });
 
 it("keeps the descriptions, technology lists and targets of all service and talk entries", () => {
