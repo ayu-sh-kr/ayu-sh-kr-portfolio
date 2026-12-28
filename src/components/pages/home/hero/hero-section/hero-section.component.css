@@ -64,10 +64,6 @@ portfolio-hero .hero-actions {
     inline-size: min(58vw, 28svh, 18rem);
   }
 
-  portfolio-hero .hero-art canvas {
-    inset-inline-start: 50%;
-  }
-
   portfolio-hero .layout-stack {
     grid-row: 1;
     --layout-stack-gap: var(--layout-space-4);

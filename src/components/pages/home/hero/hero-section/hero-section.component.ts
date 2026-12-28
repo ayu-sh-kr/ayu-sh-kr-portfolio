@@ -42,7 +42,7 @@ export class PortfolioHeroComponent extends BaseElement {
         <section class="hero-stage" aria-labelledby="hero-title">
           <div id="hero-inner" class="layout-page hero-intro">
             <div class="hero-art">
-              <canvas width="960" height="960" aria-hidden="true"></canvas>
+              <canvas width="1120" height="868" aria-hidden="true"></canvas>
               <img
                 class="hero-portrait"
                 src="/images/ayush-seated.webp"
