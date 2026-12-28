@@ -214,10 +214,11 @@ it("keeps each homepage section readable without opening a panel or starting an 
     expect(section.querySelector("h2")?.id).toBe(headingId);
     const canvas = section.querySelector<HTMLCanvasElement>("canvas[data-print]")!;
     expect(canvas.getAttribute("aria-hidden")).toBe("true");
-    const icon = navigation.querySelector(`a[href="#${section.id}"] dota-icon[aria-hidden="true"]`);
-    expect(canvas.dataset.print).toMatch(/^lucide:/);
-    expect(icon?.getAttribute("name")).toBe(canvas.dataset.print);
-    prints.add(canvas.dataset.print!);
+    const icon = navigation.querySelector(`a[href="#${section.id}"] .app-icon-circle svg path`);
+    const drawing = section.querySelector(".home-print svg[aria-hidden='true'] path")?.getAttribute("d");
+    expect(drawing).toBeTruthy();
+    expect(icon?.getAttribute("d")).toBe(drawing);
+    prints.add(drawing!);
     expect(section.querySelector("[hidden], details, [role='tabpanel'], [inert]")).toBeNull();
     view.dispose();
   }

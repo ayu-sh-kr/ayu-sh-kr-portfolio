@@ -6,21 +6,30 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-it("releases pending section icons when navigation leaves the homepage before they load", () => {
+it("paints around the inline drawing and releases the print when leaving the page", () => {
   const root = document.createElement("main");
   const canvas = document.createElement("canvas");
-  canvas.dataset.print = "lucide:layers";
+  canvas.width = 640;
+  canvas.height = 480;
+  canvas.dataset.print = "clock";
   root.append(canvas);
-  const image = document.createElement("img");
-  vi.stubGlobal("Image", class {
-    constructor() { return image; }
+  const arc = vi.fn();
+  const context = { arc, beginPath() {}, fill() {}, clearRect() {}, moveTo() {} };
+  vi.spyOn(canvas, "getContext").mockReturnValue(context as unknown as CanvasRenderingContext2D);
+  const preference = Object.assign(new EventTarget(), { matches: true });
+  vi.spyOn(window, "matchMedia").mockReturnValue(preference as MediaQueryList);
+  const disconnect = vi.fn();
+  vi.stubGlobal("IntersectionObserver", class {
+    observe() {}
+    disconnect = disconnect;
   });
-  vi.stubGlobal("IntersectionObserver", class {});
 
   const stop = startSectionPrints(root);
-  expect(image.getAttribute("src")).toBe("/assets/icons/lucide:layers.svg");
-  expect(image.onload).toBeTypeOf("function");
+  expect(arc).toHaveBeenCalled();
+  const clearRadius = canvas.height / 5;
+  expect(arc.mock.calls.every(([x, y, radius]) =>
+    Math.hypot(x - canvas.width / 2, y - canvas.height / 2) - radius > clearRadius
+  )).toBe(true);
   stop();
-  expect(image.onload).toBeNull();
-  expect(canvas.hasAttribute("data-painted")).toBe(false);
+  expect(disconnect).toHaveBeenCalledOnce();
 });

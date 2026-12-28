@@ -1,6 +1,7 @@
 import { BaseElement, Component } from "@ayu-sh-kr/dota-wrap/core";
 import { OnEvent } from "@ayu-sh-kr/dota-wrap/event";
 import { html, type TemplateResult } from "@ayu-sh-kr/dota-wrap/rendering";
+import { homeIcon } from "../../home-icons.ts";
 import { homeSections } from "../../home-sections.ts";
 import { connectSectionIndex } from "./section-index.ts";
 
@@ -36,7 +37,7 @@ export class PortfolioIndexComponent extends BaseElement {
         </a>
         ${Object.entries(homeSections).map(([id, { label, icon }]) => html`
           <a class="app-link" href="#${id}">
-            <dota-icon name="${icon}" size="lg" color="none" variant="link" aria-hidden="true"></dota-icon>
+            <span class="app-icon-circle" aria-hidden="true">${homeIcon(icon)}</span>
             ${label}
           </a>
         `)}

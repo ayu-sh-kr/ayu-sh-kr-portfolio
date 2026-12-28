@@ -1,66 +1,40 @@
 import { animateHalftone } from "./animate-halftone.ts";
 
-type PrintDot = { x: number; y: number; radius: number };
-
-/** Sample each stroke once on the portrait's staggered grid. Only the ink varies per frame. */
-function sampleIcon(image: HTMLImageElement, columns: number): PrintDot[] {
-  const mask = document.createElement("canvas");
-  mask.width = columns * 2;
-  mask.height = columns * 1.5;
-  const context = mask.getContext("2d");
-  const dots: PrintDot[] = [];
-  if (!context) return dots;
-
-  // Feather the stroke edges before measuring each pair of pixels for a dot.
-  const side = mask.height * 0.86;
-  context.shadowBlur = side * 0.055;
-  context.shadowColor = "currentColor";
-  context.drawImage(image, (mask.width - side) / 2, (mask.height - side) / 2, side, side);
-  const { data } = context.getImageData(0, 0, mask.width, mask.height);
+/** Keep the centre clear for the section's inline icon, even at the widest point of a wave. */
+function printRing(canvas: HTMLCanvasElement, offset: number): () => void {
+  const { width, height } = canvas;
+  const columns = 48;
+  const pitch = width / columns;
+  const dots: { x: number; y: number; ring: number; wave: number }[] = [];
   for (let col = 0; col < columns; col++) {
-    for (let row = col % 2; row < mask.height; row += 2) {
-      const offset = (row * mask.width + col * 2) * 4;
-      const coverage = (data[offset + 3] + data[offset + 7]) / (2 * 255);
-      if (coverage > 0.015) dots.push({ x: col + 0.5, y: row / 2 + 0.25, radius: Math.sqrt(coverage) });
+    for (let row = 0; row < height / pitch; row++) {
+      const x = pitch * (col + 0.5);
+      const y = pitch * (row + 0.25 + (col % 2) / 2);
+      const u = (2 * x - width) / height;
+      const v = 2 * y / height - 1;
+      const distance = Math.hypot(u, v);
+      if (distance < 0.42 || distance > 1) continue;
+      const ring = Math.exp(-58 * (distance - 0.69) ** 2);
+      const wave = 3.4 * u + 2.4 * v + offset;
+      dots.push({ x, y, ring, wave });
     }
   }
-  return dots;
-}
 
-/** Run a soft wave of ink along the original outline without moving the glyph. */
-function printIcon(canvas: HTMLCanvasElement, image: HTMLImageElement): () => void {
-  const { width, height } = canvas;
-  const columns = 52;
-  const pitch = width / columns;
-  const dots = sampleIcon(image, columns);
-  if (!dots.length) return () => {};
   return animateHalftone(canvas, (context, phase, draw) => {
     context.clearRect(0, 0, width, height);
     context.beginPath();
-    for (const { x, y, radius } of dots) {
-      const wave = Math.sin(x * 0.14 + y * 0.1 - phase * 1.65);
-      const tone = 0.41 + 0.08 * wave;
-      draw(x * pitch, y * pitch, pitch * tone * radius);
+    for (const { x, y, ring, wave } of dots) {
+      const ink = 0.34 + 0.1 * Math.sin(wave + phase * 1.5);
+      draw(x, y, pitch * ink * ring);
     }
     context.fill();
   });
 }
 
-/** Release both pending asset loads and visible animation frames on route change. */
+/** Give each section a different starting point in the same continuous wave. */
 export function startSectionPrints(root: HTMLElement): () => void {
   if (typeof IntersectionObserver === "undefined") return () => {};
-  const cleanups: (() => void)[] = [];
-  root.querySelectorAll<HTMLCanvasElement>("canvas[data-print]").forEach(canvas => {
-    const image = new Image();
-    let stop: (() => void) | undefined;
-    image.onload = () => {
-      stop = printIcon(canvas, image);
-    };
-    image.src = `${import.meta.env.BASE_URL}assets/icons/${canvas.dataset.print}.svg`;
-    cleanups.push(() => {
-      image.onload = null;
-      stop?.();
-    });
-  });
+  const prints = root.querySelectorAll<HTMLCanvasElement>("canvas[data-print]");
+  const cleanups = Array.from(prints, (canvas, index) => printRing(canvas, index * 2 * Math.PI / prints.length));
   return () => cleanups.forEach(stop => stop());
 }
