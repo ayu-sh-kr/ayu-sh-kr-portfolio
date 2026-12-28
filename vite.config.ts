@@ -43,6 +43,8 @@ const showcaseRoutes = [
   "/showcase/dota-rest",
 ];
 const newsRoutes = [
+  "/news/clangwerk-incremental-cpp-builds",
+  "/news/lexe-0-1-21-javascript-startup-snapshots",
   "/news/wholechip-fp8-training-apple-m6",
   "/news/kite-kafka-cli-benchmark",
   "/news/undroid-run-android-apks-in-browser",

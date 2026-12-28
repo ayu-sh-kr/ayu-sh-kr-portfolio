@@ -68,6 +68,28 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "clangwerk-incremental-cpp-builds",
+    date: "2026-12-28",
+    title: "Clangwerk can rebuild a C++ program one function at a time",
+    summary: "In the author’s RocksDB tests on Linux, Clangwerk cut a full debug build from 31.8 to 3.07 seconds. A single function edit took 140–340 ms to rebuild and link.",
+    kind: "shipped",
+    document: "/news/clangwerk-incremental-cpp-builds.md",
+    keywords: ["Clangwerk", "incremental C++ builds", "Clang 23", "C++ header compilation", "RocksDB build times", "Linux debug builds", "mold linker"],
+    minutes: 1.9,
+    reference: {label: "Clangwerk source, build instructions and known limitations", href: "https://github.com/bonninr/clangwerk#quick-start"},
+  },
+  {
+    slug: "lexe-0-1-21-javascript-startup-snapshots",
+    date: "2026-12-28",
+    title: "Lexe 0.1.21 adds Node.js-style startup snapshots on QuickJS",
+    summary: "Lexe can restore JavaScript state without rerunning the setup script. The Rust runtime also passed 311 previously failing Node.js compatibility checks on Linux arm64.",
+    kind: "shipped",
+    document: "/news/lexe-0-1-21-javascript-startup-snapshots.md",
+    keywords: ["Lexe 0.1.21", "JavaScript startup snapshots", "QuickJS runtime", "Node.js 24 compatibility", "Rust JavaScript runtime", "node:v8 startupSnapshot", "--snapshot-blob"],
+    minutes: 1.6,
+    reference: {label: "Lexe 0.1.21 release notes and downloads", href: "https://github.com/Ray-D-Song/lexe/releases/tag/v0.1.21"},
+  },
+  {
     slug: "wholechip-fp8-training-apple-m6",
     date: "2026-12-27",
     title: "WholeChip brings FP8 training to small language models on Apple M6",
