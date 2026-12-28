@@ -261,11 +261,11 @@ app-home .footer-eyebrow::before {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .home-entry:has(a) {
+  .home-entry:not(.work-card):has(a) {
     transition: border-color 260ms ease;
   }
 
-  .home-entry:has(a:is(:hover, :focus-visible)) {
+  .home-entry:not(.work-card):has(a:is(:hover, :focus-visible)) {
     border-color: var(--primary-color);
   }
 
