@@ -95,7 +95,7 @@ export type SectionPrint = keyof typeof studies;
 function paintStudy(canvas: HTMLCanvasElement, study: Study): () => void {
   const compact = window.matchMedia("(max-width: 57.999rem)");
   const { width, height } = canvas;
-  return animateHalftone(canvas, (context, phase) => {
+  return animateHalftone(canvas, (context, phase, draw) => {
     const columns = compact.matches ? 36 : 64;
     const pitch = width / columns;
     const rows = Math.round(height / pitch);
@@ -107,9 +107,7 @@ function paintStudy(canvas: HTMLCanvasElement, study: Study): () => void {
         const x = pitch * (column + (row % 2) / 2);
         const shade = study((2 * x - width) / height, 2 * y / height - 1, phase);
         if (shade <= 0) continue;
-        const radius = pitch * 0.47 * Math.min(1, shade);
-        context.moveTo(x + radius, y);
-        context.arc(x, y, radius, 0, Math.PI * 2);
+        draw(x, y, pitch * 0.48 * Math.min(1, shade));
       }
     }
     context.fill();

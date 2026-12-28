@@ -1,10 +1,10 @@
-import { animateHalftone } from "../../animate-halftone.ts";
+import { animateHalftone, type DrawDot } from "../../animate-halftone.ts";
 
 /**
  * Two slowly moving crests on a fixed print screen. The outer envelope fades
  * to paper before the dots can reach the edge of the portrait frame.
  */
-function paintHalftone(context: CanvasRenderingContext2D, phase: number): void {
+function paintHalftone(context: CanvasRenderingContext2D, phase: number, draw: DrawDot): void {
   const size = context.canvas.width;
   const rows = 64;
   const pitch = size / rows;
@@ -26,8 +26,7 @@ function paintHalftone(context: CanvasRenderingContext2D, phase: number): void {
       const back = Math.exp(-12 * (v + 0.48 + fold) ** 2);
       const tone = 0.06 + 0.34 * front + 0.23 * back;
       const dot = pitch * Math.min(0.46, tone) * Math.min(1, edge * 3);
-      context.moveTo(x + dot, y);
-      context.arc(x, y, dot, 0, Math.PI * 2);
+      draw(x, y, dot);
     }
   }
   context.fill();
@@ -35,5 +34,5 @@ function paintHalftone(context: CanvasRenderingContext2D, phase: number): void {
 
 /** Keep a single active wave while the portrait is visible. */
 export function startPortraitHalftone(canvas: HTMLCanvasElement): () => void {
-  return animateHalftone(canvas, paintHalftone);
+  return animateHalftone(canvas, paintHalftone, canvas.parentElement ?? canvas);
 }

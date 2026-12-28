@@ -46,7 +46,6 @@ app-home .footer-eyebrow::before {
 .home-heading canvas {
   inline-size: 100%;
   color: var(--primary-color);
-  pointer-events: none;
 }
 
 .home-heading canvas:not([data-painted]) {
