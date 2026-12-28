@@ -1,10 +1,10 @@
 /* Print only inside the portrait frame. No texture crosses the reading column. */
 app-home .hero-art canvas {
   position: absolute;
-  inset-inline-start: 44%;
+  inset-inline-start: 50%;
   inset-block-start: 50%;
   translate: -50% -50%;
-  inline-size: 165%;
+  inline-size: 185%;
   max-inline-size: none;
   color: var(--primary-color);
   opacity: 0.82;
@@ -13,8 +13,7 @@ app-home .hero-art canvas {
 
 @media (max-width: 45.999rem) {
   app-home .hero-art canvas {
-    inset-inline-start: 50%;
-    inline-size: min(206%, 36rem);
+    inline-size: min(198%, 120vw);
   }
 }
 

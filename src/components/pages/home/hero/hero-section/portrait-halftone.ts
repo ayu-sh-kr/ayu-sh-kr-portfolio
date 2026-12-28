@@ -1,6 +1,6 @@
 import { animateHalftone, type DrawDot } from "../../animate-halftone.ts";
 
-/** Two ribbons move in opposite directions on a fixed, staggered screen. */
+/** Fade the two moving waves to a circle around the portrait. */
 function paintHalftone(context: CanvasRenderingContext2D, phase: number, draw: DrawDot): void {
   const { width, height } = context.canvas;
   const columns = 80;
@@ -12,15 +12,17 @@ function paintHalftone(context: CanvasRenderingContext2D, phase: number, draw: D
   for (let column = 0; column < columns; column++) {
     const x = (column + 0.5) * pitch;
     const u = 2 * x / width - 1;
-    const crest = 0.43 * Math.sin(3.9 * u + phase + 0.9) - 0.36 * u;
-    const fold = 0.35 * Math.sin(5 * u - 2.64 - phase * 0.6) + 0.18;
+    const crest = 0.32 * Math.sin(4.2 * u + phase + 0.9) - 0.28 * u;
+    const fold = 0.32 * Math.sin(5 * u - 2.64 - phase * 0.6) + 0.16;
     for (let row = 0; row < rows; row++) {
       const y = (row + 0.25 + (column % 2) / 2) * pitch;
       const v = 2 * y / height - 1;
-      const edge = Math.min(1, (1 - Math.abs(u)) * 4, (1 - Math.abs(v)) * 3);
+      const distanceSquared = (u * width / height) ** 2 + v * v;
+      if (distanceSquared >= 1) continue;
+      const edge = Math.min(1, (1 - distanceSquared) * 2.4);
       const front = Math.exp(-15 * (v - crest) ** 2);
       const back = Math.exp(-18 * (v - fold) ** 2);
-      const tone = 0.4 * front + 0.31 * back + 0.06 * Math.max(0, 1 - 2 * u * u - v * v);
+      const tone = 0.31 * front + 0.23 * back + 0.1;
       draw(x, y, pitch * Math.min(0.47, tone) * edge);
     }
   }

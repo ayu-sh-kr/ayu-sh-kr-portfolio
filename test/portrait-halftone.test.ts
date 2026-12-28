@@ -39,6 +39,8 @@ it("paints the portrait once, runs only in view with motion enabled and releases
   preference.matches = false;
   preference.dispatchEvent(new Event("change"));
   const initialDot = arc.mock.calls[0];
+  const { width, height } = canvas;
+  expect(arc.mock.calls.every(([x, y]) => Math.hypot(x - width / 2, y - height / 2) < height / 2)).toBe(true);
   arc.mockClear();
   request.mock.calls[0][0](100);
   expect(arc.mock.calls[0].slice(0, 2)).toEqual(initialDot.slice(0, 2));
