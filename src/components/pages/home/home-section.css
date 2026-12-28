@@ -43,7 +43,7 @@ app-home .footer-eyebrow::before {
   background: var(--primary-color);
 }
 
-/* Only the screen of dots moves. The same stroke as the index stays legible in the centre. */
+/* The dots move around a stationary icon centred on the canvas. */
 .home-print {
   display: grid;
   place-items: center;
@@ -61,8 +61,12 @@ app-home .footer-eyebrow::before {
 }
 
 .home-print .app-icon {
+  box-sizing: content-box;
   inline-size: min(24%, 3.5rem);
   block-size: auto;
+  padding: 3%;
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
   pointer-events: none;
 }
 
@@ -194,6 +198,12 @@ app-home .footer-eyebrow::before {
     grid-column: 2;
     justify-self: end;
     inline-size: min(100%, 19rem);
+  }
+
+  /* Lighten the enlarged drawing while retaining the compact stroke on phones. */
+  .home-print .app-icon {
+    padding: 5%;
+    stroke-width: 1.35;
   }
 
   .home-intro {
