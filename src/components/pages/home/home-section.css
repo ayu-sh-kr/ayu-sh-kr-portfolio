@@ -113,7 +113,7 @@ app-home .footer-eyebrow::before {
 }
 
 .home-meta > span + span::before {
-  content: " · ";
+  content: "\00a0· ";
 }
 
 .home-section .app-link--text {
@@ -123,11 +123,24 @@ app-home .footer-eyebrow::before {
   gap: var(--layout-space-2);
   font-size: var(--type-compact-size);
   text-decoration-thickness: 1px;
-  text-decoration-skip-ink: auto;
+}
+
+/* Leave a clean gap between the underlined label and its direction arrow. */
+.home-section .app-link--text:has(> span) {
+  position: relative;
+  padding-inline-end: var(--layout-space-5);
 }
 
 .home-section .app-link--text span {
+  position: absolute;
+  inset-inline-end: 0;
   color: var(--primary-color);
+  font-size: var(--type-card-title-size);
+  line-height: 1;
+}
+
+.home-section .app-link--text:focus-visible {
+  border-radius: var(--layout-radius-xs);
 }
 
 /* Headings scroll with their entries. There is no pinned or snapping track. */
@@ -218,6 +231,14 @@ app-home .footer-eyebrow::before {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .home-entry:has(a) {
+    transition: border-color 260ms ease;
+  }
+
+  .home-entry:has(a:is(:hover, :focus-visible)) {
+    border-color: var(--primary-color);
+  }
+
   .home-section .app-link--text span {
     transition: translate 220ms ease;
   }
