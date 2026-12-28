@@ -73,9 +73,10 @@ app-home .footer-eyebrow::before {
 }
 
 .home-list > * {
+  --entry-padding: var(--layout-space-5);
   min-inline-size: 0;
   border-block-start: 1px solid var(--border-color);
-  padding-block-start: var(--layout-space-5);
+  padding-block-start: var(--entry-padding);
 }
 
 .home-entry {
@@ -199,9 +200,10 @@ app-home .footer-eyebrow::before {
 
     .home-section > .home-list > :is(.work-card, .journey-chapter, .topic, .dispatch-story),
     portfolio-services .home-list > .home-entry {
+      --entry-padding: var(--layout-space-6);
       grid-row: span var(--entry-rows, 4);
       grid-template-rows: subgrid;
-      padding-block: var(--layout-space-6);
+      padding-block: var(--entry-padding);
     }
 
     portfolio-services {
