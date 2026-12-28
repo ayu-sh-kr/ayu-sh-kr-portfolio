@@ -12,6 +12,7 @@ import {PortfolioServicesComponent} from "@app/components/pages/home/services/se
 import {PortfolioContactComponent} from "@app/components/pages/home/contact/about-contact-section/about-contact-section.component.ts";
 import {portfolioContent} from "@app/data/portfolio-content.ts";
 import {getShowcaseProject} from "@app/data/showcase-content.ts";
+import {PortfolioIndexComponent} from "@app/components/pages/home/navigation/section-index/section-index.component.ts";
 import {HomePage} from "@app/pages/home.page.ts";
 import {AppHeaderComponent} from "@app/components/utils/header/app-header/app-header.component.ts";
 import {BlogListComponent} from "@app/components/pages/blog/index/archive/blog-list/blog-list.component.ts";
@@ -26,6 +27,7 @@ import {PricingProjectIdeaFormComponent} from "@app/components/pages/pricing/sta
 
 const components = [
   HomePage,
+  PortfolioIndexComponent,
   PortfolioHeroComponent,
   PortfolioJourneyComponent,
   PortfolioWorkComponent,
@@ -252,4 +254,27 @@ it("links directly to every full Dispatch story summary and the sponsorship invi
   expect(sponsor.textContent).toContain(partnership.body);
   expect(sponsor.querySelector("a")?.getAttribute("href")).toBe(partnership.link.href);
   view.dispose();
+});
+
+it("offers the chapter index on the home route only and targets every section once", () => {
+  const root = document.createElement("div");
+  const header = new AppHeaderComponent();
+  const other = render(root, header.render());
+  expect(root.querySelector("portfolio-index")).toBeNull();
+  other.dispose();
+
+  const home = render(root, new HomePage().render());
+  header.sectionIndex = root.querySelector("app-header")!.getAttribute("section-index")!;
+  home.dispose();
+  const view = render(root, header.render());
+  expect(root.querySelector("portfolio-index")).not.toBeNull();
+  view.dispose();
+
+  const index = render(root, new PortfolioIndexComponent().render());
+  const target = root.querySelector("button")!.getAttribute("popovertarget");
+  const links = root.querySelectorAll(`#${target} a`);
+  expect([...links].map(link => link.getAttribute("href"))).toEqual([
+    "#hero-wrap", "#work-wrap", "#journey-wrap", "#services", "#skills", "#speaking", "#blog", "#dispatch", "#contact",
+  ]);
+  index.dispose();
 });

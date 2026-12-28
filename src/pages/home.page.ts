@@ -28,7 +28,7 @@ export class HomePage extends DotaPageElement {
   /** Renders the home shell and its composed sections. */
   render(): TemplateResult {
     return html`
-      <app-header></app-header>
+      <app-header section-index="home"></app-header>
       <main>
         <portfolio-hero data-analytics-section="home_hero"></portfolio-hero>
         <portfolio-work data-analytics-section="home_work"></portfolio-work>
