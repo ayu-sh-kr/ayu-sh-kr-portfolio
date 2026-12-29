@@ -64,59 +64,45 @@ export function toSEO(content: PageSeoContent): SEO {
   };
 }
 
-/**
- * Classifies a completed pathname for the page-view event.
- *
- * Route titles can change with authored content, so analytics uses stable page
- * categories instead. Blog and showcase detail routes also retain their
- * decoded slug for content-level reporting.
- *
- * @param pathname - Browser pathname after the router has committed navigation.
- * @returns Stable page identity and the optional content slug.
- */
-const getAnalyticsPage = (pathname: string): {page: AnalyticsPage; slug?: string} => {
-  if (pathname === "/") {
-    return {page: "home"};
-  }
-  if (pathname === "/pricing") {
-    return {page: "pricing"};
-  }
-  if (pathname === "/coffee") {
-    return {page: "coffee"};
-  }
-  if (pathname === "/support") {
-    return {page: "support"};
-  }
-  if (pathname === "/blog") {
-    return {page: "blog"};
-  }
-  if (pathname.startsWith("/blog/")) {
-    return {page: "blog_article", slug: getBlogSlug(pathname)};
-  }
-  if (archivePageNumber(pathname, newsNotes.length) !== undefined) {
-    return {page: "news"};
-  }
-  if (pathname.startsWith("/news/")) {
-    return {page: "news_article", slug: getNewsSlug(pathname)};
-  }
-  if (pathname === "/showcase") {
-    return {page: "showcase"};
-  }
-  if (pathname.startsWith("/showcase/")) {
-    return {page: "showcase_article", slug: getShowcaseSlug(pathname)};
-  }
-  if (pathname === "/legal/terms") {
-    return {page: "terms"};
-  }
-  if (pathname === "/legal/privacy") {
-    return {page: "privacy"};
-  }
-  if (pathname === "/offline") {
-    return {page: "offline"};
-  }
+const pageByPath = new Map<string, AnalyticsPage>([
+  ["/", "home"],
+  ["/pricing", "pricing"],
+  ["/coffee", "coffee"],
+  ["/support", "support"],
+  ["/blog", "blog"],
+  ["/showcase", "showcase"],
+  ["/events", "events"],
+  ["/events/archive", "event_archive"],
+  ["/design", "design"],
+  ["/legal/terms", "terms"],
+  ["/legal/privacy", "privacy"],
+  ["/offline", "offline"],
+]);
 
-  return {page: "error"};
-};
+/**
+ * Group canonical and bare paths together. Resolve reserved archive paths before
+ * detail routes so pagination and the events archive never become article slugs.
+ */
+export function getAnalyticsPage(pathname: string): {page: AnalyticsPage; slug?: string} {
+  const path = pathname.replace(/\/$/, "") || "/";
+  const page = pageByPath.get(path);
+  if (page) return {page};
+  if (archivePageNumber(path, newsNotes.length) !== undefined) return {page: "news"};
+
+  const [, group, slug, extra] = path.split("/");
+  if (!slug || extra !== undefined) return {page: "error"};
+  switch (group) {
+    case "blog": return {page: "blog_article", slug: getBlogSlug(path)};
+    case "news": return {page: "news_article", slug: getNewsSlug(path)};
+    case "showcase": return {page: "showcase_article", slug: getShowcaseSlug(path)};
+    case "events": return {page: "event_article", slug};
+    case "design": return {page: "design"};
+    case "subscription": return {page: "subscription"};
+    case "card":
+    case "cards": return {page: "cards"};
+    default: return {page: "error"};
+  }
+}
 
 /** Dota applies page SEO before this hook publishes the completed navigation to GA4. */
 export const applyRouteMetadata = (context: NavigationContext): void => {

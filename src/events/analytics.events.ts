@@ -29,6 +29,12 @@ export type AnalyticsSurface =
 export type AnalyticsPage =
   | "home"
   | "pricing"
+  | "events"
+  | "event_archive"
+  | "event_article"
+  | "design"
+  | "cards"
+  | "subscription"
   | "coffee"
   | "support"
   | "blog"
