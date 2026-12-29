@@ -27,7 +27,7 @@ export type BlogPost = {
   writer: string;
   /** Published headline used across the index, article, and next-post link. */
   header: string;
-  /** Short summary used for index discovery and article SEO description. */
+  /** Opening summary shared by the article header, index and search metadata. */
   description: string;
   /** Topic-specific terms used in the article's search metadata. */
   keywords: readonly string[];
@@ -60,7 +60,7 @@ export const blogPosts: readonly BlogPost[] = [
     date: "2026-12-19",
     writer: siteIdentity.name,
     header: "Anthropic Is Blocking LLM Pretraining in Claude Opus. I Call It Gatekeeping.",
-    description: "Anthropic will block LLM pretraining research in its next Claude Opus while exempting its own internal models. Here’s why I call that gatekeeping.",
+    description: "Anthropic says its next Claude Opus will restrict help with LLM pretraining research. The exemption for its own models is what I object to.",
     keywords: ["Anthropic blocking LLM pretraining", "Claude Opus restrictions", "Anthropic AI research restrictions", "Claude sabotaging AI research", "open-weight AI models", "AI safety and competition", "Anthropic gatekeeping AI"],
     category: "rant",
     tags: ["ai", "llm", "security"],
@@ -100,7 +100,7 @@ export const blogPosts: readonly BlogPost[] = [
     date: "2026-10-04",
     writer: siteIdentity.name,
     header: "UI Design Trends: Skeuomorphism, Isometric Art and Motion",
-    description: "Explore current UI design directions through 15 animated examples of skeuomorphism, isometric illustration and motion UI, with practical uses and design references.",
+    description: "Fifteen animated examples show when to use a familiar physical control, an isometric illustration or motion to explain a change on screen.",
     keywords: ["UI design trends", "UI design examples", "skeuomorphism", "gauge UI", "isometric illustration", "motion UI", "microinteractions", "shared element transition", "visual grammar"],
     category: "tutorial",
     tags: ["frontend", "ui-design"],
@@ -114,7 +114,7 @@ export const blogPosts: readonly BlogPost[] = [
     writer: siteIdentity.name,
     header: "Reinforcement Learning for LLMs: From RLHF and RLVR to RLSC",
     description:
-      "Learn how reinforcement learning trains LLMs: human feedback, verifiable rewards, DPO, and RLSC explained through a coding example, with diagrams and sources.",
+      "How does an LLM learn which code fixes to repeat? Compare the feedback it gets from human preferences, automated tests and its own confidence.",
     keywords: ["reinforcement learning", "LLM post-training", "RLHF", "RLVR", "RLSC", "RLAIF", "DPO", "verifiable rewards", "reward model", "GRPO"],
     category: "tutorial",
     tags: ["ai", "llm"],
@@ -143,7 +143,7 @@ export const blogPosts: readonly BlogPost[] = [
     writer: siteIdentity.name,
     header: "What Is a Native Build? Compilation, Linking, and Managed Runtimes",
     description:
-      "A practical guide to native builds, compilation, static and dynamic linking, AOT versus JIT compilation, and the trade-offs between native binaries and managed runtimes.",
+      "A native build compiles a program into machine code for a specific platform. How you link its libraries determines what else you need to install.",
     keywords: [
       "what is a native build",
       "native build",
@@ -173,7 +173,7 @@ export const blogPosts: readonly BlogPost[] = [
     writer: siteIdentity.name,
     header: "Open Knowledge Format (OKF): linked context for AI agents",
     description:
-      "What Google Cloud's Open Knowledge Format (OKF) v0.2 is, how linked Markdown context works for AI agents, and where RAG fits alongside it.",
+      "RAG can find a metric’s definition. Open Knowledge Format (OKF) v0.2 links that Markdown file to the filters and rules an AI agent needs to calculate it.",
     keywords: [
       "Open Knowledge Format",
       "OKF",
@@ -211,7 +211,7 @@ export const blogPosts: readonly BlogPost[] = [
     writer: siteIdentity.name,
     header: "Redis Pub/Sub vs. Kafka: Defining Delivery Contracts in Distributed Systems",
     description:
-      "Choose Redis Pub/Sub, Redis Streams, Kafka, RabbitMQ, or MQTT by delivery contract—from cache invalidation and live coordination to durable queues and replayable event history.",
+      "Redis Pub/Sub works for live signals that subscribers can afford to miss. If a disconnected consumer needs to catch up, consider Redis Streams or Kafka.",
     keywords: [
       "Redis Pub/Sub",
       "Redis Streams",
@@ -244,7 +244,7 @@ export const blogPosts: readonly BlogPost[] = [
     writer: siteIdentity.name,
     header: "AI Telepathy Explained: Brain-Computer Interfaces and Human-AI Communication",
     description:
-      "Explore AI telepathy, brain-computer interfaces, invasive and non-invasive BCI, thought-to-text, synthetic telepathy, and how neural signals could connect human imagination to AI-generated text, images, and code.",
+      "Brain-computer interfaces can turn some neural signals into text. When AI turns that text into an image, how much of the result came from the person?",
     keywords: [
       "AI telepathy",
       "what is AI telepathy",
@@ -285,7 +285,7 @@ export const blogPosts: readonly BlogPost[] = [
     writer: siteIdentity.name,
     header: "SSR vs SSG for SEO and AI-built websites",
     description:
-      "Why AI-generated websites fail SEO, how SSR and SSG affect crawling, and what to check when your website is not showing up on Google.",
+      "If your website is missing from search, check the HTML before JavaScript runs. SSG builds that HTML ahead of time and SSR generates it on request.",
     keywords: [
       "SSR vs SSG for SEO",
       "AI website SEO",
@@ -308,7 +308,7 @@ export const blogPosts: readonly BlogPost[] = [
     writer: siteIdentity.name,
     header: "AWS AppConfig Spring Boot Integration",
     description:
-      "Loading and refreshing AWS AppConfig in Spring Boot, including Config Data, AppConfig Agent, Spring Cloud, and immutable Kotlin properties.",
+      "Spring Boot can load AWS AppConfig through a custom Config Data import at startup. Picking up later changes requires a separate refresh step.",
     keywords: ["AWS AppConfig", "Spring Boot", "Kotlin", "Spring Cloud", "AWS configuration"],
     category: "tutorial",
     tags: ["aws", "spring-boot", "kotlin", "configuration"],
@@ -347,7 +347,7 @@ export const blogPosts: readonly BlogPost[] = [
     writer: siteIdentity.name,
     header: "Distributed locks in Redis, without the folklore",
     description:
-      "Everyone copies the same SETNX snippet. Here is what actually matters when a lock is guarding real money — and when you do not need one at all.",
+      "A Redis lock can coordinate workers for a limited time. When a single database owns the change, a constraint or an atomic update can enforce the rule directly.",
     keywords: ["Redis", "distributed locks", "SETNX", "distributed systems", "concurrency"],
     category: "tutorial",
     tags: ["redis", "concurrency", "distributed-systems", "databases"],
@@ -360,7 +360,7 @@ export const blogPosts: readonly BlogPost[] = [
     date: "2026-07-02",
     writer: siteIdentity.name,
     header: "Rate limiting a real API: token bucket in Spring Boot",
-    description: "From annotation to Redis-backed bucket, with the edge cases that show up after launch.",
+    description: "In a Spring Boot API, token bucket capacity sets the burst limit. The refill rate controls sustained traffic, and Redis lets instances share one budget.",
     keywords: ["rate limiting", "token bucket", "Spring Boot", "Redis", "API rate limiting"],
     category: "tutorial",
     tags: ["redis", "spring-boot", "api-design", "concurrency"],
@@ -374,7 +374,7 @@ export const blogPosts: readonly BlogPost[] = [
     writer: siteIdentity.name,
     header: "When microservices become a distributed monolith",
     description:
-      "How to use delivery, ownership, and incident evidence to decide whether a service boundary is earning its operational cost.",
+      "If a small change needs coordinated releases across several services, check the deployment history and incident reports before splitting the system further.",
     keywords: ["microservices", "distributed monolith", "service architecture", "software architecture", "system design"],
     category: "rant",
     tags: ["architecture", "distributed-systems"],
@@ -388,7 +388,7 @@ export const blogPosts: readonly BlogPost[] = [
     writer: siteIdentity.name,
     header: "What Lambda pricing means when you operate infrastructure alone",
     description:
-      "A practical cost review that separates Lambda Functions from MicroVMs and accounts for the infrastructure around either choice.",
+      "Lambda Functions and Lambda MicroVMs have different pricing models. Start with the workload you run and count the supporting infrastructure in your estimate.",
     keywords: ["AWS Lambda pricing", "AWS cost", "serverless", "cloud infrastructure", "AWS architecture"],
     category: "news",
     tags: ["aws", "serverless", "cost"],
@@ -402,7 +402,7 @@ export const blogPosts: readonly BlogPost[] = [
     writer: siteIdentity.name,
     header: "Operating EventBridge Scheduler with explicit delivery rules",
     description:
-      "A practical guide to time zones, idempotent targets, retries, dead-letter queues, and schedule ownership.",
+      "EventBridge Scheduler can retry delivery. Give each scheduled operation a stable identifier so the target can recognize work it has already done.",
     keywords: ["EventBridge Scheduler", "AWS EventBridge", "idempotency", "dead-letter queues", "AWS scheduling"],
     category: "notes",
     tags: ["aws", "serverless", "idempotency"],
@@ -416,7 +416,7 @@ export const blogPosts: readonly BlogPost[] = [
     writer: siteIdentity.name,
     header: "Keep business rules out of authentication middleware",
     description:
-      "Why authentication belongs at the boundary while resource-level authorization and policy remain with the use case.",
+      "Keep subscription cancellation rules in the use case so an HTTP request, a support tool and a scheduled job all run the same checks.",
     keywords: ["authentication middleware", "authorization", "business logic", "application architecture", "security design"],
     category: "rant",
     tags: ["authorization", "security", "architecture", "api-design"],
