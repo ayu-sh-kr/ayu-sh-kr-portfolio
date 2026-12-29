@@ -31,7 +31,7 @@ export class SupportTicketComponent extends BaseElement {
   private pendingUploads = new Map<File, Promise<void>>();
   /** Controls whether the handoff has revealed the message form and enabled its controls. */
   private ticketOpen = false;
-  /** Captures the visitor preference used by the delayed focus and scroll handoff. */
+  /** Captures the visitor preference used by the opening scroll animation. */
   private reducedMotion = false;
 
   /** Lets the base element construct the support form before connection wires native listeners. */
@@ -66,7 +66,7 @@ export class SupportTicketComponent extends BaseElement {
 
   /**
    * Toggle the quiet handoff and synchronize inert, ARIA, and focus state with the visual panel.
-   * Opening waits for the expand transition before scrolling the form into view and focusing name.
+   * Focus immediately so the opening transition cannot interrupt keyboard navigation.
    */
   @BindEvent({ event: "click", id: "#support-open-ticket" })
   toggleTicket(): void {
@@ -87,9 +87,11 @@ export class SupportTicketComponent extends BaseElement {
       return;
     }
 
+    const firstField = ticket.querySelector<HTMLInputElement>("#support-name");
+    firstField?.focus({preventScroll: true});
     window.setTimeout(() => {
+      if (!this.ticketOpen || document.activeElement !== firstField) return;
       ticket.scrollIntoView({ behavior: this.reducedMotion ? "auto" : "smooth", block: "nearest" });
-      this.querySelector<HTMLInputElement>("#support-name")?.focus();
     }, this.reducedMotion ? 0 : 260);
   }
 
