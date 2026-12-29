@@ -137,6 +137,11 @@ export class SupportTicketComponent extends BaseElement {
   @BindEvent({ event: "submit", id: "#support-ticket" })
   async submitTicket(event: Event): Promise<void> {
     event.preventDefault();
+    const submit = this.querySelector<HTMLButtonElement>(".support-submit");
+    if (!submit || submit.disabled) {
+      return;
+    }
+
     const name = this.querySelector<HTMLInputElement>("#support-name");
     const email = this.querySelector<HTMLInputElement>("#support-email");
     const message = this.querySelector<HTMLTextAreaElement>("#support-message");
@@ -163,35 +168,28 @@ export class SupportTicketComponent extends BaseElement {
       submitError.hidden = true;
     }
 
+    // Lock before awaiting uploads so a second click or Enter cannot create a second ticket.
+    submit.disabled = true;
+    const contactEmail = email.value.trim();
     publishAnalyticsEvent({eventName: "form_submit", params: {form_name: "support_ticket"}});
-    await Promise.all(this.pendingUploads.values());
-    const topic = this.querySelector<HTMLButtonElement>(".support-topic.is-on")?.dataset.topic ?? null;
-    const files = this.files.flatMap((file) => {
-      const attachment = this.attachments.get(file);
-      return attachment ? [attachment] : [];
-    });
-    if (files.length !== this.files.length) {
-      publishAnalyticsEvent({eventName: "form_error", params: {form_name: "support_ticket", reason: "attachment"}});
-      if (submitError) {
-        submitError.hidden = false;
-      }
-      return;
-    }
-
     try {
+      await Promise.all(this.pendingUploads.values());
+      const topic = this.querySelector<HTMLButtonElement>(".support-topic.is-on")?.dataset.topic ?? null;
+      const files = this.files.flatMap((file) => this.attachments.get(file) ?? []);
+      if (files.length !== this.files.length) {
+        this.showSubmissionError("attachment");
+        return;
+      }
       await supportTicketService.submitTicket({
-        name: name.value.trim(), email: email.value.trim(), topic,
+        name: name.value.trim(), email: contactEmail, topic,
         message: message.value.trim(), files,
       });
-      publishAnalyticsEvent({eventName: "form_success", params: {form_name: "support_ticket"}});
     } catch {
-      publishAnalyticsEvent({eventName: "form_error", params: {form_name: "support_ticket", reason: "request"}});
-      if (submitError) {
-        submitError.hidden = false;
-      }
+      this.showSubmissionError("request");
       return;
     }
 
+    publishAnalyticsEvent({eventName: "form_success", params: {form_name: "support_ticket"}});
     const form = this.querySelector<HTMLElement>("#support-ticket-fields");
     const sent = this.querySelector<HTMLElement>("#support-sent");
     const reply = this.querySelector<HTMLElement>("#support-sent-sub");
@@ -199,9 +197,18 @@ export class SupportTicketComponent extends BaseElement {
       return;
     }
 
-    reply.textContent = `${supportContent.success.replyPrefix} ${email.value.trim()}.`;
+    reply.textContent = `${supportContent.success.replyPrefix} ${contactEmail}.`;
     form.hidden = true;
     sent.hidden = false;
+  }
+
+  /** Unlock a failed attempt for retry and explain the failure without reporting field values. */
+  private showSubmissionError(reason: "attachment" | "request"): void {
+    const submit = this.querySelector<HTMLButtonElement>(".support-submit");
+    const error = this.querySelector<HTMLElement>("#support-submit-error");
+    if (submit) submit.disabled = false;
+    if (error) error.hidden = false;
+    publishAnalyticsEvent({eventName: "form_error", params: {form_name: "support_ticket", reason}});
   }
 
   /**
@@ -218,6 +225,8 @@ export class SupportTicketComponent extends BaseElement {
     }
 
     form.reset();
+    const submit = form.querySelector<HTMLButtonElement>(".support-submit");
+    if (submit) submit.disabled = false;
     this.files = [];
     this.attachments.clear();
     this.pendingUploads.clear();
