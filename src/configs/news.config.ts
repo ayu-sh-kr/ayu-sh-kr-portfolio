@@ -73,6 +73,7 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
 export const newsNotes: readonly NewsNote[] = [
   {
     slug: "waxos-webassembly-kernel",
+    jsonLd: {type: "NewsArticle", subjects: ["Waxos", "WebAssembly", "QEMU"]},
     date: "2026-12-29",
     title: "Waxos now runs its WebAssembly kernel in a browser",
     summary: "Waxos builds its kernel from source each time the page loads. Its developer says the OS can now run Doom and the NetSurf browser from its new package repository.",
