@@ -43,6 +43,7 @@ const showcaseRoutes = [
   "/showcase/dota-rest",
 ];
 const newsRoutes = [
+  "/news/neurolens-pytorch-activation-patching",
   "/news/waxos-webassembly-kernel",
   "/news/openhawk-self-hosted-posthog-alternative",
   "/news/clangwerk-incremental-cpp-builds",
