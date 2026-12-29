@@ -68,6 +68,17 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "openhawk-self-hosted-posthog-alternative",
+    date: "2026-12-29",
+    title: "OpenHawk is a self-hosted PostHog alternative for Cloudflare",
+    summary: "OpenHawk works with PostHog SDKs for analytics, session replay and error tracking. How does its $14 monthly estimate compare with PostHog Cloud?",
+    kind: "shipped",
+    document: "/news/openhawk-self-hosted-posthog-alternative.md",
+    keywords: ["OpenHawk", "self-hosted PostHog alternative", "OpenHawk vs PostHog", "PostHog Cloud pricing", "Cloudflare Workers", "session replay", "posthog-js migration"],
+    minutes: 3,
+    reference: {label: "OpenHawk source and PostHog compatibility list", href: "https://github.com/every-app/openhawk#compatible-with-posthogs-sdks-and-api"},
+  },
+  {
     slug: "clangwerk-incremental-cpp-builds",
     date: "2026-12-28",
     title: "Clangwerk can rebuild a C++ program one function at a time",

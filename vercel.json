@@ -14,6 +14,11 @@
   ],
   "redirects": [
     {
+      "source": "/news/openhawk-self-hosted-posthog-alternative",
+      "destination": "/news/openhawk-self-hosted-posthog-alternative/",
+      "permanent": true
+    },
+    {
       "source": "/news/clangwerk-incremental-cpp-builds",
       "destination": "/news/clangwerk-incremental-cpp-builds/",
       "permanent": true
