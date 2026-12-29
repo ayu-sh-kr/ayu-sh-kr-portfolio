@@ -72,6 +72,18 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "browsernetes-kubernetes-browser-tabs",
+    jsonLd: {type: "NewsArticle", subjects: ["Browsernetes", "Kubernetes", "K3s", "Tabernetes"]},
+    date: "2026-12-29",
+    title: "Browsernetes runs a multi-node Kubernetes cluster in browser tabs",
+    summary: "Close a worker tab and Podinfo can still answer requests. The demo shows why Kubernetes needs another node to bring the app back to three replicas.",
+    kind: "infra",
+    document: "/news/browsernetes-kubernetes-browser-tabs.md",
+    keywords: ["Browsernetes", "Kubernetes in the browser", "multi-node K3s cluster", "Browsernetes vs Tabernetes", "Kubernetes node failure", "Podinfo Helm chart", "WebAssembly"],
+    minutes: 1.5,
+    reference: {label: "Browsernetes source and cluster setup", href: "https://github.com/michidk/browsernetes#readme"},
+  },
+  {
     slug: "waxos-webassembly-kernel",
     jsonLd: {type: "NewsArticle", subjects: ["Waxos", "WebAssembly", "QEMU"]},
     date: "2026-12-29",

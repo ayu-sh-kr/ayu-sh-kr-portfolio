@@ -14,6 +14,11 @@
   ],
   "redirects": [
     {
+      "source": "/news/browsernetes-kubernetes-browser-tabs",
+      "destination": "/news/browsernetes-kubernetes-browser-tabs/",
+      "permanent": true
+    },
+    {
       "source": "/news/waxos-webassembly-kernel",
       "destination": "/news/waxos-webassembly-kernel/",
       "permanent": true
