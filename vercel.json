@@ -114,6 +114,11 @@
       "permanent": true
     },
     {
+      "source": "/events/ai-agent-tooling-tokyo-modal-neo4j-2027",
+      "destination": "/events/ai-agent-tooling-tokyo-modal-neo4j-2027/",
+      "permanent": true
+    },
+    {
       "source": "/events/apache-kafka-meetup-lucknow-2027",
       "destination": "/events/apache-kafka-meetup-lucknow-2027/",
       "permanent": true
