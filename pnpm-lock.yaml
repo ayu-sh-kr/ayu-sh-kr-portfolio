@@ -9,11 +9,11 @@ importers:
   .:
     dependencies:
       '@ayu-sh-kr/dota-md':
-        specifier: ^0.2.7
-        version: 0.2.7(@types/markdown-it@14.1.2)(vite@8.2.2(@types/node@26.4.0)(esbuild@0.28.1)(jiti@2.7.0))
+        specifier: ^0.2.8
+        version: 0.2.8(@types/markdown-it@14.1.2)(vite@8.2.2(@types/node@26.4.0)(esbuild@0.28.1)(jiti@2.7.0))
       '@ayu-sh-kr/dota-ui':
-        specifier: ^0.3.1
-        version: 0.3.1(vite@8.2.2(@types/node@26.4.0)(esbuild@0.28.1)(jiti@2.7.0))
+        specifier: ^0.3.2
+        version: 0.3.2(vite@8.2.2(@types/node@26.4.0)(esbuild@0.28.1)(jiti@2.7.0))
       '@ayu-sh-kr/dota-wrap':
         specifier: ^0.8.0
         version: 0.8.0(reflect-metadata@0.2.2)(vite@8.2.2(@types/node@26.4.0)(esbuild@0.28.1)(jiti@2.7.0))
@@ -90,20 +90,14 @@ packages:
   '@ayu-sh-kr/dota-common-utils@0.1.0':
     resolution: {integrity: sha512-i1Em2o8li72+Y9CGrZZnckRfdws73y2EtiXolioBhmKgMbEP6CcyUKZQKj4gLFq9Tq0yjFZyv7/iAE54hA024g==}
 
-  '@ayu-sh-kr/dota-core@1.12.4':
-    resolution: {integrity: sha512-SbFXJWdg4mhbuID4yXBIgFaBI8Jd6pn8vl8FctiVc8auSPWFIoyI0j1+zAvWO5d52te6iBAOYnqPBbTRFYy1Lg==}
-
   '@ayu-sh-kr/dota-core@1.12.5':
     resolution: {integrity: sha512-HuX8M5qk2ePeAckNWzc78053xYfWzukegfPuVWZfTZ/5kcmNA8EKxDQsqE/pQpdywBzs8KyyfCPZkPL6fQjkPA==}
 
   '@ayu-sh-kr/dota-event@0.0.5':
     resolution: {integrity: sha512-1p7PNrFfd5bU+sMIGcbO2vmmB7bx4GxVvlPl35flPuPZwSIAmV51aqXStFp2Kw7T/DD6vJ3ObixGe+YY2XzvBQ==}
 
-  '@ayu-sh-kr/dota-md@0.2.7':
-    resolution: {integrity: sha512-j4hSReZYBmp1agnKETkR6cD+8cSDkTlrEBgCqt0ZTEaxEuEt90rcDRSNg7KVfEpowKjopu6uQVoGTDCN1U4NLw==}
-
-  '@ayu-sh-kr/dota-rendering@0.3.1':
-    resolution: {integrity: sha512-shIiiK+NJvMBh185Sg0rZwh9Knoxzg7x7m9ylDPHrbd74EFrs93Yj5vqQr9EZT4Q+U1bdS41Z4g3WvhoVX+2tg==}
+  '@ayu-sh-kr/dota-md@0.2.8':
+    resolution: {integrity: sha512-hpnhxPli3TiP65918JmfYTn184wpemIdnuC1z+QFMcm4tUxsqHan6rwCK4tR0NRzwCqXuq/f2lFibjEKmY44Fw==}
 
   '@ayu-sh-kr/dota-rendering@0.3.2':
     resolution: {integrity: sha512-ncGtaBe5Ty6GDqEMmsZVriRQBZfNY3TWqMJg88Tt0GAJjJGDmxKRIXIua6ikcyBF1ilkOVB8BQOPzviDSzNcOA==}
@@ -132,11 +126,11 @@ packages:
       vite:
         optional: true
 
-  '@ayu-sh-kr/dota-ui@0.3.1':
-    resolution: {integrity: sha512-AohL2DvTNmwsLVPSt49r6qsUt1JUc2w0FLZsP0K7t3o2gIpopQPQ+f+ZMxVfy8Wexa7/xpm86zK/Q1dqlc9g3w==}
+  '@ayu-sh-kr/dota-ui@0.3.2':
+    resolution: {integrity: sha512-k0O+3eqrMbGxP1iOYfg87kpaNURdJP+gCbSQWnBP6MScO6fv26eQF3W2Rz62UeZmXEZpwoTkGcym7qKH5moIiw==}
 
-  '@ayu-sh-kr/dota-web-type-json@0.0.25':
-    resolution: {integrity: sha512-MWSVzXUgujjEoO92IxlewtFfB+UmNHhSaI4sHSyeDXf5crFk8XV9YrJkgGldQB5re03blk8gM4/aetXeeYsgrw==}
+  '@ayu-sh-kr/dota-web-type-json@0.0.26':
+    resolution: {integrity: sha512-mHDurmSPyojlZojHlbFneFVRv65PSwkbGw4qc1ieIVER+I6I9HuvWu8ZkbkoGKz7mHHrUYYwOnnpdqwNccPYfw==}
     peerDependencies:
       vite: ^8.1.0
 
@@ -1731,13 +1725,6 @@ snapshots:
     dependencies:
       consola: 3.4.2
 
-  '@ayu-sh-kr/dota-core@1.12.4':
-    dependencies:
-      '@ayu-sh-kr/dota-common-utils': 0.1.0
-      '@ayu-sh-kr/dota-event': 0.0.5
-      '@ayu-sh-kr/dota-rendering': 0.3.1
-      reflect-metadata: 0.2.2
-
   '@ayu-sh-kr/dota-core@1.12.5':
     dependencies:
       '@ayu-sh-kr/dota-common-utils': 0.1.0
@@ -1749,23 +1736,18 @@ snapshots:
     dependencies:
       reflect-metadata: 0.2.2
 
-  '@ayu-sh-kr/dota-md@0.2.7(@types/markdown-it@14.1.2)(vite@8.2.2(@types/node@26.4.0)(esbuild@0.28.1)(jiti@2.7.0))':
+  '@ayu-sh-kr/dota-md@0.2.8(@types/markdown-it@14.1.2)(vite@8.2.2(@types/node@26.4.0)(esbuild@0.28.1)(jiti@2.7.0))':
     dependencies:
-      '@ayu-sh-kr/dota-core': 1.12.4
+      '@ayu-sh-kr/dota-core': 1.12.5
       '@ayu-sh-kr/dota-event': 0.0.5
-      '@ayu-sh-kr/dota-rendering': 0.3.1
-      '@ayu-sh-kr/dota-web-type-json': 0.0.25(vite@8.2.2(@types/node@26.4.0)(esbuild@0.28.1)(jiti@2.7.0))
+      '@ayu-sh-kr/dota-rendering': 0.3.2
+      '@ayu-sh-kr/dota-web-type-json': 0.0.26(vite@8.2.2(@types/node@26.4.0)(esbuild@0.28.1)(jiti@2.7.0))
       markdown-it: 14.3.0
       markdown-it-anchor: 9.2.0(@types/markdown-it@14.1.2)(markdown-it@14.3.0)
     transitivePeerDependencies:
       - '@swc/helpers'
       - '@types/markdown-it'
       - vite
-
-  '@ayu-sh-kr/dota-rendering@0.3.1':
-    dependencies:
-      '@ayu-sh-kr/dota-common-utils': 0.1.0
-      consola: 3.4.2
 
   '@ayu-sh-kr/dota-rendering@0.3.2':
     dependencies:
@@ -1800,22 +1782,22 @@ snapshots:
       happy-dom: 20.10.6
       vite: 8.2.2(@types/node@26.4.0)(esbuild@0.28.1)(jiti@2.7.0)
 
-  '@ayu-sh-kr/dota-ui@0.3.1(vite@8.2.2(@types/node@26.4.0)(esbuild@0.28.1)(jiti@2.7.0))':
+  '@ayu-sh-kr/dota-ui@0.3.2(vite@8.2.2(@types/node@26.4.0)(esbuild@0.28.1)(jiti@2.7.0))':
     dependencies:
       '@ayu-sh-kr/dota-common-utils': 0.1.0
-      '@ayu-sh-kr/dota-core': 1.12.4
+      '@ayu-sh-kr/dota-core': 1.12.5
       '@ayu-sh-kr/dota-event': 0.0.5
-      '@ayu-sh-kr/dota-web-type-json': 0.0.25(vite@8.2.2(@types/node@26.4.0)(esbuild@0.28.1)(jiti@2.7.0))
+      '@ayu-sh-kr/dota-web-type-json': 0.0.26(vite@8.2.2(@types/node@26.4.0)(esbuild@0.28.1)(jiti@2.7.0))
       '@floating-ui/dom': 1.7.5
     transitivePeerDependencies:
       - '@swc/helpers'
       - vite
 
-  '@ayu-sh-kr/dota-web-type-json@0.0.25(vite@8.2.2(@types/node@26.4.0)(esbuild@0.28.1)(jiti@2.7.0))':
+  '@ayu-sh-kr/dota-web-type-json@0.0.26(vite@8.2.2(@types/node@26.4.0)(esbuild@0.28.1)(jiti@2.7.0))':
     dependencies:
       '@ayu-sh-kr/dota-ast-utils': 0.2.0
       '@ayu-sh-kr/dota-common-utils': 0.1.0
-      '@ayu-sh-kr/dota-core': 1.12.4
+      '@ayu-sh-kr/dota-core': 1.12.5
       '@swc/core': 1.13.5
       consola: 3.4.2
       fast-glob: 3.3.3
