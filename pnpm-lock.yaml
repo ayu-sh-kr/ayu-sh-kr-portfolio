@@ -15,8 +15,8 @@ importers:
         specifier: ^0.3.1
         version: 0.3.1(vite@8.2.2(@types/node@26.4.0)(esbuild@0.28.1)(jiti@2.7.0))
       '@ayu-sh-kr/dota-wrap':
-        specifier: ^0.6.1
-        version: 0.6.1(reflect-metadata@0.2.2)(vite@8.2.2(@types/node@26.4.0)(esbuild@0.28.1)(jiti@2.7.0))
+        specifier: ^0.8.0
+        version: 0.8.0(reflect-metadata@0.2.2)(vite@8.2.2(@types/node@26.4.0)(esbuild@0.28.1)(jiti@2.7.0))
       '@razorpay/razorpay-js':
         specifier: ^1.0.0
         version: 1.0.0
@@ -93,6 +93,9 @@ packages:
   '@ayu-sh-kr/dota-core@1.12.4':
     resolution: {integrity: sha512-SbFXJWdg4mhbuID4yXBIgFaBI8Jd6pn8vl8FctiVc8auSPWFIoyI0j1+zAvWO5d52te6iBAOYnqPBbTRFYy1Lg==}
 
+  '@ayu-sh-kr/dota-core@1.12.5':
+    resolution: {integrity: sha512-HuX8M5qk2ePeAckNWzc78053xYfWzukegfPuVWZfTZ/5kcmNA8EKxDQsqE/pQpdywBzs8KyyfCPZkPL6fQjkPA==}
+
   '@ayu-sh-kr/dota-event@0.0.5':
     resolution: {integrity: sha512-1p7PNrFfd5bU+sMIGcbO2vmmB7bx4GxVvlPl35flPuPZwSIAmV51aqXStFp2Kw7T/DD6vJ3ObixGe+YY2XzvBQ==}
 
@@ -102,21 +105,24 @@ packages:
   '@ayu-sh-kr/dota-rendering@0.3.1':
     resolution: {integrity: sha512-shIiiK+NJvMBh185Sg0rZwh9Knoxzg7x7m9ylDPHrbd74EFrs93Yj5vqQr9EZT4Q+U1bdS41Z4g3WvhoVX+2tg==}
 
-  '@ayu-sh-kr/dota-rest@1.2.0':
-    resolution: {integrity: sha512-i1nQOWmacf+ihGqkcilXIRsokAS9DpiwpLwSGqD0tm0gh9K/4BqvtRwGjkRS59JgBg/FQIb6Ja8Ztpl5fJYZVA==}
+  '@ayu-sh-kr/dota-rendering@0.3.2':
+    resolution: {integrity: sha512-ncGtaBe5Ty6GDqEMmsZVriRQBZfNY3TWqMJg88Tt0GAJjJGDmxKRIXIua6ikcyBF1ilkOVB8BQOPzviDSzNcOA==}
 
-  '@ayu-sh-kr/dota-router@0.3.5':
-    resolution: {integrity: sha512-iSqq0rE8iSsLvB+JslMXA678V1DxtNvj5oGVj9hBVUlAxjfHr9uU+DqqJ8rEEdVJ+rhGyrsyheQyT2ZOMNW/JQ==}
+  '@ayu-sh-kr/dota-rest@1.4.0':
+    resolution: {integrity: sha512-HGb/lVmg3KRCKTcotoeRQMHvtzXmIkXVpAWWFwshUMmoRGDucoN4vJX8NiO1i9JVTkAfIlqD+jxOI4fZUKZV0g==}
 
-  '@ayu-sh-kr/dota-runtime@0.0.13':
-    resolution: {integrity: sha512-yyiU6XaOiTc5FseBQckc4mn+IYHxK5NBJFlaOBTlUllUzwhT98e+BpL0hW+YAFG6sIGoOq39TXhHdlmXYPO3qg==}
+  '@ayu-sh-kr/dota-router@0.3.6':
+    resolution: {integrity: sha512-RNWChVJkctXQ8WAx/hTOVCP6XAAgszKgqwe9iuv3NrnL0ahPGrCTijyKaMwP/+3Rc00bHcNLayAbJK1zsvDUTw==}
+
+  '@ayu-sh-kr/dota-runtime@0.0.14':
+    resolution: {integrity: sha512-2iVIGnTUkTeEYN3rIYJ+HFu04U1Uh/zt2INPU3Gr6mv3zWXi1mpAZw+QJ8SJHi091kB9ru7LYTiMzBaQb3r8ug==}
 
   '@ayu-sh-kr/dota-server-dom@0.1.1':
     resolution: {integrity: sha512-geCB51LGSmu1JxMvD5wpATz1LpCVDfHYEhcE0lSDkk0QZaAgd8CfG2Q8myWT0zXWIAzZ/8P8Q+bXpwkn0PEPUg==}
     engines: {node: '>=22'}
 
-  '@ayu-sh-kr/dota-ssr@0.6.1':
-    resolution: {integrity: sha512-f8tseoPNWz6v5sYkeuD1UwZSYgZz+JWQK3AUfrdC4kpHEYqGAq6GYT19F/F5ax+6aVeCcoTh9fPaaFcBi6mWuw==}
+  '@ayu-sh-kr/dota-ssr@0.8.0':
+    resolution: {integrity: sha512-v+cFLjO2W9VTA5eFSj1Rjn7CLjA87UmPWhmoegBZR+wWSHYlJb6N/WlTbTazSBur+ivKg8GaI0BQoGklhIo7aQ==}
     peerDependencies:
       happy-dom: ^20.8.8
       vite: ^8.1.0
@@ -134,8 +140,8 @@ packages:
     peerDependencies:
       vite: ^8.1.0
 
-  '@ayu-sh-kr/dota-wrap@0.6.1':
-    resolution: {integrity: sha512-jpwogDbayaGXZPuOu72zb/i5LyYfwVDvMyTbk9uUQokK153nxq2eFOYUNjw30/rU6ssHxl4667LITJq6c3TtHw==}
+  '@ayu-sh-kr/dota-wrap@0.8.0':
+    resolution: {integrity: sha512-rbqpJvvDne9q/sSwgNcK7USLGwXOXC+V441OSKIIgRnIguilsruFPcBafWMeT3pDz7VP5gXCDH+WA1jwZLa1EQ==}
     peerDependencies:
       reflect-metadata: '>=0.2.0'
       vite: ^8.1.0
@@ -463,36 +469,42 @@ packages:
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [linux]
+    libc: [glibc]
 
   '@rolldown/binding-linux-arm64-musl@1.2.6':
     resolution: {integrity: sha512-muWCk27FVBEZtv0MsK8gnfSmgczA8KQ0uRVJbTABKhkRfQc38aUrcb7fhi3BNiyseFmgcRsoMfQsSNJ+DbZdSw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [linux]
+    libc: [musl]
 
   '@rolldown/binding-linux-ppc64-gnu@1.2.6':
     resolution: {integrity: sha512-eWDoSfU7Co2qj3vgB3Dt4lj1mG6CoWbcJQkRMP3XJplyCMtuaq3LHvPFjS9QIPvMGWVadJC04Xiy0IdcVPtnwQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [ppc64]
     os: [linux]
+    libc: [glibc]
 
   '@rolldown/binding-linux-s390x-gnu@1.2.6':
     resolution: {integrity: sha512-2bWNjRSIayvupRKxXUY2tWG9fYdoUlTqWywHRvE8Eq3GvuQ+f2HeIkve697fIt+IQs/PV8yFsdWuhp1aJ1PdnA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [s390x]
     os: [linux]
+    libc: [glibc]
 
   '@rolldown/binding-linux-x64-gnu@1.2.6':
     resolution: {integrity: sha512-KekI0gS0wLxe1UBSQSjenBVwou/JkcQPDzBPICGZjxUv9k3RteHDPBQaiOicZUFKRIH2wKEimGwVpnJsbPzu7w==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [linux]
+    libc: [glibc]
 
   '@rolldown/binding-linux-x64-musl@1.2.6':
     resolution: {integrity: sha512-TvtPnfVr+HtyGiDmPK4VWmlNm7QhNNAcK5Q9A7aOXsI8545yCyaoMaicXrFZ72JzeYjaUVk7yT243zT0jzjFKQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [linux]
+    libc: [musl]
 
   '@rolldown/binding-openharmony-arm64@1.2.6':
     resolution: {integrity: sha512-iOo0VEay2XFhaCcH0sps5XIimkSuOnNaZrf6+ZkoSOQBJPKNU48RkmJv0/lSpipexu5P+ouFgafe5IGr/DiQfg==}
@@ -541,24 +553,28 @@ packages:
     engines: {node: '>=10'}
     cpu: [arm64]
     os: [linux]
+    libc: [glibc]
 
   '@swc/core-linux-arm64-musl@1.13.5':
     resolution: {integrity: sha512-9+ZxFN5GJag4CnYnq6apKTnnezpfJhCumyz0504/JbHLo+Ue+ZtJnf3RhyA9W9TINtLE0bC4hKpWi8ZKoETyOQ==}
     engines: {node: '>=10'}
     cpu: [arm64]
     os: [linux]
+    libc: [musl]
 
   '@swc/core-linux-x64-gnu@1.13.5':
     resolution: {integrity: sha512-WD530qvHrki8Ywt/PloKUjaRKgstQqNGvmZl54g06kA+hqtSE2FTG9gngXr3UJxYu/cNAjJYiBifm7+w4nbHbA==}
     engines: {node: '>=10'}
     cpu: [x64]
     os: [linux]
+    libc: [glibc]
 
   '@swc/core-linux-x64-musl@1.13.5':
     resolution: {integrity: sha512-Luj8y4OFYx4DHNQTWjdIuKTq2f5k6uSXICqx+FSabnXptaOBAbJHNbHT/06JZh6NRUouaf0mYXN0mcsqvkhd7Q==}
     engines: {node: '>=10'}
     cpu: [x64]
     os: [linux]
+    libc: [musl]
 
   '@swc/core-win32-arm64-msvc@1.13.5':
     resolution: {integrity: sha512-cZ6UpumhF9SDJvv4DA2fo9WIzlNFuKSkZpZmPG1c+4PFSEMy5DFOjBSllCvnqihCabzXzpn6ykCwBmHpy31vQw==}
@@ -631,24 +647,28 @@ packages:
     engines: {node: '>= 20'}
     cpu: [arm64]
     os: [linux]
+    libc: [glibc]
 
   '@tailwindcss/oxide-linux-arm64-musl@4.3.3':
     resolution: {integrity: sha512-Md44bD6veX/PC5iyF8cDVnw4HBIANZepRZZ7a8DQOvkfo5WUBwcp6iAuCUz23u+4SUkhJlD3eL7hNdW8ezd/kA==}
     engines: {node: '>= 20'}
     cpu: [arm64]
     os: [linux]
+    libc: [musl]
 
   '@tailwindcss/oxide-linux-x64-gnu@4.3.3':
     resolution: {integrity: sha512-tx7us1muwOKAKWao2v/GaafFeQboE6aj88vC6ziN2NCGcRm8gWUhwjzg+YdVB1e4boAtdtma4L43onunI6NS4w==}
     engines: {node: '>= 20'}
     cpu: [x64]
     os: [linux]
+    libc: [glibc]
 
   '@tailwindcss/oxide-linux-x64-musl@4.3.3':
     resolution: {integrity: sha512-SJxX60smvHgasZoBy11dX6YRjXJFovwWBoedhbQPOBzgFWBHGB+TVPWB9BxzR7TTxU8FQZAI2AyiNCMzFm8Img==}
     engines: {node: '>= 20'}
     cpu: [x64]
     os: [linux]
+    libc: [musl]
 
   '@tailwindcss/oxide-wasm32-wasi@4.3.3':
     resolution: {integrity: sha512-jx1+rPhY/5Ympkktd656HBWEBLxP7dH06losBLjjf5vgCODXvi9KhtftWcMIwTFIDqBr7cRnQkdLnAG+IOlGvQ==}
@@ -1272,48 +1292,56 @@ packages:
     engines: {node: '>= 12.0.0'}
     cpu: [arm64]
     os: [linux]
+    libc: [glibc]
 
   lightningcss-linux-arm64-gnu@1.33.0:
     resolution: {integrity: sha512-j2v/itmy4HlNxlc6voKXYgBqNi0Ng2LShg4z7GufpEgs05P+2suBVyi9I6YHq5uoVFx9ETin3eCEhLVyXGQnKg==}
     engines: {node: '>= 12.0.0'}
     cpu: [arm64]
     os: [linux]
+    libc: [glibc]
 
   lightningcss-linux-arm64-musl@1.32.0:
     resolution: {integrity: sha512-UpQkoenr4UJEzgVIYpI80lDFvRmPVg6oqboNHfoH4CQIfNA+HOrZ7Mo7KZP02dC6LjghPQJeBsvXhJod/wnIBg==}
     engines: {node: '>= 12.0.0'}
     cpu: [arm64]
     os: [linux]
+    libc: [musl]
 
   lightningcss-linux-arm64-musl@1.33.0:
     resolution: {integrity: sha512-yiO5ROMuYQgXbC60yjZU5CYSFZGKXL0HFATXt9mHJn1+zW55oCtMI9NfcVhYLMFDL7gV7oBPon/EmMMGg2OvtQ==}
     engines: {node: '>= 12.0.0'}
     cpu: [arm64]
     os: [linux]
+    libc: [musl]
 
   lightningcss-linux-x64-gnu@1.32.0:
     resolution: {integrity: sha512-V7Qr52IhZmdKPVr+Vtw8o+WLsQJYCTd8loIfpDaMRWGUZfBOYEJeyJIkqGIDMZPwPx24pUMfwSxxI8phr/MbOA==}
     engines: {node: '>= 12.0.0'}
     cpu: [x64]
     os: [linux]
+    libc: [glibc]
 
   lightningcss-linux-x64-gnu@1.33.0:
     resolution: {integrity: sha512-ar+Ju7LmcN0Jo4FpL4hpFybwNG9/3A/Br5KW2n2jyODg3MEZXaDYADdemoNS+BDNfMgKvylJLj4S5tyRActuAg==}
     engines: {node: '>= 12.0.0'}
     cpu: [x64]
     os: [linux]
+    libc: [glibc]
 
   lightningcss-linux-x64-musl@1.32.0:
     resolution: {integrity: sha512-bYcLp+Vb0awsiXg/80uCRezCYHNg1/l3mt0gzHnWV9XP1W5sKa5/TCdGWaR/zBM2PeF/HbsQv/j2URNOiVuxWg==}
     engines: {node: '>= 12.0.0'}
     cpu: [x64]
     os: [linux]
+    libc: [musl]
 
   lightningcss-linux-x64-musl@1.33.0:
     resolution: {integrity: sha512-RYiYbkokw0trfKqqzfF55lginwEPrD3OJDfTuJzFs1MK6iFnDenaz1fqLLtX4ITG3OktJQXOeTaw1awrBAlZPw==}
     engines: {node: '>= 12.0.0'}
     cpu: [x64]
     os: [linux]
+    libc: [musl]
 
   lightningcss-win32-arm64-msvc@1.32.0:
     resolution: {integrity: sha512-8SbC8BR40pS6baCM8sbtYDSwEVQd4JlFTOlaD3gWGHfThTcABnNDBda6eTZeqbofalIJhFx0qKzgHJmcPTnGdw==}
@@ -1710,6 +1738,13 @@ snapshots:
       '@ayu-sh-kr/dota-rendering': 0.3.1
       reflect-metadata: 0.2.2
 
+  '@ayu-sh-kr/dota-core@1.12.5':
+    dependencies:
+      '@ayu-sh-kr/dota-common-utils': 0.1.0
+      '@ayu-sh-kr/dota-event': 0.0.5
+      '@ayu-sh-kr/dota-rendering': 0.3.2
+      reflect-metadata: 0.2.2
+
   '@ayu-sh-kr/dota-event@0.0.5':
     dependencies:
       reflect-metadata: 0.2.2
@@ -1732,28 +1767,33 @@ snapshots:
       '@ayu-sh-kr/dota-common-utils': 0.1.0
       consola: 3.4.2
 
-  '@ayu-sh-kr/dota-rest@1.2.0': {}
-
-  '@ayu-sh-kr/dota-router@0.3.5':
+  '@ayu-sh-kr/dota-rendering@0.3.2':
     dependencies:
       '@ayu-sh-kr/dota-common-utils': 0.1.0
-      '@ayu-sh-kr/dota-core': 1.12.4
+      consola: 3.4.2
+
+  '@ayu-sh-kr/dota-rest@1.4.0': {}
+
+  '@ayu-sh-kr/dota-router@0.3.6':
+    dependencies:
+      '@ayu-sh-kr/dota-common-utils': 0.1.0
+      '@ayu-sh-kr/dota-core': 1.12.5
       reflect-metadata: 0.2.2
 
-  '@ayu-sh-kr/dota-runtime@0.0.13':
+  '@ayu-sh-kr/dota-runtime@0.0.14':
     dependencies:
-      '@ayu-sh-kr/dota-core': 1.12.4
-      '@ayu-sh-kr/dota-router': 0.3.5
+      '@ayu-sh-kr/dota-core': 1.12.5
+      '@ayu-sh-kr/dota-router': 0.3.6
 
   '@ayu-sh-kr/dota-server-dom@0.1.1': {}
 
-  '@ayu-sh-kr/dota-ssr@0.6.1(happy-dom@20.10.6)(vite@8.2.2(@types/node@26.4.0)(esbuild@0.28.1)(jiti@2.7.0))':
+  '@ayu-sh-kr/dota-ssr@0.8.0(happy-dom@20.10.6)(vite@8.2.2(@types/node@26.4.0)(esbuild@0.28.1)(jiti@2.7.0))':
     dependencies:
       '@ayu-sh-kr/dota-common-utils': 0.1.0
-      '@ayu-sh-kr/dota-core': 1.12.4
-      '@ayu-sh-kr/dota-rendering': 0.3.1
-      '@ayu-sh-kr/dota-router': 0.3.5
-      '@ayu-sh-kr/dota-runtime': 0.0.13
+      '@ayu-sh-kr/dota-core': 1.12.5
+      '@ayu-sh-kr/dota-rendering': 0.3.2
+      '@ayu-sh-kr/dota-router': 0.3.6
+      '@ayu-sh-kr/dota-runtime': 0.0.14
       '@ayu-sh-kr/dota-server-dom': 0.1.1
       consola: 3.4.2
     optionalDependencies:
@@ -1783,16 +1823,16 @@ snapshots:
     transitivePeerDependencies:
       - '@swc/helpers'
 
-  '@ayu-sh-kr/dota-wrap@0.6.1(reflect-metadata@0.2.2)(vite@8.2.2(@types/node@26.4.0)(esbuild@0.28.1)(jiti@2.7.0))':
+  '@ayu-sh-kr/dota-wrap@0.8.0(reflect-metadata@0.2.2)(vite@8.2.2(@types/node@26.4.0)(esbuild@0.28.1)(jiti@2.7.0))':
     dependencies:
       '@ayu-sh-kr/dota-common-utils': 0.1.0
-      '@ayu-sh-kr/dota-core': 1.12.4
+      '@ayu-sh-kr/dota-core': 1.12.5
       '@ayu-sh-kr/dota-event': 0.0.5
-      '@ayu-sh-kr/dota-rendering': 0.3.1
-      '@ayu-sh-kr/dota-rest': 1.2.0
-      '@ayu-sh-kr/dota-router': 0.3.5
-      '@ayu-sh-kr/dota-runtime': 0.0.13
-      '@ayu-sh-kr/dota-ssr': 0.6.1(happy-dom@20.10.6)(vite@8.2.2(@types/node@26.4.0)(esbuild@0.28.1)(jiti@2.7.0))
+      '@ayu-sh-kr/dota-rendering': 0.3.2
+      '@ayu-sh-kr/dota-rest': 1.4.0
+      '@ayu-sh-kr/dota-router': 0.3.6
+      '@ayu-sh-kr/dota-runtime': 0.0.14
+      '@ayu-sh-kr/dota-ssr': 0.8.0(happy-dom@20.10.6)(vite@8.2.2(@types/node@26.4.0)(esbuild@0.28.1)(jiti@2.7.0))
       '@swc/core': 1.13.5
       consola: 3.4.2
       fast-glob: 3.3.3
