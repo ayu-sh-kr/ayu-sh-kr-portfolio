@@ -72,6 +72,17 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "waxos-webassembly-kernel",
+    date: "2026-12-29",
+    title: "Waxos now runs its WebAssembly kernel in a browser",
+    summary: "Waxos builds its kernel from source each time the page loads. Its developer says the OS can now run Doom and the NetSurf browser from its new package repository.",
+    kind: "shipped",
+    document: "/news/waxos-webassembly-kernel.md",
+    keywords: ["Waxos", "WebAssembly kernel", "Wasm operating system", "Waxos browser demo", "QEMU", "DoomGeneric", "NetSurf 3.12"],
+    minutes: 1.5,
+    reference: {label: "Waxos build instructions for QEMU, Linux and browsers", href: "https://github.com/serprex/waxos#readme"},
+  },
+  {
     slug: "openhawk-self-hosted-posthog-alternative",
     jsonLd: {type: "NewsArticle", subjects: ["OpenHawk", "PostHog", "Cloudflare"], image: "/news/assets/openhawk-self-hosted-posthog-alternative/dashboard.png"},
     date: "2026-12-29",

@@ -14,6 +14,11 @@
   ],
   "redirects": [
     {
+      "source": "/news/waxos-webassembly-kernel",
+      "destination": "/news/waxos-webassembly-kernel/",
+      "permanent": true
+    },
+    {
       "source": "/news/openhawk-self-hosted-posthog-alternative",
       "destination": "/news/openhawk-self-hosted-posthog-alternative/",
       "permanent": true
@@ -106,6 +111,26 @@
     {
       "source": "/news/truediff-dependency-update-review",
       "destination": "/news/truediff-dependency-update-review/",
+      "permanent": true
+    },
+    {
+      "source": "/events/amsterdam-jug-picnic-java-robotics-2027",
+      "destination": "/events/amsterdam-jug-picnic-java-robotics-2027/",
+      "permanent": true
+    },
+    {
+      "source": "/events/microsoft-ignite-localhost-abu-dhabi-2027",
+      "destination": "/events/microsoft-ignite-localhost-abu-dhabi-2027/",
+      "permanent": true
+    },
+    {
+      "source": "/events/ai-agent-tooling-tokyo-modal-neo4j-2027",
+      "destination": "/events/ai-agent-tooling-tokyo-modal-neo4j-2027/",
+      "permanent": true
+    },
+    {
+      "source": "/events/azure-sre-agent-canvas-github-copilot-2027",
+      "destination": "/events/azure-sre-agent-canvas-github-copilot-2027/",
       "permanent": true
     },
     {

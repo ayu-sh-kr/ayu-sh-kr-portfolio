@@ -16,7 +16,6 @@ export class OfflinePage extends DotaPageElement {
   private readonly glyphTick = 320;
   private readonly glyphHold = 700;
   private glyphTimer: number | null = null;
-  private retryTimer: number | null = null;
   private initialCheckTimer: number | null = null;
   private retryInterval: number | null = null;
   private metaInterval: number | null = null;
@@ -25,7 +24,6 @@ export class OfflinePage extends DotaPageElement {
   private reducedMotion = false;
   private ticking = false;
   private isOnline = navigator.onLine;
-  private checking = false;
   private glyphIndex = 0;
   private filling = true;
   private lastTry = Date.now();
@@ -33,6 +31,13 @@ export class OfflinePage extends DotaPageElement {
 
   constructor() {
     super();
+  }
+
+  /** Only the standalone route owns document metadata. */
+  override updateSEO(): void {
+    if (!this.closest("dialog.offline-dialog")) {
+      super.updateSEO();
+    }
   }
 
   get seo(): SEO {
@@ -56,8 +61,9 @@ export class OfflinePage extends DotaPageElement {
     this.scheduleRender();
   }
 
-  @OnEvent("disconnected", true)
-  onDisconnected(): void {
+  /** Release the retry action synchronously so another outage can register it immediately. */
+  override disconnectedCallback(): void {
+    super.disconnectedCallback();
     this.removeRetryHandler?.();
     this.removeRetryHandler = null;
     this.motionPreference?.removeEventListener("change", this.handleMotionPreference);
@@ -73,7 +79,6 @@ export class OfflinePage extends DotaPageElement {
   @WindowListener({ event: "online" })
   onOnline(): void {
     this.applyConnectivityState(true);
-    RouterUtils.back();
   }
 
   @WindowListener({ event: "offline" })
@@ -94,6 +99,10 @@ export class OfflinePage extends DotaPageElement {
   @BindEvent({ event: "click", id: "[data-offline-back]" })
   onBackClick(event: MouseEvent): void {
     event.preventDefault();
+
+    if (this.dismissDialog()) {
+      return;
+    }
 
     if (window.history.length > 1) {
       RouterUtils.back();
@@ -120,10 +129,26 @@ export class OfflinePage extends DotaPageElement {
     this.scheduleRender();
   };
 
+  /** The standalone /offline route has no underlying page to reveal. */
+  private dismissDialog(): boolean {
+    const dialog = this.closest<HTMLDialogElement>("dialog.offline-dialog");
+    dialog?.close();
+    return !!dialog;
+  }
+
   private applyConnectivityState(isOnline: boolean): void {
+    const reconnected = isOnline && !this.isOnline;
     this.isOnline = isOnline;
     this.clearConnectivityTimers();
     this.clearGlyphTimer();
+
+    if (isOnline && this.dismissDialog()) {
+      return;
+    }
+    if (reconnected) {
+      RouterUtils.navigate(offlineContent.navigation.fallbackHref);
+      return;
+    }
 
     const troubleshoot = this.querySelector<HTMLElement>("offline-troubleshoot");
     const cue = this.querySelector<HTMLElement>("[data-offline-cue]");
@@ -231,44 +256,23 @@ export class OfflinePage extends DotaPageElement {
       return;
     }
 
-    if (!await this.check(true)) {
+    if (!this.check(true)) {
       throw new Error("The connection is still unavailable.");
     }
   }
 
-  /** Checks the browser connection hint and resolves with the observed result after the existing delay. */
-  private check(manual: boolean): Promise<boolean> {
-    if (this.isOnline) {
-      return Promise.resolve(true);
-    }
-    if (this.checking) {
-      return Promise.resolve(false);
-    }
-
-    this.checking = true;
+  /** Polling also covers a missed online event, including after a suspended tab resumes. */
+  private check(manual: boolean): boolean {
     this.lastTry = Date.now();
     this.updateLastTry();
 
-    if (manual) {
-      this.setStatus(offlineContent.messages.checking);
+    if (navigator.onLine) {
+      this.applyConnectivityState(true);
+      return true;
     }
 
-    this.clearRetryTimer();
-    return new Promise((resolve) => {
-      this.retryTimer = window.setTimeout(() => {
-        this.retryTimer = null;
-        this.checking = false;
-
-        // Production health check can replace this browser hint with a short same-origin HEAD request.
-        if (navigator.onLine) {
-          this.applyConnectivityState(true);
-          resolve(true);
-        } else {
-          this.setStatus(manual ? offlineContent.messages.stillOffline : offlineContent.states.offline.status);
-          resolve(false);
-        }
-      }, manual ? 900 : 400);
-    });
+    this.setStatus(manual ? offlineContent.messages.stillOffline : offlineContent.states.offline.status);
+    return false;
   }
 
   private setStatus(message: string, linked = false): void {
@@ -376,13 +380,6 @@ export class OfflinePage extends DotaPageElement {
     }
   }
 
-  private clearRetryTimer(): void {
-    if (this.retryTimer !== null) {
-      window.clearTimeout(this.retryTimer);
-      this.retryTimer = null;
-    }
-  }
-
   private clearConnectivityTimers(): void {
     if (this.initialCheckTimer !== null) {
       window.clearTimeout(this.initialCheckTimer);
@@ -396,12 +393,10 @@ export class OfflinePage extends DotaPageElement {
       window.clearInterval(this.metaInterval);
       this.metaInterval = null;
     }
-    this.checking = false;
   }
 
   private clearTimers(): void {
     this.clearGlyphTimer();
-    this.clearRetryTimer();
     this.clearConnectivityTimers();
   }
 

@@ -2,7 +2,7 @@
 
 At **Kestra London Build Night**, you’ll have **75 minutes** to turn a working example into a data or AI workflow of your own. The guided session starts at 19:15, after a short introduction to Kestra, an open-source tool that coordinates tasks such as downloading a file and running a query against it.
 
-Encode Club and Adam Schroeder host the evening on **Thursday, 21 January 2027, from 18:30 to 21:00 GMT** at Encode Hub, 41 Pitfield Street, London N1 6DA. [Request a place through Encode Club](https://luma.com/encode-m6s7). The hosts approve registrations.
+Encode Club and Adam Schroeder host the evening on **Thursday, 21 January 2027, from 18:30 to 21:00 GMT** at Encode Hub, 41 Pitfield Street, London N1 6DA. As of 29 December 2026, **the workshop is full**. [Join Encode Club’s waitlist](https://luma.com/encode-m6s7) to hear if a place opens up.
 
 ## The evening at Encode Hub
 

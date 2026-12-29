@@ -1,6 +1,9 @@
 import './style.css'
 import {ArchiveSwipe} from "@app/components/navigation/archive-pagination/archive-swipe.ts";
 
+import { OfflineHeroComponent } from "@app/components/pages/offline/hero/offline-hero/offline-hero.component.ts";
+import { OfflineTroubleshootComponent } from "@app/components/pages/offline/troubleshoot/offline-troubleshoot/offline-troubleshoot.component.ts";
+import { ActionButtonComponent } from "@app/components/utils/action-button/action-button.component.ts";
 import { AppComponent } from "@app/app.component.ts";
 import { ErrorPage, HomePage, OfflinePage } from "@app/pages";
 import { RestClient } from "@ayu-sh-kr/dota-wrap/rest";
@@ -57,8 +60,8 @@ new ActionButtonDispatcher();
 ServiceState.start();
 
 export const applicationReady = initializeApp({
-  // Only the root is defined up front; each route loads the components it renders.
-  modules: [AppComponent],
+  // The recovery dialog must render without fetching any lazy chunks.
+  modules: [AppComponent, OfflinePage, OfflineHeroComponent, OfflineTroubleshootComponent, ActionButtonComponent],
   lazyComponents: [componentRegistry, libraryComponents],
   routes: [...routeConfig, { path: "/offline", component: OfflinePage }],
   errorRoute: { path: "/error", component: ErrorPage },

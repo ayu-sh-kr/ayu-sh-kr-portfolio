@@ -494,7 +494,7 @@
           "name": "app-root",
           "source": {
             "file": "./src/app.component.ts",
-            "offset": 380
+            "offset": 322
           },
           "attributes": [],
           "js": {
