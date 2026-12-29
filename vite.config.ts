@@ -44,6 +44,7 @@ const showcaseRoutes = [
 ];
 const newsRoutes = [
   "/news/neurolens-pytorch-activation-patching",
+  "/news/browsernetes-kubernetes-browser-tabs",
   "/news/waxos-webassembly-kernel",
   "/news/openhawk-self-hosted-posthog-alternative",
   "/news/clangwerk-incremental-cpp-builds",
