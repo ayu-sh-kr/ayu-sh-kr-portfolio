@@ -119,6 +119,11 @@
       "permanent": true
     },
     {
+      "source": "/events/azure-sre-agent-canvas-github-copilot-2027",
+      "destination": "/events/azure-sre-agent-canvas-github-copilot-2027/",
+      "permanent": true
+    },
+    {
       "source": "/events/apache-kafka-meetup-lucknow-2027",
       "destination": "/events/apache-kafka-meetup-lucknow-2027/",
       "permanent": true
