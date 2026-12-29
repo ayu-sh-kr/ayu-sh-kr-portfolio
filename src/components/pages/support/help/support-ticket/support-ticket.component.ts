@@ -198,8 +198,9 @@ export class SupportTicketComponent extends BaseElement {
     }
 
     reply.textContent = `${supportContent.success.replyPrefix} ${contactEmail}.`;
-    form.hidden = true;
+    form.inert = true;
     sent.hidden = false;
+    if (this.ticketOpen) sent.focus();
   }
 
   /** Unlock a failed attempt for retry and explain the failure without reporting field values. */
@@ -236,7 +237,7 @@ export class SupportTicketComponent extends BaseElement {
       topic.setAttribute("aria-pressed", "false");
     });
     sent.hidden = true;
-    fields.hidden = false;
+    fields.inert = false;
     const submitError = this.querySelector<HTMLElement>("#support-submit-error");
     if (submitError) {
       submitError.hidden = true;
@@ -517,7 +518,7 @@ export class SupportTicketComponent extends BaseElement {
             </div>
           </div>
 
-          <div class="support-sent" id="support-sent" hidden>
+          <div class="support-sent" id="support-sent" role="status" tabindex="-1" hidden>
             <div class="support-tick" aria-hidden="true">
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
                 <path

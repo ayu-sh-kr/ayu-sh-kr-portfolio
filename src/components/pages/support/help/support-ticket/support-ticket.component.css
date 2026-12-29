@@ -59,8 +59,17 @@ support-ticket {
   opacity: 1;
 }
 #support-ticket-form-shell {
+  display: grid;
   min-block-size: 0;
   overflow: hidden;
+}
+/* Keep the form footprint when a delayed confirmation replaces the fields. */
+#support-ticket-fields,
+.support-sent {
+  grid-area: 1 / 1;
+}
+#support-ticket-fields[inert] {
+  visibility: hidden;
 }
 .support-ticket-head {
   display: flex;
@@ -266,6 +275,8 @@ support-ticket {
   transform: translateY(-2px);
 }
 .support-sent {
+  align-self: center;
+  overflow-wrap: anywhere;
   padding: var(--layout-space-4);
   text-align: center;
 }
