@@ -18,6 +18,19 @@ Page sources live under `public/`. A route selects the source and the page shell
 | Body | One matching H1, then H2/H3 as needed | Introduction followed by H2 sections | H2 clauses |
 | Additional syntax | Standard Markdown | Metrics and callout elements | Structured H2 attributes and authoring comments |
 
+## Structured data
+
+Each catalogue record has a `jsonLd` field. Dota Wrap writes one script from the page's `seo.jsonLd` during static rendering and navigation. The SEO adapter supplies the canonical URL and shared author identity. Keep the headline, summary, publication date and source in their existing fields.
+
+| Catalogue | What to put in `jsonLd` |
+| --- | --- |
+| Dispatch | Choose `NewsArticle` for reporting, `TechArticle` for technical explanations, `OpinionNewsArticle` for commentary on news or `Article` for general features. List the actual subjects in `subjects`. |
+| Blog | List the subjects of the `BlogPosting` in `subjects`. Keep revision dates in `updated`. |
+| Event | Enter the programme name in `name`. Add `place` only when the guide documents public registration, a physical address and confirmed times. Include a public livestream URL for a hybrid event. The guide remains an article and the schedule belongs to its subject. |
+| Showcase | Set `type` to `WebSite`, `SoftwareSourceCode` or `CreativeWork` for the work described in the case study. |
+
+For Dispatch, blogs and showcases, choose a representative `image` from the article using its root-relative path. Omit it when there is no suitable illustration. After `pnpm build:ssg`, inspect the `script[data-dota-seo]` in the route’s generated HTML. Run `pnpm test` to check the catalogue and route transitions.
+
 ## Dispatch, events and blogs
 
 Use the catalogue's exact `document` for Dispatch or events and `source` for blogs. A blog's category can differ from its directory. For example, a `notes` post can live under `/blogs/others/`. Follow [blog wiring](../.agents/skills/content/blog-wiring/SKILL.md) for the complete layout.
