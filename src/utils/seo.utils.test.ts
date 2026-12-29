@@ -94,6 +94,10 @@ describe("page SEO", () => {
         citation: guide.source.href,
         about: {name: guide.jsonLd.name},
       });
+      expect(data.dateModified, guide.slug).toBe(guide.updated);
+      if (guide.updated) {
+        expect(Date.parse(guide.updated), guide.slug).toBeGreaterThanOrEqual(Date.parse(guide.addedAt.slice(0, 10)));
+      }
       if (!guide.jsonLd.place) {
         expect(data.about["@type"]).toBe("Thing");
         continue;

@@ -32,6 +32,8 @@ export interface PortfolioEvent {
   frameworks?: string[];
   /** First catalogue publication, in ISO 8601 time. Keep this when revising a guide. */
   addedAt: string;
+  /** Date of the last substantive guide revision, independent of schedule changes. */
+  updated?: string;
   /** ISO timestamp including the scheduled UTC offset. */
   start: string;
   /** Exclusive end of the last programme day in the venue's local time. */
@@ -62,6 +64,16 @@ export interface PortfolioEvent {
 export const events: PortfolioEvent[] = [
   {
     slug: "amsterdam-jug-picnic-java-robotics-2027",
+    jsonLd: {
+      name: "Amsterdam JUG Meetup at Picnic",
+      place: {
+        name: "Picnic HQ",
+        streetAddress: "Van Marwijk Kooystraat 15",
+        addressLocality: "Amsterdam",
+        addressCountry: "NL",
+        postalCode: "1114 AG",
+      },
+    },
     addedAt: "2026-12-29T03:53:02Z",
     title: "Amsterdam JUG at Picnic explores warehouse robotics and AI code review",
     format: "Developer meetup",
@@ -80,6 +92,15 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "microsoft-ignite-localhost-abu-dhabi-2027",
+    jsonLd: {
+      name: "Microsoft Ignite //localhost Abu Dhabi",
+      place: {
+        name: "Bespin Global HQ",
+        streetAddress: "Ras Ar Ranqiyah Street, Al Reem Island",
+        addressLocality: "Abu Dhabi",
+        addressCountry: "AE",
+      },
+    },
     addedAt: "2026-12-29T03:53:02Z",
     title: "Microsoft Ignite //localhost Abu Dhabi 2027 includes a hands-on lab",
     format: "Community workshop",
@@ -96,6 +117,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "ai-agent-tooling-tokyo-modal-neo4j-2027",
+    jsonLd: {name: "The Future of AI Agent Tooling"},
     addedAt: "2026-12-29T03:53:02Z",
     title: "The Future of AI Agent Tooling brings Modal and Neo4j to Tokyo",
     format: "Hands-on workshop",
@@ -112,6 +134,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "azure-sre-agent-canvas-github-copilot-2027",
+    jsonLd: {name: "Build SRE Agent Canvas in GitHub Copilot"},
     addedAt: "2026-12-29T03:53:02Z",
     title: "Build SRE Agent Canvas in GitHub Copilot with Paul Yuknewicz",
     format: "Livestream",
@@ -249,6 +272,7 @@ export const events: PortfolioEvent[] = [
   {
     slug: "tga-ai-builder-summit-bengaluru-2027",
     jsonLd: {name: "TGA AI Builder Summit Bengaluru 2027"},
+    updated: "2026-12-29",
     addedAt: "2026-12-25T18:16:00Z",
     title: "TGA AI Builder Summit Bengaluru 2027: Codex workshops and passes",
     format: "Hybrid AI summit",
@@ -446,6 +470,7 @@ export const events: PortfolioEvent[] = [
   {
     slug: "kestra-london-build-night-2027",
     jsonLd: {name: "Kestra London Build Night 2027"},
+    updated: "2026-12-29",
     addedAt: "2026-12-22T03:24:00Z",
     title: "Kestra London Build Night 2027 at Encode Hub",
     format: "Hands-on workshop",
@@ -514,6 +539,7 @@ export const events: PortfolioEvent[] = [
   {
     slug: "microsoft-reactor-your-next-user-ai-agent-2027",
     jsonLd: {name: "Your Next User Is an AI Agent"},
+    updated: "2026-12-29",
     addedAt: "2026-12-20T13:55:00Z",
     title: "Your Next User Is an AI Agent: testing SDK discovery and use",
     format: "Livestream",
@@ -531,6 +557,7 @@ export const events: PortfolioEvent[] = [
   {
     slug: "qoder-devcon-singapore-2027",
     jsonLd: {name: "Qoder DevCon Singapore 2027"},
+    updated: "2026-12-29",
     addedAt: "2026-12-20T13:55:00Z",
     title: "Qoder DevCon Singapore 2027 attendance update",
     format: "Developer conference",
@@ -1703,6 +1730,7 @@ function eventStructuredData(event: PortfolioEvent | keyof typeof eventPageCopy)
     "@type": "Article",
     headline: event.title,
     datePublished: event.addedAt,
+    ...(event.updated ? {dateModified: event.updated} : {}),
     articleSection: event.format,
     temporalCoverage: first === last ? first : `${first}/${last}`,
     about: guideSubject(event),
