@@ -251,7 +251,6 @@ html {
 
 body {
   margin: 0;
-  min-inline-size: 20rem;
 }
 
 app-root {
