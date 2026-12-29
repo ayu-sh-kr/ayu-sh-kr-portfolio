@@ -56,6 +56,7 @@
 
 ## Events
 
+- [Amsterdam JUG at Picnic explores warehouse robotics and AI code review](https://www.ayu-sh-kr.com/events/amsterdam-jug-picnic-java-robotics-2027/): On 13 January, Daniel Gebler explains how Java and Spring coordinate warehouse robots. Victor Rentea follows with code review and knowledge engineering. [Markdown](https://www.ayu-sh-kr.com/events/amsterdam-jug-picnic-java-robotics-2027.md)
 - [Apache Kafka Meetup Lucknow 2027 at Kaleidoscope, Gomti Nagar](https://www.ayu-sh-kr.com/events/apache-kafka-meetup-lucknow-2027/): EtriqAI Developers and Confluent introduce event streaming in Lucknow on 3 January. Admission is free, subject to host approval. [Markdown](https://www.ayu-sh-kr.com/events/apache-kafka-meetup-lucknow-2027.md)
 - [Azure HPC Meets AI Agents shows how to delegate Slurm jobs](https://www.ayu-sh-kr.com/events/azure-hpc-ai-agents-slurm-pytorch-2027/): On 14 January, Michelle Sandford and Dr Victor Olet run distributed PyTorch training and show where human approval fits when an agent submits a job. [Markdown](https://www.ayu-sh-kr.com/events/azure-hpc-ai-agents-slurm-pytorch-2027.md)
 - [Café em Código Experience 2027 brings a Devin workshop to São Paulo](https://www.ayu-sh-kr.com/events/cafe-em-codigo-experience-devin-sao-paulo-2027/): Bring a laptop on 16 January to build with Devin and Devin Bots, test the results and investigate failures in a day of practical exercises. [Markdown](https://www.ayu-sh-kr.com/events/cafe-em-codigo-experience-devin-sao-paulo-2027.md)

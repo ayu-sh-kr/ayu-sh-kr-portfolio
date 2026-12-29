@@ -45,6 +45,24 @@ export interface PortfolioEvent {
 /** Each event owns its schedule and article so both routes agree. */
 export const events: PortfolioEvent[] = [
   {
+    slug: "amsterdam-jug-picnic-java-robotics-2027",
+    addedAt: "2026-12-29T03:53:02Z",
+    title: "Amsterdam JUG at Picnic explores warehouse robotics and AI code review",
+    format: "Developer meetup",
+    languages: ["Java"],
+    frameworks: ["Spring"],
+    start: "2027-01-13T18:00:00+01:00",
+    end: "2027-01-13T21:00:00+01:00",
+    timeZone: "Europe/Amsterdam",
+    venue: "Picnic HQ, Amsterdam, Netherlands",
+    summary: "On 13 January, Daniel Gebler explains how Java and Spring coordinate warehouse robots. Victor Rentea follows with code review and knowledge engineering.",
+    document: "/events/amsterdam-jug-picnic-java-robotics-2027.md",
+    minutes: 2,
+    source: {label: "RSVP with Amsterdam JUG", href: "https://www.meetup.com/amsterdam-java-user-group/events/317895366/"},
+    relatedSlugs: ["jchampions-conference-2027-java-schedule", "mamba-meets-boston-ai-code-review-2027"],
+    keywords: ["Amsterdam Java User Group January 2027", "Picnic HQ Amsterdam", "Daniel Gebler Java Spring robotics", "Victor Rentea AI code review", "knowledge engineering"],
+  },
+  {
     slug: "apache-kafka-meetup-lucknow-2027",
     addedAt: "2026-12-28T18:14:44Z",
     title: "Apache Kafka Meetup Lucknow 2027 at Kaleidoscope, Gomti Nagar",
