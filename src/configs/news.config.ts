@@ -73,13 +73,13 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
 export const newsNotes: readonly NewsNote[] = [
   {
     slug: "neurolens-pytorch-activation-patching",
-    jsonLd: {type: "NewsArticle", subjects: ["NeuroLens", "PyTorch", "Activation patching", "Qwen2.5"]},
+    jsonLd: {type: "NewsArticle", subjects: ["NeuroLens", "PyTorch", "Activation patching", "Transformer models"]},
     date: "2026-12-29",
     title: "NeuroLens 0.2.0 lets you patch individual attention heads in PyTorch",
-    summary: "NeuroLens rewrites the model graph to inspect activations without forward hooks. A Qwen experiment shows how one head steers the model away from a name.",
+    summary: "NeuroLens rewrites PyTorch graphs to test how individual model components influence predictions. Version 0.2.0 adds support for GPT-2, Gemma, Qwen3 and Mistral.",
     kind: "shipped",
     document: "/news/neurolens-pytorch-activation-patching.md",
-    keywords: ["NeuroLens 0.2.0", "PyTorch activation patching", "attention heads", "PyTorch forward hooks", "torch.export", "torch.compile", "Qwen2.5", "mechanistic interpretability"],
+    keywords: ["NeuroLens 0.2.0", "PyTorch activation patching", "attention heads", "PyTorch forward hooks", "torch.export", "torch.compile", "attention maps", "mechanistic interpretability"],
     minutes: 1.5,
     reference: {label: "NeuroLens installation and supported models", href: "https://github.com/akshitsrivastava04/NeuroLens#readme"},
   },
