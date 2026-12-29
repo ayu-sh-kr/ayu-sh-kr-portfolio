@@ -37,7 +37,7 @@ export interface ShowcaseProject {
   status: "active" | "shipped" | "archived";
   /** Technology and capability labels shown with the project. */
   stack: string[];
-  /** Supporting description retained for project content surfaces. */
+  /** Case study introduction shared by the article header and search metadata. */
   summary: string;
   /** Optional spotlight metric; omit it when a project has no headline measure. */
   metric?: { value: string; label: string };
@@ -58,7 +58,7 @@ export const showcaseProjects: ShowcaseProject[] = [
     year: 2026,
     status: "active",
     stack: ["TypeScript", "Web Components", "Vite"],
-    summary: "A coordinated set of packages for developing, documenting, and shipping web-component applications.",
+    summary: "This portfolio uses a TypeScript monorepo that brings routing, events, UI components and Markdown rendering together for web component apps.",
     metric: { value: "8", label: "packages, one workspace" },
     visual: "workspace",
   },
@@ -73,7 +73,7 @@ export const showcaseProjects: ShowcaseProject[] = [
     year: 2025,
     status: "shipped",
     stack: ["Spring Boot", "Postgres", "Nuxt"],
-    summary: "A restaurant operations product designed around clear order flow, timely updates, and straightforward staff workflows.",
+    summary: "Servers and kitchen staff see when an order is accepted, in preparation or ready to serve. The API checks each change in status.",
     visual: "restaurant",
   },
   {
@@ -87,7 +87,7 @@ export const showcaseProjects: ShowcaseProject[] = [
     year: 2025,
     status: "active",
     stack: ["Kotlin", "AWS", "Redis"],
-    summary: "A production dating-app backend shaped around secure onboarding, durable data, and reliable operations across APIs, scheduled workflows, and AWS infrastructure.",
+    summary: "Sacrena’s dating app limits requests for one-time passwords to control delivery costs and coordinates background jobs across multiple backend instances.",
     visual: "sacrena",
   },
   {
@@ -101,7 +101,7 @@ export const showcaseProjects: ShowcaseProject[] = [
     year: 2026,
     status: "active",
     stack: ["HTTP", "JSON", "Astronomy"],
-    summary: "How Melman Labs turns a birth date, time and location into chart data, and how apps handle missing planetary positions.",
+    summary: "Melman Labs’ Astrology API turns a birth date, time and location into JSON. Apps use the planetary positions to draw Vedic and Western charts.",
     visual: "astrology",
   },
   {
@@ -115,7 +115,7 @@ export const showcaseProjects: ShowcaseProject[] = [
     year: 2026,
     status: "active",
     stack: ["Design System", "Web", "Commerce"],
-    summary: "A cohesive retail experience with a shared design system and commerce integration in progress.",
+    summary: "The Indiknots catalogue helps shoppers choose handcrafted rugs by room, purpose and collection. Room photographs show the scale of each design.",
     visual: "jalans",
   },
   {
@@ -129,7 +129,7 @@ export const showcaseProjects: ShowcaseProject[] = [
     year: 2025,
     status: "shipped",
     stack: ["Design", "Web", "Content"],
-    summary: "A focused storefront that presents the business, product range, and customer information without unnecessary complexity.",
+    summary: "The Jalans website uses clothing categories, product photos and a direct contact link to help local shoppers plan a store visit.",
     visual: "jalans",
   },
   {
@@ -143,7 +143,7 @@ export const showcaseProjects: ShowcaseProject[] = [
     year: 2026,
     status: "active",
     stack: ["TypeScript", "Decorators", "DOM"],
-    summary: "A lightweight authoring layer that adds typed component patterns while retaining native platform behaviour.",
+    summary: "TypeScript decorators connect properties, events and lifecycle handlers to native custom elements. The browser still controls when each element connects.",
     visual: "workspace",
   },
   {
@@ -157,7 +157,7 @@ export const showcaseProjects: ShowcaseProject[] = [
     year: 2025,
     status: "shipped",
     stack: ["AWS", "SQS", "SNS"],
-    summary: "An observable asynchronous pipeline that separates notification delivery from core product workflows.",
+    summary: "SQS queues notification work while SNS and EventBridge route events to subscribers. Correlation IDs help trace a delayed notification.",
     visual: "pipeline",
   },
   {
@@ -171,7 +171,7 @@ export const showcaseProjects: ShowcaseProject[] = [
     year: 2026,
     status: "active",
     stack: ["TypeScript", "Fetch", "Events"],
-    summary: "Typed primitives for request state, data loading, and event-driven integration without obscuring network behaviour.",
+    summary: "Typed requests expose loading and error states. A component can cancel a pending request on navigation so a late response cannot overwrite the new page.",
     visual: "rest",
   },
 ];
