@@ -43,6 +43,7 @@ const showcaseRoutes = [
   "/showcase/dota-rest",
 ];
 const newsRoutes = [
+  "/news/openhawk-self-hosted-posthog-alternative",
   "/news/clangwerk-incremental-cpp-builds",
   "/news/lexe-0-1-21-javascript-startup-snapshots",
   "/news/wholechip-fp8-training-apple-m6",
