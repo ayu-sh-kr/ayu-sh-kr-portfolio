@@ -94,6 +94,10 @@ blog-markdown-view {
   font-size: 0.9em;
 }
 
+.blog-prose :not(pre) > code {
+  overflow-wrap: anywhere;
+}
+
 .blog-prose pre {
   position: relative;
   overflow-x: auto;
