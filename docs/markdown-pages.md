@@ -26,7 +26,7 @@ Each catalogue record has a `jsonLd` field. Dota Wrap writes one script from the
 | --- | --- |
 | Dispatch | Choose `NewsArticle` for reporting, `TechArticle` for technical explanations, `OpinionNewsArticle` for commentary on news or `Article` for general features. List the actual subjects in `subjects`. |
 | Blog | List the subjects of the `BlogPosting` in `subjects`. Keep revision dates in `updated`. |
-| Event | Enter the programme name in `name`. Add `place` only when the guide documents public registration, a physical address and confirmed times. Include a public livestream URL for a hybrid event. The guide remains an article and the schedule belongs to its subject. |
+| Event | Enter the programme name in `name`. Add `place` only when the guide documents public registration, a physical address and confirmed times. Include a public livestream URL for a hybrid event. For substantive guide revisions, keep the original `addedAt` and set `updated` to the revision date alongside the sitemap update. Use `start` and `end` for the programme itself. |
 | Showcase | Set `type` to `WebSite`, `SoftwareSourceCode` or `CreativeWork` for the work described in the case study. |
 
 For Dispatch, blogs and showcases, choose a representative `image` from the article using its root-relative path. Omit it when there is no suitable illustration. After `pnpm build:ssg`, inspect the `script[data-dota-seo]` in the route’s generated HTML. Run `pnpm test` to check the catalogue and route transitions.
