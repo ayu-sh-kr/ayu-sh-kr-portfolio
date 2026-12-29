@@ -1,4 +1,4 @@
-import type {AnalyticsFormName} from "@app/events/analytics.events.ts";
+import type {AnalyticsContentKind, AnalyticsFormName} from "@app/events/analytics.events.ts";
 import {publishAnalyticsEvent} from "@app/utils/analytics.utils.ts";
 
 /**
@@ -9,6 +9,8 @@ import {publishAnalyticsEvent} from "@app/utils/analytics.utils.ts";
 export class AnalyticsJourneyTracker {
   private controller: AbortController | null = null;
   private mutationObserver: MutationObserver | null = null;
+  private engagementTimer: number | null = null;
+  private engaged = false;
   private frame: number | null = null;
   private pagePath = "";
   private readonly startedForms = new Set<AnalyticsFormName>();
@@ -26,7 +28,7 @@ export class AnalyticsJourneyTracker {
     document.addEventListener("invalid", this.trackInvalid, {capture: true, signal});
     window.addEventListener("scroll", this.scheduleProgress, {passive: true, signal});
     window.addEventListener("resize", this.scheduleProgress, {signal});
-    document.addEventListener("visibilitychange", this.scheduleProgress, {signal});
+    document.addEventListener("visibilitychange", this.onVisibilityChange, {signal});
     this.mutationObserver = new MutationObserver(this.scheduleProgress);
     this.mutationObserver.observe(document.getElementById("app") ?? document.body, {
       childList: true, subtree: true, attributes: true, attributeFilter: ["aria-busy"],
@@ -36,6 +38,8 @@ export class AnalyticsJourneyTracker {
   /** Starts a fresh journey on a changed pathname; repeated bootstrap hooks preserve deduplication. */
   trackPage(pagePath: string): void {
     if (this.pagePath !== pagePath) {
+      this.cancelEngagement();
+      this.engaged = false;
       this.pagePath = pagePath;
       this.startedForms.clear();
       this.milestones.clear();
@@ -45,6 +49,7 @@ export class AnalyticsJourneyTracker {
 
   /** Releases delegated listeners and pending work when this application instance stops. */
   disconnect(): void {
+    this.cancelEngagement();
     this.controller?.abort();
     this.controller = null;
     this.mutationObserver?.disconnect();
@@ -87,7 +92,7 @@ export class AnalyticsJourneyTracker {
     if (!anchor) return;
     const url = new URL(anchor.href, window.location.href);
     if (url.origin !== window.location.origin) return;
-    const surface = anchor.closest("app-header") ? "header" : anchor.closest("app-footer") ? "footer" : null;
+    const surface = this.navigationSurface(anchor, url.pathname);
     if (surface) {
       publishAnalyticsEvent({eventName: "navigation_click", params: {surface, destination: url.pathname}});
     }
@@ -96,6 +101,40 @@ export class AnalyticsJourneyTracker {
       publishAnalyticsEvent({eventName: "news_open", params: {slug: note[1]}});
     }
   };
+
+  /** Separate editorial links to work from the persistent site navigation. */
+  private navigationSurface(anchor: HTMLAnchorElement, path: string) {
+    if (anchor.closest("app-header")) return "header";
+    if (anchor.closest("app-footer")) return "footer";
+    if (!/^\/(showcase|pricing)(\/|$)/.test(path)) return null;
+    if (anchor.closest("blog-article")) return "blog_article";
+    if (anchor.closest("news-article")) return "news_article";
+    return null;
+  }
+
+  private readonly onVisibilityChange = (): void => {
+    if (document.hidden) this.cancelEngagement();
+    this.scheduleProgress();
+  };
+
+  private cancelEngagement(): void {
+    if (this.engagementTimer !== null) window.clearTimeout(this.engagementTimer);
+    this.engagementTimer = null;
+  }
+
+  /** Recheck geometry at expiry in case the browser delayed a scroll frame. */
+  private measureEngagement(kind: AnalyticsContentKind, slug: string, content: HTMLElement, visible: boolean): void {
+    if (!visible) return this.cancelEngagement();
+    if (this.engaged || this.engagementTimer !== null) return;
+    this.engagementTimer = window.setTimeout(() => {
+      this.engagementTimer = null;
+      if (document.hidden || location.pathname !== this.pagePath || !content.isConnected) return;
+      const bounds = content.getBoundingClientRect();
+      if (bounds.bottom <= 0 || bounds.top >= window.innerHeight || content.closest('[aria-busy="true"]')) return;
+      this.engaged = true;
+      publishAnalyticsEvent({eventName: "content_engaged", params: {kind, slug}});
+    }, 30_000);
+  }
 
   /** Coalesces scroll, rendering, and visibility changes into one geometry read per frame. */
   private readonly scheduleProgress = (): void => {
@@ -111,10 +150,11 @@ export class AnalyticsJourneyTracker {
     if (document.visibilityState === "hidden" || window.location.pathname !== this.pagePath) return;
     const route = /^\/(blog|news|showcase)\/([^/]+)\/?$/.exec(this.pagePath);
     if (!route) return;
-    const kind = route[1] as "blog" | "news" | "showcase";
+    const kind = route[1] as AnalyticsContentKind;
     const content = document.querySelector<HTMLElement>(`.${kind}-markdown-content`);
-    if (!content || content.closest('[aria-busy="true"]') || !content.querySelector("p, h2, pre, ul")) return;
+    if (!content || content.closest('[aria-busy="true"]') || !content.querySelector("p, h2, pre, ul")) return this.cancelEngagement();
     const bounds = content.getBoundingClientRect();
+    this.measureEngagement(kind, route[2], content, bounds.height > 0 && bounds.bottom > 0 && bounds.top < window.innerHeight);
     if (bounds.height <= 0 || bounds.top >= window.innerHeight) return;
     const percent = Math.min(100, Math.max(0, (window.innerHeight - bounds.top) / bounds.height * 100));
     for (const milestone of [25, 50, 75, 100] as const) {

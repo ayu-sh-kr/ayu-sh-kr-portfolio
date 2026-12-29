@@ -22,6 +22,7 @@ describe("analytics journeys", () => {
 
   afterEach(() => {
     tracker.disconnect();
+    vi.useRealTimers();
     document.body.innerHTML = "";
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
@@ -97,5 +98,44 @@ describe("analytics journeys", () => {
     expect(frame).toBeNull();
     window.dispatchEvent(new Event("scroll"));
     expect(frame).toBeNull();
+  });
+
+  it("counts one continuous visible interval and cancels on route change", () => {
+    vi.useFakeTimers();
+    document.body.innerHTML = '<div class="blog-markdown-content"><p>Story</p></div>';
+    const body = document.querySelector(".blog-markdown-content")!;
+    const bounds = vi.spyOn(body, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 0, 500, 600));
+    const engaged = () => vi.mocked(publishAnalyticsEvent).mock.calls.filter(([e]) => e.eventName === "content_engaged");
+    flushFrame();
+    vi.advanceTimersByTime(20_000);
+    bounds.mockReturnValue(new DOMRect(0, -700, 500, 600));
+    window.dispatchEvent(new Event("scroll"));
+    flushFrame();
+    vi.advanceTimersByTime(10_000);
+    expect(engaged()).toHaveLength(0);
+    bounds.mockReturnValue(new DOMRect(0, 0, 500, 600));
+    window.dispatchEvent(new Event("scroll"));
+    flushFrame();
+    vi.advanceTimersByTime(30_000);
+    tracker.trackPage("/blog/example");
+    flushFrame();
+    vi.advanceTimersByTime(30_000);
+    expect(engaged()).toHaveLength(1);
+    tracker.trackPage("/");
+    tracker.trackPage("/blog/example");
+    flushFrame();
+    tracker.trackPage("/");
+    vi.advanceTimersByTime(30_000);
+    expect(engaged()).toHaveLength(1);
+  });
+
+  it("reports the article placement without sending the destination query", () => {
+    document.body.innerHTML = '<blog-article><a href="/showcase/work/?token=private">Work</a></blog-article>';
+    const link = document.querySelector("a")!;
+    link.addEventListener("click", (event) => event.preventDefault());
+    link.click();
+    expect(publishAnalyticsEvent).toHaveBeenCalledExactlyOnceWith({
+      eventName: "navigation_click", params: {surface: "blog_article", destination: "/showcase/work/"},
+    });
   });
 });
