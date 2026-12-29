@@ -3,6 +3,7 @@ import type { PageSeoContent } from "@app/data/seo-content.ts";
 /** Authored copy for the alert design reference and its live API specimens. */
 export const designAlertContent = {
   seo: {
+    jsonLd: {"@type": "WebPage", about: {"@type": "Thing", name: "Alert dialogs"}},
     title: "Alert dialog design grammar | ayu-sh-kr",
     description: "A live reference for the portfolio's native, queued alert dialog API.",
     keywords: ["design system", "alert dialog", "native dialog", "Dota Web"],

@@ -3,6 +3,7 @@ import type { PageSeoContent } from "@app/data/seo-content.ts";
 /** Authored reference content for the shared layout system. */
 export const designLayoutContent = {
   seo: {
+    jsonLd: {"@type": "WebPage", about: {"@type": "Thing", name: "Responsive page layout"}},
     title: "Layout design grammar | ayu-sh-kr",
     description: "A live reference for the portfolio's shared containers, rhythm, grids, radii, and responsive layout rules.",
     keywords: ["design system", "layout", "responsive design", "Dota Web"],

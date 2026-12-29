@@ -3,6 +3,7 @@ import type { PageSeoContent } from "@app/data/seo-content.ts";
 /** Authored copy for the design-element reference and its live button and anchor-link specimens. */
 export const designElementContent = {
   seo: {
+    jsonLd: {"@type": "WebPage", about: {"@type": "Thing", name: "Web components and controls"}},
     title: "Action control design grammar | ayu-sh-kr",
     description: "A live reference for the portfolio's asynchronous action buttons and shared anchor-link variants.",
     keywords: ["design system", "buttons", "anchor links", "async actions", "Dota Web"],

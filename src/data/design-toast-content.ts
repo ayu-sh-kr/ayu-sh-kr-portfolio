@@ -3,6 +3,7 @@ import type { PageSeoContent } from "@app/data/seo-content.ts";
 /** Authored copy for the toast API reference and its live interaction specimens. */
 export const designToastContent = {
   seo: {
+    jsonLd: {"@type": "WebPage", about: {"@type": "Thing", name: "Toast notifications"}},
     title: "Toast design grammar | ayu-sh-kr",
     description: "A live reference for the portfolio's non-blocking toast API, timed fill, promise states, and notification rail.",
     keywords: ["design system", "toast", "notifications", "Dota Web"],

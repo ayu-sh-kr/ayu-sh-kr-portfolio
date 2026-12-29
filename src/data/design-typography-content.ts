@@ -8,6 +8,7 @@ import type { PageSeoContent } from "@app/data/seo-content.ts";
  */
 export const designTypographyContent = {
   seo: {
+    jsonLd: {"@type": "WebPage", about: {"@type": "Thing", name: "Typography and type scales"}},
     title: "Typography design grammar | ayu-sh-kr",
     description: "A live reference for the portfolio typography system and its shared usage rules.",
     keywords: ["design system", "typography", "design grammar", "Dota Web"],
