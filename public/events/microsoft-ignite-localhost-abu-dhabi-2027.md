@@ -1,6 +1,6 @@
 # Microsoft Ignite //localhost Abu Dhabi 2027 includes a hands-on lab
 
-Bring a **laptop and charger** to Microsoft Ignite //localhost in Abu Dhabi on **Sunday, 17 January 2027**. Global AI Abu Dhabi has set aside 75 minutes for an instructor-led lab after two technical talks at Bespin Global HQ.
+Bring a **laptop and charger** to [Microsoft Ignite //localhost](https://github.com/microsoft/microsoft-ignite-localhost) in Abu Dhabi on **Sunday, 17 January 2027**. Global AI Abu Dhabi has set aside 75 minutes for an instructor-led lab after two technical talks at Bespin Global HQ.
 
 [Register free on Meetup](https://www.meetup.com/globalaiabudhabi/events/317873070/). Check-in starts at **10:30 GST** and the in-person programme runs from 11:00 to 15:00.
 
