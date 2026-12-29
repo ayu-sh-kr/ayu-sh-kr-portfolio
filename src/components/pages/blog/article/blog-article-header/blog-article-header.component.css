@@ -63,6 +63,15 @@ blog-article-header {
   text-wrap: balance;
 }
 
+.blog-article-lede {
+  max-inline-size: 60ch;
+  margin: 1.25rem auto 0;
+  color: var(--blog-ink-soft);
+  font-size: var(--type-lede-size);
+  line-height: var(--type-lede-leading);
+  text-wrap: pretty;
+}
+
 .blog-article-author {
   margin: 1.25rem 0 0;
   color: var(--blog-ink-soft);

@@ -29,6 +29,10 @@ export class BlogArticleHeaderComponent extends BaseElement {
   @Property({name: "title", type: String})
   title = "";
 
+  /** Plain-text article introduction from the catalogue, empty until supplied. */
+  @Property({name: "description", type: String})
+  description = "";
+
   /** Authored writer name. */
   @Property({name: "writer", type: String})
   writer = "";
@@ -55,6 +59,7 @@ export class BlogArticleHeaderComponent extends BaseElement {
           </span>
         </div>
         <h1>${this.title}</h1>
+        <p class="blog-article-lede">${this.description}</p>
         <p class="blog-article-author">${blogArticleContent.authorPrefix} ${this.writer}</p>
       </header>
     `;
