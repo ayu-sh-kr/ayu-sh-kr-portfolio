@@ -1,6 +1,6 @@
 # Your Next User Is an AI Agent: testing SDK discovery and use
 
-A coding agent that never picks your SDK has a different problem from one that picks it and then calls the wrong method. **Your Next User Is an AI Agent**, a Microsoft Reactor livestream on **19 January 2027, 16:00–17:00 UTC**, is for developers deciding which of those problems to fix.
+A coding agent that never picks your SDK has a different problem from one that picks it and then calls the wrong method. **Your Next User Is an AI Agent**, a Microsoft Reactor livestream on **Thursday, 28 January 2027, 16:00–17:00 UTC**, is for developers deciding which of those problems to fix.
 
 Microsoft’s Garry Trinder, a senior cloud advocate, and Waldek Mastykarz, a senior content engineer, lead the English-language session. [Register with Microsoft Reactor](https://developer.microsoft.com/en-us/reactor/events/27850/) using an email address or a Microsoft account.
 

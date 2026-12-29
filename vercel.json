@@ -114,6 +114,26 @@
       "permanent": true
     },
     {
+      "source": "/events/amsterdam-jug-picnic-java-robotics-2027",
+      "destination": "/events/amsterdam-jug-picnic-java-robotics-2027/",
+      "permanent": true
+    },
+    {
+      "source": "/events/microsoft-ignite-localhost-abu-dhabi-2027",
+      "destination": "/events/microsoft-ignite-localhost-abu-dhabi-2027/",
+      "permanent": true
+    },
+    {
+      "source": "/events/ai-agent-tooling-tokyo-modal-neo4j-2027",
+      "destination": "/events/ai-agent-tooling-tokyo-modal-neo4j-2027/",
+      "permanent": true
+    },
+    {
+      "source": "/events/azure-sre-agent-canvas-github-copilot-2027",
+      "destination": "/events/azure-sre-agent-canvas-github-copilot-2027/",
+      "permanent": true
+    },
+    {
       "source": "/events/apache-kafka-meetup-lucknow-2027",
       "destination": "/events/apache-kafka-meetup-lucknow-2027/",
       "permanent": true

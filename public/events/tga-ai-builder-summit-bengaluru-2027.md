@@ -6,13 +6,12 @@ The summit takes place at the Bangalore International Exhibition Centre (BIEC). 
 
 ## Which ticket includes the workshops?
 
-The organiser lists the Main Stage Plus Sundowner pass at **₹2,500** and the All Access pass at **₹5,000** through 26 December. Here are the announced price changes, checked on 25 December 2026.
+Through **31 December 2026**, the Main Stage Plus Sundowner pass costs **₹3,500** and the All Access pass costs **₹6,500**. The Gen Academy lists a ₹1,500 increase for each pass on 1 January.
 
 <div class="event-table" role="region" aria-label="AI Builder Summit ticket prices by booking date" tabindex="0">
 
 | Booking window | Main stage | All access |
 | :--- | :--- | :--- |
-| Through 26 Dec | ₹2,500 | ₹5,000 |
 | 27–31 Dec | ₹3,500 | ₹6,500 |
 | 1–7 Jan | ₹5,000 | ₹8,000 |
 

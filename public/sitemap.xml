@@ -1200,7 +1200,7 @@
     </url>
     <url>
         <loc>https://www.ayu-sh-kr.com/events/</loc>
-        <lastmod>2026-12-28</lastmod>
+        <lastmod>2026-12-29</lastmod>
     </url>
     <url>
         <loc>https://www.ayu-sh-kr.com/events/archive/</loc>
@@ -1215,11 +1215,11 @@
     </url>
     <url>
         <loc>https://www.ayu-sh-kr.com/events/qoder-devcon-singapore-2027/</loc>
-        <lastmod>2026-12-20</lastmod>
+        <lastmod>2026-12-29</lastmod>
     </url>
     <url>
         <loc>https://www.ayu-sh-kr.com/events/microsoft-reactor-your-next-user-ai-agent-2027/</loc>
-        <lastmod>2026-12-20</lastmod>
+        <lastmod>2026-12-29</lastmod>
     </url>
     <url>
         <loc>https://www.ayu-sh-kr.com/events/devfest-jammu-2026/</loc>
@@ -1255,11 +1255,11 @@
     </url>
     <url>
         <loc>https://www.ayu-sh-kr.com/events/kestra-london-build-night-2027/</loc>
-        <lastmod>2026-12-22</lastmod>
+        <lastmod>2026-12-29</lastmod>
     </url>
     <url>
         <loc>https://www.ayu-sh-kr.com/events/tga-ai-builder-summit-bengaluru-2027/</loc>
-        <lastmod>2026-12-25</lastmod>
+        <lastmod>2026-12-29</lastmod>
     </url>
     <url>
         <loc>https://www.ayu-sh-kr.com/events/gdg-cdmx-devin-meetup-2027/</loc>
@@ -1300,5 +1300,21 @@
     <url>
         <loc>https://www.ayu-sh-kr.com/events/cloud-native-computing-zurich-january-2027/</loc>
         <lastmod>2026-12-28</lastmod>
+    </url>
+    <url>
+        <loc>https://www.ayu-sh-kr.com/events/amsterdam-jug-picnic-java-robotics-2027/</loc>
+        <lastmod>2026-12-29</lastmod>
+    </url>
+    <url>
+        <loc>https://www.ayu-sh-kr.com/events/microsoft-ignite-localhost-abu-dhabi-2027/</loc>
+        <lastmod>2026-12-29</lastmod>
+    </url>
+    <url>
+        <loc>https://www.ayu-sh-kr.com/events/ai-agent-tooling-tokyo-modal-neo4j-2027/</loc>
+        <lastmod>2026-12-29</lastmod>
+    </url>
+    <url>
+        <loc>https://www.ayu-sh-kr.com/events/azure-sre-agent-canvas-github-copilot-2027/</loc>
+        <lastmod>2026-12-29</lastmod>
     </url>
 </urlset>
