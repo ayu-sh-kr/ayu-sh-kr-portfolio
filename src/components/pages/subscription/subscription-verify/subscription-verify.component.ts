@@ -1,3 +1,4 @@
+import {publishAnalyticsEvent} from "@app/utils/analytics.utils.ts";
 import { BaseElement, BindEvent, Component } from "@ayu-sh-kr/dota-wrap/core";
 import { html, when } from "@ayu-sh-kr/dota-wrap/rendering";
 import { OnEvent } from "@ayu-sh-kr/dota-wrap/event";
@@ -111,7 +112,11 @@ export class SubscriptionVerifyComponent extends BaseElement {
     try {
       const response = await this.subscriptionService.confirm(this.token);
       await this.waitForFloor();
-      this.publish(this.resolveResponse(response));
+      const outcome = this.resolveResponse(response);
+      this.publish(outcome);
+      if (outcome === "verified") {
+        publishAnalyticsEvent({eventName: "subscription_confirmed", params: {form_name: "blog_subscription"}});
+      }
     } catch {
       await this.waitForFloor();
       this.retryError = content.states.failed.retryError;
