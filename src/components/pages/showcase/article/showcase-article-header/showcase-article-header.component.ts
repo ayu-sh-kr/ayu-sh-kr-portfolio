@@ -23,9 +23,9 @@ export class ShowcaseArticleHeaderComponent extends BaseElement {
   @Property({ name: "title", type: String })
   title = "";
 
-  /** Project summary shown below the title. */
-  @Property({ name: "tagline", type: String })
-  tagline = "";
+  /** Plain-text case study introduction below the title, empty until supplied. */
+  @Property({ name: "summary", type: String })
+  summary = "";
 
   /** Pipe-separated technology labels supplied by the route controller. */
   @Property({ name: "stack", type: String })
@@ -48,7 +48,7 @@ export class ShowcaseArticleHeaderComponent extends BaseElement {
           <span class="showcase-chip showcase-chip-muted">${this.status}</span>
         </div>
         <h1>${this.title}</h1>
-        <p class="showcase-article-tagline">${this.tagline}</p>
+        <p class="showcase-article-summary">${this.summary}</p>
         <div class="showcase-chip-row" aria-label="Technology stack">
           ${stack.map((item) => html`<span class="showcase-chip showcase-chip-muted">${item}</span>`)}
         </div>
