@@ -13,6 +13,7 @@ const supportEmail = EMAIL.support;
  */
 export const supportContent = {
   seo: {
+    jsonLd: {"@type": "ContactPage"},
     title: "Support and project handover",
     description:
       "Support guidance for existing engagements, Dota libraries, project handover, billing, and security reports.",

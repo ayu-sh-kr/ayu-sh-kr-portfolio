@@ -1,3 +1,4 @@
+import {author} from "@app/utils/structured-data.utils.ts";
 import {siteIdentity} from "@app/data/portfolio-content.ts";
 import type {PageSeoContent} from "@app/data/seo-content.ts";
 import {EMAIL, MAILTO} from "@app/data/email-config.ts";
@@ -6,6 +7,15 @@ const EMPTY_EXISTING_OPTION = "Nothing yet";
 
 export const pricingContent = {
   seo: {
+    jsonLd: {
+      "@type": "WebPage",
+      mainEntity: {
+        "@type": "Service",
+        name: "Web development and technology consulting",
+        provider: author,
+        serviceType: ["Backend development", "Web applications", "AWS infrastructure", "AI integration"],
+      },
+    },
     title: `Work with ${siteIdentity.name} — Websites, Products & Technology`,
     description: "Straightforward starting points for brand websites, dashboards, event forms, Meta app integrations, AI features, platforms, talks, and workshops.",
     keywords: [

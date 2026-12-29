@@ -8,6 +8,7 @@
 export const coffeeContent = {
   /** Metadata used by the routed page to describe this support surface. */
   seo: {
+    jsonLd: {"@type": "WebPage"},
     title: "Support independent engineering work | ayu-sh-kr.com",
     description: "A demonstration of one-time support for Dota, technical writing, and independent engineering work.",
     keywords: ["support open source", "Dota", "independent engineering", "Ayush Kumar"],
