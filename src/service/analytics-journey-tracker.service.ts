@@ -36,7 +36,12 @@ export class AnalyticsJourneyTracker {
     window.addEventListener("resize", this.scheduleProgress, {signal});
     document.addEventListener("visibilitychange", this.onVisibilityChange, {signal});
     this.mutationObserver = new MutationObserver(this.scheduleProgress);
-    this.mutationObserver.observe(document.getElementById("app") ?? document.body, {
+    if (this.article) this.observeArticle();
+  }
+
+  /** Watch for deferred Markdown only while a content route needs measurement. */
+  private observeArticle(): void {
+    this.mutationObserver?.observe(document.getElementById("app") ?? document.body, {
       childList: true, subtree: true, attributes: true, attributeFilter: ["aria-busy"],
     });
   }
@@ -47,7 +52,9 @@ export class AnalyticsJourneyTracker {
       this.cancelEngagement();
       this.engaged = false;
       this.pagePath = pagePath;
+      this.mutationObserver?.disconnect();
       this.article = getAnalyticsContent(pagePath);
+      if (this.article) this.observeArticle();
       this.startedForms.clear();
       this.milestones.clear();
     }
@@ -158,7 +165,8 @@ export class AnalyticsJourneyTracker {
 
   /** Coalesces scroll, rendering, and visibility changes into one geometry read per frame. */
   private readonly scheduleProgress = (): void => {
-    if (this.frame !== null) return;
+    if (!this.article || this.frame !== null) return;
+    if (this.engaged && this.milestones.size === DEPTH_MILESTONES.length) return;
     this.frame = requestAnimationFrame(() => {
       this.frame = null;
       this.trackProgress();

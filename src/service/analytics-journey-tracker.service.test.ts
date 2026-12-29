@@ -30,6 +30,16 @@ describe("analytics journeys", () => {
 
   const flushFrame = () => { const callback = frame; frame = null; callback?.(0); };
 
+  it("skips scroll and resize frames outside articles and resumes on return", () => {
+    flushFrame();
+    tracker.trackPage("/pricing/");
+    window.dispatchEvent(new Event("scroll"));
+    window.dispatchEvent(new Event("resize"));
+    expect(frame).toBeNull();
+    tracker.trackPage("/blog/example");
+    expect(frame).not.toBeNull();
+  });
+
   it("tracks one form start per route without exposing typed values", () => {
     document.getElementById("app")!.innerHTML = '<blog-subscription><input value="private@example.com"></blog-subscription>';
     const input = document.querySelector("input")!;
