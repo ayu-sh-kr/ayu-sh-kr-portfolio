@@ -23,7 +23,7 @@ export class ShowcaseCardPage extends DotaPageElement {
 
   /** Reuses the selected-work catalog metadata for this alternate presentation. */
   get seo(): SEO {
-    return toSEO(showcaseSeo);
+    return toSEO({...showcaseSeo, jsonLd: {"@type": "CollectionPage"}});
   }
 
   /** Places the persistent card-route header above the full-height selected-work deck. */
