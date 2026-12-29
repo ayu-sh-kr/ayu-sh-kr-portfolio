@@ -136,7 +136,7 @@ export class EventStoryComponent extends BaseElement {
           </section>
         ` : ""}
         ${event ? html`
-          <div class="news-article-subscription layout-content layout-section-end">
+          <div class="news-article-subscription layout-content layout-section-end" data-analytics-section="news_subscription">
             <blog-subscription
               heading="${eventCopy.subscribe.heading}"
               description="${eventCopy.subscribe.description}"
