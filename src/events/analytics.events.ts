@@ -111,6 +111,9 @@ const ANALYTICS_CARD_DECK_LINKS: readonly AnalyticsCardDeckLink[] = ["cta", "pro
 export const isAnalyticsCardDeckLink = (value: string | undefined): value is AnalyticsCardDeckLink =>
   value != null && ANALYTICS_CARD_DECK_LINKS.includes(value as AnalyticsCardDeckLink);
 
+/** Public Markdown families measured for depth and time. */
+export type AnalyticsContentKind = "blog" | "news" | "showcase";
+
 /** Stable identifiers for forms whose completed submissions are measured. */
 export type AnalyticsFormName = "blog_subscription" | "project_brief" | "support_ticket";
 
@@ -130,6 +133,16 @@ export const isAnalyticsContactMethod = (value: string | undefined): value is An
  */
 export type AnalyticsTrackEvent =
   | {
+      /** A fresh server confirmation, independent of the initial email request. */
+      eventName: "subscription_confirmed";
+      params: {form_name: "blog_subscription"};
+    }
+  | {
+      /** The article remained visible for 30 consecutive seconds during this visit. */
+      eventName: "content_engaged";
+      params: {kind: AnalyticsContentKind; slug: string};
+    }
+  | {
       /** Sparse funnel facts emitted without reading or retaining field contents. */
       eventName: "form_start" | "form_submit" | "form_success" | "form_error";
       /** Form identity and a bounded outcome category for funnel reports. */
@@ -148,7 +161,7 @@ export type AnalyticsTrackEvent =
         /** Same-origin destination, excluding query strings and fragments. */
         destination: string;
         /** Chrome surface containing the selected link. */
-        surface: "header" | "footer";
+        surface: "header" | "footer" | "blog_article" | "news_article";
       };
     }
   | {
@@ -166,7 +179,7 @@ export type AnalyticsTrackEvent =
       /** Public content identity and maximum viewport depth, not proof of reading. */
       params: {
         /** Editorial domain of the rendered Markdown body. */
-        kind: "blog" | "news" | "showcase";
+        kind: AnalyticsContentKind;
         /** Public content slug taken from the route. */
         slug: string;
         /** Percentage milestone reached by the bottom of the viewport. */

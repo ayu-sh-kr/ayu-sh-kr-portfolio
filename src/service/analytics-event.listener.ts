@@ -24,10 +24,16 @@ export class AnalyticsEventListener {
     if (!window.gtag) {
       return;
     }
-    window.gtag("event", event.data.eventName, {
+    const parameters = {
       ...event.data.params,
       page_title: document.title,
       page_location: `${window.location.origin}${window.location.pathname}`,
-    });
+    };
+    window.gtag("event", event.data.eventName, parameters);
+
+    // Keep the shared form funnel intact. Only accepted project briefs are leads.
+    if (event.data.eventName === "form_success" && event.data.params.form_name === "project_brief") {
+      window.gtag("event", "generate_lead", parameters);
+    }
   }
 }
