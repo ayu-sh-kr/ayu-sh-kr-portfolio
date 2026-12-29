@@ -1,3 +1,4 @@
+import type {ArticleTopics} from "../utils/structured-data.utils.ts";
 import {siteIdentity} from "@app/data/portfolio-content.ts";
 
 /** Editorial category used by index filters, post metadata, and URL hashes. */
@@ -10,6 +11,8 @@ export type BlogCategory = "tutorial" | "rant" | "news" | "notes";
  * navigation, SEO, and the Markdown source requested by `BlogLoaderService`.
  */
 export type BlogPost = {
+  /** Subjects and optional lead illustration for the BlogPosting. */
+  jsonLd: ArticleTopics;
   /** Stable URL slug used by the dynamic article route. */
   slug: string;
   /** ISO calendar date shown in the index and article metadata. */
@@ -53,6 +56,7 @@ export const blogPosts: readonly BlogPost[] = [
 
   {
     slug: "anthropic-claude-opus-pretraining",
+    jsonLd: {subjects: ["Claude Opus", "LLM pretraining research"]},
     date: "2026-12-19",
     writer: siteIdentity.name,
     header: "Anthropic Is Blocking LLM Pretraining in Claude Opus. I Call It Gatekeeping.",
@@ -65,6 +69,7 @@ export const blogPosts: readonly BlogPost[] = [
   },
   {
     slug: "claude-dwarf-planet-gaia-signal",
+    jsonLd: {subjects: ["TESS TNO-2", "Gaia"], image: "/blogs/tutorial/assets/claude-dwarf-planet-gaia-signal/panstarrs-0.png"},
     date: "2026-12-13",
     writer: siteIdentity.name,
     header: "Claude helps identify dwarf planet candidate TESS TNO-2",
@@ -77,6 +82,7 @@ export const blogPosts: readonly BlogPost[] = [
   },
   {
     slug: "hadwiger-covering-conjecture-3d",
+    jsonLd: {subjects: ["Hadwiger covering conjecture"], image: "/blogs/tutorial/assets/hadwiger-covering-conjecture-3d/eight-cube-corners.svg"},
     date: "2026-12-01",
     updated: "2026-12-02",
     writer: siteIdentity.name,
@@ -90,6 +96,7 @@ export const blogPosts: readonly BlogPost[] = [
   },
   {
     slug: "ui-design-trends-skeuomorphism-isometric-glass",
+    jsonLd: {subjects: ["Skeuomorphism", "Isometric design", "Glassmorphism"]},
     date: "2026-10-04",
     writer: siteIdentity.name,
     header: "UI Design Trends: Skeuomorphism, Isometric Art and Motion",
@@ -102,6 +109,7 @@ export const blogPosts: readonly BlogPost[] = [
   },
   {
     slug: "reinforcement-learning-from-rlhf-to-rlsc",
+    jsonLd: {subjects: ["Reinforcement learning", "RLHF", "RLSC"], image: "/blogs/tutorial/assets/reinforcement-learning-from-rlhf-to-rlsc/01-rl-loop.svg"},
     date: "2026-09-21",
     writer: siteIdentity.name,
     header: "Reinforcement Learning for LLMs: From RLHF and RLVR to RLSC",
@@ -115,6 +123,7 @@ export const blogPosts: readonly BlogPost[] = [
   },
   {
     slug: "java-native-builds-graalvm-vs-leyden",
+    jsonLd: {subjects: ["GraalVM Native Image", "Project Leyden"], image: "/blogs/tutorial/assets/java-native-builds-graalvm-vs-leyden/03-three-roads.svg"},
     date: "2026-09-12",
     updated: "2026-12-20",
     writer: siteIdentity.name,
@@ -129,6 +138,7 @@ export const blogPosts: readonly BlogPost[] = [
   },
   {
     slug: "what-is-a-native-build",
+    jsonLd: {subjects: ["Native builds"], image: "/blogs/tutorial/assets/what-is-a-native-build/native-vs-managed.svg"},
     date: "2026-09-11",
     writer: siteIdentity.name,
     header: "What Is a Native Build? Compilation, Linking, and Managed Runtimes",
@@ -158,6 +168,7 @@ export const blogPosts: readonly BlogPost[] = [
   },
   {
     slug: "open-knowledge-format-okf-vs-rag",
+    jsonLd: {subjects: ["Open Knowledge Format", "Retrieval-augmented generation"], image: "/blogs/news/assets/open-knowledge-format-okf-vs-rag/okf-runtime-discovery.svg"},
     date: "2026-09-02",
     writer: siteIdentity.name,
     header: "Open Knowledge Format (OKF): linked context for AI agents",
@@ -195,6 +206,7 @@ export const blogPosts: readonly BlogPost[] = [
   },
   {
     slug: "why-use-redis-channels",
+    jsonLd: {subjects: ["Redis Pub/Sub", "Message brokers"], image: "/blogs/others/assets/why-use-redis-channels/redis-broker-responsibilities.svg"},
     date: "2026-08-12",
     writer: siteIdentity.name,
     header: "Redis Pub/Sub vs. Kafka: Defining Delivery Contracts in Distributed Systems",
@@ -227,6 +239,7 @@ export const blogPosts: readonly BlogPost[] = [
 
   {
     slug: "telepathy-with-ai",
+    jsonLd: {subjects: ["Brain-computer interfaces", "AI telepathy"], image: "/blogs/news/assets/telepathy-with-ai/bci-signal-to-feedback.svg"},
     date: "2026-08-08",
     writer: siteIdentity.name,
     header: "AI Telepathy Explained: Brain-Computer Interfaces and Human-AI Communication",
@@ -267,6 +280,7 @@ export const blogPosts: readonly BlogPost[] = [
   },
   {
     slug: "ssr-vs-ssg-rendering-hydration-dom",
+    jsonLd: {subjects: ["Server-side rendering", "Static site generation", "Hydration"]},
     date: "2026-08-07",
     writer: siteIdentity.name,
     header: "SSR vs SSG for SEO and AI-built websites",
@@ -289,6 +303,7 @@ export const blogPosts: readonly BlogPost[] = [
   },
   {
     slug: "aws-app-config-spring-boot-integration",
+    jsonLd: {subjects: ["AWS AppConfig", "Spring Boot"]},
     date: "2026-08-04",
     writer: siteIdentity.name,
     header: "AWS AppConfig Spring Boot Integration",
@@ -302,6 +317,7 @@ export const blogPosts: readonly BlogPost[] = [
   },
   {
     slug: "postgresql-access-control",
+    jsonLd: {subjects: ["PostgreSQL roles", "Privileges", "Row-level security"], image: "/blogs/tutorial/assets/postgresql-access-control/role-membership.svg"},
     date: "2026-08-02",
     updated: "2026-10-12",
     writer: siteIdentity.name,
@@ -326,6 +342,7 @@ export const blogPosts: readonly BlogPost[] = [
   },
   {
     slug: "distributed-locks-redis",
+    jsonLd: {subjects: ["Redis distributed locks"]},
     date: "2026-07-12",
     writer: siteIdentity.name,
     header: "Distributed locks in Redis, without the folklore",
@@ -339,6 +356,7 @@ export const blogPosts: readonly BlogPost[] = [
   },
   {
     slug: "rate-limiting-token-bucket-spring-boot",
+    jsonLd: {subjects: ["Token bucket rate limiting", "Spring Boot"]},
     date: "2026-07-02",
     writer: siteIdentity.name,
     header: "Rate limiting a real API: token bucket in Spring Boot",
@@ -351,6 +369,7 @@ export const blogPosts: readonly BlogPost[] = [
   },
   {
     slug: "distributed-monolith-extra-invoices",
+    jsonLd: {subjects: ["Distributed monoliths", "Microservices"]},
     date: "2026-06-21",
     writer: siteIdentity.name,
     header: "When microservices become a distributed monolith",
@@ -364,6 +383,7 @@ export const blogPosts: readonly BlogPost[] = [
   },
   {
     slug: "lambda-pricing-infra-alone",
+    jsonLd: {subjects: ["AWS Lambda pricing"]},
     date: "2026-06-10",
     writer: siteIdentity.name,
     header: "What Lambda pricing means when you operate infrastructure alone",
@@ -377,6 +397,7 @@ export const blogPosts: readonly BlogPost[] = [
   },
   {
     slug: "eventbridge-scheduler-quirks",
+    jsonLd: {subjects: ["Amazon EventBridge Scheduler"]},
     date: "2026-05-18",
     writer: siteIdentity.name,
     header: "Operating EventBridge Scheduler with explicit delivery rules",
@@ -390,6 +411,7 @@ export const blogPosts: readonly BlogPost[] = [
   },
   {
     slug: "business-logic-auth-middleware",
+    jsonLd: {subjects: ["Authentication middleware", "Business logic"]},
     date: "2026-05-30",
     writer: siteIdentity.name,
     header: "Keep business rules out of authentication middleware",

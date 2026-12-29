@@ -1,3 +1,4 @@
+import {author} from "@app/utils/structured-data.utils.ts";
 import {TemplateResult, html} from "@ayu-sh-kr/dota-wrap/rendering";
 import { Component, DotaPageElement, SEO } from "@ayu-sh-kr/dota-wrap/core";
 import { Route } from "@ayu-sh-kr/dota-wrap/router";
@@ -18,7 +19,11 @@ export class AboutMeCardPage extends DotaPageElement {
   }
 
   get seo(): SEO {
-    return toSEO({ ...portfolioContent.seo, title: "About — Ayush Kumar Jaiswal" });
+    return toSEO({
+      ...portfolioContent.seo,
+      title: "About — Ayush Kumar Jaiswal",
+      jsonLd: {"@type": "ProfilePage", mainEntity: author},
+    });
   }
 
   render(): TemplateResult {
