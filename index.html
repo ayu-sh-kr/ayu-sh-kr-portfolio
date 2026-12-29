@@ -73,26 +73,6 @@
         document.documentElement.dataset.consentState = resolved ? "settled" : "pending";
       })();
     </script>
-    <!-- Google tag (gtag.js): the stub queues calls in dataLayer; the library loads after first paint. -->
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      // Route afterEnter hooks send page_view after each rendered SPA navigation.
-      gtag('config', 'G-G8LHZYKN4P', {
-        send_page_view: false,
-        client_storage: 'none',
-        allow_google_signals: false,
-        allow_ad_personalization_signals: false
-      });
-      // Load the tag after the page has loaded so it never competes with first paint.
-      addEventListener('load', () => {
-        const script = document.createElement('script');
-        script.async = true;
-        script.src = 'https://www.googletagmanager.com/gtag/js?id=G-G8LHZYKN4P';
-        document.head.appendChild(script);
-      }, { once: true });
-    </script>
   </head>
   <body>
     <consent-notice mode="notice"></consent-notice>

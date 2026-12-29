@@ -47,21 +47,11 @@ export class BlogSubscriptionComponent extends BaseElement {
    */
   private readonly publisher = ApplicationEventService.getInstance().getPublisher();
 
-  /**
-   * Holds the registry cleanup returned for this form's submit action.
-   *
-   * Disconnect invokes it before a later blog route can register a new element,
-   * preventing an old component instance from handling current submissions.
-   */
-  private removeHandler: (() => void) | null = null;
+  /** Pagination can mount a replacement before the previous route finishes disconnecting. */
+  private static activeForm: BlogSubscriptionComponent | null = null;
 
-  /**
-   * Holds the registry cleanup returned for this form's validity guard.
-   *
-   * The guard is scoped by name, so leaving it registered would let a detached
-   * form block or enable another blog subscription form.
-   */
-  private removeGuard: (() => void) | null = null;
+  /** Releases both registrations owned by this instance during a route handoff. */
+  private releaseAction: (() => void) | null = null;
 
   constructor() {
     super();
@@ -76,23 +66,23 @@ export class BlogSubscriptionComponent extends BaseElement {
    */
   @OnEvent("connected", true)
   onConnected(): void {
-    this.removeHandler = actionButtonRegistry.registerHandler("subscription.submit", (payload) => this.initiateSubscription(payload));
-    this.removeGuard = actionButtonRegistry.registerGuard("blog-subscription", () => this.isEmailValid());
+    BlogSubscriptionComponent.activeForm?.releaseAction?.();
+    const removeHandler = actionButtonRegistry.registerHandler("subscription.submit", (payload) => this.initiateSubscription(payload));
+    const removeGuard = actionButtonRegistry.registerGuard("blog-subscription", () => this.isEmailValid());
+    BlogSubscriptionComponent.activeForm = this;
+    this.releaseAction = () => {
+      removeHandler();
+      removeGuard();
+      BlogSubscriptionComponent.activeForm = null;
+      this.releaseAction = null;
+    };
     this.refreshActionButton();
   }
 
-  /**
-   * Releases the action and guard registrations when this route instance leaves.
-   *
-   * Both cleanup callbacks are cleared after invocation, making repeated
-   * disconnect notifications harmless and leaving no stale registry ownership.
-   */
+  /** A late disconnect from the previous route must leave the new registrations intact. */
   @OnEvent("disconnected", true)
   onDisconnected(): void {
-    this.removeHandler?.();
-    this.removeHandler = null;
-    this.removeGuard?.();
-    this.removeGuard = null;
+    this.releaseAction?.();
   }
 
   /**

@@ -1,4 +1,5 @@
 import {AutoBind, OnEvent, type ApplicationEvent} from "@ayu-sh-kr/dota-wrap/event";
+import {analyticsLocation} from "./google-analytics.ts";
 import {ANALYTICS_TRACK_EVENT} from "@app/events/analytics.events.ts";
 
 /**
@@ -24,10 +25,16 @@ export class AnalyticsEventListener {
     if (!window.gtag) {
       return;
     }
-    window.gtag("event", event.data.eventName, {
+    const parameters = {
       ...event.data.params,
       page_title: document.title,
-      page_location: `${window.location.origin}${window.location.pathname}`,
-    });
+      page_location: analyticsLocation(window.location),
+    };
+    window.gtag("event", event.data.eventName, parameters);
+
+    // Keep the shared form funnel intact. Only accepted project briefs are leads.
+    if (event.data.eventName === "form_success" && event.data.params.form_name === "project_brief") {
+      window.gtag("event", "generate_lead", parameters);
+    }
   }
 }

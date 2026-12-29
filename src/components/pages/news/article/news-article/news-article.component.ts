@@ -268,7 +268,7 @@ export class NewsArticleComponent extends BaseElement {
                 : ""
             }
 
-            <div class="news-article-subscription layout-content layout-section-end">
+            <div class="news-article-subscription layout-content layout-section-end" data-analytics-section="news_subscription">
               <blog-subscription heading="${newsContent.article.subscription.title}" description="${
       newsContent.article.subscription.copy
     }" aria-label-text="${

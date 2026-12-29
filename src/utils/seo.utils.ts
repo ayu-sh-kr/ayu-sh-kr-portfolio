@@ -1,26 +1,7 @@
-import {archivePageNumber} from "@app/utils/archive-page.utils.ts";
 import type {SEO} from "@ayu-sh-kr/dota-wrap/core";
-import type {NavigationContext} from "@ayu-sh-kr/dota-wrap/router";
-import {getBlogSlug} from "@app/configs/blogs.config.ts";
-import {newsNotes, getNewsSlug} from "@app/configs/news.config.ts";
-import {getShowcaseSlug} from "@app/data/showcase-content.ts";
 import {siteIdentity} from "@app/data/portfolio-content.ts";
 import type {PageSeoContent} from "@app/data/seo-content.ts";
-import type {AnalyticsPage} from "@app/events/analytics.events.ts";
-import {publishAnalyticsEvent} from "@app/utils/analytics.utils.ts";
 import {author, SITE_ORIGIN, website} from "./structured-data.utils.ts";
-
-type Gtag = (
-  command: string,
-  target: string | Date,
-  parameters?: Record<string, unknown>,
-) => void;
-
-declare global {
-  interface Window {
-    gtag?: Gtag;
-  }
-}
 
 /**
  * Resolve the active route once for Dota's canonical, sharing and structured data.
@@ -63,70 +44,3 @@ export function toSEO(content: PageSeoContent): SEO {
     },
   };
 }
-
-/**
- * Classifies a completed pathname for the page-view event.
- *
- * Route titles can change with authored content, so analytics uses stable page
- * categories instead. Blog and showcase detail routes also retain their
- * decoded slug for content-level reporting.
- *
- * @param pathname - Browser pathname after the router has committed navigation.
- * @returns Stable page identity and the optional content slug.
- */
-const getAnalyticsPage = (pathname: string): {page: AnalyticsPage; slug?: string} => {
-  if (pathname === "/") {
-    return {page: "home"};
-  }
-  if (pathname === "/pricing") {
-    return {page: "pricing"};
-  }
-  if (pathname === "/coffee") {
-    return {page: "coffee"};
-  }
-  if (pathname === "/support") {
-    return {page: "support"};
-  }
-  if (pathname === "/blog") {
-    return {page: "blog"};
-  }
-  if (pathname.startsWith("/blog/")) {
-    return {page: "blog_article", slug: getBlogSlug(pathname)};
-  }
-  if (archivePageNumber(pathname, newsNotes.length) !== undefined) {
-    return {page: "news"};
-  }
-  if (pathname.startsWith("/news/")) {
-    return {page: "news_article", slug: getNewsSlug(pathname)};
-  }
-  if (pathname === "/showcase") {
-    return {page: "showcase"};
-  }
-  if (pathname.startsWith("/showcase/")) {
-    return {page: "showcase_article", slug: getShowcaseSlug(pathname)};
-  }
-  if (pathname === "/legal/terms") {
-    return {page: "terms"};
-  }
-  if (pathname === "/legal/privacy") {
-    return {page: "privacy"};
-  }
-  if (pathname === "/offline") {
-    return {page: "offline"};
-  }
-
-  return {page: "error"};
-};
-
-/** Dota applies page SEO before this hook publishes the completed navigation to GA4. */
-export const applyRouteMetadata = (context: NavigationContext): void => {
-  const analyticsPage = getAnalyticsPage(context.url.pathname);
-  publishAnalyticsEvent({
-    eventName: "page_view",
-    params: {
-      page: analyticsPage.page,
-      page_path: context.url.pathname,
-      ...(analyticsPage.slug ? {slug: analyticsPage.slug} : {}),
-    },
-  });
-};

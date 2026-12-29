@@ -30,12 +30,14 @@ export class AnalyticsSectionTracker {
       return;
     }
 
-    this.observer = new IntersectionObserver((entries) => {
+    const observer = new IntersectionObserver((entries) => {
+      if (this.observer !== observer) return;
       entries.forEach((entry) => {
         if (!entry.isIntersecting) {
           return;
         }
 
+        observer.unobserve(entry.target);
         const section = (entry.target as HTMLElement).dataset.analyticsSection;
         if (!isAnalyticsSection(section)) {
           return;
@@ -51,11 +53,16 @@ export class AnalyticsSectionTracker {
           eventName: "section_view",
           params: {section, page_path: pagePath},
         });
-        this.observer?.unobserve(entry.target);
       });
     }, {threshold: 0, rootMargin: "-48px 0px -48px 0px"});
 
-    sections.forEach((section) => this.observer?.observe(section));
+    this.observer = observer;
+    sections.forEach((element) => {
+      const section = element.dataset.analyticsSection;
+      if (isAnalyticsSection(section) && !this.seenSections.has(`${pagePath}:${section}`)) {
+        observer.observe(element);
+      }
+    });
   }
 
   /** Releases the active observer when the application no longer needs tracking. */

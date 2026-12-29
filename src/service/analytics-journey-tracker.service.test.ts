@@ -22,12 +22,23 @@ describe("analytics journeys", () => {
 
   afterEach(() => {
     tracker.disconnect();
+    vi.useRealTimers();
     document.body.innerHTML = "";
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
   });
 
   const flushFrame = () => { const callback = frame; frame = null; callback?.(0); };
+
+  it("skips scroll and resize frames outside articles and resumes on return", () => {
+    flushFrame();
+    tracker.trackPage("/pricing/");
+    window.dispatchEvent(new Event("scroll"));
+    window.dispatchEvent(new Event("resize"));
+    expect(frame).toBeNull();
+    tracker.trackPage("/blog/example");
+    expect(frame).not.toBeNull();
+  });
 
   it("tracks one form start per route without exposing typed values", () => {
     document.getElementById("app")!.innerHTML = '<blog-subscription><input value="private@example.com"></blog-subscription>';
@@ -43,10 +54,17 @@ describe("analytics journeys", () => {
     expect(publishAnalyticsEvent).toHaveBeenCalledTimes(2);
   });
 
-  it("coalesces invalid fields without collecting their names or values", () => {
+  it("coalesces invalid fields without collecting their names or values", async () => {
+    vi.useFakeTimers();
     document.getElementById("app")!.innerHTML = '<pricing-start-project><input><input></pricing-start-project>';
-    document.querySelectorAll("input").forEach((input) => input.dispatchEvent(new Event("invalid")));
+    const [first, second] = document.querySelectorAll("input");
+    first.dispatchEvent(new Event("invalid"));
+    await Promise.resolve();
+    second.dispatchEvent(new Event("invalid"));
     expect(publishAnalyticsEvent).toHaveBeenCalledExactlyOnceWith({eventName: "form_error", params: {form_name: "project_brief", reason: "validation"}});
+    vi.advanceTimersByTime(0);
+    first.dispatchEvent(new Event("invalid"));
+    expect(publishAnalyticsEvent).toHaveBeenCalledTimes(2);
   });
 
   it("tracks chrome navigation and Dispatch discovery without URL tokens", () => {
@@ -56,6 +74,17 @@ describe("analytics journeys", () => {
     expect(publishAnalyticsEvent).toHaveBeenCalledWith({eventName: "navigation_click", params: {surface: "header", destination: "/news/note"}});
     expect(publishAnalyticsEvent).toHaveBeenCalledWith({eventName: "news_open", params: {slug: "note"}});
     expect(JSON.stringify(vi.mocked(publishAnalyticsEvent).mock.calls)).not.toContain("secret");
+  });
+
+  it.each(["/news/2/", "/news/current/", "/news/%ZZ"])("ignores non-discovery links to %s", path => {
+    window.history.replaceState({}, "", "/news/current");
+    tracker.trackPage(window.location.pathname);
+    const link = document.createElement("a");
+    link.href = path;
+    link.addEventListener("click", event => event.preventDefault());
+    document.body.append(link);
+    link.click();
+    expect(publishAnalyticsEvent).not.toHaveBeenCalled();
   });
 
   it("ignores external navigation", () => {
@@ -97,5 +126,80 @@ describe("analytics journeys", () => {
     expect(frame).toBeNull();
     window.dispatchEvent(new Event("scroll"));
     expect(frame).toBeNull();
+  });
+
+  function renderArticle() {
+    document.body.innerHTML = '<div class="blog-markdown-content"><p>Story</p></div>';
+    const body = document.querySelector(".blog-markdown-content")!;
+    const bounds = vi.spyOn(body, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 0, 500, 600));
+    window.dispatchEvent(new Event("scroll"));
+    flushFrame();
+    return bounds;
+  }
+
+  const engagementEvents = () => vi.mocked(publishAnalyticsEvent).mock.calls
+    .filter(([event]) => event.eventName === "content_engaged");
+
+  it("requires a fresh 30 seconds when rendering replaces the body", () => {
+    vi.useFakeTimers({toFake: ["setTimeout", "clearTimeout"]});
+    renderArticle();
+    vi.advanceTimersByTime(20_000);
+    renderArticle();
+    vi.advanceTimersByTime(29_999);
+    expect(engagementEvents()).toHaveLength(0);
+    vi.advanceTimersByTime(1);
+    expect(engagementEvents()).toEqual([[{
+      eventName: "content_engaged", params: {kind: "blog", slug: "example"},
+    }]]);
+    renderArticle();
+    vi.advanceTimersByTime(30_000);
+    expect(engagementEvents()).toHaveLength(1);
+  });
+
+  it("discards hidden time even when the browser suspends frames", () => {
+    vi.useFakeTimers({toFake: ["setTimeout", "clearTimeout"]});
+    renderArticle();
+    vi.advanceTimersByTime(20_000);
+    const visibility = vi.spyOn(document, "visibilityState", "get").mockReturnValue("hidden");
+    document.dispatchEvent(new Event("visibilitychange"));
+    visibility.mockReturnValue("visible");
+    document.dispatchEvent(new Event("visibilitychange"));
+    flushFrame();
+    vi.advanceTimersByTime(10_000);
+    expect(engagementEvents()).toHaveLength(0);
+    vi.advanceTimersByTime(20_000);
+    expect(engagementEvents()).toHaveLength(1);
+  });
+
+  it("rechecks visibility when a scroll frame has not run by timer expiry", () => {
+    vi.useFakeTimers({toFake: ["setTimeout", "clearTimeout"]});
+    const bounds = renderArticle();
+    bounds.mockReturnValue(new DOMRect(0, -700, 500, 600));
+    vi.advanceTimersByTime(30_000);
+    expect(engagementEvents()).toHaveLength(0);
+  });
+
+  it("cancels pending engagement when leaving and returning to the same path", () => {
+    vi.useFakeTimers({toFake: ["setTimeout", "clearTimeout"]});
+    renderArticle();
+    vi.advanceTimersByTime(20_000);
+    tracker.trackPage("/");
+    tracker.trackPage("/blog/example");
+    flushFrame();
+    vi.advanceTimersByTime(10_000);
+    expect(engagementEvents()).toHaveLength(0);
+    tracker.disconnect();
+    vi.advanceTimersByTime(30_000);
+    expect(engagementEvents()).toHaveLength(0);
+  });
+
+  it("reports the article placement without sending the destination query", () => {
+    document.body.innerHTML = '<blog-article><a href="/showcase/work/?token=private">Work</a></blog-article>';
+    const link = document.querySelector("a")!;
+    link.addEventListener("click", (event) => event.preventDefault());
+    link.click();
+    expect(publishAnalyticsEvent).toHaveBeenCalledExactlyOnceWith({
+      eventName: "navigation_click", params: {surface: "blog_article", destination: "/showcase/work/"},
+    });
   });
 });

@@ -25,3 +25,17 @@ it("allows the app to run when the Google tag is unavailable", () => {
   } as Parameters<AnalyticsEventListener["sendToGoogle"]>[0];
   expect(() => AnalyticsEventListener.prototype.sendToGoogle(event)).not.toThrow();
 });
+
+it.each([
+  ["form_success", "project_brief", true],
+  ["form_submit", "project_brief", false],
+  ["form_success", "support_ticket", false],
+  ["form_success", "blog_subscription", false],
+] as const)("maps %s for %s to the correct GA4 events", (eventName, form_name, lead) => {
+  const tag = vi.fn();
+  window.gtag = tag;
+  AnalyticsEventListener.prototype.sendToGoogle({
+    name: "analytics:track", data: {eventName, params: {form_name}},
+  } as Parameters<AnalyticsEventListener["sendToGoogle"]>[0]);
+  expect(tag.mock.calls.map(([, name]) => name)).toEqual(lead ? [eventName, "generate_lead"] : [eventName]);
+});

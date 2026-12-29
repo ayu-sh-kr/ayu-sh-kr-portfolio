@@ -2,8 +2,22 @@ pricing-hero {
   display: block;
 }
 
+#pricing-hero-wrap {
+  block-size: auto;
+  min-block-size: 118svh;
+}
+
 #pricing-hero-stage {
   text-align: center;
+}
+
+/* Keep the cue in the second grid row even when the actions wrap. */
+#pricing-hero-stage scroll-hint {
+  position: static;
+}
+
+#pricing-hero-stage .scroll-hint--vertical {
+  transform: none;
 }
 
 #pricing-hero-inner {
@@ -11,9 +25,6 @@ pricing-hero {
   max-inline-size: var(--layout-content-max);
   padding-inline: var(--layout-gutter);
   will-change: opacity, transform;
-}
-
-.pricing-eyebrow {
 }
 
 .pricing-display {

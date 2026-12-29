@@ -31,7 +31,7 @@ export class SupportTicketComponent extends BaseElement {
   private pendingUploads = new Map<File, Promise<void>>();
   /** Controls whether the handoff has revealed the message form and enabled its controls. */
   private ticketOpen = false;
-  /** Captures the visitor preference used by the delayed focus and scroll handoff. */
+  /** Captures the visitor preference used by the opening scroll animation. */
   private reducedMotion = false;
 
   /** Lets the base element construct the support form before connection wires native listeners. */
@@ -66,7 +66,7 @@ export class SupportTicketComponent extends BaseElement {
 
   /**
    * Toggle the quiet handoff and synchronize inert, ARIA, and focus state with the visual panel.
-   * Opening waits for the expand transition before scrolling the form into view and focusing name.
+   * Focus immediately so the opening transition cannot interrupt keyboard navigation.
    */
   @BindEvent({ event: "click", id: "#support-open-ticket" })
   toggleTicket(): void {
@@ -87,9 +87,11 @@ export class SupportTicketComponent extends BaseElement {
       return;
     }
 
+    const firstField = ticket.querySelector<HTMLInputElement>("#support-name");
+    firstField?.focus({preventScroll: true});
     window.setTimeout(() => {
+      if (!this.ticketOpen || document.activeElement !== firstField) return;
       ticket.scrollIntoView({ behavior: this.reducedMotion ? "auto" : "smooth", block: "nearest" });
-      this.querySelector<HTMLInputElement>("#support-name")?.focus();
     }, this.reducedMotion ? 0 : 260);
   }
 
@@ -137,6 +139,11 @@ export class SupportTicketComponent extends BaseElement {
   @BindEvent({ event: "submit", id: "#support-ticket" })
   async submitTicket(event: Event): Promise<void> {
     event.preventDefault();
+    const submit = this.querySelector<HTMLButtonElement>(".support-submit");
+    if (!submit || submit.disabled) {
+      return;
+    }
+
     const name = this.querySelector<HTMLInputElement>("#support-name");
     const email = this.querySelector<HTMLInputElement>("#support-email");
     const message = this.querySelector<HTMLTextAreaElement>("#support-message");
@@ -163,35 +170,28 @@ export class SupportTicketComponent extends BaseElement {
       submitError.hidden = true;
     }
 
+    // Lock before awaiting uploads so a second click or Enter cannot create a second ticket.
+    submit.disabled = true;
+    const contactEmail = email.value.trim();
     publishAnalyticsEvent({eventName: "form_submit", params: {form_name: "support_ticket"}});
-    await Promise.all(this.pendingUploads.values());
-    const topic = this.querySelector<HTMLButtonElement>(".support-topic.is-on")?.dataset.topic ?? null;
-    const files = this.files.flatMap((file) => {
-      const attachment = this.attachments.get(file);
-      return attachment ? [attachment] : [];
-    });
-    if (files.length !== this.files.length) {
-      publishAnalyticsEvent({eventName: "form_error", params: {form_name: "support_ticket", reason: "attachment"}});
-      if (submitError) {
-        submitError.hidden = false;
-      }
-      return;
-    }
-
     try {
+      await Promise.all(this.pendingUploads.values());
+      const topic = this.querySelector<HTMLButtonElement>(".support-topic.is-on")?.dataset.topic ?? null;
+      const files = this.files.flatMap((file) => this.attachments.get(file) ?? []);
+      if (files.length !== this.files.length) {
+        this.showSubmissionError("attachment");
+        return;
+      }
       await supportTicketService.submitTicket({
-        name: name.value.trim(), email: email.value.trim(), topic,
+        name: name.value.trim(), email: contactEmail, topic,
         message: message.value.trim(), files,
       });
-      publishAnalyticsEvent({eventName: "form_success", params: {form_name: "support_ticket"}});
     } catch {
-      publishAnalyticsEvent({eventName: "form_error", params: {form_name: "support_ticket", reason: "request"}});
-      if (submitError) {
-        submitError.hidden = false;
-      }
+      this.showSubmissionError("request");
       return;
     }
 
+    publishAnalyticsEvent({eventName: "form_success", params: {form_name: "support_ticket"}});
     const form = this.querySelector<HTMLElement>("#support-ticket-fields");
     const sent = this.querySelector<HTMLElement>("#support-sent");
     const reply = this.querySelector<HTMLElement>("#support-sent-sub");
@@ -199,9 +199,19 @@ export class SupportTicketComponent extends BaseElement {
       return;
     }
 
-    reply.textContent = `${supportContent.success.replyPrefix} ${email.value.trim()}.`;
-    form.hidden = true;
+    reply.textContent = `${supportContent.success.replyPrefix} ${contactEmail}.`;
+    form.inert = true;
     sent.hidden = false;
+    if (this.ticketOpen) sent.focus();
+  }
+
+  /** Unlock a failed attempt for retry and explain the failure without reporting field values. */
+  private showSubmissionError(reason: "attachment" | "request"): void {
+    const submit = this.querySelector<HTMLButtonElement>(".support-submit");
+    const error = this.querySelector<HTMLElement>("#support-submit-error");
+    if (submit) submit.disabled = false;
+    if (error) error.hidden = false;
+    publishAnalyticsEvent({eventName: "form_error", params: {form_name: "support_ticket", reason}});
   }
 
   /**
@@ -218,6 +228,8 @@ export class SupportTicketComponent extends BaseElement {
     }
 
     form.reset();
+    const submit = form.querySelector<HTMLButtonElement>(".support-submit");
+    if (submit) submit.disabled = false;
     this.files = [];
     this.attachments.clear();
     this.pendingUploads.clear();
@@ -227,7 +239,7 @@ export class SupportTicketComponent extends BaseElement {
       topic.setAttribute("aria-pressed", "false");
     });
     sent.hidden = true;
-    fields.hidden = false;
+    fields.inert = false;
     const submitError = this.querySelector<HTMLElement>("#support-submit-error");
     if (submitError) {
       submitError.hidden = true;
@@ -508,7 +520,7 @@ export class SupportTicketComponent extends BaseElement {
             </div>
           </div>
 
-          <div class="support-sent" id="support-sent" hidden>
+          <div class="support-sent" id="support-sent" role="status" tabindex="-1" hidden>
             <div class="support-tick" aria-hidden="true">
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
                 <path

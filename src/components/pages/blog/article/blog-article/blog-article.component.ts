@@ -180,7 +180,7 @@ export class BlogArticleComponent extends BaseElement {
       post.slug
     )}/" author="${escapeHtml(post.writer)}" publication-date="${post.date}"></article-share>
             <blog-related-posts slug="${escapeHtml(post.slug)}"></blog-related-posts>
-            <blog-subscription data-analytics-section="blog_article_subscription"></blog-subscription>
+            <blog-subscription data-analytics-section="blog_subscription"></blog-subscription>
             <aside class="blog-coffee-support" aria-labelledby="blog-coffee-support-title" data-analytics-section="blog_article_coffee">
               <h2 id="blog-coffee-support-title" class="blog-coffee-support-title">${
                 blogArticleContent.coffeeSupport.title
