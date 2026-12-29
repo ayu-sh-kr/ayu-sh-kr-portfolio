@@ -70,7 +70,42 @@ No new analytics storage or identity is introduced. Google-tag automatic or
 enhanced-measurement events are configured separately in the GA4 property;
 this code's URL handling applies to application-published events.
 
-Run `npm test`, `npm run lint:imports`, and `npm run build`. After deployment,
+Run `pnpm test`, `pnpm lint:imports`, and `pnpm build`. After deployment,
 verify the new events in the property's Realtime report and configure dimensions
 with an account that has property edit access. Property configuration and live
 collection are separate from this repository change.
+
+## Production reporting contract
+
+The tag loads on ayu-sh-kr.com and www.ayu-sh-kr.com only. The router and
+form owners send their own events. Keep browser-history page changes and
+automatic form interactions disabled in Enhanced Measurement. When testing
+a preview, spy on the application listener instead of sending production hits.
+
+Keep event names stable and lower_snake_case. Extend the typed event union
+before adding publishers. Use parameters for variants, never a slug or user
+value in an event name. Preserve the existing funnel when adding an outcome.
+
+- The listener also emits GA4 generate_lead for form_success with form_name
+  project_brief. Do not configure another rule to derive it in GA4.
+- subscription_confirmed requires HTTP 200 and VERIFIED. Keep verification
+  separate from subscribe, since the email can open on another device.
+- coffee_payment_success records a verified checkout. Use the actual value
+  and currency sent by the checkout, with no default amount.
+- content_engaged requires 30 consecutive seconds with visible article
+  content, once per route visit. It cannot establish attention.
+- navigation_click includes links from blog_article and news_article to
+  showcase and pricing. contact_click with method resume is a request.
+- Register method and action alongside the event dimensions listed above.
+  Compare by page path while new dimensions accumulate data.
+
+For public links use /?utm_source=linkedin&utm_campaign=portfolio_bio.
+The source selects the approved medium (linkedin/social, github/referral,
+resume/pdf or newsletter/email). Other supported campaigns are portfolio_work
+and portfolio_contact. Never use recipient identifiers or tokens as labels.
+
+After release, check one direct load, an internal navigation and back in
+DebugView. Verify one page_view each and no query in page_location. Check
+one form_start per edited form per route and one submit per valid attempt.
+Reconcile outcomes with backend counts. Do not sum leads with form successes.
+Use pnpm test, pnpm lint, pnpm lint:imports and pnpm build for local checks.
