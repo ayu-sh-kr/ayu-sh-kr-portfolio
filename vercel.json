@@ -109,6 +109,11 @@
       "permanent": true
     },
     {
+      "source": "/events/microsoft-ignite-localhost-abu-dhabi-2027",
+      "destination": "/events/microsoft-ignite-localhost-abu-dhabi-2027/",
+      "permanent": true
+    },
+    {
       "source": "/events/apache-kafka-meetup-lucknow-2027",
       "destination": "/events/apache-kafka-meetup-lucknow-2027/",
       "permanent": true
