@@ -21,6 +21,7 @@ const clamp = (value: number, min: number, max: number): number => Math.min(max,
 })
 export class PricingHeroComponent extends BaseElement {
   private heroWrap: HTMLElement | null = null;
+  private lastProgress?: number;
   private heroInner: HTMLElement | null = null;
 
   constructor() {
@@ -30,6 +31,7 @@ export class PricingHeroComponent extends BaseElement {
   /** Captures hero nodes and applies the initial motion state after rendering. */
   @OnEvent("connected", true)
   initializeHeroMotion(): void {
+    this.lastProgress = undefined;
     this.heroWrap = this.querySelector<HTMLElement>("#pricing-hero-wrap");
     this.heroInner = this.querySelector<HTMLElement>("#pricing-hero-inner");
     this.renderHeroMotion();
@@ -42,15 +44,18 @@ export class PricingHeroComponent extends BaseElement {
       return;
     }
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      this.heroInner.style.opacity = "1";
-      this.heroInner.style.transform = "none";
-      return;
+    // A tall hero must stay readable while the visitor scrolls to its actions.
+    const stage = this.heroInner.parentElement;
+    const canPin = stage && stage.offsetHeight <= window.innerHeight;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let progress = 0;
+    if (canPin && !reducedMotion) {
+      const bounds = this.heroWrap.getBoundingClientRect();
+      const travel = Math.max(1, bounds.height - window.innerHeight);
+      progress = clamp(-bounds.top / travel, 0, 1);
     }
-
-    const bounds = this.heroWrap.getBoundingClientRect();
-    const travel = Math.max(1, bounds.height - window.innerHeight);
-    const progress = clamp(-bounds.top / travel, 0, 1);
+    if (progress === this.lastProgress) return;
+    this.lastProgress = progress;
     this.querySelector<HTMLElement>("scroll-hint")?.setAttribute("progress", String(progress));
     this.heroInner.style.opacity = String(clamp(1 - progress * 1.4, 0, 1));
     this.heroInner.style.transform = `scale(${1 - progress * 0.1}) translate3d(0, ${progress * -30}px, 0)`;
