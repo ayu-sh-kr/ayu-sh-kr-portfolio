@@ -19,7 +19,7 @@ import { AnalyticsJourneyTracker } from "@app/service/analytics-journey-tracker.
 import { ActionButtonDispatcher } from "@app/service/action-button-dispatcher.service.ts";
 import { ServiceState } from "@app/service/service-state.service.ts";
 import { RouterUtils } from "@app/utils/router.utils.ts";
-import { applyRouteMetadata } from "@app/utils/seo.utils.ts";
+import { trackPageView } from "@app/utils/analytics-page.utils.ts";
 import { componentRegistry } from "virtual:dota-component-registry";
 import { routeConfig } from "virtual:dota-routes";
 
@@ -72,7 +72,7 @@ export const applicationReady = initializeApp({
   plugins: [dotaHydration({ mismatch: "warn" })],
   globalHooks: {
     afterEach: [
-      applyRouteMetadata,
+      trackPageView,
       (context) => analyticsSectionTracker.trackPage(context.url.pathname),
       (context) => { if (!import.meta.env.SSR) analyticsJourneyTracker.trackPage(context.url.pathname); },
     ],

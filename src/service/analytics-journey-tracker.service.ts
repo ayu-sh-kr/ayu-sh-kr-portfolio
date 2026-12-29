@@ -1,4 +1,5 @@
-import type {AnalyticsContentKind, AnalyticsFormName} from "@app/events/analytics.events.ts";
+import type {AnalyticsContent, AnalyticsFormName} from "@app/events/analytics.events.ts";
+import {getAnalyticsContent} from "@app/utils/analytics-page.utils.ts";
 import {publishAnalyticsEvent} from "@app/utils/analytics.utils.ts";
 
 /**
@@ -12,6 +13,7 @@ export class AnalyticsJourneyTracker {
   private engagementTimer: number | null = null;
   private engaged = false;
   private frame: number | null = null;
+  private article?: AnalyticsContent;
   private pagePath = "";
   private readonly startedForms = new Set<AnalyticsFormName>();
   private readonly milestones = new Set<number>();
@@ -41,6 +43,7 @@ export class AnalyticsJourneyTracker {
       this.cancelEngagement();
       this.engaged = false;
       this.pagePath = pagePath;
+      this.article = getAnalyticsContent(pagePath);
       this.startedForms.clear();
       this.milestones.clear();
     }
@@ -96,10 +99,11 @@ export class AnalyticsJourneyTracker {
     if (surface) {
       publishAnalyticsEvent({eventName: "navigation_click", params: {surface, destination: url.pathname}});
     }
-    const note = /^\/news\/([^/]+)\/?$/.exec(url.pathname);
-    if (note && url.pathname !== window.location.pathname) {
-      publishAnalyticsEvent({eventName: "news_open", params: {slug: note[1]}});
-    }
+    if (!url.pathname.startsWith("/news/")) return;
+    const note = getAnalyticsContent(url.pathname);
+    if (!note) return;
+    if (this.article?.kind === "news" && this.article.slug === note.slug) return;
+    publishAnalyticsEvent({eventName: "news_open", params: {slug: note.slug}});
   };
 
   /** Separate editorial links to work from the persistent site navigation. */
@@ -123,7 +127,7 @@ export class AnalyticsJourneyTracker {
   }
 
   /** Recheck geometry at expiry in case the browser delayed a scroll frame. */
-  private measureEngagement(kind: AnalyticsContentKind, slug: string, content: HTMLElement, visible: boolean): void {
+  private measureEngagement(article: AnalyticsContent, content: HTMLElement, visible: boolean): void {
     if (!visible) return this.cancelEngagement();
     if (this.engaged || this.engagementTimer !== null) return;
     this.engagementTimer = window.setTimeout(() => {
@@ -132,7 +136,7 @@ export class AnalyticsJourneyTracker {
       const bounds = content.getBoundingClientRect();
       if (bounds.bottom <= 0 || bounds.top >= window.innerHeight || content.closest('[aria-busy="true"]')) return;
       this.engaged = true;
-      publishAnalyticsEvent({eventName: "content_engaged", params: {kind, slug}});
+      publishAnalyticsEvent({eventName: "content_engaged", params: article});
     }, 30_000);
   }
 
@@ -148,19 +152,18 @@ export class AnalyticsJourneyTracker {
   /** Emits bounded viewport-depth milestones only for visible, fully rendered article bodies. */
   private trackProgress(): void {
     if (document.visibilityState === "hidden" || window.location.pathname !== this.pagePath) return;
-    const route = /^\/(blog|news|showcase)\/([^/]+)\/?$/.exec(this.pagePath);
-    if (!route) return;
-    const kind = route[1] as AnalyticsContentKind;
-    const content = document.querySelector<HTMLElement>(`.${kind}-markdown-content`);
+    const article = this.article;
+    if (!article) return;
+    const content = document.querySelector<HTMLElement>(`.${article.kind}-markdown-content`);
     if (!content || content.closest('[aria-busy="true"]') || !content.querySelector("p, h2, pre, ul")) return this.cancelEngagement();
     const bounds = content.getBoundingClientRect();
-    this.measureEngagement(kind, route[2], content, bounds.height > 0 && bounds.bottom > 0 && bounds.top < window.innerHeight);
+    this.measureEngagement(article, content, bounds.height > 0 && bounds.bottom > 0 && bounds.top < window.innerHeight);
     if (bounds.height <= 0 || bounds.top >= window.innerHeight) return;
     const percent = Math.min(100, Math.max(0, (window.innerHeight - bounds.top) / bounds.height * 100));
     for (const milestone of [25, 50, 75, 100] as const) {
       if (percent < milestone || this.milestones.has(milestone)) continue;
       this.milestones.add(milestone);
-      publishAnalyticsEvent({eventName: "content_progress", params: {kind, slug: route[2], percent: milestone}});
+      publishAnalyticsEvent({eventName: "content_progress", params: {...article, percent: milestone}});
     }
   }
 }

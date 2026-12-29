@@ -112,7 +112,12 @@ export const isAnalyticsCardDeckLink = (value: string | undefined): value is Ana
   value != null && ANALYTICS_CARD_DECK_LINKS.includes(value as AnalyticsCardDeckLink);
 
 /** Public Markdown families measured for depth and time. */
-export type AnalyticsContentKind = "blog" | "news" | "showcase";
+export type AnalyticsContent = {
+  /** Rendered Markdown family used to select the article body. */
+  kind: "blog" | "news" | "showcase";
+  /** Decoded public route slug, excluding query and fragment. */
+  slug: string;
+};
 
 /** Stable identifiers for forms whose completed submissions are measured. */
 export type AnalyticsFormName = "blog_subscription" | "project_brief" | "support_ticket";
@@ -140,7 +145,7 @@ export type AnalyticsTrackEvent =
   | {
       /** The article remained visible for 30 consecutive seconds during this visit. */
       eventName: "content_engaged";
-      params: {kind: AnalyticsContentKind; slug: string};
+      params: AnalyticsContent;
     }
   | {
       /** Sparse funnel facts emitted without reading or retaining field contents. */
@@ -154,13 +159,13 @@ export type AnalyticsTrackEvent =
       };
     }
   | {
-      /** Measures which shared navigation surface sends visitors to a destination. */
+      /** Measures navigation from shared controls and editorial links to portfolio work. */
       eventName: "navigation_click";
       /** Authored internal path and navigation placement. */
       params: {
         /** Same-origin destination, excluding query strings and fragments. */
         destination: string;
-        /** Chrome surface containing the selected link. */
+        /** Site navigation or article containing the selected link. */
         surface: "header" | "footer" | "blog_article" | "news_article";
       };
     }
@@ -177,11 +182,7 @@ export type AnalyticsTrackEvent =
       /** Records article-body depth once per milestone during a route visit. */
       eventName: "content_progress";
       /** Public content identity and maximum viewport depth, not proof of reading. */
-      params: {
-        /** Editorial domain of the rendered Markdown body. */
-        kind: AnalyticsContentKind;
-        /** Public content slug taken from the route. */
-        slug: string;
+      params: AnalyticsContent & {
         /** Percentage milestone reached by the bottom of the viewport. */
         percent: 25 | 50 | 75 | 100;
       };

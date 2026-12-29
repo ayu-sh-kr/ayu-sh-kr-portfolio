@@ -1,5 +1,5 @@
 import {expect, it} from "vitest";
-import {getAnalyticsPage} from "./seo.utils.ts";
+import {getAnalyticsPage} from "./analytics-page.utils.ts";
 
 it.each([
   ["/", "home"], ["/pricing/", "pricing"], ["/blog/", "blog"],

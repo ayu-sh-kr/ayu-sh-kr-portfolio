@@ -59,6 +59,17 @@ describe("analytics journeys", () => {
     expect(JSON.stringify(vi.mocked(publishAnalyticsEvent).mock.calls)).not.toContain("secret");
   });
 
+  it.each(["/news/2/", "/news/current/", "/news/%ZZ"])("ignores non-discovery links to %s", path => {
+    window.history.replaceState({}, "", "/news/current");
+    tracker.trackPage(window.location.pathname);
+    const link = document.createElement("a");
+    link.href = path;
+    link.addEventListener("click", event => event.preventDefault());
+    document.body.append(link);
+    link.click();
+    expect(publishAnalyticsEvent).not.toHaveBeenCalled();
+  });
+
   it("ignores external navigation", () => {
     document.getElementById("app")!.innerHTML = '<app-footer><a href="https://example.com/private?token=secret">External</a></app-footer>';
     document.querySelector("a")!.addEventListener("click", (event) => event.preventDefault());
