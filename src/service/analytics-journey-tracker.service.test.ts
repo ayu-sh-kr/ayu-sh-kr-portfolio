@@ -111,33 +111,69 @@ describe("analytics journeys", () => {
     expect(frame).toBeNull();
   });
 
-  it("counts one continuous visible interval and cancels on route change", () => {
-    vi.useFakeTimers();
+  function renderArticle() {
     document.body.innerHTML = '<div class="blog-markdown-content"><p>Story</p></div>';
     const body = document.querySelector(".blog-markdown-content")!;
     const bounds = vi.spyOn(body, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 0, 500, 600));
-    const engaged = () => vi.mocked(publishAnalyticsEvent).mock.calls.filter(([e]) => e.eventName === "content_engaged");
-    flushFrame();
-    vi.advanceTimersByTime(20_000);
-    bounds.mockReturnValue(new DOMRect(0, -700, 500, 600));
     window.dispatchEvent(new Event("scroll"));
+    flushFrame();
+    return bounds;
+  }
+
+  const engagementEvents = () => vi.mocked(publishAnalyticsEvent).mock.calls
+    .filter(([event]) => event.eventName === "content_engaged");
+
+  it("requires a fresh 30 seconds when rendering replaces the body", () => {
+    vi.useFakeTimers({toFake: ["setTimeout", "clearTimeout"]});
+    renderArticle();
+    vi.advanceTimersByTime(20_000);
+    renderArticle();
+    vi.advanceTimersByTime(29_999);
+    expect(engagementEvents()).toHaveLength(0);
+    vi.advanceTimersByTime(1);
+    expect(engagementEvents()).toEqual([[{
+      eventName: "content_engaged", params: {kind: "blog", slug: "example"},
+    }]]);
+    renderArticle();
+    vi.advanceTimersByTime(30_000);
+    expect(engagementEvents()).toHaveLength(1);
+  });
+
+  it("discards hidden time even when the browser suspends frames", () => {
+    vi.useFakeTimers({toFake: ["setTimeout", "clearTimeout"]});
+    renderArticle();
+    vi.advanceTimersByTime(20_000);
+    const visibility = vi.spyOn(document, "visibilityState", "get").mockReturnValue("hidden");
+    document.dispatchEvent(new Event("visibilitychange"));
+    visibility.mockReturnValue("visible");
+    document.dispatchEvent(new Event("visibilitychange"));
     flushFrame();
     vi.advanceTimersByTime(10_000);
-    expect(engaged()).toHaveLength(0);
-    bounds.mockReturnValue(new DOMRect(0, 0, 500, 600));
-    window.dispatchEvent(new Event("scroll"));
-    flushFrame();
+    expect(engagementEvents()).toHaveLength(0);
+    vi.advanceTimersByTime(20_000);
+    expect(engagementEvents()).toHaveLength(1);
+  });
+
+  it("rechecks visibility when a scroll frame has not run by timer expiry", () => {
+    vi.useFakeTimers({toFake: ["setTimeout", "clearTimeout"]});
+    const bounds = renderArticle();
+    bounds.mockReturnValue(new DOMRect(0, -700, 500, 600));
     vi.advanceTimersByTime(30_000);
-    tracker.trackPage("/blog/example");
-    flushFrame();
-    vi.advanceTimersByTime(30_000);
-    expect(engaged()).toHaveLength(1);
+    expect(engagementEvents()).toHaveLength(0);
+  });
+
+  it("cancels pending engagement when leaving and returning to the same path", () => {
+    vi.useFakeTimers({toFake: ["setTimeout", "clearTimeout"]});
+    renderArticle();
+    vi.advanceTimersByTime(20_000);
     tracker.trackPage("/");
     tracker.trackPage("/blog/example");
     flushFrame();
-    tracker.trackPage("/");
+    vi.advanceTimersByTime(10_000);
+    expect(engagementEvents()).toHaveLength(0);
+    tracker.disconnect();
     vi.advanceTimersByTime(30_000);
-    expect(engaged()).toHaveLength(1);
+    expect(engagementEvents()).toHaveLength(0);
   });
 
   it("reports the article placement without sending the destination query", () => {

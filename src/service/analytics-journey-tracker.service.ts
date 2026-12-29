@@ -2,6 +2,9 @@ import type {AnalyticsContent, AnalyticsFormName} from "@app/events/analytics.ev
 import {getAnalyticsContent} from "@app/utils/analytics-page.utils.ts";
 import {publishAnalyticsEvent} from "@app/utils/analytics.utils.ts";
 
+const ENGAGEMENT_DURATION_MS = 30_000;
+const DEPTH_MILESTONES = [25, 50, 75, 100] as const;
+
 /**
  * Measures shared journeys without collecting input values or arbitrary link URLs.
  * Bootstrap owns one instance; route hooks reset deduplication and disconnect releases
@@ -10,7 +13,8 @@ import {publishAnalyticsEvent} from "@app/utils/analytics.utils.ts";
 export class AnalyticsJourneyTracker {
   private controller: AbortController | null = null;
   private mutationObserver: MutationObserver | null = null;
-  private engagementTimer: number | null = null;
+  /** A replacement Markdown node must earn its own uninterrupted interval. */
+  private pendingEngagement?: {body: HTMLElement; timer: number};
   private engaged = false;
   private frame: number | null = null;
   private article?: AnalyticsContent;
@@ -116,28 +120,40 @@ export class AnalyticsJourneyTracker {
     return null;
   }
 
+  /** Hidden tabs can suspend animation frames, so cancel immediately. */
   private readonly onVisibilityChange = (): void => {
-    if (document.hidden) this.cancelEngagement();
-    this.scheduleProgress();
+    if (document.visibilityState === "hidden") this.cancelEngagement();
+    else this.scheduleProgress();
   };
 
+  /** Discard partial time whenever the visible body or route changes. */
   private cancelEngagement(): void {
-    if (this.engagementTimer !== null) window.clearTimeout(this.engagementTimer);
-    this.engagementTimer = null;
+    if (!this.pendingEngagement) return;
+    window.clearTimeout(this.pendingEngagement.timer);
+    this.pendingEngagement = undefined;
   }
 
-  /** Recheck geometry at expiry in case the browser delayed a scroll frame. */
-  private measureEngagement(article: AnalyticsContent, content: HTMLElement, visible: boolean): void {
-    if (!visible) return this.cancelEngagement();
-    if (this.engaged || this.engagementTimer !== null) return;
-    this.engagementTimer = window.setTimeout(() => {
-      this.engagementTimer = null;
-      if (document.hidden || location.pathname !== this.pagePath || !content.isConnected) return;
-      const bounds = content.getBoundingClientRect();
-      if (bounds.bottom <= 0 || bounds.top >= window.innerHeight || content.closest('[aria-busy="true"]')) return;
+  /** Use the same readiness checks on each frame and at timer expiry. */
+  private articleBounds(body: HTMLElement): DOMRect | undefined {
+    if (document.visibilityState === "hidden" || window.location.pathname !== this.pagePath || !body.isConnected) return;
+    if (body.closest('[aria-busy="true"]') || !body.querySelector("p, h2, pre, ul")) return;
+    const bounds = body.getBoundingClientRect();
+    if (bounds.height > 0 && bounds.top < window.innerHeight) return bounds;
+  }
+
+  /** Schedule once per visible body. Recheck after delayed scroll and layout updates. */
+  private startEngagement(article: AnalyticsContent, body: HTMLElement): void {
+    if (this.engaged || this.pendingEngagement?.body === body) return;
+    this.cancelEngagement();
+    const timer = window.setTimeout(() => {
+      this.pendingEngagement = undefined;
+      const bounds = this.articleBounds(body);
+      if (!bounds || bounds.bottom <= 0) return;
+
       this.engaged = true;
       publishAnalyticsEvent({eventName: "content_engaged", params: article});
-    }, 30_000);
+    }, ENGAGEMENT_DURATION_MS);
+    this.pendingEngagement = {body, timer};
   }
 
   /** Coalesces scroll, rendering, and visibility changes into one geometry read per frame. */
@@ -149,18 +165,22 @@ export class AnalyticsJourneyTracker {
     });
   };
 
-  /** Emits bounded viewport-depth milestones only for visible, fully rendered article bodies. */
+  /** Scrolling past a body completes depth, but stops its visible-time interval. */
   private trackProgress(): void {
-    if (document.visibilityState === "hidden" || window.location.pathname !== this.pagePath) return;
     const article = this.article;
     if (!article) return;
-    const content = document.querySelector<HTMLElement>(`.${article.kind}-markdown-content`);
-    if (!content || content.closest('[aria-busy="true"]') || !content.querySelector("p, h2, pre, ul")) return this.cancelEngagement();
-    const bounds = content.getBoundingClientRect();
-    this.measureEngagement(article, content, bounds.height > 0 && bounds.bottom > 0 && bounds.top < window.innerHeight);
-    if (bounds.height <= 0 || bounds.top >= window.innerHeight) return;
-    const percent = Math.min(100, Math.max(0, (window.innerHeight - bounds.top) / bounds.height * 100));
-    for (const milestone of [25, 50, 75, 100] as const) {
+    const body = document.querySelector<HTMLElement>(`.${article.kind}-markdown-content`);
+    const bounds = body && this.articleBounds(body);
+    if (!body || !bounds) {
+      this.cancelEngagement();
+      return;
+    }
+
+    if (bounds.bottom > 0) this.startEngagement(article, body);
+    else this.cancelEngagement();
+
+    const percent = (window.innerHeight - bounds.top) / bounds.height * 100;
+    for (const milestone of DEPTH_MILESTONES) {
       if (percent < milestone || this.milestones.has(milestone)) continue;
       this.milestones.add(milestone);
       publishAnalyticsEvent({eventName: "content_progress", params: {...article, percent: milestone}});
