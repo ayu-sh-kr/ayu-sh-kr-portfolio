@@ -3788,7 +3788,7 @@
           "name": "subscription-verify",
           "source": {
             "file": "./src/components/pages/subscription/subscription-verify/subscription-verify.component.ts",
-            "offset": 1005
+            "offset": 1074
           },
           "attributes": [],
           "js": {
