@@ -73,40 +73,6 @@
         document.documentElement.dataset.consentState = resolved ? "settled" : "pending";
       })();
     </script>
-    <!-- Google tag (gtag.js): the stub queues calls in dataLayer; the library loads after first paint. -->
-    <script>
-      if (["www.ayu-sh-kr.com", "ayu-sh-kr.com"].includes(location.hostname)) {
-        window.dataLayer = window.dataLayer || [];
-        const gtag = window.gtag = function () { window.dataLayer.push(arguments); };
-        gtag('js', new Date());
-        // Only known public placements may override acquisition. Never copy a raw query.
-        const query = new URLSearchParams(location.search);
-        const placements = new Map([
-          ['linkedin', 'social'], ['github', 'referral'], ['resume', 'pdf'], ['newsletter', 'email']
-        ]);
-        const source = query.get('utm_source');
-        const campaign = query.get('utm_campaign');
-        const attribution = placements.has(source) && ['portfolio_bio', 'portfolio_work', 'portfolio_contact'].includes(campaign)
-          ? { campaign_source: source, campaign_medium: placements.get(source), campaign_name: campaign }
-          : {};
-        // The router owns page views. Keep private verification links out of automatic events.
-        gtag('config', 'G-G8LHZYKN4P', {
-          ...attribution,
-          page_location: location.origin + location.pathname,
-          send_page_view: false,
-          client_storage: 'none',
-          allow_google_signals: false,
-          allow_ad_personalization_signals: false
-        });
-        // Load the tag after the page has loaded so it never competes with first paint.
-        addEventListener('load', () => {
-          const script = document.createElement('script');
-          script.async = true;
-          script.src = 'https://www.googletagmanager.com/gtag/js?id=G-G8LHZYKN4P';
-          document.head.appendChild(script);
-        }, { once: true });
-      }
-    </script>
   </head>
   <body>
     <consent-notice mode="notice"></consent-notice>

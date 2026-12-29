@@ -10,18 +10,6 @@ import type {AnalyticsPage} from "@app/events/analytics.events.ts";
 import {publishAnalyticsEvent} from "@app/utils/analytics.utils.ts";
 import {author, SITE_ORIGIN, website} from "./structured-data.utils.ts";
 
-type Gtag = (
-  command: string,
-  target: string | Date,
-  parameters?: Record<string, unknown>,
-) => void;
-
-declare global {
-  interface Window {
-    gtag?: Gtag;
-  }
-}
-
 /**
  * Resolve the active route once for Dota's canonical, sharing and structured data.
  * Search parameters and fragments represent view state, never separate documents.

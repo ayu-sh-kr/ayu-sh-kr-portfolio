@@ -12,6 +12,7 @@ import { Router, RouterService } from "@ayu-sh-kr/dota-wrap/router";
 import { ApplicationEventService } from "@ayu-sh-kr/dota-wrap/core";
 import { dotaHydration } from "@ayu-sh-kr/dota-wrap/ssr";
 import { libraryComponents } from "@app/configs/components.config.ts";
+import { initializeGoogleAnalytics } from "@app/service/google-analytics.ts";
 import { AnalyticsEventListener } from "@app/service/analytics-event.listener.ts";
 import { AnalyticsSectionTracker } from "@app/service/analytics-section-tracker.service.ts";
 import { AnalyticsJourneyTracker } from "@app/service/analytics-journey-tracker.service.ts";
@@ -53,6 +54,7 @@ const analyticsJourneyTracker = new AnalyticsJourneyTracker();
 DefaultApplicationEventListenerRegistry.setListener(applicationEventListener);
 new AnalyticsEventListener();
 if (!import.meta.env.SSR) {
+  initializeGoogleAnalytics();
   analyticsJourneyTracker.start();
   if (!customElements.get("archive-swipe")) customElements.define("archive-swipe", ArchiveSwipe);
 }
