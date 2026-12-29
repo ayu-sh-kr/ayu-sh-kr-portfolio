@@ -45,3 +45,16 @@ it("starts on a loaded page without forwarding unapproved campaigns or fragments
   expect(browser.dataLayer[1][2]).not.toHaveProperty("campaign_source");
   expect(JSON.stringify(browser.dataLayer)).not.toContain("secret");
 });
+
+it.each([
+  ["https://ayu-sh-kr.com/subscription/verify?t=secret&e=private#secret", "https://ayu-sh-kr.com"],
+  ["https://user:secret@example.org/private", "https://example.org"],
+  ["data:text/plain,secret", ""],
+  ["invalid", ""],
+  ["", ""],
+])("limits referrer %s to its web origin", (referrer, origin) => {
+  vi.spyOn(document, "referrer", "get").mockReturnValue(referrer);
+  const {browser} = bootstrap("https://ayu-sh-kr.com/");
+  expect(browser.dataLayer[1][2]).toHaveProperty("page_referrer", origin);
+  expect(JSON.stringify(browser.dataLayer)).not.toContain("secret");
+});

@@ -66,6 +66,9 @@ can supplement these reports where identity continuity is available.
 The new tracker never reads field contents. It sends only public content slugs,
 authored same-origin navigation paths, bounded categories, and depth milestones.
 The application listener strips query strings and fragments from `page_location`.
+Tag configuration limits `page_referrer` to the referring HTTP(S) origin so
+verification links cannot pass a private query into that field. Referrer
+reports therefore identify sites. Use `navigation_click` for internal paths.
 No new analytics storage or identity is introduced. Google-tag automatic or
 enhanced-measurement events are configured separately in the GA4 property;
 this code's URL handling applies to application-published events.

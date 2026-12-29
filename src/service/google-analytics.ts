@@ -20,6 +20,17 @@ export function analyticsLocation({origin, pathname}: Location): string {
   return origin + pathname;
 }
 
+/** Retain referral attribution without sharing paths, credentials or verification queries. */
+function referralOrigin(referrer: string): string {
+  if (!referrer) return "";
+  try {
+    const url = new URL(referrer);
+    return url.protocol === "https:" || url.protocol === "http:" ? url.origin : "";
+  } catch {
+    return "";
+  }
+}
+
 /** Only public placement labels may override attribution. Email links carry private tokens. */
 function campaignParameters(search: string) {
   const query = new URLSearchParams(search);
@@ -45,6 +56,7 @@ export function initializeGoogleAnalytics(): void {
   window.gtag("config", MEASUREMENT_ID, {
     ...campaignParameters(location.search),
     page_location: analyticsLocation(location),
+    page_referrer: referralOrigin(document.referrer),
     send_page_view: false,
     client_storage: "none",
     allow_google_signals: false,
