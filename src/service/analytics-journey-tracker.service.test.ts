@@ -54,10 +54,17 @@ describe("analytics journeys", () => {
     expect(publishAnalyticsEvent).toHaveBeenCalledTimes(2);
   });
 
-  it("coalesces invalid fields without collecting their names or values", () => {
+  it("coalesces invalid fields without collecting their names or values", async () => {
+    vi.useFakeTimers();
     document.getElementById("app")!.innerHTML = '<pricing-start-project><input><input></pricing-start-project>';
-    document.querySelectorAll("input").forEach((input) => input.dispatchEvent(new Event("invalid")));
+    const [first, second] = document.querySelectorAll("input");
+    first.dispatchEvent(new Event("invalid"));
+    await Promise.resolve();
+    second.dispatchEvent(new Event("invalid"));
     expect(publishAnalyticsEvent).toHaveBeenCalledExactlyOnceWith({eventName: "form_error", params: {form_name: "project_brief", reason: "validation"}});
+    vi.advanceTimersByTime(0);
+    first.dispatchEvent(new Event("invalid"));
+    expect(publishAnalyticsEvent).toHaveBeenCalledTimes(2);
   });
 
   it("tracks chrome navigation and Dispatch discovery without URL tokens", () => {

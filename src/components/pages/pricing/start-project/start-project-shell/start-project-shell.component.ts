@@ -229,10 +229,7 @@ export class PricingStartProjectComponent extends BaseElement {
     }
 
     event.preventDefault();
-    if (this.isSubmitting || !form.checkValidity()) {
-      if (!form.checkValidity()) {
-        form.reportValidity();
-      }
+    if (this.isSubmitting || !form.reportValidity()) {
       return;
     }
 

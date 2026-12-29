@@ -95,7 +95,8 @@ export class AnalyticsJourneyTracker {
     if (!form || this.invalidForms.has(form)) return;
     this.invalidForms.add(form);
     publishAnalyticsEvent({eventName: "form_error", params: {form_name: form, reason: "validation"}});
-    queueMicrotask(() => this.invalidForms.delete(form));
+    // Native validation can run microtasks between invalid events for sibling fields.
+    window.setTimeout(() => this.invalidForms.delete(form), 0);
   };
 
   /** Tracks shared chrome and Dispatch discovery using same-origin paths only. */
