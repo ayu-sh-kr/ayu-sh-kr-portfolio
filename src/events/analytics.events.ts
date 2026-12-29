@@ -55,35 +55,40 @@ export type AnalyticsPage =
  * publishes one event per route and section after the element enters the
  * viewport, keeping scroll noise out of the analytics stream.
  */
-export type AnalyticsSection =
-  | "migration_help_inline"
-  | "news_feed"
-  | "news_subscription"
-  | "coffee_order"
-  | "support_help"
-  | "project_brief"
-  | "home_hero"
-  | "home_journey"
-  | "home_work"
-  | "home_speaking"
-  | "home_skills"
-  | "home_services"
-  | "home_contact"
-  | "pricing_hero"
-  | "pricing_offering"
-  | "blog_featured"
-  | "blog_archive"
-  | "blog_subscription"
-  | "blog_article"
-  | "showcase_hero"
-  | "showcase_projects"
-  | "showcase_support"
-  | "showcase_article"
-  | "pricing_estimator"
-  | "pricing_faq"
-  | "pricing_contact"
-  | "terms_document"
-  | "privacy_document";
+const ANALYTICS_SECTIONS = [
+  "migration_help_inline",
+  "news_feed",
+  "news_subscription",
+  "coffee_order",
+  "support_help",
+  "project_brief",
+  "home_hero",
+  "home_journey",
+  "home_work",
+  "home_speaking",
+  "home_skills",
+  "home_services",
+  "home_contact",
+  "pricing_hero",
+  "pricing_offering",
+  "blog_featured",
+  "blog_archive",
+  "blog_subscription",
+  "blog_article",
+  "blog_article_related",
+  "blog_article_coffee",
+  "showcase_hero",
+  "showcase_projects",
+  "showcase_support",
+  "showcase_article",
+  "pricing_estimator",
+  "pricing_contact",
+  "pricing_faq",
+  "terms_document",
+  "privacy_document",
+] as const;
+
+export type AnalyticsSection = typeof ANALYTICS_SECTIONS[number];
 
 /** Blog or showcase content opened from a listing or related navigation. */
 export type AnalyticsProjectKind = "blog" | "showcase";
@@ -336,37 +341,6 @@ export type AnalyticsTrackEvent =
         form_name: AnalyticsFormName;
       };
     };
-
-const ANALYTICS_SECTIONS: readonly AnalyticsSection[] = [
-  "migration_help_inline",
-  "news_feed",
-  "news_subscription",
-  "coffee_order",
-  "support_help",
-  "project_brief",
-  "home_hero",
-  "home_journey",
-  "home_work",
-  "home_speaking",
-  "home_skills",
-  "home_services",
-  "home_contact",
-  "pricing_hero",
-  "pricing_offering",
-  "blog_featured",
-  "blog_archive",
-  "blog_subscription",
-  "blog_article",
-  "showcase_hero",
-  "showcase_projects",
-  "showcase_support",
-  "showcase_article",
-  "pricing_estimator",
-  "pricing_contact",
-  "pricing_faq",
-  "terms_document",
-  "privacy_document",
-];
 
 /** Accepts only section names that the analytics tracker is allowed to publish. */
 export const isAnalyticsSection = (value: string | undefined): value is AnalyticsSection =>
