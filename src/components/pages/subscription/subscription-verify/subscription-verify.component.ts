@@ -28,7 +28,6 @@ export class SubscriptionVerifyComponent extends BaseElement {
   private retryError = "";
   private verificationPending = false;
   private resendPending = false;
-  private requestStarted = 0;
   private readonly subscriptionService = new SubscriptionService();
 
   constructor() {
@@ -49,7 +48,6 @@ export class SubscriptionVerifyComponent extends BaseElement {
     this.email = params.get("e") || params.get("email") || "";
     this.resendEmail = this.email;
     markSubscriptionNoIndex();
-    this.updateHTML();
     void this.verify();
   }
 
@@ -61,7 +59,6 @@ export class SubscriptionVerifyComponent extends BaseElement {
    */
   @BindEvent({ event: "click", id: "#subscription-retry" })
   retry(): void {
-    if (this.verificationPending) return;
     void this.verify();
   }
 
@@ -99,6 +96,7 @@ export class SubscriptionVerifyComponent extends BaseElement {
    * page. Failure stores retry guidance before publishing `failed`.
    */
   private async verify(): Promise<void> {
+    if (this.verificationPending) return;
     if (!this.token) {
       this.publish("expired");
       return;
@@ -107,23 +105,21 @@ export class SubscriptionVerifyComponent extends BaseElement {
     this.retryError = "";
     this.verificationPending = true;
     this.publish("working");
-    this.requestStarted = Date.now();
-
+    const startedAt = Date.now();
+    let outcome: SubscriptionVerifyState;
     try {
       const response = await this.subscriptionService.confirm(this.token);
-      await this.waitForFloor();
-      const outcome = this.resolveResponse(response);
-      this.publish(outcome);
-      if (outcome === "verified") {
-        publishAnalyticsEvent({eventName: "subscription_confirmed", params: {form_name: "blog_subscription"}});
-      }
+      outcome = this.resolveResponse(response);
     } catch {
-      await this.waitForFloor();
       this.retryError = content.states.failed.retryError;
-      this.publish("failed");
-    } finally {
-      this.verificationPending = false;
-      this.updateHTML();
+      outcome = "failed";
+    }
+
+    await this.waitForFloor(startedAt);
+    this.verificationPending = false;
+    this.publish(outcome);
+    if (outcome === "verified") {
+      publishAnalyticsEvent({eventName: "subscription_confirmed", params: {form_name: "blog_subscription"}});
     }
   }
 
@@ -166,11 +162,10 @@ export class SubscriptionVerifyComponent extends BaseElement {
   /**
    * Delays completion until the verification card has been visible for `FLOOR`.
    *
-   * It is called by both success and failure branches, making the route's timing
-   * contract independent of backend latency.
+   * Both outcomes use the same minimum display time, measured from the current request.
    */
-  private async waitForFloor(): Promise<void> {
-    const remaining = Math.max(0, FLOOR - (Date.now() - this.requestStarted));
+  private async waitForFloor(startedAt: number): Promise<void> {
+    const remaining = Math.max(0, FLOOR - (Date.now() - startedAt));
     if (remaining) await new Promise((resolve) => window.setTimeout(resolve, remaining));
   }
 
