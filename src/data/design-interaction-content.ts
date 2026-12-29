@@ -38,6 +38,7 @@ export interface InteractionVerb {
 /** Authored source for the `/design-interaction` interaction grammar route. */
 export const designInteractionContent = {
   seo: {
+    jsonLd: {"@type": "WebPage", about: {"@type": "Thing", name: "Pointer, keyboard and motion behaviour"}},
     title: "Interaction design grammar | ayu-sh-kr",
     description: "A live dictionary of the portfolio's interaction triggers, motion verbs, feedback, and accessibility contracts.",
     keywords: ["design system", "interaction design", "motion", "accessibility", "Dota Web"],

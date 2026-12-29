@@ -84,8 +84,9 @@ export class ShowcaseCardDeckComponent extends BaseElement {
     const content = showcaseCardDeckContent;
     return html`<section
       class="showcase-deck layout-section"
-      aria-label="${content.sectionLabel}"
+      aria-labelledby="showcase-deck-title"
     >
+      <h1 id="showcase-deck-title" class="sr-only">${content.sectionLabel}</h1>
       <div class="showcase-deck__stage layout-content">
         <div
           class="showcase-deck__stack"

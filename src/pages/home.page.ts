@@ -1,3 +1,4 @@
+import {author} from "@app/utils/structured-data.utils.ts";
 import {TemplateResult, html} from "@ayu-sh-kr/dota-wrap/rendering";
 import { Component, DotaPageElement, SEO } from "@ayu-sh-kr/dota-wrap/core";
 import { Route } from "@ayu-sh-kr/dota-wrap/router";
@@ -22,7 +23,7 @@ export class HomePage extends DotaPageElement {
 
   /** Returns home-page SEO authored in `portfolioContent.seo`. */
   get seo(): SEO {
-    return toSEO(portfolioContent.seo);
+    return toSEO({...portfolioContent.seo, jsonLd: {"@type": "WebPage", about: author}});
   }
 
   /** Renders the home shell and its composed sections. */

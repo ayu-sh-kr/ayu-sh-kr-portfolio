@@ -201,7 +201,7 @@ export class ShowcaseViewComponent extends BaseElement {
           year="${project.year}"
           status="${formatStatus(project.status)}"
           title="${project.title}"
-          tagline="${project.tagline}"
+          summary="${project.summary}"
           stack="${project.stack.join("|")}"
         >
         </showcase-article-header>

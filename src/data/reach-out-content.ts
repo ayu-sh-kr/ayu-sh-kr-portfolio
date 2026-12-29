@@ -9,6 +9,7 @@ import type { PageSeoContent } from "@app/data/seo-content.ts";
  */
 export const reachOutContent = {
   seo: {
+    jsonLd: {"@type": "ContactPage"},
     title: "Reach out — Ayush Kumar Jaiswal",
     description: "A short introduction to starting a website, web product, dashboard, event-flow, Meta integration, AI, or platform engagement with Ayush Kumar Jaiswal.",
     keywords: ["Ayush Kumar Jaiswal", "website developer", "web application developer", "Meta app integration", "technology consultant", "project inquiry"],

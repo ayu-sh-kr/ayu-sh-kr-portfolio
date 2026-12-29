@@ -1,5 +1,6 @@
 import {siteIdentity} from "@app/data/portfolio-content.ts";
-import type {BlogPost} from "@app/configs/blogs.config.ts";
+import {articleTopics, collection} from "@app/utils/structured-data.utils.ts";
+import {type BlogPost, getBlogPath, getBlogPostsForIndex, labelForCategory} from "@app/configs/blogs.config.ts";
 import type {PageSeoContent} from "@app/data/seo-content.ts";
 
 /**
@@ -123,13 +124,21 @@ const blogIndexKeywords = [siteIdentity.name, siteIdentity.fullName, "Product En
  * Route classes only resolve the current slug and adapt the returned data to the
  * page SEO contract.
  */
-export const getBlogSeo = (post?: Pick<BlogPost, "header" | "description" | "keywords">): PageSeoContent => {
+export const getBlogSeo = (post?: BlogPost): PageSeoContent => {
   const title = post ? `${post.header} — ${siteIdentity.domain}` : `Technology writing — ${siteIdentity.domain}`;
   const description = post?.description ?? "Articles on web products, backend engineering, cloud infrastructure, and operating production systems.";
 
   return {
     title,
     description,
+    jsonLd: post ? {
+      "@type": "BlogPosting",
+      headline: post.header,
+      datePublished: post.date,
+      dateModified: post.updated ?? post.date,
+      articleSection: labelForCategory(post.category),
+      ...articleTopics(post.jsonLd),
+    } : collection(getBlogPostsForIndex().map(item => ({name: item.header, path: getBlogPath(item.slug)}))),
     keywords: post ? [...post.keywords] : [...blogIndexKeywords],
     ogTitle: title,
     ogDescription: description,

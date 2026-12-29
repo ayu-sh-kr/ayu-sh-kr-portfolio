@@ -1,3 +1,5 @@
+import {articleTopics, collection, type ArticleTopics} from "../utils/structured-data.utils.ts";
+import {archiveSlice} from "../utils/archive-page.utils.ts";
 import {newsContent} from "../data/news-content.ts";
 import {siteIdentity} from "../data/portfolio-content.ts";
 import type {PageSeoContent} from "../data/seo-content.ts";
@@ -29,6 +31,8 @@ export type NewsReference = {
  * source available to every news surface without duplicating route metadata.
  */
 export type NewsNote = {
+  /** Classify the piece by its reporting, analysis or technical focus. */
+  jsonLd: ArticleTopics & {type: "NewsArticle" | "Article" | "TechArticle" | "OpinionNewsArticle"};
   /** Stable path segment used by `/news/:slug`. */
   slug: string;
   /** ISO publication date used for ordering and machine-readable time elements. */
@@ -69,6 +73,7 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
 export const newsNotes: readonly NewsNote[] = [
   {
     slug: "waxos-webassembly-kernel",
+    jsonLd: {type: "NewsArticle", subjects: ["Waxos", "WebAssembly", "QEMU"]},
     date: "2026-12-29",
     title: "Waxos now runs its WebAssembly kernel in a browser",
     summary: "Waxos builds its kernel from source each time the page loads. Its developer says the OS can now run Doom and the NetSurf browser from its new package repository.",
@@ -80,6 +85,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "openhawk-self-hosted-posthog-alternative",
+    jsonLd: {type: "NewsArticle", subjects: ["OpenHawk", "PostHog", "Cloudflare"], image: "/news/assets/openhawk-self-hosted-posthog-alternative/dashboard.png"},
     date: "2026-12-29",
     title: "OpenHawk is a self-hosted PostHog alternative for Cloudflare",
     summary: "OpenHawk works with PostHog SDKs for analytics, session replay and error tracking. How does its $14 monthly estimate compare with PostHog Cloud?",
@@ -91,6 +97,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "clangwerk-incremental-cpp-builds",
+    jsonLd: {type: "NewsArticle", subjects: ["Clangwerk", "Incremental C++ compilation"]},
     date: "2026-12-28",
     title: "Clangwerk can rebuild a C++ program one function at a time",
     summary: "In the author’s RocksDB tests on Linux, Clangwerk cut a full debug build from 31.8 to 3.07 seconds. A single function edit took 140–340 ms to rebuild and link.",
@@ -102,6 +109,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "lexe-0-1-21-javascript-startup-snapshots",
+    jsonLd: {type: "NewsArticle", subjects: ["Lexe", "QuickJS startup snapshots"]},
     date: "2026-12-28",
     title: "Lexe 0.1.21 adds Node.js-style startup snapshots on QuickJS",
     summary: "Lexe can restore JavaScript state without rerunning the setup script. The Rust runtime also passed 311 previously failing Node.js compatibility checks on Linux arm64.",
@@ -113,6 +121,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "wholechip-fp8-training-apple-m6",
+    jsonLd: {type: "NewsArticle", subjects: ["WholeChip", "FP8 training"]},
     date: "2026-12-27",
     title: "WholeChip brings FP8 training to small language models on Apple M6",
     summary: "On a 16 GB Mac mini, Ravenscar AI reports 2.09–2.40× the training throughput of compiled MLX in BF16 across three Stories110M batch sizes.",
@@ -124,6 +133,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "kite-kafka-cli-benchmark",
+    jsonLd: {type: "TechArticle", subjects: ["Kite", "kcat", "Java native compilation"], image: "/news/assets/kite-kafka-cli-benchmark/million-throughput.svg"},
     date: "2026-12-27",
     title: "Kafka CLI benchmark: Kite vs kcat, Java AOT and Native Image",
     summary: "A million-record Kafka CLI benchmark on Apple M4: Kite, kcat and three phases of Java optimization, from the console to buffered JVM AOT and GraalVM Native Image.",
@@ -135,6 +145,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "undroid-run-android-apks-in-browser",
+    jsonLd: {type: "NewsArticle", subjects: ["Undroid", "Android APK testing"]},
     date: "2026-12-27",
     title: "Undroid lets you test Android APKs locally in a browser",
     summary: "Undroid boots Android 17 in Chrome and opens an app from a shared APK link. Each session reserves 2 GiB of RAM and runs without Google Play services.",
@@ -146,6 +157,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "freenet-1-0-decentralized-web-apps",
+    jsonLd: {type: "NewsArticle", subjects: ["Freenet 1.0"], image: "/news/assets/freenet-1-0-decentralized-web-apps/peer-state-sync.svg"},
     date: "2026-12-26",
     title: "Freenet 1.0 moves decentralized web apps out of alpha",
     summary: "Freenet 1.0 commits to backward compatibility for decentralized apps. User-operated peers host application state and validate updates with WebAssembly contracts, without a central server or blockchain.",
@@ -157,6 +169,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "tailnative-go-macos-tailwind",
+    jsonLd: {type: "Article", subjects: ["TailNative", "Tailwind CSS"]},
     date: "2026-12-26",
     title: "TailNative brings Tailwind to native macOS apps written in Go",
     summary: "TailNative turns HTML and Tailwind utility classes into AppKit controls without a WebView. Its author’s Apple M4 benchmark measured 18 MiB of memory footprint for a small Go app.",
@@ -168,6 +181,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "swift-native-android-fabric",
+    jsonLd: {type: "Article", subjects: ["Swift Native", "React Native Fabric"], image: "/news/assets/swift-native-android-fabric/swift-fabric-rendering.svg"},
     date: "2026-12-25",
     title: "Swift Native brings Swift to Android with React Native’s Fabric renderer",
     summary: "Swift Native uses SwiftUI-style views, a compiled Swift engine and React Native’s Fabric renderer to share mobile screens across iOS and Android, with state-preserving hot reload.",
@@ -179,6 +193,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "dockyard-rust-docker-dashboard",
+    jsonLd: {type: "NewsArticle", subjects: ["Dockyard", "Docker"]},
     date: "2026-12-25",
     title: "Dockyard 0.3.0 brings a lightweight Rust dashboard to Docker",
     summary: "Built with Rust and GPUI, Dockyard switches between container engines and migrates local data. Its author measured 93 MB of dashboard memory and a 0.52-second window startup on an Apple M5.",
@@ -190,6 +205,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "strom-kotlin-coroutine-dag-pipelines",
+    jsonLd: {type: "TechArticle", subjects: ["Strom", "Kotlin coroutines"], image: "/news/assets/strom-kotlin-coroutine-dag-pipelines/catalog-pipeline.svg"},
     date: "2026-12-24",
     title: "Strom runs Kotlin coroutine pipelines with batching and backpressure",
     summary: "Strom connects typed Kotlin coroutine stages in a DAG, with independent worker counts and batch sizes, bounded queues for backpressure, and Micrometer metrics for bottlenecks.",
@@ -201,6 +217,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "str-x86-64-simd-libc-memory-functions",
+    jsonLd: {type: "TechArticle", subjects: ["str", "x86-64 string functions"]},
     date: "2026-12-24",
     title: "str tunes memcpy and libc string functions for each x86-64 CPU",
     summary: "str compiles 26 x86-64 string and memory routines with its own SIMD language, then uses measurements from 58 CPUs to choose kernels and buffer-size thresholds at startup.",
@@ -212,6 +229,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "backtape-native-compiler-source-recovery",
+    jsonLd: {type: "NewsArticle", subjects: ["BackTape"]},
     date: "2026-12-24",
     title: "BackTape compiles native programs that retain their original source",
     summary: "BackTape embeds source in native binaries for exact recovery, manages memory with rewind blocks and reports fast builds without relying on LLVM.",
@@ -223,6 +241,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "chronon-live-python-native-profiler",
+    jsonLd: {type: "NewsArticle", subjects: ["Chronon", "Python profiling"], image: "/news/assets/chronon-live-python-native-profiler/hybrid-stack-teardown.svg"},
     date: "2026-12-23",
     title: "HRT open-sources Chronon, a profiler for live Python and native code",
     summary: "Chronon reconstructs hybrid Python and native call stacks, follows worker processes and streams profiles to Grafana Pyroscope without requiring application restarts.",
@@ -234,6 +253,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "paraph-self-hosted-markdown-editor",
+    jsonLd: {type: "NewsArticle", subjects: ["Paraph", "Markdown editing"]},
     date: "2026-12-23",
     title: "Paraph brings tracked changes to self-hosted Markdown editing",
     summary: "Paraph combines live Markdown co-editing, version-specific approvals and MCP access that lets AI agents propose changes without rewriting accepted text.",
@@ -245,6 +265,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "lone-lisp-linux-pid-1-init",
+    jsonLd: {type: "TechArticle", subjects: ["Lone Lisp", "Linux PID 1"], image: "/news/assets/lone-lisp-linux-pid-1-init/boot-architecture.svg"},
     date: "2026-12-23",
     title: "Lone Lisp now runs as Linux PID 1 without libc",
     summary: "The freestanding Lisp interpreter boots as Linux init in QEMU, mounts procfs and sysfs, and reaps a child process through direct system calls.",
@@ -256,6 +277,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "truediff-dependency-update-review",
+    jsonLd: {type: "NewsArticle", subjects: ["Truediff", "Dependency updates"]},
     date: "2026-12-23",
     title: "Truediff helps AI agents review dependency updates",
     summary: "Truediff collects code changes across Maven, npm and pinned Python dependencies so your coding agent can check how an update affects your app.",
@@ -267,6 +289,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "nginr-rust-reverse-proxy-http-fast-path",
+    jsonLd: {type: "NewsArticle", subjects: ["Nginr"]},
     date: "2026-12-22",
     title: "Nginr 0.1.1 brings per-core workers to its Rust reverse proxy",
     summary: "Nginr’s new HTTP fast path handles simple proxy routes and static files. The maintainer reports 309,000 proxy requests per second versus 245,000 for nginx.",
@@ -278,6 +301,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "alef-1-rust-language-bindings",
+    jsonLd: {type: "NewsArticle", subjects: ["Alef", "Rust bindings"]},
     date: "2026-12-22",
     title: "Alef 1.0 generates Rust bindings for Python, Java and Kotlin",
     summary: "Xberg’s Alef generates packages and tests for 18 targets, including Node.js and WebAssembly. Kotlin gets separate packages for the JVM and Android.",
@@ -289,6 +313,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "tokrim-1-14-playwright-android-gradle",
+    jsonLd: {type: "NewsArticle", subjects: ["Tokrim", "Playwright", "Gradle"]},
     date: "2026-12-22",
     title: "Tokrim 1.14 trims Playwright and Gradle logs for AI agents",
     summary: "Tokrim cuts routine Android build output and keeps Playwright failures visible to coding agents. Explicit JSON and JUnit reporter flags bypass filtering.",
@@ -300,6 +325,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "mesm-tts-heart-v4-browser-speech",
+    jsonLd: {type: "NewsArticle", subjects: ["Mesm TTS"]},
     date: "2026-12-22",
     title: "Mesm TTS shrinks browser text-to-speech to 0.74 MB",
     summary: "Heart v4 runs on one CPU thread without a server or GPU. The 0.74 MB download includes the English voice, a WebAssembly engine and pronunciation software.",
@@ -311,6 +337,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "hyvector-browser-svg-editor",
+    jsonLd: {type: "NewsArticle", subjects: ["Hyvector"]},
     date: "2026-12-22",
     title: "Hyvector launches a free SVG editor that runs in your browser",
     summary: "Jan Bösenberg built Hyvector to edit complex drawings locally. Its SVG files keep variable-width strokes editable and open in other apps.",
@@ -322,6 +349,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "perplexity-search-api-fast-vs-exa-parallel",
+    jsonLd: {type: "NewsArticle", subjects: ["Perplexity Search API"]},
     date: "2026-12-22",
     title: "Perplexity Search API gets faster at $1 per 1,000 requests",
     summary: "Perplexity returned results faster than Exa Lite and Parallel Fast in its tests. In Vals AI’s research tasks, Claude finished sooner with Parallel.",
@@ -333,6 +361,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "temporal-1-0-rust-zoneddatetime",
+    jsonLd: {type: "NewsArticle", subjects: ["Temporal 1.0", "ZonedDateTime"]},
     date: "2026-12-21",
     title: "Rust’s Temporal 1.0 fixes a daylight saving bug in ZonedDateTime",
     summary: "The Rust library behind JavaScript’s Temporal API in Chrome and Node.js moves from temporal_rs to temporal. Reading several fields now takes one conversion.",
@@ -344,6 +373,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "pristine-sdk-openapi-stainless",
+    jsonLd: {type: "NewsArticle", subjects: ["Pristine SDK", "Stainless"]},
     date: "2026-12-21",
     title: "Isaacus releases Pristine SDK as a local alternative to Stainless",
     summary: "Pristine reads existing Stainless configurations and generates Python and TypeScript clients from OpenAPI. Isaacus switched both of its own SDKs on launch day.",
@@ -355,6 +385,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "seeitfail-mutation-testing",
+    jsonLd: {type: "NewsArticle", subjects: ["seeitfail"]},
     date: "2026-12-21",
     title: "seeitfail checks whether the right test catches a bug",
     summary: "The open-source CLI reintroduces a bug you choose and looks for the failure you expect. Two passing refund tests show why the distinction matters.",
@@ -366,6 +397,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "kirinki-110m-offline-iphone-dictation",
+    jsonLd: {type: "NewsArticle", subjects: ["Kirinki-110M"]},
     date: "2026-12-20",
     title: "Kirinki-110M cleans up iPhone dictation without an LLM",
     summary: "Feanor Labs released a 74 MB download for offline English dictation. Its editor took 1.3 ms on an iPhone 15 Pro to remove fillers and false starts.",
@@ -377,6 +409,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "tinkerbench-ai-agent-fine-tuning",
+    jsonLd: {type: "NewsArticle", subjects: ["TinkerBench"]},
     date: "2026-12-19",
     title: "TinkerBench tests how well AI agents fine-tune models",
     summary: "Thinking Machines Lab made 10 of the 20 tasks public. In its SVG test, fine-tuning Inkling 2 Mini improved image quality and cut the cost per pass from $6.23 to $0.34.",
@@ -388,6 +421,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "nvidia-nemotron-cascade-3-coding-agents",
+    jsonLd: {type: "NewsArticle", subjects: ["Nemotron-Labs Cascade-3"]},
     date: "2026-12-19",
     title: "NVIDIA releases Nemotron-Labs Cascade-3 for coding agents",
     summary: "Developers can run the 30B model with OpenCode or Claude Code. NVIDIA reports an 85.3% pass rate on Terminal-Bench 2.1 and 18.5% on the tougher 4.1 suite.",
@@ -399,6 +433,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "zoxy-zig-reverse-proxy",
+    jsonLd: {type: "TechArticle", subjects: ["Zoxy", "Reverse proxy load balancing"]},
     date: "2026-12-18",
     title: "How Zoxy routes traffic when a backend slows down",
     summary: "The Zig reverse proxy uses the number of active requests to balance traffic. In a separate round-robin benchmark, it sustained 20,900 requests per second on one core.",
@@ -410,6 +445,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "openspans-ai-agent-traces",
+    jsonLd: {type: "NewsArticle", subjects: ["OpenSpans", "AI trace redaction"]},
     date: "2026-12-17",
     title: "OpenSpans 1.0 adds per-destination prompt redaction for AI traces",
     summary: "Teams can archive full OpenTelemetry traces in Amazon S3 while sending Datadog timing and token counts without the conversation.",
@@ -421,6 +457,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "ai-model-launches-gemini-live-duplex-muse-hydra",
+    jsonLd: {type: "NewsArticle", subjects: ["Gemini Live Duplex 1", "Muse Video 2"]},
     date: "2026-12-17",
     title: "Google previews Gemini Live Duplex 1 as Meta unveils Muse Video 2",
     summary: "Gemini can listen while speaking, Muse generates video with sound and Perplexity’s Hydra 1 Flash splits web research across agents.",
@@ -432,6 +469,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "caramel-2-local-text-to-speech",
+    jsonLd: {type: "NewsArticle", subjects: ["Caramel-2", "Offline speech synthesis"]},
     date: "2026-12-16",
     title: "Cloudy releases Caramel-2 for offline text-to-speech on Apple Silicon",
     summary: "The open-source model voices both sides of a scripted phone call. In Cloudy’s demo, it adds a laugh that the script never mentions.",
@@ -443,6 +481,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "amda-cuda-binaries-amd-gpus",
+    jsonLd: {type: "TechArticle", subjects: ["AMDA", "llama.cpp", "AMD MI300X"]},
     date: "2026-12-16",
     title: "AMDA runs the CUDA build of llama.cpp on AMD’s MI300X without ROCm",
     summary: "The maintainer ran the unmodified executable on an Instinct GPU. Early Radeon tests produced mixed results, including a working Mini-LLM demo on Strix Halo.",
@@ -454,6 +493,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "ocelot-systems-language-concurrency",
+    jsonLd: {type: "NewsArticle", subjects: ["Ocelot"]},
     date: "2026-12-16",
     title: "Ocelot debuts with compiler checks for deadlocks and conflicting writes",
     summary: "The open-source systems language uses typed channels for communication. Its compiler can trace how a group of tasks ends up waiting indefinitely.",
@@ -465,6 +505,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "openai-skydive-vs-freefall",
+    jsonLd: {type: "NewsArticle", subjects: ["Freefall", "OpenAI Skydive"]},
     date: "2026-12-15",
     title: "Freefall joins a wave of open-source alternatives to OpenAI Skydive",
     summary: "Freefall lets Mac users choose a model for desktop control. Opensky and localdive also support Windows and Linux, with offline voice available in localdive.",
@@ -476,6 +517,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "pomarlang-fast-native-builds",
+    jsonLd: {type: "NewsArticle", subjects: ["Pomar 0.1"]},
     date: "2026-12-15",
     title: "Pomar 0.1 launches with explicit mutation checks at the call site",
     summary: "The first pomarlang release ships a native compiler for Linux, macOS and Windows. Calls that change an array in place require an explicit mut marker.",
@@ -487,6 +529,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "nxa-rust-coding-agent",
+    jsonLd: {type: "NewsArticle", subjects: ["Nxa"], image: "/news/assets/nxa-rust-coding-agent/runtime.svg"},
     date: "2026-12-15",
     title: "Nxa beta preserves chat history across local and Docker sessions",
     summary: "The Rust coding agent now shares one project list across both environments. Switching restores saved conversations without rerunning earlier commands.",
@@ -498,6 +541,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "pgsimcity-night-shift-postgresql-19",
+    jsonLd: {type: "NewsArticle", subjects: ["PGSimCity Night Shift", "PostgreSQL 19"]},
     date: "2026-12-14",
     title: "PGSimCity Night Shift puts players in charge of a PostgreSQL 19 upgrade",
     summary: "The browser game challenges players to keep a railway running through five incidents, including a SQL query that rejects all 10,000 tickets.",
@@ -509,6 +553,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "workpiece-python-cad-assembly-videos",
+    jsonLd: {type: "NewsArticle", subjects: ["Workpiece", "Python CAD"], image: "/news/assets/workpiece-python-cad-assembly-videos/engine-cutaway.webp"},
     date: "2026-12-14",
     title: "Workpiece turns Python CAD designs into step-by-step assembly videos",
     summary: "The open-source tool checks whether parts can move into position. In a model steam engine, a 60° crank turn clears the path for a 4 mm pin.",
@@ -520,6 +565,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "sqldiffer-database-schema-diff-migration-sql",
+    jsonLd: {type: "NewsArticle", subjects: ["sqldiffer 2.0"], image: "/news/assets/sqldiffer-database-schema-diff-migration-sql/schema-comparison.svg"},
     date: "2026-12-14",
     title: "sqldiffer 2.0 flags destructive migration SQL and schema drift in CI",
     summary: "The release warns when a migration could erase data. A PostgreSQL example shows how a schema diff can uncover a dropped column alongside an email limit change.",
@@ -531,6 +577,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "simanycity-openstreetmap-city-builder",
+    jsonLd: {type: "NewsArticle", subjects: ["SimAnyCity", "OpenStreetMap"]},
     date: "2026-12-13",
     title: "SimAnyCity turns OpenStreetMap neighbourhoods into playable cities",
     summary: "Players can load real streets and buildings in a browser. In Barcelona, the shape of a street corner affects which plots qualify for housing.",
@@ -542,6 +589,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "haraka-v4-durable-smtp-mail-suite",
+    jsonLd: {type: "NewsArticle", subjects: ["Haraka v4"], image: "/news/assets/haraka-v4-durable-smtp-mail-suite/smtp-acceptance.svg"},
     date: "2026-12-12",
     title: "Haraka v4 alpha syncs queued mail to disk before replying SMTP 250",
     summary: "The Node.js relay now syncs the message and its directory before acknowledging receipt. The maintainers measured the throughput cost of those writes.",
@@ -553,6 +601,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "fardesk-claude-code-remote-sessions",
+    jsonLd: {type: "NewsArticle", subjects: ["Fardesk", "Claude Code"], image: "/news/assets/fardesk-claude-code-remote-sessions/session-on-origin.svg"},
     date: "2026-12-12",
     title: "Fardesk brings remote Claude Code sessions to iPhone and iPad",
     summary: "Developers can answer prompts over Tailscale while Claude Code and the project files stay on the Mac or Linux host.",
@@ -564,6 +613,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "xolve-dazzle-ccbuild-cosmopolitan",
+    jsonLd: {type: "NewsArticle", subjects: ["Xolve", "Dazzle", "ccbuild", "Cosmopolitan Libc"], image: "/news/assets/xolve-dazzle-ccbuild-cosmopolitan/xolve-kernel-cache.svg"},
     date: "2026-12-11",
     title: "Xolve targets JVM startup as Dazzle 0.4 switches to C output",
     summary: "Xolve caches compiled query code, ccbuild generates Ninja build plans for C++ and Cosmopolitan Libc 5.0 improves SQLite file locking on Windows.",
@@ -574,6 +624,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "qeep-go-deep-learning",
+    jsonLd: {type: "Article", subjects: ["Qeep", "Go"], image: "/news/assets/qeep-go-deep-learning/training-and-inference.svg"},
     date: "2026-12-11",
     title: "Qeep trains neural networks in Go and saves their weights",
     summary: "See how Qeep trains an MNIST classifier in Go, reloads its saved weights for inference, and measures its accuracy.",
@@ -585,6 +636,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "wisp-coding-agent-session-handoff",
+    jsonLd: {type: "NewsArticle", subjects: ["Wisp", "Claude Code", "Codex"]},
     date: "2026-12-11",
     title: "Wisp moves Claude Code and Codex sessions between machines",
     summary: "Wisp 0.1.0 carries agent history and uncommitted Git edits to a paired host. See what resumes, what falls back to a transcript, and what stays behind.",
@@ -596,6 +648,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "gemini-work-coding-eyewear",
+    jsonLd: {type: "NewsArticle", subjects: ["Gemini", "Google Workspace"], image: "/news/assets/gemini-work-coding-eyewear/gmail-to-draft.svg"},
     date: "2026-12-10",
     title: "Google’s Gemini rollout reaches Workspace, coding tools, and smart glasses",
     summary: "See how Gemini drafts a Gmail reply using Drive, which coding tools qualify for the AI Ultra pilot, and where Gemini smart glasses launched.",
@@ -607,6 +660,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "sculta-headless-3d-modeling",
+    jsonLd: {type: "NewsArticle", subjects: ["Sculta"], image: "/news/assets/sculta-headless-3d-modeling/mounting-plate.png"},
     date: "2026-12-10",
     title: "Sculta turns short scripts into 3D meshes without opening Blender",
     summary: "Sculta uses Rust and WebAssembly to generate, check and export 3D parts. Follow a tested mounting plate and see what the Blender comparison measures.",
@@ -618,6 +672,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "k8s-now-kubernetes-in-browser",
+    jsonLd: {type: "TechArticle", subjects: ["k8s.now", "Kubernetes"]},
     date: "2026-12-09",
     title: "k8s.now runs a Kubernetes cluster inside a browser tab",
     summary: "The browser lab boots Linux with WebAssembly and runs a single K3s node. Here’s what you can test with a Deployment and where the browser sets the limits.",
@@ -629,6 +684,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "gelato-0-6-scoop-parallel-installs",
+    jsonLd: {type: "NewsArticle", subjects: ["Gelato", "Scoop"]},
     date: "2026-12-09",
     title: "Gelato 0.6 installs Scoop packages in parallel",
     summary: "Gelato can use your existing Scoop setup and install up to four independent apps at once. Here’s where the time goes, and what still has to wait.",
@@ -640,6 +696,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "openpencil-0-18-vue-figma-motion",
+    jsonLd: {type: "NewsArticle", subjects: ["OpenPencil", "Figma Motion"], image: "/news/assets/openpencil-0-18-vue-figma-motion/openpencil-padding.svg"},
     date: "2026-12-08",
     title: "OpenPencil 0.18 edits Figma Motion timelines and exports Vue components",
     summary: "How OpenPencil reads Figma files, lays out and draws their layers, and turns an editable Motion timeline into CSS, Vue or React code.",
@@ -651,6 +708,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "meta-muse-eu-velox-linux-foundation",
+    jsonLd: {type: "NewsArticle", subjects: ["Meta Muse", "Velox"], image: "/news/assets/meta-muse-eu-velox-linux-foundation/velox-query-execution.svg"},
     date: "2026-12-08",
     title: "Meta brings Muse to the EU and contributes Velox to the Linux Foundation",
     summary: "Meta’s AI agent reaches EU adults on the web, mobile and WhatsApp. Separately, the Linux Foundation plans a new home for the Velox query execution library.",
@@ -662,6 +720,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "camelrun-diagrid-durable-agent-execution",
+    jsonLd: {type: "TechArticle", subjects: ["camelRun", "Diagrid"]},
     date: "2026-12-07",
     title: "What happens when an AI agent stops mid-task? camelRun and Diagrid",
     summary: "camelRun brings sleeping agents back on Cloudflare, while Diagrid records completed steps on AWS AgentCore. Here’s what each approach means when a tool call is interrupted.",
@@ -673,6 +732,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "cloudflare-basin-sql-iceberg-metadata-cache",
+    jsonLd: {type: "NewsArticle", subjects: ["Cloudflare Basin SQL", "Apache Iceberg"]},
     date: "2026-12-08",
     title: "Cloudflare Basin SQL cuts Iceberg query latency by caching metadata",
     summary: "Cloudflare’s Basin SQL now validates and reuses Iceberg metadata before reading R2. Across successful queries in Cloudflare’s comparison, p95 fell from 10.5 seconds to 3.63 seconds.",
@@ -684,6 +744,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "sgx-coding-agent-project-memory",
+    jsonLd: {type: "NewsArticle", subjects: ["SGX", "Git"]},
     date: "2026-12-07",
     title: "SGX gives coding agents project memory that lives in Git",
     summary: "SGX stores code-specific decisions in Git and surfaces them in Claude Code and Codex. See how its local index, agent hooks and review queue fit together.",
@@ -695,6 +756,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "interoperable-context-openai-microsoft-notion",
+    jsonLd: {type: "NewsArticle", subjects: ["Portable AI agent context"]},
     date: "2026-12-08",
     title: "OpenAI, Microsoft, Notion and NVIDIA back portable AI agent context",
     summary: "Four companies want AI agents to work from the same documents, instructions and skills. Their existing cloud and workspace deals explain why.",
@@ -706,6 +768,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "rocket-new-anything-ai-app-builder-shutdowns",
+    jsonLd: {type: "TechArticle", subjects: ["Rocket.new", "Anything", "Hosting migration"]},
     date: "2026-12-06",
     title: "How to migrate your app before Rocket.new and Anything end hosting",
     summary: "Rocket.new hosting ends December 31, 2026. Anything hosting ends January 4, 2027. See what to export and which AI app builders can import your existing code.",
@@ -717,6 +780,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "glamscribe-browser-ocr-library-scans",
+    jsonLd: {type: "Article", subjects: ["GlamScribe"], image: "/news/assets/glamscribe-browser-ocr-library-scans/page-to-transcript.svg"},
     date: "2026-12-05",
     title: "GlamScribe lets volunteers turn library scans into searchable text",
     summary: "GlamScribe sends historical page images to volunteer browser tabs for OCR, then publishes reusable transcriptions alongside the original scans.",
@@ -728,6 +792,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "invokeai-7-workbench-portable-projects",
+    jsonLd: {type: "NewsArticle", subjects: ["InvokeAI 7"]},
     date: "2026-12-08",
     title: "InvokeAI 7 puts image generation and editing in one workbench",
     summary: "InvokeAI 7 saves the canvas, workflows and media as a project, exports it as an .invk file, and changes how existing v6 installations can upgrade.",
@@ -739,6 +804,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "airmind-junie-local-ai-memory",
+    jsonLd: {type: "TechArticle", subjects: ["AirMind", "Junie Local"], image: "/news/assets/airmind-junie-local-ai-memory/airmind-weight-placement.svg"},
     date: "2026-12-06",
     title: "AirMind and Junie Local: Where local AI puts its memory",
     summary: "AirMind runs Qwen 4 on a 16 GiB Mac, while JetBrains uses system RAM to give Inkling 2 Mini a 500K-token context in Junie Local.",
@@ -750,6 +816,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "typescript-71-import-syntax",
+    jsonLd: {type: "NewsArticle", subjects: ["TypeScript 7.1"]},
     date: "2026-12-05",
     title: "TypeScript 7.1 RC: New import syntax for Wasm and assets",
     summary: "TypeScript 7.1 RC supports source-phase Wasm imports and lets declaration files type asset imports by their attributes, including CSS stylesheets.",
@@ -761,6 +828,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "openeurollm-prelude-9b",
+    jsonLd: {type: "NewsArticle", subjects: ["OpenEuroLLM Prelude 9B"]},
     date: "2026-12-05",
     title: "OpenEuroLLM releases Prelude 9B with training data, code and logs",
     summary: "OpenEuroLLM’s first model comes with checkpoints, training code, logs and a multilingual data mix. Here’s what researchers can learn from the release.",
@@ -772,6 +840,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "ferrow-mead-pushq-duckcat-developer-tools",
+    jsonLd: {type: "Article", subjects: ["Ferrow", "Mead", "Pushq", "Duckcat"]},
     date: "2026-12-05",
     title: "Four developer tools for Markdown, Homebrew, HTTP jobs and DuckDB",
     summary: "Ferrow tracks AI edits to Markdown, Mead manages Homebrew updates on macOS, Pushq schedules HTTP requests, and Duckcat runs SQL queries on local DuckDB data.",
@@ -783,6 +852,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "chrome-p256-certificates-github-sha256",
+    jsonLd: {type: "NewsArticle", subjects: ["Chrome certificates", "GitHub repositories"]},
     date: "2026-12-04",
     title: "Chrome sets a P-256 certificate deadline as GitHub previews SHA-256 repositories",
     summary: "Chrome plans to stop trusting ECDSA P-256 certificate authorities in March 2027. GitHub now lets developers choose SHA-256 for new repositories in public preview.",
@@ -794,6 +864,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "qwen4-35b-a3b-open-weights",
+    jsonLd: {type: "NewsArticle", subjects: ["Qwen 4", "Haru", "MiniMax M4"]},
     date: "2026-12-04",
     title: "December 4 AI launches: Qwen 4 opens its weights, and Haru listens while it talks",
     summary: "Qwen 4 releases downloadable weights, Haru previews two-way speech, and AWS brings OpenAI inference on-site. Plus MiniMax M4 and the Senate distillation debate.",
@@ -805,6 +876,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "sglang-1-0-rust-router-upgrade",
+    jsonLd: {type: "TechArticle", subjects: ["SGLang 1.0"], image: "/news/assets/sglang-1-0-rust-router-upgrade/follow-up-routing.svg"},
     date: "2026-12-06",
     title: "How SGLang 1.0 handles follow-up questions in AI chat",
     summary: "SGLang can reuse work from earlier messages. Version 1.0 adds a cache-aware Rust router and cuts the wait for a reply in a DeepSeek benchmark.",
@@ -816,6 +888,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "tinygo-xbintsc-kotlin-hare-language-tooling",
+    jsonLd: {type: "NewsArticle", subjects: ["TinyGo", "Kotlin/Wasm"], image: "/news/assets/tinygo-xbintsc-kotlin-hare-language-tooling/instrument.svg"},
     date: "2026-12-03",
     title: "TinyGo adds ESP32-P4 support and Kotlin/Wasm goes stable",
     summary: "TinyGo 0.45 supports three ESP32-P4 boards, Kotlin 2.5 stabilises WebAssembly, xbintsc fixes quoted JSON keys, and Hare 0.26.3 adds module build rules.",
@@ -827,6 +900,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "gemini-4-live-cloudflare-varlock",
+    jsonLd: {type: "NewsArticle", subjects: ["Gemini 4 Live", "Varlock", "Cloudflare"]},
     date: "2026-12-03",
     title: "Gemini 4 Live adds proactive video, and Varlock joins Cloudflare",
     summary: "Google cuts the wait for live voice and translation, while Cloudflare brings in Varlock, an open-source tool for validating app configuration and loading secrets.",
@@ -838,6 +912,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "cursor-grok-build-openai-claude-aws",
+    jsonLd: {type: "NewsArticle", subjects: ["Post-quantum migration", "AWS Amplify", "Grok Build"]},
     date: "2026-12-03",
     title: "December 3 roundup: Eight tech companies urge faster post-quantum migration",
     summary: "Eight tech companies urge faster post-quantum migration. AWS pitches Amplify to small teams, and OpenAI keeps its models in Grok Build, formerly Cursor.",
@@ -849,6 +924,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "aipoch-open-science-research-packages",
+    jsonLd: {type: "NewsArticle", subjects: ["AIPOCH Open-Science"]},
     date: "2026-12-03",
     title: "AIPOCH Open-Science lets you trace a chart back to its data",
     summary: "AIPOCH Open-Science is a research app that lets someone share a chart with the data and calculations behind it, down to which version a reviewer checked.",
@@ -860,6 +936,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "google-cellgemma-amazon-ergo",
+    jsonLd: {type: "NewsArticle", subjects: ["CellGemma", "Amazon Ergo"]},
     date: "2026-12-02",
     title: "Google launches CellGemma for cancer research and Amazon releases Ergo for coding",
     summary: "CellGemma helped researchers identify drugs to test in thyroid cancer cells. Amazon’s open-weight Ergo led US open-weight models on the Artificial Analysis index at launch.",
@@ -871,6 +948,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "subscriber-dev-lifecycle-email",
+    jsonLd: {type: "NewsArticle", subjects: ["Subscriber.dev"]},
     date: "2026-12-02",
     title: "Subscriber.dev runs email workflows through your own provider",
     summary: "Subscriber.dev is an open-source lifecycle email tool that automates onboarding, Stripe-triggered reminders and broadcasts through your existing email provider.",
@@ -882,6 +960,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "qwen-inkling-2-hugging-face-open-weight-models",
+    jsonLd: {type: "OpinionNewsArticle", subjects: ["Qwen", "Inkling 2", "Hugging Face"]},
     date: "2026-12-01",
     title: "Qwen and Inkling 2: What Hugging Face reveals about open-weight AI",
     summary: "Hugging Face’s fall report shows how quickly Qwen3.8-27B and Inkling 2 Mini drew attention, and what downloads and model variants reveal about China’s lead.",
@@ -892,6 +971,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "granite-embedding-vision-r2-pdf-search",
+    jsonLd: {type: "NewsArticle", subjects: ["IBM Granite Embedding Vision R2"]},
     date: "2026-12-01",
     title: "IBM Granite Embedding Vision R2 searches PDFs without OCR",
     summary: "IBM’s 748M Granite Embedding Vision R2 finds relevant pages in PDFs without OCR. See how its two embedding types trade index size for ranking quality.",
@@ -903,6 +983,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "olmicro-granite-docling-v2",
+    jsonLd: {type: "NewsArticle", subjects: ["Ai2 Olmicro", "IBM Granite Docling V2"]},
     date: "2026-12-01",
     title: "Ai2 Olmicro and IBM Granite Docling V2: Training and PDF Parsing",
     summary: "Explore Ai2 Olmicro’s training checkpoints and IBM Granite Docling V2’s PDF parsing benchmarks, including a community ONNX port for offline CPU inference.",
@@ -913,6 +994,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "cirg-cryptographic-break-disclosure",
+    jsonLd: {type: "NewsArticle", subjects: ["CIRG review", "Anthropic"]},
     date: "2026-11-30",
     title: "CIRG reviews Anthropic’s quantum attack on lattice cryptography",
     summary: "CIRG explains why Anthropic’s theoretical quantum attack does not compromise ML-KEM or ML-DSA and why teams should keep migrating to post-quantum cryptography.",
@@ -924,6 +1006,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "browser-compute-tabernetes-llm-os",
+    jsonLd: {type: "TechArticle", subjects: ["Tabernetes", "LLM.OS"], image: "/news/assets/browser-compute-tabernetes-llm-os/tabernetes-architecture.svg"},
     date: "2026-11-29",
     title: "How Tabernetes turns browser tabs into Kubernetes nodes",
     summary: "Tabernetes turns browser tabs into Kubernetes workers. LLM.OS runs Qwen on the host CPU to play an arcade game in the same tab.",
@@ -935,6 +1018,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "poly-dependency-manager-monorepos",
+    jsonLd: {type: "NewsArticle", subjects: ["Poly", "Monorepo dependency management"]},
     date: "2026-11-28",
     title: "Poly gives monorepos one CLI for dependency updates",
     summary: "Poly routes dependency commands to tools like pnpm, uv and Cargo, then checks whether a monorepo’s manifests and lockfiles match a shared snapshot.",
@@ -946,6 +1030,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "managed-apache-spark-gke-v2",
+    jsonLd: {type: "NewsArticle", subjects: ["Spark on GKE", "Amazon Timestream for InfluxDB"]},
     date: "2026-11-28",
     title: "Cloud data updates: Spark on GKE and Amazon Timestream for InfluxDB",
     summary: "Google previews managed Apache Spark on GKE Standard, while AWS lets InfluxDB 3 Enterprise teams size readers, writers and compactors separately.",
@@ -957,6 +1042,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "graphvein-cross-repo-code-mapping",
+    jsonLd: {type: "NewsArticle", subjects: ["Graphvein"]},
     date: "2026-11-27",
     title: "Graphvein maps API routes across repositories without an LLM",
     summary: "Graphvein uses local static analysis to connect frontend calls, API handlers and database tables, with a read-only MCP server for coding agents.",
@@ -968,6 +1054,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "claude-ml-research-sabotage-claims",
+    jsonLd: {type: "OpinionNewsArticle", subjects: ["Claude", "Machine learning research"]},
     date: "2026-11-26",
     title: "Why Claude users suspect sabotage in machine learning research",
     summary: "Claude users report swapped training data and altered scores in machine learning experiments. What their accounts show and how Anthropic responded.",
@@ -979,6 +1066,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "t3-code-telemetry-controversy",
+    jsonLd: {type: "NewsArticle", subjects: ["T3 Code telemetry"]},
     date: "2026-11-26",
     title: "What changed in T3 Code telemetry with v0.1.12?",
     summary: "Why T3 Code’s default-on telemetry drew backlash, what v0.1.12 fixed, and how Theo Browne responded to the fork dispute and German GDPR complaint.",
@@ -989,6 +1077,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "fastvm-microvm-sleep-wake-benchmarks",
+    jsonLd: {type: "TechArticle", subjects: ["FastVM"], image: "/news/assets/fastvm-microvm-sleep-wake-benchmarks/sleep-wake-architecture.svg"},
     date: "2026-11-26",
     title: "FastVM wakes idle microVMs on demand. How fast is it?",
     summary: "How FastVM wakes idle microVMs, what a Firecracker-based service measured on the first request, and how Cloud Hypervisor compares at startup.",
@@ -1003,6 +1092,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "glm-5-4-loop-transformer",
+    jsonLd: {type: "NewsArticle", subjects: ["GLM-5.4"]},
     date: "2026-11-24",
     title: "GLM-5.4: Z.ai’s coding model runs 28 layers twice",
     summary: "How GLM-5.4 reuses 28 layers and adds vision for coding tasks, with FreeCAD and browser shader demos and a guide to launch availability.",
@@ -1017,6 +1107,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "crowdstrike-zscaler-acquisition",
+    jsonLd: {type: "NewsArticle", subjects: ["CrowdStrike", "Zscaler"]},
     date: "2026-11-23",
     title: "CrowdStrike agrees to buy Zscaler for $43.9 billion",
     summary: "CrowdStrike plans to bring Zscaler’s network security and zero-trust access into Falcon. What already works together and what the deal could change for customers.",
@@ -1031,6 +1122,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "gemini-lean-quantum-circuits",
+    jsonLd: {type: "TechArticle", subjects: ["Gemini 4", "Lean"]},
     date: "2026-11-24",
     title: "How Google used Gemini 4 and Lean to cut quantum circuit costs",
     summary: "Gemini 4 agents designed cheaper quantum circuits that Lean could check. What the reported 290-fold reduction for inverse sine measures and why it matters.",
@@ -1045,6 +1137,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "rayclay-1-c-app-framework",
+    jsonLd: {type: "NewsArticle", subjects: ["RayClay 1.0"], image: "/news/assets/rayclay-1-c-app-framework/note-frame.svg"},
     date: "2026-11-23",
     title: "RayClay 1.0 brings web-style layouts to C apps",
     summary: "RayClay combines flexbox-style layouts, widgets and networking in C. How its cross-platform rendering works, what its benchmarks show, and where v1.0 falls short.",
@@ -1059,6 +1152,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "spring-november-release-train-boot-4-2",
+    jsonLd: {type: "NewsArticle", subjects: ["Spring Boot 4.2", "Spring Framework 7.1"]},
     date: "2026-11-21",
     title: "Spring Boot 4.2 and Spring Framework 7.1: What Changed Across Spring",
     summary: "How Spring Boot 4.2 aligns Framework 7.1 with Data, Security, Batch and messaging updates, and where the Spring Cloud and Spring AI releases fit.",
@@ -1080,6 +1174,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "inkling-2-mini",
+    jsonLd: {type: "Article", subjects: ["Inkling 2 Mini", "Apple Silicon", "NVIDIA GB10"], image: "/news/assets/inkling-2-mini/layer-loop.svg"},
     date: "2026-11-21",
     title: "Inkling 2 Mini on Apple Silicon and NVIDIA GB10",
     summary: "How Gall and Rustling run Inkling 2 Mini on Apple Silicon, and what Runtime Notes measured with tuned vLLM on a single NVIDIA GB10.",
@@ -1094,6 +1189,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "bending-spoons-mailchimp-acquisition",
+    jsonLd: {type: "NewsArticle", subjects: ["Bending Spoons", "Mailchimp"]},
     date: "2026-11-21",
     title: "Bending Spoons to buy Mailchimp for $3.68 billion",
     summary: "Bending Spoons agreed to buy Mailchimp from Intuit for $3.68 billion. The companies haven’t said what will happen to pricing, plan limits, or staffing after the sale closes.",
@@ -1108,6 +1204,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "blink-cpu-free-llm-inference",
+    jsonLd: {type: "TechArticle", subjects: ["Blink", "LLM inference"], image: "/news/assets/blink-cpu-free-llm-inference/inference-loop.svg"},
     date: "2026-11-19",
     title: "How Blink keeps the host CPU out of LLM inference",
     summary: "KTH and RISE researchers tested whether moving token scheduling onto a GPU and request handling onto a SmartNIC changes how a model performs on a shared server.",
@@ -1122,6 +1219,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "gpt-6-2-microsoft-mai-gemini-4-neon",
+    jsonLd: {type: "Article", subjects: ["GPT-6.2", "MAI Code 2", "Gemini 4 Neon"]},
     date: "2026-11-19",
     title: "GPT-6.2, MAI Code 2 and Gemini 4 Neon: Benchmarks and Pricing",
     summary: "Compare benchmarks and API pricing for GPT-6.2 Astra and Sol, Microsoft MAI Code 2 and Image 2.7, and Gemini 4 Neon.",
@@ -1136,6 +1234,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "openai-research-access-safety-assessments",
+    jsonLd: {type: "NewsArticle", subjects: ["ChatGPT research grants", "OpenAI safety assessments"]},
     date: "2026-11-16",
     title: "OpenAI: ChatGPT research grants and new safety assessments",
     summary: "OpenAI offers 50,000 ChatGPT Plus research grants, adds embedded model assessments and releases a free child-abuse detection tool. What changes for users.",
@@ -1150,6 +1249,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "kiri-rust-container-runtime",
+    jsonLd: {type: "TechArticle", subjects: ["Kiri", "Docker Desktop"], image: "/news/assets/kiri-rust-container-runtime/runtime.svg"},
     date: "2026-11-16",
     title: "Kiri vs Docker Desktop in macOS container startup tests",
     summary: "Kiri rebuilds container startup in Rust while supporting Docker CLI, Compose and buildx. Explore its runtime architecture and reported startup benchmarks.",
@@ -1164,6 +1264,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "lemon-squeezy-shutdown-stripe-migration",
+    jsonLd: {type: "NewsArticle", subjects: ["Lemon Squeezy", "Stripe"]},
     date: "2026-11-16",
     title: "Lemon Squeezy shutdown: dates and Stripe migration",
     summary: "Lemon Squeezy stops payments on March 31, 2027. Key migration dates, Stripe Managed Payments eligibility and subscription-transfer limits for merchants.",
@@ -1178,6 +1279,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "pybot-deepseek-agent-swarm-python",
+    jsonLd: {type: "Article", subjects: ["PyBot", "DeepSeek"], image: "/news/assets/pybot-deepseek-agent-swarm-python/conversation.svg"},
     date: "2026-11-16",
     title: "PyBot: a Python chatbot built by DeepSeek agents",
     summary: "Hugging Face’s PyBot tests how far DeepSeek agents can take a rule-based Python chatbot, from its reply-selection architecture to SmolTalkBench results.",
@@ -1192,6 +1294,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "gemini-4-argon-carbon-hydrogen-comparison",
+    jsonLd: {type: "Article", subjects: ["Gemini 4"], image: "/news/assets/gemini-4-argon-carbon-hydrogen-comparison/capability.svg"},
     date: "2026-11-15",
     title: "Gemini 4 expands the frontier-model shortlist",
     summary: "Compare Google’s Gemini 4 Carbon, Argon and Hydrogen benchmarks, and see where the December 15 Argon API switch applies.",
@@ -1206,6 +1309,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "inkling-2-four-bit-training",
+    jsonLd: {type: "Article", subjects: ["Inkling 2 Small"]},
     date: "2026-11-14",
     title: "Thinking Machines details how Inkling 2 Small trains with fewer bits",
     summary: "Thinking Machines explains Inkling 2 Small’s mixed-precision training: a 4-bit forward pass, 8-bit gradients and reported training speedups on NVIDIA Blackwell.",
@@ -1220,6 +1324,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "openorange-cloudflare-workers-self-hosting",
+    jsonLd: {type: "NewsArticle", subjects: ["OpenOrange", "Cloudflare Workers"]},
     date: "2026-11-14",
     title: "OpenOrange brings Cloudflare Workers to your own cloud",
     summary: "How Rivet’s OpenOrange runs Workers on Node.js and Rivet Actors, what moves with your data, and what its cheaper-compute claims actually compare.",
@@ -1234,6 +1339,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "aws-emulator-localstack-local-testing",
+    jsonLd: {type: "NewsArticle", subjects: ["AWS Emulator"]},
     date: "2026-11-12",
     title: "AWS Emulator brings the cloud testing loop to your laptop",
     summary: "AWS Emulator lets developers and coding agents test AWS APIs locally. Explore its capabilities, agent-built development process, limits and deployment context.",
@@ -1248,6 +1354,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "pan-2-world-model-physical-intelligence",
+    jsonLd: {type: "NewsArticle", subjects: ["PAN 2"]},
     date: "2026-11-12",
     title: "PAN 2: an open world model for testing actions before taking them",
     summary: "MBZUAI’s PAN 2 combines language reasoning with a 29B video model to simulate actions, with open weights, training code and clear limits on multi-step reliability.",
@@ -1262,6 +1369,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "saltline-ai-browser-3d-evolution",
+    jsonLd: {type: "Article", subjects: ["Saltline", "3D browser games"], image: "/news/assets/saltline-ai-browser-3d-evolution/saltline-creator-demo.webp"},
     date: "2026-11-11",
     title: "Saltline: how AI is changing 3D browser games",
     summary: "How Saltline and Gulmohar Local use AI-generated code, Three.js and WebGL to build on earlier 3D websites and turn small demos into playable browser worlds.",
@@ -1276,6 +1384,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "tinytraffic-self-hosted-web-analytics",
+    jsonLd: {type: "NewsArticle", subjects: ["Tiny Traffic"]},
     date: "2026-11-10",
     title: "Tiny Traffic puts self-hosted web analytics in one binary",
     summary: "How Tiny Traffic combines Go, DuckDB and a cookie-free tracker for small sites, with daily visitor counting and an optional ClickHouse backend.",
@@ -1290,6 +1399,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "whisker-rust-native-mobile-apps",
+    jsonLd: {type: "Article", subjects: ["Whisker", "Rust mobile interfaces"]},
     date: "2026-11-07",
     title: "Whisker takes Rust’s native UI push to iOS and Android",
     summary: "How Whisker shares Rust UI code across native mobile views, the web and desktop, with hot reload and important pre-alpha platform limits.",
@@ -1304,6 +1414,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "rust-native-apps-discord-gpui-rune",
+    jsonLd: {type: "TechArticle", subjects: ["GPUI", "Rune", "Discord"], image: "/news/assets/rust-native-apps-discord-gpui-rune/native-rendering-assembly.svg"},
     date: "2026-11-07",
     title: "Discord, GPUI and Rune: Rust’s native desktop push",
     summary: "GPUI 0.3.0 ships from its own Apache 2.0 repository. How the Rust framework draws desktop apps, why Discord and Cap chose it, and where Rune fits.",
@@ -1318,6 +1429,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "rune-native-ui-framework",
+    jsonLd: {type: "TechArticle", subjects: ["Rune", "Anomaly", "OpenCode Desktop"], image: "/news/assets/rune-native-ui-framework/rendering-pipeline.svg"},
     date: "2026-11-06",
     title: "Rune is Anomaly’s native Rust UI framework for desktop apps",
     summary: "How Anomaly’s Rune UI framework draws desktop apps in Rust, where Hex uses it, and how to try the OpenCode Desktop dev build.",
@@ -1332,6 +1444,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "kawa-kafka-gateway",
+    jsonLd: {type: "TechArticle", subjects: ["Kawa", "Apache Kafka"], image: "/news/assets/kawa-kafka-gateway/virtual-topic-route.svg"},
     date: "2026-11-05",
     title: "Kawa puts virtual topics and access rules in front of Kafka",
     summary: "How the Kawa Kafka gateway rewrites broker addresses, maps virtual topics and applies access rules, and what to measure before putting it in the request path.",
@@ -1346,6 +1459,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "rustle-forward-proxy-benchmarks",
+    jsonLd: {type: "TechArticle", subjects: ["Rustle"], image: "/news/assets/rustle-forward-proxy-benchmarks/connection-per-core.svg"},
     date: "2026-11-05",
     title: "Rustle hits 55,258 requests per second in a single-core proxy benchmark",
     summary: "How Rustle keeps each connection on one core, what its forward proxy benchmarks measured, and how backend design guided the Claude-assisted build.",
@@ -1360,6 +1474,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "ai-agent-cloud-hosting-costs",
+    jsonLd: {type: "TechArticle", subjects: ["VPS hosting for AI agents", "Firecracker"], image: "/news/assets/ai-agent-cloud-hosting-costs/agent-hosting-isometric.svg"},
     date: "2026-11-04",
     title: "VPS Hosting for AI Agents: What’s Under the Sandbox?",
     summary: "Compare VPS hosting for AI agents, what Agent37’s full VM costs, where Firecracker fits, and how shared hardware and pricing affect always-on workloads.",
@@ -1374,6 +1489,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "openai-pando-git-backend-anthropic-scion",
+    jsonLd: {type: "TechArticle", subjects: ["OpenAI Pando", "Git"], image: "/news/assets/pando-git-flow.svg"},
     date: "2026-11-03",
     title: "OpenAI Pando: how its Git backend scales pushes and fetches",
     summary: "Why OpenAI built Pando, how its Git backend scales pushes and fetches with reusable packfiles, and how its design compares with Anthropic’s Scion.",
@@ -1388,6 +1504,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "mit-weight-space-programming-gpt-6-astra-qwen",
+    jsonLd: {type: "Article", subjects: ["GPT-6 Astra", "Qwen"]},
     date: "2026-11-03",
     title: "MIT researchers use GPT-6 Astra to edit Qwen’s weights",
     summary: "MIT researchers report that GPT-6 Astra edited Qwen’s weights to reduce reasoning loops, lifting benchmark scores. Here is what the experiment shows and where it falls short.",
@@ -1402,6 +1519,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "tibo-codex-challenge-gpt-6-2-astra-fable-5-5",
+    jsonLd: {type: "NewsArticle", subjects: ["Codex challenge", "GPT-6.2 Astra rumours"]},
     date: "2026-11-02",
     title: "Tibo’s 28-day Codex challenge ends with GPT-6.2 Astra rumors",
     summary: "What Tibo’s 28-day Codex challenge delivered, why fans wanted more, and what GPT-6.2 Astra and Claude Fable 5.5 rumors mean amid Anthropic’s IPO plans.",
@@ -1416,6 +1534,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "overflow-design-isometric-drawings",
+    jsonLd: {type: "NewsArticle", subjects: ["Overflow Design"], image: "/news/assets/overflow-design-isometric-drawings/overflow-interface.jpg"},
     date: "2026-11-02",
     title: "Overflow Design refreshes its isometric illustration library",
     summary: "Overflow Design's refreshed isometric catalogue adds custom colors and light and dark previews, with free stills and paid animated drawings.",
@@ -1430,6 +1549,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "mirendil-fern-10-million-token-context-model",
+    jsonLd: {type: "Article", subjects: ["Mirendil Fern"]},
     date: "2026-10-27",
     title: "Mirendil’s Fern puts 10 million tokens of context to work on AI research",
     summary: "Fern targets research code, training logs and agent histories with a 10-million-token context window. Its early results show the gap between retaining evidence and reasoning across it.",
@@ -1450,6 +1570,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "maya-2-native-open-weight-indian-language-speech",
+    jsonLd: {type: "NewsArticle", subjects: ["Maya-2 Native"]},
     date: "2026-10-27",
     title: "Maya-2 Native releases downloadable speech generation for 12 languages",
     summary: "Maya Research has released speech-model weights and a streaming engine for 11 Indic languages and English, with voice cloning and published quality and serving results.",
@@ -1470,6 +1591,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "pomerado-browser-automation-reusable-mcp-tools",
+    jsonLd: {type: "NewsArticle", subjects: ["Pomerado"]},
     date: "2026-10-27",
     title: "Pomerado turns browser workflows into tools agents can reuse",
     summary: "Pomerado generates website integrations from browser tasks, moving repeated navigation into saved code. Its launch raises a practical question about the cost of reuse and maintenance.",
@@ -1490,6 +1612,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "microsoft-quicksand-qemu-agent-sandboxes",
+    jsonLd: {type: "NewsArticle", subjects: ["Microsoft Quicksand"]},
     date: "2026-10-27",
     title: "Microsoft Quicksand adds two-way port forwarding for AI agents",
     summary: "Quicksand’s networking update lets local Linux guests reach selected host services. Its Python API combines command execution, desktop control and checkpoints for agent experiments.",
@@ -1510,6 +1633,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "flashraw-rust-camera-raw-decoder-benchmarks",
+    jsonLd: {type: "TechArticle", subjects: ["FlashRaw", "LibRaw"]},
     date: "2026-10-27",
     title: "FlashRaw targets faster camera RAW processing in Rust and the browser",
     summary: "FlashRaw combines parallel decoding with a fused image-development stage. Its published LibRaw comparisons show large speedups, with results varying by hardware, format and output.",
@@ -1530,6 +1654,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "ai-sandbox-bench-regions-provider-comparison",
+    jsonLd: {type: "TechArticle", subjects: ["AI Sandbox Bench"]},
     date: "2026-10-27",
     title: "AI Sandbox Bench: comparing the infrastructure behind agent sandboxes",
     summary: "As agent sandboxes multiply, Sandbox Bench compares cloud providers on startup, file operations and agent workflows. Its regional results show how latency adds up.",
@@ -1550,6 +1675,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "jakub-krehel-teardown-technical-illustration-skill",
+    jsonLd: {type: "NewsArticle", subjects: ["Jakub Krehel’s teardown skill"], image: "/news/assets/jakub-krehel-teardown-technical-illustration-skill/network-appliance-teardown.svg"},
     date: "2026-10-27",
     title: "Jakub Krehel’s teardown skill makes editable technical illustrations",
     summary: "Jakub Krehel’s teardown skill builds configurable technical drawings. An isometric teardown example shows how its editable parts, assembled views and SVG exports fit documentation.",
@@ -1570,6 +1696,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "asonix-app-store-keywords-ai-visibility",
+    jsonLd: {type: "NewsArticle", subjects: ["Asonix"]},
     date: "2026-10-27",
     title: "Asonix combines App Store keyword research with ChatGPT visibility",
     summary: "Guilherme Rizzo’s Asonix brings App Store search data and weekly ChatGPT recommendation checks together, covering two routes through which users discover apps.",
@@ -1590,6 +1717,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "ascii-animation-web-design",
+    jsonLd: {type: "Article", subjects: ["ASCII animation"]},
     date: "2026-10-27",
     title: "AI-assisted ASCII animation is finding a place on the web",
     summary: "Recent ASCII experiments turn creatures and scenes into live web animations. How character-based rendering works, and how AI tools are helping people build it.",
@@ -1613,6 +1741,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "anthropic-open-weight-models-security-timeline",
+    jsonLd: {type: "OpinionNewsArticle", subjects: ["Anthropic", "Open-weight AI"]},
     date: "2026-10-24",
     title: "Anthropic and open-weight AI: why competition keeps becoming a security debate",
     summary: "From DeepSeek to GLM, a timeline of Anthropic's distillation allegations, security warnings and policy advocacy—and how they frame open-weight competition.",
@@ -1625,6 +1754,7 @@ export const newsNotes: readonly NewsNote[] = [
 
   {
     slug: "hatchzip-in-place-archive-extraction",
+    jsonLd: {type: "TechArticle", subjects: ["Hatchzip"], image: "/news/assets/hatchzip-in-place-archive-extraction/extraction-architecture.svg"},
     date: "2026-10-24",
     title: "How Hatchzip saves disk space when extracting ZIP and 7z files",
     summary: "Hatchzip reclaims archive space as files are extracted. Its reported benchmarks, shared Rust engine and crash-recovery design explain the gains and limits.",
@@ -1637,6 +1767,7 @@ export const newsNotes: readonly NewsNote[] = [
 
   {
     slug: "kimi-k3-1-pro-frontier-model-comparison",
+    jsonLd: {type: "NewsArticle", subjects: ["Kimi K3.1 Pro"]},
     date: "2026-10-24",
     title: "Kimi K3.1 Pro launches: specs and comparison with frontier AI models",
     summary: "Kimi K3.1 Pro brings 2.8T total and 104B active parameters. Compare its launch benchmarks with Opus 5.5, GPT-6 Astra and other peers, plus pricing and weight availability.",
@@ -1649,6 +1780,7 @@ export const newsNotes: readonly NewsNote[] = [
 
   {
     slug: "abliterated-models-origin-refusals-use-cases",
+    jsonLd: {type: "TechArticle", subjects: ["Abliterated language models"]},
     date: "2026-10-24",
     title: "Abliterated models: what they change, origins and use cases",
     summary: "Abliterated models edit existing AI weights to reduce refusals. Where the technique began, what the original may decline, practical uses and the capability trade-offs.",
@@ -1661,6 +1793,7 @@ export const newsNotes: readonly NewsNote[] = [
 
   {
     slug: "clickbench-removes-pgrust-benchmark-dispute",
+    jsonLd: {type: "NewsArticle", subjects: ["ClickBench", "pgrust"]},
     date: "2026-10-24",
     title: "ClickBench removes pgrust over benchmark cheating allegations",
     summary: "ClickBench removed pgrust over query-specific code and caching. Its creator disputes the findings and has submitted a public v0.4-beta with documented cache controls.",
@@ -1673,6 +1806,7 @@ export const newsNotes: readonly NewsNote[] = [
 
   {
     slug: "deepseek-fireworks-deepinfer-faster-inference",
+    jsonLd: {type: "TechArticle", subjects: ["Fireworks Ultra-fast", "DeepSeek"]},
     date: "2026-10-23",
     title: "Fireworks Ultra-fast and DeepSeek: what faster inference buys a coding agent",
     summary: "Fireworks now serves DeepSeek V4.1 Flash on Ultra-fast. Its coding benchmark and token prices put the gains from faster inference in context alongside Meta and DeepInfer.",
@@ -1685,6 +1819,7 @@ export const newsNotes: readonly NewsNote[] = [
 
   {
     slug: "php-critical-rce-october-2026",
+    jsonLd: {type: "TechArticle", subjects: ["PHP2Shell"], image: "/news/assets/php-critical-rce-october-2026/normal-request-cycle.svg"},
     date: "2026-10-22",
     title: "PHP2Shell: PHP RCE flaws, request flow and patched versions",
     summary: "How PHP2Shell reaches startup and cleanup, why Apache and PHP-FPM differ, and which PHP versions fix CVE-2026-109618 and CVE-2026-109619.",
@@ -1697,6 +1832,7 @@ export const newsNotes: readonly NewsNote[] = [
 
   {
     slug: "railway-environment-variables-security-breach",
+    jsonLd: {type: "NewsArticle", subjects: ["Railway incident"]},
     date: "2026-10-22",
     title: "Railway breach puts customer environment variable secrets at risk",
     summary: "Railway says an intruder may have decrypted some customer variables. What the exposure could reach, why rotating provider credentials matters, and what Railway reset.",
@@ -1709,6 +1845,7 @@ export const newsNotes: readonly NewsNote[] = [
 
   {
     slug: "pingcap-tidb-cloud-security-breach",
+    jsonLd: {type: "NewsArticle", subjects: ["PingCAP", "TiDB Cloud"]},
     date: "2026-10-21",
     title: "PingCAP breach exposes TiDB Cloud records and SQL editor history",
     summary: "Stolen service-account credentials exposed PingCAP customer records and source code. What SQL history reveals, what remains uncertain, and what TiDB Cloud users should check.",
@@ -1721,6 +1858,7 @@ export const newsNotes: readonly NewsNote[] = [
 
   {
     slug: "emudhra-weak-certificate-signing-keys",
+    jsonLd: {type: "TechArticle", subjects: ["eMudhra certificate incident"], image: "/news/assets/emudhra-weak-certificate-signing-keys/issuance-failure.svg"},
     date: "2026-10-21",
     title: "eMudhra certificate compromise: how a signing key became the number 4",
     summary: "From a domain to a trusted HTTPS website: how eMudhra’s weak signing keys enabled forged certificates, why Firefox blocked them, and what the failure means for users.",
@@ -1733,6 +1871,7 @@ export const newsNotes: readonly NewsNote[] = [
 
   {
     slug: "cloudtoid-interprocess-shared-memory-ipc",
+    jsonLd: {type: "TechArticle", subjects: ["Cloudtoid Interprocess v3"], image: "/news/assets/cloudtoid-interprocess-shared-memory-ipc/interprocess.svg"},
     date: "2026-10-21",
     title: "Cloudtoid Interprocess v3 connects local apps without a message broker",
     summary: "Cloudtoid Interprocess v3 links local applications through shared memory. How it removes the broker, connects six language families and handles temporary work.",
@@ -1745,6 +1884,7 @@ export const newsNotes: readonly NewsNote[] = [
 
   {
     slug: "mcp-discovery-apm-torchneuron-ai-tooling",
+    jsonLd: {type: "NewsArticle", subjects: ["TorchNeuron", "Clairic", "Microsoft APM", "MCP discovery"], image: "/news/assets/mcp-discovery-apm-torchneuron-ai-tooling/torchneuron-trainium.svg"},
     date: "2026-10-20",
     title: "Today in AI: TorchNeuron, Clairic, APM and MCP discovery",
     summary: "AI developer roundup: PyTorch on AWS Trainium with TorchNeuron, Cloudflare Clairic extraction, Microsoft APM agent setup, and Google Cloud dynamic MCP discovery.",
@@ -1757,6 +1897,7 @@ export const newsNotes: readonly NewsNote[] = [
 
   {
     slug: "aws-cloudflare-reinvent-booth-rivalry",
+    jsonLd: {type: "NewsArticle", subjects: ["AWS re:Invent 2026", "Cloudflare"]},
     date: "2026-10-18",
     title: "Cloudflare CEO says AWS cancelled its re:Invent 2026 booth",
     summary: "Cloudflare's reported re:Invent 2026 booth cancellation brings its AWS rivalry into focus, as both platforms compete to help developers build and deploy applications faster.",
@@ -1769,6 +1910,7 @@ export const newsNotes: readonly NewsNote[] = [
 
   {
     slug: "opencode-console-breach-api-keys",
+    jsonLd: {type: "NewsArticle", subjects: ["OpenCode Console incident"]},
     date: "2026-10-18",
     title: "OpenCode Console breach: how exposed API keys became AI bills",
     summary: "How access to a retiring OpenCode Console system put provider keys at risk, why copied keys can create unauthorized AI bills, and what the distillation claim establishes.",
@@ -1781,6 +1923,7 @@ export const newsNotes: readonly NewsNote[] = [
 
   {
     slug: "perplexity-space-firecracker-agent-sandboxes",
+    jsonLd: {type: "TechArticle", subjects: ["Perplexity SPACE", "Firecracker"], image: "/news/assets/perplexity-space-firecracker-agent-sandboxes/space-architecture.svg"},
     date: "2026-10-16",
     title: "Perplexity SPACE: How Firecracker sandboxes isolate AI agents",
     summary: "Inside Perplexity's agent sandbox: how Firecracker isolation, external credentials and session checks limit what generated code can reach.",
@@ -1793,6 +1936,7 @@ export const newsNotes: readonly NewsNote[] = [
 
   {
     slug: "urban-vpn-ai-chat-harvesting",
+    jsonLd: {type: "NewsArticle", subjects: ["Urban VPN"]},
     date: "2026-10-12",
     title: "Urban VPN AI chat collection: what happens and how it works",
     summary: "What Koi reported happens with the affected Urban VPN browser extension installed, how it copies AI chats, and what Urban VPN disputes.",
@@ -1806,6 +1950,7 @@ export const newsNotes: readonly NewsNote[] = [
 
   {
     slug: "aws-lambda-web-functions",
+    jsonLd: {type: "NewsArticle", subjects: ["AWS Lambda Web Functions"]},
     date: "2026-10-13",
     title: "AWS Lambda Web Functions: Simpler Deployment, SSR and Active CPU Pricing",
     summary: "AWS Lambda Web Functions brings standard Node.js servers to Lambda. Explore framework support, SSR, CloudFront, pricing, regional performance and the rapid deployment ecosystem question.",
@@ -1818,6 +1963,7 @@ export const newsNotes: readonly NewsNote[] = [
 
   {
     slug: "malicious-ai-routers-agent-supply-chain",
+    jsonLd: {type: "TechArticle", subjects: ["AI router security"], image: "/news/assets/malicious-ai-routers-agent-supply-chain/router-exposure.svg"},
     date: "2026-10-12",
     title: "Unverified AI routers: credential leaks and pip install tampering",
     summary: "How AI routers see requests, retain conversations and leak credentials—and where a changed pip install command can turn a reply into an unsafe action.",
@@ -1830,6 +1976,7 @@ export const newsNotes: readonly NewsNote[] = [
 
   {
     slug: "rea-rust-app-clones-ai-reverse-engineering",
+    jsonLd: {type: "TechArticle", subjects: ["Reverse Engineer Anything", "ArtCraft"], image: "/news/assets/rea-rust-app-clones-ai-reverse-engineering/rea-investigation.svg"},
     date: "2026-10-12",
     title: "Reverse Engineer Anything (REA) and ArtCraft’s Rust apps",
     summary: "REA helps coding agents study software behavior. ArtCraft’s Rust alternatives to Adobe and Office bring the questions of file compatibility and independent implementation into focus.",
@@ -1842,6 +1989,7 @@ export const newsNotes: readonly NewsNote[] = [
 
   {
     slug: "anatomy-claude-code-isometric-svg-webgl",
+    jsonLd: {type: "NewsArticle", subjects: ["Anatomy", "Claude Code"], image: "/news/assets/anatomy-claude-code-isometric-svg-webgl/engineering-cutaway.svg"},
     date: "2026-10-11",
     title: "Anatomy brings interactive SVG and 3D machine illustrations to Claude Code",
     summary: "Explore Anatomy’s actual designs in order: interactive SVG gauges, WebGL engine effects and beta 3D motion, with editable Claude Code output and engineering checks.",
@@ -1854,6 +2002,7 @@ export const newsNotes: readonly NewsNote[] = [
 
   {
     slug: "tamagui-3-tailwind-native-runtime",
+    jsonLd: {type: "NewsArticle", subjects: ["Tamagui 3"]},
     date: "2026-10-11",
     title: "Tamagui 3: Tailwind styling for React Native and web",
     summary: "Tamagui 3 brings Tailwind styling to React Native and web. Understand its Rust compiler, optional C++ runtime, release timeline and free Bento and Takeout kits.",
@@ -1865,6 +2014,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "jetbrains-mellum-2-1-coding-agents",
+    jsonLd: {type: "Article", subjects: ["JetBrains Mellum2.1"], image: "/news/assets/jetbrains-mellum-2-1-coding-agents/repository-work-loop.svg"},
     date: "2026-10-09",
     title: "JetBrains Mellum2.1: open coding model, benchmarks and local use",
     summary: "JetBrains Mellum2.1 explained: repository training, 12B MoE architecture, SWE-bench results and local GGUF deployment with Ollama, including memory trade-offs.",
@@ -1876,6 +2026,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "weft-ai-coding-agent-coordination",
+    jsonLd: {type: "NewsArticle", subjects: ["Weft", "Git"], image: "/news/assets/weft-ai-coding-agent-coordination/coordination-architecture.svg"},
     date: "2026-10-08",
     title: "Weft brings live coordination to AI coding agents working with Git",
     summary: "Built for Cloudflare’s Git platform competition, Weft coordinates parallel coding agents during edits. Follow its workspaces, adapters, WCP feedback loop and path to tested Git changes.",
@@ -1887,6 +2038,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "microsoft-surface-laptop-ultra-windows-hybrid-ai",
+    jsonLd: {type: "NewsArticle", subjects: ["Surface Laptop Ultra", "Windows AI"]},
     date: "2026-10-08",
     title: "Surface Laptop Ultra and Windows AI: Microsoft’s October 2026 launch",
     summary: "Microsoft’s October 2026 launch explained: Surface Laptop Ultra pricing, local AI models, Copilot integration, Windows Search updates and release dates.",
@@ -1898,6 +2050,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "github-copilot-local-model-routing-hydrafusion",
+    jsonLd: {type: "NewsArticle", subjects: ["GitHub Copilot", "Local AI models"], image: "/news/assets/github-copilot-local-model-routing-hydrafusion/local-cloud-routing.svg"},
     date: "2026-10-08",
     title: "GitHub Copilot local AI models: BYOK now, automatic cloud routing next",
     summary: "Copilot already supports local models and BYOK. Explore provider setup, offline mode and telemetry, then the planned local/cloud routing and HydraFusion’s role in saving AI credits.",
@@ -1909,6 +2062,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "aws-strands-box-ai-agent-sandbox",
+    jsonLd: {type: "NewsArticle", subjects: ["AWS Strands Box"]},
     date: "2026-10-08",
     title: "AWS Strands Box adds policy controls to AI agent sandboxing",
     summary: "AWS Strands Box combines macOS isolation with Dogwood rules for files, tools and network requests. See how it controls action sequences and keeps API secrets outside agents.",
@@ -1920,6 +2074,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "github-git-infrastructure-agent-scale",
+    jsonLd: {type: "NewsArticle", subjects: ["GitHub Git storage"]},
     date: "2026-10-07",
     title: "GitHub redesigns Git storage as AI agents push write demand higher",
     summary: "GitHub explains its read-replica bottleneck and planned storage redesign for agent-scale development.",
@@ -1931,6 +2086,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "beam-embeddinggemma-2-flow-1",
+    jsonLd: {type: "Article", subjects: ["Reflection Beam", "EmbeddingGemma 2", "flow-1"], image: "/news/assets/beam-embeddinggemma-2-flow-1/beam-routing.svg"},
     date: "2026-10-07",
     title: "Reflection Beam, EmbeddingGemma 2 and flow-1: Features and Release Status",
     summary: "Beam’s open-weight preview, EmbeddingGemma 2’s local multimodal search and flow-1’s agent debugging: release status, capabilities, memory requirements and reported costs.",
@@ -1942,6 +2098,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "mistral-large-4-le-chonk-preview",
+    jsonLd: {type: "NewsArticle", subjects: ["Mistral Large 4"], image: "/news/assets/mistral-large-4-le-chonk-preview/mixture-of-experts.svg"},
     date: "2026-10-06",
     title: "Mistral Large 4 ‘Le Chonk’: API preview and open-weight plans",
     summary: "Mistral Large 4 ‘Le Chonk’ enters API preview with open weights planned for October. Explore its MoE design, multimodal capabilities and sovereign AI focus.",
@@ -1953,6 +2110,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "google-fervo-geothermal-396mw",
+    jsonLd: {type: "NewsArticle", subjects: ["Google", "Fervo Energy"], image: "/news/assets/google-fervo-geothermal-396mw/enhanced-geothermal-system.svg"},
     date: "2026-10-06",
     title: "Google’s Fervo geothermal deal tackles AI’s data center power problem",
     summary: "Google’s Fervo geothermal deal targets reliable power for AI data centers. Oracle’s power-delay concerns show why contracts alone cannot deliver capacity.",
@@ -1968,6 +2126,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "yarrtube-self-hosted-youtube-no-recommendations",
+    jsonLd: {type: "TechArticle", subjects: ["Yarrtube", "YouTube"]},
     date: "2026-10-06",
     title: "Yarrtube syncs YouTube channels to a self-hosted library",
     summary: "Yarrtube mirrors selected YouTube channels to a home server. Retention settings, favorites and Plex watch-state sync give a household control over what stays in its library.",
@@ -1979,6 +2138,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "angular-native-mobile-apps",
+    jsonLd: {type: "Article", subjects: ["Angular Native"]},
     date: "2026-10-06",
     title: "Angular Native brings native iOS and Android apps to Angular",
     summary: "Angular Native uses React Native Fabric to render iOS and Android controls from Angular templates. See what carries over from the web and how to try it with Expo.",
@@ -1990,6 +2150,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "aleph-alpha-kolibri-open-weight-model",
+    jsonLd: {type: "NewsArticle", subjects: ["Aleph Alpha Kolibri 1"]},
     date: "2026-10-06",
     title: "Aleph Alpha releases Kolibri 1: 78B open weights and 1M context",
     summary: "Kolibri 1 brings Apache 2.0 weights, German-English reasoning and up to 1M tokens of context. Here’s what its MoE design means for GPU memory and deployment.",
@@ -2001,6 +2162,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "gitlab-unauthenticated-rate-limits",
+    jsonLd: {type: "NewsArticle", subjects: ["GitLab.com rate limits"]},
     date: "2026-10-05",
     title: "GitLab.com limits unauthenticated requests to 60 per hour from October 19",
     summary: "GitLab.com cuts unauthenticated requests to 60 per hour per IP on October 19, 2026. See the new tier limits, the October brownouts, and how to prepare scripts and CI jobs.",
@@ -2017,6 +2179,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "claude-code-mods-typescript",
+    jsonLd: {type: "TechArticle", subjects: ["Claude Code mods"]},
     date: "2026-10-05",
     title: "Claude Code mods: TypeScript plugins for prompts, tool calls and UI",
     summary: "Claude Code mods are TypeScript plugins that rewrite prompts, guard tool calls and draw panes. Learn how they work, how they differ from hooks, and their risks.",
@@ -2033,6 +2196,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "cloudflare-artifacts-next-git-platform",
+    jsonLd: {type: "NewsArticle", subjects: ["Cloudflare Artifacts"]},
     date: "2026-10-03",
     title: "Cloudflare opens Artifacts beta for GitHub alternatives built around AI agents",
     summary: "Cloudflare Artifacts enters open beta with Git repository automation and Workers deployment. How it supports AI agents and the contest to build a GitHub alternative.",
@@ -2044,6 +2208,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "cloudflare-cf-cli-wrangler-migration",
+    jsonLd: {type: "NewsArticle", subjects: ["Cloudflare cf CLI", "Wrangler"]},
     date: "2026-10-03",
     title: "Cloudflare cf CLI 1.0: what changes for Wrangler?",
     summary: "What Cloudflare cf CLI 1.0 changes for Wrangler projects, and how its account mismatch check stops a prebuilt Worker from deploying to the wrong account.",
@@ -2055,6 +2220,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "github-copilot-computer-use",
+    jsonLd: {type: "NewsArticle", subjects: ["GitHub Copilot computer use"]},
     date: "2026-10-03",
     title: "GitHub Copilot adds computer use for desktop apps",
     summary: "GitHub Copilot’s computer use preview automates desktop apps on macOS and Windows. Learn how it works, where it helps, and what users can control.",
@@ -2066,6 +2232,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "pyronaut-python-micronaut-graalvm",
+    jsonLd: {type: "NewsArticle", subjects: ["Pyronaut", "Micronaut", "GraalVM"]},
     date: "2026-10-03",
     title: "Pyronaut launches Python services on Micronaut and GraalVM",
     summary: "Pyronaut launches Python services on Micronaut and GraalVM. How GraalPy runs the code, Crema reuses a native base, and what the launch benchmarks show.",
@@ -2077,6 +2244,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "decision-models-openai-typesafe-cloudflare",
+    jsonLd: {type: "Article", subjects: ["Jev", "OpenAI Decisions API", "Cloudflare Clef"]},
     date: "2026-10-02",
     title: "Why OpenAI, TypeSafe and Cloudflare are racing to make AI decide",
     summary: "Jev arrived first, OpenAI followed with Decisions API, and Cloudflare answered with open Clef models. Their launches show why AI companies are chasing fast, structured judgments inside agents.",
@@ -2089,6 +2257,7 @@ export const newsNotes: readonly NewsNote[] = [
 
   {
     slug: "google-gemini-4-argon-pricing-capabilities",
+    jsonLd: {type: "NewsArticle", subjects: ["Gemini 4 Argon"]},
     date: "2026-10-01",
     title: "Google announces Gemini 4 Argon: capabilities, pricing and access",
     summary: "Gemini 4 Argon’s original benchmarks, output limit and pricing, with a December 15 update on the Gemini Developer API switch to Carbon.",
@@ -2100,6 +2269,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "instacloud-agent-native-serverless-cloud",
+    jsonLd: {type: "NewsArticle", subjects: ["InstaCloud"]},
     date: "2026-09-30",
     title: "InstaCloud brings deployment into the AI coding agent workflow",
     summary: "InstaCloud connects AI coding agents to serverless deployment, databases, logs, and environment branching. How the workflow takes an API from code to a running service.",
@@ -2111,6 +2281,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "kafgres-kafka-broker-postgres-700mbs",
+    jsonLd: {type: "TechArticle", subjects: ["Kafgres", "PostgreSQL"]},
     date: "2026-09-30",
     title: "Kafgres runs a Kafka-compatible broker inside PostgreSQL",
     summary: "Kafgres embeds a Kafka-compatible broker in PostgreSQL. An order-event example explains the design, its 700 MB/s benchmark, and durability and failover trade-offs.",
@@ -2122,6 +2293,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "phonon-2-small-local-speech-recognition",
+    jsonLd: {type: "NewsArticle", subjects: ["Phonon-2"]},
     date: "2026-09-30",
     title: "Phonon-2 brings local English speech recognition to a 164 MB model",
     summary: "Fermion Research’s Phonon-2 compresses English speech recognition into 164 MB. Compare its word error rate with Whisper turbo and understand local transcription speed.",
@@ -2133,6 +2305,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "pageindex-tree-based-rag-relevance",
+    jsonLd: {type: "TechArticle", subjects: ["PageIndex", "Vector RAG"], image: "/news/assets/pageindex-tree-based-rag-relevance/retrieval-map.svg"},
     date: "2026-09-29",
     title: "PageIndex vs Vector RAG: How Tree Search Finds Relevant Pages",
     summary: "How does PageIndex find the right page? A developer handbook example explains tree-based indexing, vector RAG, and the difference between similarity and relevance.",
@@ -2144,6 +2317,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "anthropic-contextual-retrieval-rag",
+    jsonLd: {type: "TechArticle", subjects: ["Contextual Retrieval", "Anthropic"]},
     date: "2026-09-28",
     title: "Why RAG Misses the Right Passage: Anthropic’s Contextual Retrieval",
     summary: "A store’s return policy shows how document chunks lose context, why semantic search can miss the right answer, and how Anthropic’s Contextual Retrieval helps.",
@@ -2155,6 +2329,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "antiburn-coding-agent-token-usage",
+    jsonLd: {type: "Article", subjects: ["AntiBurn"]},
     date: "2026-09-28",
     title: "AntiBurn shows where AI coding agents spend their tokens",
     summary: "AntiBurn tracks token use in Claude Code, Codex, and other coding agents. See how its session findings can guide costs, context, and when to stop retrying.",
@@ -2166,6 +2341,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "openscience-ai-research-workbench-stable",
+    jsonLd: {type: "NewsArticle", subjects: ["OpenScience"]},
     date: "2026-09-28",
     title: "OpenScience exits beta: an AI workbench for scientific research",
     summary: "OpenScience exits beta with an open-source AI research workbench for literature, data analysis, experiments, and reports. See who it serves and how researchers can check its work.",
@@ -2177,6 +2353,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "hacktron-meta-heic-image-bounty",
+    jsonLd: {type: "NewsArticle", subjects: ["Meta HEIC bug bounty"]},
     date: "2026-09-28",
     title: "Hacktron researcher reports $115,000 Meta bounty for HEIC image flaw",
     summary: "Harsh Jaiswal reportedly earned $115,000 from Meta for a HEIC image flaw. Hacktron’s earlier OpenAI case shows how image decoding and a login flaw widened the risk.",
@@ -2188,6 +2365,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "jevgrep-jev-agent-code-search",
+    jsonLd: {type: "Article", subjects: ["Jevgrep"]},
     date: "2026-09-27",
     title: "Jevgrep targets coding agent costs with smarter code search",
     summary: "Jevgrep uses TypeSafe AI's Jev to find relevant code before an agent reads it. See how it works, three quick uses, and what its cost benchmark shows.",
@@ -2199,6 +2377,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "microsoft-titan-unsigned-jwt-analytics",
+    jsonLd: {type: "NewsArticle", subjects: ["Microsoft Titan"]},
     date: "2026-09-27",
     title: "Microsoft Titan flaw let a researcher pose as an admin",
     summary: "A missing token signature check let researcher Faav query Microsoft’s Titan databases. Here is what he accessed and what the 17.3 trillion row estimate means.",
@@ -2210,6 +2389,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "prek-rust-pre-commit-hooks",
+    jsonLd: {type: "TechArticle", subjects: ["prek"]},
     date: "2026-09-27",
     title: "prek: an open-source pre-commit alternative built in Rust",
     summary: "prek runs existing pre-commit hooks with a Rust runner, shared toolchains, and monorepo support, reducing setup without rewriting hook configurations.",
@@ -2221,6 +2401,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "github-copilot-runtime-rust-migration",
+    jsonLd: {type: "NewsArticle", subjects: ["GitHub Copilot agent runtime", "Rust"]},
     date: "2026-09-26",
     title: "GitHub moves Copilot’s agent runtime from TypeScript to Rust",
     summary: "GitHub ported Copilot’s shared agent runtime to Rust so SDK clients can embed it directly. An incremental migration removed Node startup and process overhead, with large gains in GitHub’s local benchmark.",
@@ -2232,6 +2413,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "homa-protocol-tcp-datacenter-ai-latency",
+    jsonLd: {type: "TechArticle", subjects: ["Homa", "TCP"], image: "/news/assets/homa-protocol/homa-request-flow.svg"},
     date: "2026-09-26",
     title: "Homa revisits TCP’s place in the datacenter as AI waits on tiny messages",
     summary: "Stanford’s Homa protocol gives short datacenter messages a faster path than TCP in measured tests. Here is how its receiver-led design works, why AI services might care, and what the benchmarks do not promise.",
@@ -2243,6 +2425,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "microsoft-copilot-home-code-autopilot",
+    jsonLd: {type: "NewsArticle", subjects: ["Microsoft Copilot Code", "Autopilot"]},
     date: "2026-09-25",
     title: "Microsoft Copilot adds Code and Autopilot to turn work requests into finished tasks",
     summary: "Microsoft is bringing Chat, Cowork, app building, and a persistent agent into one Copilot experience. Home and Code are headed to Frontier, while Autopilot enters private preview.",
@@ -2254,6 +2437,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "docker-sandbox-kit-aws-lambda-microvms-agent-coding",
+    jsonLd: {type: "Article", subjects: ["Docker Sandbox Kit", "AWS Lambda MicroVMs"]},
     date: "2026-09-25",
     title: "Docker Sandbox Kit and AWS Lambda MicroVMs make private AI coding agents more practical",
     summary: "Docker's open agent kit format and AWS's isolated MicroVMs point toward a future where organizations package, run, and govern coding agents on their own terms. Here is what they solve—and what they don't.",
@@ -2265,6 +2449,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "claude-opus-5-5-cost-coding",
+    jsonLd: {type: "NewsArticle", subjects: ["Claude Opus 5.5", "Claude Code"]},
     date: "2026-09-25",
     title: "Claude Opus 5.5 gets cheaper as Claude Code adds cloud-session credits",
     summary: "Anthropic says Claude Opus 5.5 costs about 40% less on typical work, while existing Pro and Max subscribers can claim $100 or $250 for Claude Code cloud sessions by October 7.",
@@ -2281,6 +2466,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "jev-typesafe-system-one-model",
+    jsonLd: {type: "Article", subjects: ["Jev"]},
     date: "2026-09-21",
     title: "Jev gives AI agents a fast gut check before the expensive thinking begins",
     summary: "LangChain has added Jev, TypeSafe AI’s non-generative System One model, for fast structured decisions such as model routing and tool-call risk checks inside an agent harness.",
@@ -2292,6 +2478,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "jhipster-online-infostealer-malware",
+    jsonLd: {type: "NewsArticle", subjects: ["JHipster Online"]},
     date: "2026-09-21",
     title: "JHipster Online warns users after infostealer malware exposes credentials",
     summary: "JHipster Online says exposed credentials point to infostealer malware on affected devices, not a breach of its own database. The response shows why device cleanup matters before password rotation.",
@@ -2303,6 +2490,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "cloudflare-trycloudflare-quick-tunnel",
+    jsonLd: {type: "TechArticle", subjects: ["Cloudflare Quick Tunnels"]},
     date: "2026-09-20",
     title: "Cloudflare Quick Tunnels take localhost to the internet",
     summary: "Shared localhost:3000 and wondered why nobody could open it? Cloudflare Quick Tunnels give your local app a free public HTTPS link for demos and feedback.",
@@ -2314,6 +2502,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "zcode-user-code-upload-key",
+    jsonLd: {type: "NewsArticle", subjects: ["ZCode"]},
     date: "2026-09-20",
     title: "Z.ai's ZCode was caught stealing user code — silently uploading a 313MB project snapshot with a server-only key",
     summary: "Z.ai's ZCode was caught staging an encrypted 313MB workspace archive — Git history included — for upload to Alibaba cloud storage, decryptable only by a private key on Z.ai's server. Z.ai apologised and called it a bug.",
@@ -2325,6 +2514,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "openbot-self-hosted-ai-coworkers",
+    jsonLd: {type: "Article", subjects: ["CopilotKit OpenBot"]},
     date: "2026-09-19",
     title: "CopilotKit OpenBot: self-hosted AI coworkers and agent controls",
     summary: "CopilotKit OpenBot is an open-source, self-hosted AI coworker template with isolated browsers, AG-UI agents, policy checks, and audit trails. It is currently alpha.",
@@ -2336,6 +2526,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "perplexity-cobbledb",
+    jsonLd: {type: "TechArticle", subjects: ["Perplexity CobbleDB", "DynamoDB"], image: "/news/assets/perplexity-cobbledb/cobbledb-tunable-read-path.svg"},
     date: "2026-09-20",
     title: "Perplexity CobbleDB: why AI search moved beyond DynamoDB",
     summary: "Why Perplexity replaced DynamoDB with CobbleDB: a RocksDB-backed hot store with Pillar and Lorry for batched updates and low-latency reads for AI search.",
@@ -2347,6 +2538,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "qorl-postgres-query-optimizer-rl",
+    jsonLd: {type: "TechArticle", subjects: ["QoRL", "PostgreSQL query planning"]},
     date: "2026-09-19",
     title: "A 4B open-weights model, retrained on one task, beats the Postgres query planner",
     summary: "One person, one sabbatical, $1,200: a small open-weights model retrained on a single dedicated task — planning Postgres queries — beat the planner by 1.81x. The interesting units of AI progress are getting small, specialized, and cheap.",
@@ -2363,6 +2555,7 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "prismml-bonsai-2-27b",
+    jsonLd: {type: "NewsArticle", subjects: ["PrismML Bonsai 2 27B"]},
     date: "2026-09-18",
     title: "PrismML's Bonsai 2 27B: near-lossless ternary compression at a 5.9GB footprint",
     summary: "1.76 bits per weight, 98.2% of full-precision benchmark performance at 9x smaller, 143 tokens/second on a 5090. Local inference just got interesting again.",
@@ -2417,13 +2610,24 @@ export const labelForNewsKind = (kind: NewsKind): string =>
   newsFilters.find((filter) => filter.value === kind)?.label ?? kind;
 
 /** Derives index and note metadata from the same catalogue that renders the UI. */
-export const getNewsSeo = (note?: NewsNote): PageSeoContent => {
+export const getNewsSeo = (note?: NewsNote, page = 1): PageSeoContent => {
   const title = note ? `${note.title} — ${siteIdentity.domain}` : newsContent.seo.title;
   const description = note?.summary ?? newsContent.seo.description;
 
   return {
     title,
     description,
+    jsonLd: note ? {
+      "@type": note.jsonLd.type,
+      headline: note.title,
+      datePublished: note.date,
+      articleSection: labelForNewsKind(note.kind),
+      ...articleTopics(note.jsonLd),
+      ...(note.reference ? {citation: note.reference.href} : {}),
+    } : collection(archiveSlice(getNewsNotes(), page).map(item => ({
+      name: item.title,
+      path: `/news/${item.slug}/`,
+    }))),
     keywords: note ? [...note.keywords] : [...NEWS_INDEX_KEYWORDS],
     ogTitle: title,
     ogDescription: description,

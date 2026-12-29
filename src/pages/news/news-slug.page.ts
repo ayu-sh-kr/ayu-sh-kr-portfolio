@@ -22,7 +22,7 @@ export class NewsSlugPage extends DotaPageElement {
   get seo(): SEO {
     const page = this.archivePage;
     if (page) {
-      const content = getNewsSeo();
+      const content = getNewsSeo(undefined, page);
       const title = `${content.title} · Page ${page}`;
       return toSEO({...content, title, ogTitle: title});
     }

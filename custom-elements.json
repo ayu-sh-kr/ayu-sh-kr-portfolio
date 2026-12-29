@@ -450,6 +450,15 @@
             },
             {
               "kind": "field",
+              "name": "description",
+              "attribute": "description",
+              "type": {
+                "text": "string"
+              },
+              "default": ""
+            },
+            {
+              "kind": "field",
               "name": "published",
               "attribute": "published",
               "type": {
@@ -498,6 +507,14 @@
             {
               "name": "category",
               "fieldName": "category",
+              "type": {
+                "text": "string"
+              },
+              "default": ""
+            },
+            {
+              "name": "description",
+              "fieldName": "description",
               "type": {
                 "text": "string"
               },
@@ -4923,8 +4940,8 @@
             },
             {
               "kind": "field",
-              "name": "tagline",
-              "attribute": "tagline",
+              "name": "summary",
+              "attribute": "summary",
               "type": {
                 "text": "string"
               },
@@ -4975,8 +4992,8 @@
               "default": ""
             },
             {
-              "name": "tagline",
-              "fieldName": "tagline",
+              "name": "summary",
+              "fieldName": "summary",
               "type": {
                 "text": "string"
               },

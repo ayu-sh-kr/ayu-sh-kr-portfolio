@@ -1,3 +1,4 @@
+import {collection} from "@app/utils/structured-data.utils.ts";
 import {TemplateResult, html} from "@ayu-sh-kr/dota-wrap/rendering";
 import { Component, DotaPageElement, SEO } from "@ayu-sh-kr/dota-wrap/core";
 import { Route } from "@ayu-sh-kr/dota-wrap/router";
@@ -24,7 +25,10 @@ export class DesignPage extends DotaPageElement {
 
   /** Converts the authored index metadata into Dota route metadata whenever `/design` becomes active. */
   get seo(): SEO {
-    return toSEO(designContent.seo);
+    const references = designContent.sections.flatMap(section =>
+      section.doors.map(door => ({name: door.description, path: door.href})),
+    );
+    return toSEO({...designContent.seo, jsonLd: collection(references)});
   }
 
   /** Composes the design index between the shared header and footer without duplicating its content. */

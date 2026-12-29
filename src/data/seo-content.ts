@@ -5,6 +5,8 @@
  * descriptions, keywords, and Open Graph copy out of route composition code.
  */
 export interface PageSeoContent {
+  /** Page-specific schema fields. The SEO adapter adds the canonical identity and site metadata. */
+  jsonLd?: Readonly<Record<string, unknown>>;
   /** Document title shown in the browser tab and search result title. */
   title: string;
   /** Search description summarizing the current page. */

@@ -3,7 +3,7 @@ import {blogPosts, getBlogPath, getBlogPost, getRelatedBlogPosts, type BlogPost}
 
 /** Builds a minimal catalog record for ranking tests. */
 const post = (slug: string, tags: string[], date: string, category: BlogPost["category"] = "tutorial"): BlogPost => ({
-  slug, tags, date, category, writer: "A", header: slug, description: "", keywords: [], source: "", minutes: 1,
+  slug, tags, date, category, jsonLd: {subjects: [slug]}, writer: "A", header: slug, description: "", keywords: [], source: "", minutes: 1,
 });
 
 describe("blog catalog", () => {

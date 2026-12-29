@@ -8,6 +8,7 @@ import type { PageSeoContent } from "@app/data/seo-content.ts";
  */
 export const designColorContent = {
   seo: {
+    jsonLd: {"@type": "WebPage", about: {"@type": "Thing", name: "Interface colour roles"}},
     title: "Color design grammar | ayu-sh-kr",
     description: "A live reference for the portfolio color system and its shared usage rules.",
     keywords: ["design system", "color", "design grammar", "Dota Web"],

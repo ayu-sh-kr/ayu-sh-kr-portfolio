@@ -4,6 +4,7 @@ import { OnEvent } from "@ayu-sh-kr/dota-wrap/event";
 import { Route } from "@ayu-sh-kr/dota-wrap/router";
 import { offlineContent } from "@app/data/offline-content.ts";
 import { actionButtonRegistry } from "@app/service/action-button-registry.service.ts";
+import { toSEO } from "@app/utils/seo.utils.ts";
 import { RouterUtils } from "@app/utils/router.utils.ts";
 
 const clamp = (value: number, min: number, max: number): number => Math.min(max, Math.max(min, value));
@@ -41,14 +42,7 @@ export class OfflinePage extends DotaPageElement {
   }
 
   get seo(): SEO {
-    return {
-      ...offlineContent.seo,
-      keywords: [...offlineContent.seo.keywords],
-      og: {
-        title: offlineContent.seo.ogTitle,
-        description: offlineContent.seo.ogDescription,
-      },
-    };
+    return toSEO(offlineContent.seo);
   }
 
   @OnEvent("connected", true)

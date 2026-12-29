@@ -170,6 +170,7 @@ export class BlogArticleComponent extends BaseElement {
               published="${escapeHtml(post.date)}"
               updated="${escapeHtml(post.updated ?? "")}"
               title="${escapeHtml(post.header)}"
+              description="${escapeHtml(post.description)}"
               writer="${escapeHtml(post.writer)}">
             </blog-article-header>
             ${markdown}

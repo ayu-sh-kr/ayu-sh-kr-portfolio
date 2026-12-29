@@ -594,14 +594,15 @@ export class PricingStartProjectComponent extends BaseElement {
                       `,
                       html`<p>${form.submitNote}</p>`
                     )}
-                    <button
-                      class="pricing-project-primary-button"
-                      type="submit"
-                      ${this.isSubmitting ? "disabled" : ""}
-                    >
-                      ${this.isSubmitting ? form.submittingLabel : form.submitLabel}
-                      <span aria-hidden="true">→</span>
-                    </button>
+                    ${when(
+                      this.isSubmitting,
+                      html`<button class="pricing-project-primary-button" type="submit" disabled>
+                        ${form.submittingLabel} <span aria-hidden="true">→</span>
+                      </button>`,
+                      html`<button class="pricing-project-primary-button" type="submit">
+                        ${form.submitLabel} <span aria-hidden="true">→</span>
+                      </button>`
+                    )}
                   </div>
                 </form>
 

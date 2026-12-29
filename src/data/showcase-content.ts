@@ -1,3 +1,4 @@
+import {collection, SITE_ORIGIN} from "@app/utils/structured-data.utils.ts";
 import {siteIdentity} from "@app/data/portfolio-content.ts";
 import type {PageSeoContent} from "@app/data/seo-content.ts";
 
@@ -16,6 +17,8 @@ export type ShowcaseProjectTier = "spotlight" | "featured" | "archive";
  * navigation metadata.
  */
 export interface ShowcaseProject {
+  /** The case study describes this work. Product availability and prices are not implied. */
+  jsonLd: {type: "SoftwareSourceCode" | "CreativeWork" | "WebSite"; image?: string};
   /** Stable URL slug used by the landing-page links and article route. */
   slug: string;
   /** Root-relative URL for the Markdown source in `public/showcases`. */
@@ -34,7 +37,7 @@ export interface ShowcaseProject {
   status: "active" | "shipped" | "archived";
   /** Technology and capability labels shown with the project. */
   stack: string[];
-  /** Supporting description retained for project content surfaces. */
+  /** Case study introduction shared by the article header and search metadata. */
   summary: string;
   /** Optional spotlight metric; omit it when a project has no headline measure. */
   metric?: { value: string; label: string };
@@ -46,6 +49,7 @@ export interface ShowcaseProject {
 export const showcaseProjects: ShowcaseProject[] = [
   {
     slug: "dota-workspace",
+    jsonLd: {type: "SoftwareSourceCode"},
     source: "/showcases/dota-workspace.md",
     title: "dota-workspace",
     tagline: "A monorepo toolchain for building web-component apps.",
@@ -54,12 +58,13 @@ export const showcaseProjects: ShowcaseProject[] = [
     year: 2026,
     status: "active",
     stack: ["TypeScript", "Web Components", "Vite"],
-    summary: "A coordinated set of packages for developing, documenting, and shipping web-component applications.",
+    summary: "This portfolio uses a TypeScript monorepo that brings routing, events, UI components and Markdown rendering together for web component apps.",
     metric: { value: "8", label: "packages, one workspace" },
     visual: "workspace",
   },
   {
     slug: "restaurant-oms",
+    jsonLd: {type: "CreativeWork"},
     source: "/showcases/restaurant-oms.md",
     title: "Restaurant OMS",
     tagline: "Order management for coordinated front-of-house and kitchen service.",
@@ -68,11 +73,12 @@ export const showcaseProjects: ShowcaseProject[] = [
     year: 2025,
     status: "shipped",
     stack: ["Spring Boot", "Postgres", "Nuxt"],
-    summary: "A restaurant operations product designed around clear order flow, timely updates, and straightforward staff workflows.",
+    summary: "Servers and kitchen staff see when an order is accepted, in preparation or ready to serve. The API checks each change in status.",
     visual: "restaurant",
   },
   {
     slug: "sacrena",
+    jsonLd: {type: "CreativeWork"},
     source: "/showcases/sacrena.md",
     title: "Sacrena",
     tagline: "The core backend and infrastructure of a growing dating app.",
@@ -81,11 +87,12 @@ export const showcaseProjects: ShowcaseProject[] = [
     year: 2025,
     status: "active",
     stack: ["Kotlin", "AWS", "Redis"],
-    summary: "A production dating-app backend shaped around secure onboarding, durable data, and reliable operations across APIs, scheduled workflows, and AWS infrastructure.",
+    summary: "Sacrena’s dating app limits requests for one-time passwords to control delivery costs and coordinates background jobs across multiple backend instances.",
     visual: "sacrena",
   },
   {
     slug: "astrology-api",
+    jsonLd: {type: "CreativeWork"},
     source: "/showcases/astrology-api.md",
     title: "Astrology API",
     tagline: "Vedic and Western birth charts for apps and websites.",
@@ -94,11 +101,12 @@ export const showcaseProjects: ShowcaseProject[] = [
     year: 2026,
     status: "active",
     stack: ["HTTP", "JSON", "Astronomy"],
-    summary: "How Melman Labs turns a birth date, time and location into chart data, and how apps handle missing planetary positions.",
+    summary: "Melman Labs’ Astrology API turns a birth date, time and location into JSON. Apps use the planetary positions to draw Vedic and Western charts.",
     visual: "astrology",
   },
   {
     slug: "indiknots",
+    jsonLd: {type: "WebSite", image: "/showcases/indiknots/indiknots-hero.png"},
     source: "/showcases/indiknots/index.md",
     title: "Indiknots",
     tagline: "A digital catalogue for handcrafted rugs and custom interiors.",
@@ -107,11 +115,12 @@ export const showcaseProjects: ShowcaseProject[] = [
     year: 2026,
     status: "active",
     stack: ["Design System", "Web", "Commerce"],
-    summary: "A cohesive retail experience with a shared design system and commerce integration in progress.",
+    summary: "The Indiknots catalogue helps shoppers choose handcrafted rugs by room, purpose and collection. Room photographs show the scale of each design.",
     visual: "jalans",
   },
   {
     slug: "jalans",
+    jsonLd: {type: "WebSite"},
     source: "/showcases/jalans.md",
     title: "Jalans",
     tagline: "A clear, accessible web presence for a local clothing retailer.",
@@ -120,11 +129,12 @@ export const showcaseProjects: ShowcaseProject[] = [
     year: 2025,
     status: "shipped",
     stack: ["Design", "Web", "Content"],
-    summary: "A focused storefront that presents the business, product range, and customer information without unnecessary complexity.",
+    summary: "The Jalans website uses clothing categories, product photos and a direct contact link to help local shoppers plan a store visit.",
     visual: "jalans",
   },
   {
     slug: "dota-wrap",
+    jsonLd: {type: "SoftwareSourceCode"},
     source: "/showcases/dota-wrap.md",
     title: "dota-wrap",
     tagline: "A typed wrapper for authoring native web components.",
@@ -133,11 +143,12 @@ export const showcaseProjects: ShowcaseProject[] = [
     year: 2026,
     status: "active",
     stack: ["TypeScript", "Decorators", "DOM"],
-    summary: "A lightweight authoring layer that adds typed component patterns while retaining native platform behaviour.",
+    summary: "TypeScript decorators connect properties, events and lifecycle handlers to native custom elements. The browser still controls when each element connects.",
     visual: "workspace",
   },
   {
     slug: "event-pipeline",
+    jsonLd: {type: "CreativeWork"},
     source: "/showcases/event-pipeline.md",
     title: "Event pipeline",
     tagline: "SQS/SNS and EventBridge fan-out for production notifications.",
@@ -146,11 +157,12 @@ export const showcaseProjects: ShowcaseProject[] = [
     year: 2025,
     status: "shipped",
     stack: ["AWS", "SQS", "SNS"],
-    summary: "An observable asynchronous pipeline that separates notification delivery from core product workflows.",
+    summary: "SQS queues notification work while SNS and EventBridge route events to subscribers. Correlation IDs help trace a delayed notification.",
     visual: "pipeline",
   },
   {
     slug: "dota-rest",
+    jsonLd: {type: "SoftwareSourceCode"},
     source: "/showcases/dota-rest.md",
     title: "dota-rest",
     tagline: "Typed data-fetching primitives for Dota apps.",
@@ -159,13 +171,14 @@ export const showcaseProjects: ShowcaseProject[] = [
     year: 2026,
     status: "active",
     stack: ["TypeScript", "Fetch", "Events"],
-    summary: "Typed primitives for request state, data loading, and event-driven integration without obscuring network behaviour.",
+    summary: "Typed requests expose loading and error states. A component can cancel a pending request on navigation so a late response cannot overwrite the new page.",
     visual: "rest",
   },
 ];
 
 /** SEO content for the showcase index, shared by its page shell and cards. */
 export const showcaseSeo: PageSeoContent = {
+  jsonLd: collection(showcaseProjects.map(project => ({name: project.title, path: `/showcase/${project.slug}/`}))),
   title: `Showcase — ${siteIdentity.domain}`,
   description: `Selected websites, web products, integrations, platforms, open-source tools, and client work by ${siteIdentity.name}.`,
   keywords: [siteIdentity.name, "Portfolio", "Website Development", "Web Applications", "Meta App Integration", "Open Source", "AWS", "TypeScript"],
@@ -187,13 +200,21 @@ export const showcaseHeroContent = {
 } as const;
 
 /** Builds SEO content for a selected showcase article or an unknown slug. */
-export const getShowcaseSeo = (project?: Pick<ShowcaseProject, "title" | "summary">): PageSeoContent => {
+export const getShowcaseSeo = (project?: ShowcaseProject): PageSeoContent => {
   const title = project ? `${project.title} — ${siteIdentity.domain}` : `Showcase not found — ${siteIdentity.domain}`;
   const description = project?.summary ?? "The requested showcase could not be found.";
 
   return {
     title,
     description,
+    jsonLd: project && {
+      "@type": "Article",
+      headline: project.title,
+      articleSection: project.kind,
+      about: {"@type": project.jsonLd.type, name: project.title, description: project.tagline},
+      keywords: project.stack.join(", "),
+      ...(project.jsonLd.image ? {image: new URL(project.jsonLd.image, SITE_ORIGIN).href} : {}),
+    },
     keywords: [siteIdentity.name, "Showcase", "Website Development", "Web Applications", "Web Components", "AWS"],
     ogTitle: title,
     ogDescription: description,

@@ -20,7 +20,7 @@
           "name": "about-me-card-page",
           "source": {
             "file": "./src/pages/cards/about-me/about-me-card.page.ts",
-            "offset": 678
+            "offset": 738
           },
           "attributes": [],
           "js": {
@@ -302,7 +302,7 @@
           "name": "app-home",
           "source": {
             "file": "./src/pages/home.page.ts",
-            "offset": 601
+            "offset": 661
           },
           "attributes": [],
           "js": {
@@ -629,6 +629,18 @@
               }
             },
             {
+              "name": "description",
+              "default": "",
+              "required": false,
+              "value": {
+                "type": "string"
+              },
+              "source": {
+                "file": "./src/components/pages/blog/article/blog-article-header/blog-article-header.component.ts",
+                "offset": 1285
+              }
+            },
+            {
               "name": "published",
               "default": "",
               "required": false,
@@ -685,7 +697,7 @@
               },
               "source": {
                 "file": "./src/components/pages/blog/article/blog-article-header/blog-article-header.component.ts",
-                "offset": 1228
+                "offset": 1381
               }
             }
           ],
@@ -698,6 +710,15 @@
                 "source": {
                   "file": "./src/components/pages/blog/article/blog-article-header/blog-article-header.component.ts",
                   "offset": 593
+                }
+              },
+              {
+                "name": "description",
+                "type": "string",
+                "default": "",
+                "source": {
+                  "file": "./src/components/pages/blog/article/blog-article-header/blog-article-header.component.ts",
+                  "offset": 1285
                 }
               },
               {
@@ -742,7 +763,7 @@
                 "default": "",
                 "source": {
                   "file": "./src/components/pages/blog/article/blog-article-header/blog-article-header.component.ts",
-                  "offset": 1228
+                  "offset": 1381
                 }
               }
             ]
@@ -1796,7 +1817,7 @@
           "name": "design-page",
           "source": {
             "file": "./src/pages/design/design.page.ts",
-            "offset": 815
+            "offset": 879
           },
           "attributes": [],
           "js": {
@@ -2061,7 +2082,7 @@
           "name": "news-markdown-view",
           "source": {
             "file": "./src/components/pages/news/article/news-markdown-view/news-markdown-view.component.ts",
-            "offset": 1102
+            "offset": 1275
           },
           "attributes": [],
           "js": {
@@ -2105,7 +2126,7 @@
           "name": "offline-page",
           "source": {
             "file": "./src/components/pages/offline/shell/offline-page/offline-page.component.ts",
-            "offset": 721
+            "offset": 770
           },
           "attributes": [],
           "js": {
@@ -3062,7 +3083,7 @@
               },
               "source": {
                 "file": "./src/components/pages/showcase/article/showcase-article-header/showcase-article-header.component.ts",
-                "offset": 1009
+                "offset": 1044
               }
             },
             {
@@ -3078,7 +3099,7 @@
               }
             },
             {
-              "name": "tagline",
+              "name": "summary",
               "default": "",
               "required": false,
               "value": {
@@ -3086,7 +3107,7 @@
               },
               "source": {
                 "file": "./src/components/pages/showcase/article/showcase-article-header/showcase-article-header.component.ts",
-                "offset": 871
+                "offset": 906
               }
             },
             {
@@ -3131,7 +3152,7 @@
                 "default": "",
                 "source": {
                   "file": "./src/components/pages/showcase/article/showcase-article-header/showcase-article-header.component.ts",
-                  "offset": 1009
+                  "offset": 1044
                 }
               },
               {
@@ -3144,12 +3165,12 @@
                 }
               },
               {
-                "name": "tagline",
+                "name": "summary",
                 "type": "string",
                 "default": "",
                 "source": {
                   "file": "./src/components/pages/showcase/article/showcase-article-header/showcase-article-header.component.ts",
-                  "offset": 871
+                  "offset": 906
                 }
               },
               {
@@ -3789,7 +3810,7 @@
           "name": "support-faq",
           "source": {
             "file": "./src/components/pages/support/faq/support-faq/support-faq.component.ts",
-            "offset": 656
+            "offset": 609
           },
           "attributes": [],
           "js": {

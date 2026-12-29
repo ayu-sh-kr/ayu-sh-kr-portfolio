@@ -4,10 +4,8 @@ import { DOTA_FAQ_ACCORDION_CLASS, DOTA_FAQ_ACCORDION_CONFIG } from "@app/compon
 import { supportContent } from "@app/data/support-content.ts";
 
 /**
- * Renders the support reference as shared Dota accordions.
- *
- * The component supplies Support's authored questions and answers while
- * `dota-accordion` owns the consistent expansion, keyboard, and motion behavior.
+ * Renders searchable support FAQs. Dota accordion descriptions accept plain text,
+ * so answers with a contact link use a native disclosure to keep the link interactive.
  *
  * Selector: `support-faq`.
  */
@@ -115,10 +113,7 @@ export class SupportFaqComponent extends BaseElement {
   }
 
   /**
-   * Returns Support's authored answers using the same shared accordion contract as Pricing.
-   *
-   * Search metadata is escaped before it is placed in quoted attributes; the
-   * shared `dota-accordion` element remains responsible for disclosure behavior.
+   * Keeps text and linked answers in the same category and keyword filters.
    */
   render(): TemplateResult {
     const content = supportContent.faq;
@@ -170,14 +165,27 @@ export class SupportFaqComponent extends BaseElement {
           </p>
           <div class="support-faq-list">
             ${supportContent.faqs.map(
-              (faq) => html`
+              (faq) => "link" in faq ? html`
+                <details
+                  class="${DOTA_FAQ_ACCORDION_CLASS} support-faq-contact"
+                  data-support-faq-item
+                  data-category="${faq.category}"
+                  data-search-text="${`${faq.question} ${faq.link.label} ${faq.link.href} ${faq.answer}`.toLocaleLowerCase()}"
+                >
+                  <summary class="dota-faq-accordion-button">
+                    ${faq.question}
+                    <dota-icon aria-hidden="true" name="material-symbols:arrow-forward-ios-rounded"></dota-icon>
+                  </summary>
+                  <p class="dota-faq-accordion-answer">
+                    <a href="${faq.link.href}">${faq.link.label}</a>. ${faq.answer}
+                  </p>
+                </details>
+              ` : html`
                 <dota-accordion
                   classname="${DOTA_FAQ_ACCORDION_CLASS}"
                   data-support-faq-item
                   data-category="${faq.category}"
-                  data-search-text="${`${faq.question} ${faq.answer}`
-                    .replace(/<[^>]*>/g, "")
-                    .toLocaleLowerCase()}"
+                  data-search-text="${`${faq.question} ${faq.answer}`.toLocaleLowerCase()}"
                   header="${faq.question}"
                   description="${faq.answer}"
                   config="${DOTA_FAQ_ACCORDION_CONFIG}"

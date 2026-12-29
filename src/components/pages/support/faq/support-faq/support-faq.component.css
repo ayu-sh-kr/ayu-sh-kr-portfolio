@@ -95,6 +95,19 @@ support-faq {
   border-top: 1px solid var(--border-color);
 }
 
+.support-faq-contact summary::-webkit-details-marker {
+  display: none;
+}
+
+.support-faq-contact dota-icon {
+  flex: 0 0 auto;
+  color: var(--primary-color);
+}
+
+.support-faq-contact[open] dota-icon {
+  transform: rotate(90deg);
+}
+
 .support-faq-empty {
   margin-block-start: var(--layout-space-6);
   border: 1px solid var(--border-color);

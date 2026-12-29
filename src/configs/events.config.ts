@@ -1,9 +1,25 @@
-import {eventCopy} from "../data/events-content.ts";
+import {collection, SITE_ORIGIN} from "../utils/structured-data.utils.ts";
+import {eventCopy, eventHref} from "../data/events-content.ts";
 import {siteIdentity} from "../data/portfolio-content.ts";
 import type {PageSeoContent} from "../data/seo-content.ts";
 
 /** One authored session supplies the programme, permalink and pre-rendered route. */
 export interface PortfolioEvent {
+  /**
+   * Use the programme name without the editorial angle. Include a venue only
+   * for a public event with registration, a physical address and confirmed times.
+   */
+  jsonLd: {
+    name: string;
+    place?: {
+      name: string;
+      streetAddress: string;
+      addressLocality: string;
+      addressCountry: string;
+      postalCode?: string;
+      livestream?: string;
+    };
+  };
   /** Stable permalink segment used to open the session article. */
   slug: string;
   /** Session headline for navigation, article and metadata. */
@@ -16,6 +32,8 @@ export interface PortfolioEvent {
   frameworks?: string[];
   /** First catalogue publication, in ISO 8601 time. Keep this when revising a guide. */
   addedAt: string;
+  /** Date of the last substantive guide revision, independent of schedule changes. */
+  updated?: string;
   /** ISO timestamp including the scheduled UTC offset. */
   start: string;
   /** Exclusive end of the last programme day in the venue's local time. */
@@ -46,6 +64,16 @@ export interface PortfolioEvent {
 export const events: PortfolioEvent[] = [
   {
     slug: "amsterdam-jug-picnic-java-robotics-2027",
+    jsonLd: {
+      name: "Amsterdam JUG Meetup at Picnic",
+      place: {
+        name: "Picnic HQ",
+        streetAddress: "Van Marwijk Kooystraat 15",
+        addressLocality: "Amsterdam",
+        addressCountry: "NL",
+        postalCode: "1114 AG",
+      },
+    },
     addedAt: "2026-12-29T03:53:02Z",
     title: "Amsterdam JUG at Picnic explores warehouse robotics and AI code review",
     format: "Developer meetup",
@@ -64,6 +92,15 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "microsoft-ignite-localhost-abu-dhabi-2027",
+    jsonLd: {
+      name: "Microsoft Ignite //localhost Abu Dhabi",
+      place: {
+        name: "Bespin Global HQ",
+        streetAddress: "Ras Ar Ranqiyah Street, Al Reem Island",
+        addressLocality: "Abu Dhabi",
+        addressCountry: "AE",
+      },
+    },
     addedAt: "2026-12-29T03:53:02Z",
     title: "Microsoft Ignite //localhost Abu Dhabi 2027 includes a hands-on lab",
     format: "Community workshop",
@@ -80,6 +117,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "ai-agent-tooling-tokyo-modal-neo4j-2027",
+    jsonLd: {name: "The Future of AI Agent Tooling"},
     addedAt: "2026-12-29T03:53:02Z",
     title: "The Future of AI Agent Tooling brings Modal and Neo4j to Tokyo",
     format: "Hands-on workshop",
@@ -96,6 +134,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "azure-sre-agent-canvas-github-copilot-2027",
+    jsonLd: {name: "Build SRE Agent Canvas in GitHub Copilot"},
     addedAt: "2026-12-29T03:53:02Z",
     title: "Build SRE Agent Canvas in GitHub Copilot with Paul Yuknewicz",
     format: "Livestream",
@@ -112,6 +151,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "apache-kafka-meetup-lucknow-2027",
+    jsonLd: {name: "Apache Kafka Meetup Lucknow 2027"},
     addedAt: "2026-12-28T18:14:44Z",
     title: "Apache Kafka Meetup Lucknow 2027 at Kaleidoscope, Gomti Nagar",
     format: "Developer meetup",
@@ -128,6 +168,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "azure-hpc-ai-agents-slurm-pytorch-2027",
+    jsonLd: {name: "Azure HPC Meets AI Agents"},
     addedAt: "2026-12-28T18:14:44Z",
     title: "Azure HPC Meets AI Agents shows how to delegate Slurm jobs",
     format: "Livestream",
@@ -144,6 +185,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "cafe-em-codigo-experience-devin-sao-paulo-2027",
+    jsonLd: {name: "Café em Código Experience 2027"},
     addedAt: "2026-12-28T18:14:44Z",
     title: "Café em Código Experience 2027 brings a Devin workshop to São Paulo",
     format: "Hands-on workshop",
@@ -160,6 +202,16 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "cloud-native-vienna-harbor-2027",
+    jsonLd: {
+      name: "Cloud Native Vienna",
+      place: {
+        name: "PDTS GmbH",
+        streetAddress: "Moeringgasse 20",
+        addressLocality: "Vienna",
+        addressCountry: "AT",
+        postalCode: "1150",
+      },
+    },
     addedAt: "2026-12-28T18:14:44Z",
     title: "Cloud Native Vienna explores image signing and scanning with Harbor",
     format: "Community meetup",
@@ -176,6 +228,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "microsoft-nvidia-nemotron-research-agent-2027",
+    jsonLd: {name: "Build Beyond Code"},
     addedAt: "2026-12-28T18:14:44Z",
     title: "Build Beyond Code opens with a Nemotron research agent in Microsoft Foundry",
     format: "Livestream",
@@ -192,6 +245,16 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "cloud-native-computing-zurich-january-2027",
+    jsonLd: {
+      name: "Cloud Native Computing Meetup Zürich",
+      place: {
+        name: "VSHN Tower",
+        streetAddress: "Neugasse 6",
+        addressLocality: "Zürich",
+        addressCountry: "CH",
+        postalCode: "8005",
+      },
+    },
     addedAt: "2026-12-28T18:14:44Z",
     title: "Cloud Native Computing Meetup in Zürich pairs AI controls with Kubernetes runners",
     format: "Community meetup",
@@ -208,6 +271,8 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "tga-ai-builder-summit-bengaluru-2027",
+    jsonLd: {name: "TGA AI Builder Summit Bengaluru 2027"},
+    updated: "2026-12-29",
     addedAt: "2026-12-25T18:16:00Z",
     title: "TGA AI Builder Summit Bengaluru 2027: Codex workshops and passes",
     format: "Hybrid AI summit",
@@ -224,6 +289,15 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "gdg-cdmx-devin-meetup-2027",
+    jsonLd: {
+      name: "GDG CDMX + Devin January 2027 Meetup",
+      place: {
+        name: "Terraza Jacarandas, Campus Wortev",
+        streetAddress: "187 Zamora",
+        addressLocality: "Mexico City",
+        addressCountry: "MX",
+      },
+    },
     addedAt: "2026-12-25T18:16:00Z",
     title: "GDG CDMX + Devin January 2027 Meetup: Spec-driven development in Mexico City",
     format: "Developer meetup",
@@ -240,6 +314,17 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "ai-cloud-london-kargo-argo-cd-2027",
+    jsonLd: {
+      name: "AI & Cloud London January 2027",
+      place: {
+        name: "Just Eat London",
+        streetAddress: "Fleet Place House, 2 Fleet Place",
+        addressLocality: "London",
+        addressCountry: "GB",
+        postalCode: "EC4M 7RF",
+        livestream: "https://www.youtube.com/watch?v=lPfnGmHze9E",
+      },
+    },
     addedAt: "2026-12-25T18:16:00Z",
     title: "AI & Cloud London January 2027: GitOps promotion with Kargo and Argo CD",
     format: "Hybrid developer meetup",
@@ -256,6 +341,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "austin-developer-meetup-ai-agents-apis-2027",
+    jsonLd: {name: "Austin Developer Meetup 2027"},
     addedAt: "2026-12-25T18:16:00Z",
     title: "Austin Developer Meetup 2027: Should AI agents click buttons or call APIs?",
     format: "Developer meetup",
@@ -272,6 +358,15 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "devfest-london-2026",
+    jsonLd: {
+      name: "DevFest London 2026",
+      place: {
+        name: "Imperial College London",
+        streetAddress: "Prince Consort Road, South Kensington",
+        addressLocality: "London",
+        addressCountry: "GB",
+      },
+    },
     addedAt: "2026-12-25T18:16:00Z",
     title: "DevFest London 2026 at Imperial College: AI, cloud and developer workshops",
     format: "Developer conference",
@@ -288,6 +383,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "claude-gov-ai-impact-lab-boston-2027",
+    jsonLd: {name: "Claude Gov AI Impact Lab 2027"},
     addedAt: "2026-12-23T03:57:39Z",
     title: "Boston’s Claude Gov AI Impact Lab 2027",
     format: "Civic hackathon",
@@ -304,6 +400,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "jev-build-night-tokyo-2027",
+    jsonLd: {name: "Jev Build Night Tokyo 2027"},
     addedAt: "2026-12-23T03:57:39Z",
     title: "Jev Build Night Tokyo 2027",
     format: "Hands-on workshop",
@@ -320,6 +417,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "uae-databricks-beyond-the-dashboard-dubai-2027",
+    jsonLd: {name: "Beyond the Dashboard"},
     addedAt: "2026-12-23T03:57:39Z",
     title: "Beyond the Dashboard at Dubai’s Databricks meetup",
     format: "Data engineering meetup",
@@ -336,6 +434,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "prompt-to-production-ai-builders-conference-london-2027",
+    jsonLd: {name: "Prompt to Production"},
     addedAt: "2026-12-23T03:57:39Z",
     title: "Prompt to Production: AI Builders Conference London 2027",
     format: "Developer conference",
@@ -352,6 +451,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "jchampions-conference-2027-java-schedule",
+    jsonLd: {name: "jChampions Conference 2027"},
     addedAt: "2026-12-23T03:57:39Z",
     title: "jChampions Conference 2027 schedule and livestreams",
     format: "Online conference",
@@ -369,6 +469,8 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "kestra-london-build-night-2027",
+    jsonLd: {name: "Kestra London Build Night 2027"},
+    updated: "2026-12-29",
     addedAt: "2026-12-22T03:24:00Z",
     title: "Kestra London Build Night 2027 at Encode Hub",
     format: "Hands-on workshop",
@@ -385,6 +487,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "mamba-meets-boston-ai-code-review-2027",
+    jsonLd: {name: "Mamba Meets Boston 2027"},
     addedAt: "2026-12-22T03:24:00Z",
     title: "Mamba Meets Boston 2027 covers how to review AI-written code",
     format: "Developer meetup",
@@ -401,6 +504,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "langfuse-builder-show-tell-singapore-2027",
+    jsonLd: {name: "Builder Show & Tell with Langfuse"},
     addedAt: "2026-12-22T03:24:00Z",
     title: "Builder Show & Tell with Langfuse in Singapore 2027",
     format: "Developer meetup",
@@ -417,6 +521,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "devfest-jammu-2026",
+    jsonLd: {name: "DevFest Jammu 2026"},
     addedAt: "2026-12-20T13:55:00Z",
     title: "DevFest Jammu 2026: choose the Firebase workshop or Build for Jammu",
     format: "Developer conference",
@@ -433,6 +538,8 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "microsoft-reactor-your-next-user-ai-agent-2027",
+    jsonLd: {name: "Your Next User Is an AI Agent"},
+    updated: "2026-12-29",
     addedAt: "2026-12-20T13:55:00Z",
     title: "Your Next User Is an AI Agent: testing SDK discovery and use",
     format: "Livestream",
@@ -449,6 +556,8 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "qoder-devcon-singapore-2027",
+    jsonLd: {name: "Qoder DevCon Singapore 2027"},
+    updated: "2026-12-29",
     addedAt: "2026-12-20T13:55:00Z",
     title: "Qoder DevCon Singapore 2027 attendance update",
     format: "Developer conference",
@@ -465,6 +574,15 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "cafe-em-codigo-sao-paulo-2027",
+    jsonLd: {
+      name: "Tech Summit Café em Código 2027",
+      place: {
+        name: "AWS Builder Loft",
+        streetAddress: "Rua Girassol 555, Vila Madalena",
+        addressLocality: "São Paulo",
+        addressCountry: "BR",
+      },
+    },
     addedAt: "2026-12-20T13:55:00Z",
     title: "Tech Summit Café em Código 2027: tracing AI agents and their cost",
     format: "Community summit",
@@ -481,6 +599,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "devcarnival-chennai-2027",
+    jsonLd: {name: "DevCarnival 2027"},
     addedAt: "2026-12-20T13:55:00Z",
     title: "DevCarnival 2027 in Chennai: Java warmup or container internals?",
     format: "Developer conference",
@@ -497,6 +616,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "aws-reinvent-2026",
+    jsonLd: {name: "AWS re:Invent 2026"},
     addedAt: "2026-12-04T07:19:25Z",
     title: "AWS re:Invent 2026",
     format: "Cloud conference",
@@ -514,6 +634,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "neurips-sydney-2026",
+    jsonLd: {name: "NeurIPS 2026 Sydney"},
     addedAt: "2026-12-04T07:19:25Z",
     title: "NeurIPS 2026 in Sydney",
     format: "Research conference",
@@ -530,6 +651,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "ndc-ai-oslo-2026",
+    jsonLd: {name: "NDC AI 2026"},
     addedAt: "2026-12-07T17:47:07Z",
     title: "NDC AI 2026 in Oslo",
     format: "Developer conference",
@@ -546,6 +668,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "gitex-global-dubai-2026",
+    jsonLd: {name: "GITEX Global 2026"},
     addedAt: "2026-12-07T09:54:02Z",
     title: "GITEX Global 2026 in Dubai",
     format: "Technology expo",
@@ -562,6 +685,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "diagrid-aws-durable-execution-agents-2026",
+    jsonLd: {name: "Diagrid and AWS: Durable execution for agents"},
     addedAt: "2026-12-07T09:54:02Z",
     title: "Diagrid and AWS: Durable execution for agents",
     format: "Webinar",
@@ -578,6 +702,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "neurips-atlanta-2026",
+    jsonLd: {name: "NeurIPS 2026 Atlanta"},
     addedAt: "2026-12-07T09:54:02Z",
     title: "NeurIPS 2026 in Atlanta",
     format: "Research conference",
@@ -594,6 +719,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "neurips-paris-2026",
+    jsonLd: {name: "NeurIPS 2026 Paris"},
     addedAt: "2026-12-07T09:54:02Z",
     title: "NeurIPS 2026 in Paris",
     format: "Research conference",
@@ -610,6 +736,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "fosdem-2027",
+    jsonLd: {name: "FOSDEM 2027"},
     addedAt: "2026-12-04T07:19:25Z",
     title: "FOSDEM 2027 in Brussels — dates, devrooms and stands",
     format: "Open-source conference",
@@ -629,6 +756,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "cncf-bare-metal-kubernetes-2026",
+    jsonLd: {name: "Multi-tenant bare-metal Kubernetes with Magnum Cluster API"},
     addedAt: "2026-12-05T14:41:41Z",
     title: "CNCF On-Demand: Multi-tenant bare-metal Kubernetes with Magnum Cluster API",
     format: "Webinar",
@@ -645,6 +773,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "codex-bootcamp-team-workflows-2026",
+    jsonLd: {name: "Codex Bootcamp 201: Team Workflows"},
     addedAt: "2026-12-05T14:41:41Z",
     title: "Codex Bootcamp 201: Team Workflows",
     format: "Livestream",
@@ -661,6 +790,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "dapr-advent-of-workflow-2026",
+    jsonLd: {name: "Dapr Advent of Workflow 2026"},
     addedAt: "2026-12-08T03:18:39Z",
     title: "Dapr Advent of Workflow 2026",
     format: "Coding challenge",
@@ -678,6 +808,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "devfest-mexico-city-2026",
+    jsonLd: {name: "DevFest Mexico City 2026"},
     addedAt: "2026-12-08T03:18:39Z",
     title: "DevFest Mexico City 2026",
     format: "Developer conference",
@@ -694,6 +825,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "one-summit-japan-2026",
+    jsonLd: {name: "ONE Summit Japan 2026"},
     addedAt: "2026-12-08T03:18:39Z",
     title: "ONE Summit Japan 2026",
     format: "Open-source conference",
@@ -710,6 +842,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "vs-code-live-release-recap-december-2026",
+    jsonLd: {name: "VS Code Live: December 2026 Release Recap"},
     addedAt: "2026-12-08T03:18:39Z",
     title: "VS Code Live: December 2026 Release Recap",
     format: "Livestream",
@@ -726,6 +859,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "pytorch-day-china-2026",
+    jsonLd: {name: "PyTorch Day China 2026"},
     addedAt: "2026-12-09T04:47:01Z",
     title: "PyTorch Day China 2026",
     format: "Open-source conference",
@@ -742,6 +876,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "devfest-cloud-jakarta-2026",
+    jsonLd: {name: "DevFest Cloud Jakarta 2026"},
     addedAt: "2026-12-09T04:47:01Z",
     title: "DevFest Cloud Jakarta 2026",
     format: "Developer conference",
@@ -758,6 +893,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "tampa-java-spec-driven-development-2026",
+    jsonLd: {name: "Spec Driven Development with Java & AI"},
     addedAt: "2026-12-09T05:03:23Z",
     title: "Spec Driven Development with Java & AI",
     format: "Meetup",
@@ -774,6 +910,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "devopsdays-recife-2026",
+    jsonLd: {name: "DevOpsDays Recife 2026"},
     addedAt: "2026-12-09T05:03:23Z",
     title: "DevOpsDays Recife 2026",
     format: "Developer conference",
@@ -790,6 +927,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "devfest-ahlen-2026",
+    jsonLd: {name: "DevFest Ahlen 2026"},
     addedAt: "2026-12-09T15:13:03Z",
     title: "DevFest Ahlen 2026",
     format: "Developer conference",
@@ -807,6 +945,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "devfest-athens-2026",
+    jsonLd: {name: "DevFest Athens 2026"},
     addedAt: "2026-12-09T15:13:03Z",
     title: "DevFest Athens 2026",
     format: "Developer conference",
@@ -824,6 +963,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "devfest-nagpur-2026",
+    jsonLd: {name: "DevFest Nagpur 2026"},
     addedAt: "2026-12-05T14:41:41Z",
     title: "DevFest Nagpur 2026",
     format: "Developer conference",
@@ -840,6 +980,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "devfest-gurugram-2026",
+    jsonLd: {name: "DevFest Gurugram 2026"},
     addedAt: "2026-12-06T13:39:59Z",
     title: "DevFest Gurugram 2026",
     format: "Developer conference",
@@ -856,6 +997,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "devfest-prayagraj-2026",
+    jsonLd: {name: "DevFest Prayagraj 2026"},
     addedAt: "2026-12-06T13:39:59Z",
     title: "DevFest Prayagraj 2026",
     format: "Developer conference",
@@ -872,6 +1014,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "apache-pinot-year-in-review-2026",
+    jsonLd: {name: "Apache Pinot 2026 Year in Review"},
     addedAt: "2026-12-10T04:10:29Z",
     title: "Apache Pinot 2026 Year in Review: APAC Meetup",
     format: "Meetup",
@@ -888,6 +1031,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "devfest-soweto-2026",
+    jsonLd: {name: "DevFest Soweto 2026"},
     addedAt: "2026-12-10T04:10:29Z",
     title: "DevFest Soweto 2026",
     format: "Developer conference",
@@ -904,6 +1048,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "devfest-lima-hackathon-2026",
+    jsonLd: {name: "DevFest Lima 2026"},
     addedAt: "2026-12-10T04:10:29Z",
     title: "DevFest Lima 2026: Play with Code Hackathon",
     format: "Hackathon",
@@ -920,6 +1065,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "devfest-uoc-barcelona-2026",
+    jsonLd: {name: "DevFest UOC 2026"},
     addedAt: "2026-12-10T14:48:00Z",
     title: "DevFest UOC 2026: Online Talks from Barcelona",
     format: "Developer conference",
@@ -936,6 +1082,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "devfest-chapel-hill-2026",
+    jsonLd: {name: "DevFest Chapel Hill 2026"},
     addedAt: "2026-12-10T17:02:40Z",
     title: "DevFest Chapel Hill 2026: Build and Secure AI Agents",
     format: "Developer conference",
@@ -952,6 +1099,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "devfest-cloud-toronto-2026",
+    jsonLd: {name: "DevFest Cloud Toronto 2026"},
     addedAt: "2026-12-11T03:35:53Z",
     title: "DevFest Cloud Toronto 2026: Google Cloud and AI Workshops",
     format: "Developer conference",
@@ -968,6 +1116,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "devfest-machala-2026",
+    jsonLd: {name: "DevFest Machala 2026"},
     addedAt: "2026-12-11T03:35:53Z",
     title: "DevFest Machala 2026: AI, Web and Cloud at UTMACH",
     format: "Developer conference",
@@ -984,6 +1133,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "devfest-6-october-egypt-2026",
+    jsonLd: {name: "GDG 6 October DevFest 2026"},
     addedAt: "2026-12-11T03:35:53Z",
     title: "GDG 6 October DevFest 2026: Mobile, Web and Cloud in Egypt",
     format: "Developer conference",
@@ -1000,6 +1150,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "microsoft-entra-december-deep-dives-2026",
+    jsonLd: {name: "Microsoft Entra Deep Dives"},
     addedAt: "2026-12-11T03:35:53Z",
     title: "Microsoft Entra Deep Dives: Access for People and Agents",
     format: "Webinar series",
@@ -1017,6 +1168,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "gdg-cloud-zurich-december-2026",
+    jsonLd: {name: "GDG Cloud Zürich"},
     addedAt: "2026-12-11T03:35:53Z",
     title: "GDG Cloud Zürich: AI Agents and Real-Time Audio",
     format: "Developer meetup",
@@ -1033,6 +1185,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "devfest-thessaloniki-2026",
+    jsonLd: {name: "DevFest Thessaloniki 2026"},
     addedAt: "2026-12-11T13:00:00Z",
     title: "DevFest Thessaloniki 2026: Web Performance and AI in Practice",
     format: "Developer conference",
@@ -1049,6 +1202,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "devfest-belgrade-cloud-2026",
+    jsonLd: {name: "DevFest Belgrade 2026"},
     addedAt: "2026-12-11T13:00:00Z",
     title: "DevFest Belgrade 2026: Get Your First App Running in the Cloud",
     format: "Developer conference",
@@ -1065,6 +1219,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "40c3-chaos-communication-congress-2026",
+    jsonLd: {name: "40C3"},
     addedAt: "2026-12-10T04:10:29Z",
     title: "40C3 Hamburg 2026 — opening day schedule and livestream",
     format: "Technology conference",
@@ -1082,6 +1237,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "intel-ces-keynote-2027",
+    jsonLd: {name: "Intel CES 2027 keynote"},
     addedAt: "2026-12-10T04:10:29Z",
     title: "Intel CES 2027 keynote time, livestream and AI sessions",
     format: "Keynote",
@@ -1099,6 +1255,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "devfest-cloud-da-nang-2026",
+    jsonLd: {name: "DevFest Cloud Da Nang 2026"},
     addedAt: "2026-12-12T03:11:43Z",
     title: "DevFest Cloud Da Nang 2026: Gemini and Google Cloud Codelabs",
     format: "Developer conference",
@@ -1115,6 +1272,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "virtual-devfest-12-hour-2026",
+    jsonLd: {name: "12-Hour Virtual DevFest 2026"},
     addedAt: "2026-12-12T03:11:43Z",
     title: "12-Hour Virtual DevFest 2026: AI Code Review, Eventarc and Agent Workshops",
     format: "Online conference",
@@ -1131,6 +1289,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "github-agentic-sdlc-december-2026",
+    jsonLd: {name: "Building the Agentic SDLC with Copilot"},
     addedAt: "2026-12-12T03:11:43Z",
     title: "GitHub: Building the Agentic SDLC with Copilot",
     format: "Webinar",
@@ -1148,6 +1307,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "devfest-kigali-2026",
+    jsonLd: {name: "DevFest Kigali 2026"},
     addedAt: "2026-12-12T03:11:43Z",
     title: "DevFest Kigali 2026: Building, Securing and Scaling AI Agents",
     format: "Developer conference",
@@ -1164,6 +1324,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "devfest-istanbul-2026",
+    jsonLd: {name: "DevFest Istanbul 2026"},
     addedAt: "2026-12-12T03:11:43Z",
     title: "DevFest Istanbul 2026: On-Device Search and Agent Evaluation",
     format: "Developer conference",
@@ -1180,6 +1341,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "cloud-native-prague-34-2026",
+    jsonLd: {name: "Cloud Native Prague #34"},
     addedAt: "2026-12-13T03:40:01Z",
     title: "Cloud Native Prague #34: AI Requests and Observability",
     format: "Hybrid meetup",
@@ -1196,6 +1358,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "ksug-cloud-native-ai-melbourne-2026",
+    jsonLd: {name: "KSUG.AI: Approval and Undo for AI Agents"},
     addedAt: "2026-12-13T03:40:01Z",
     title: "KSUG.AI: Approval and Undo for AI Agents",
     format: "Online meetup",
@@ -1213,6 +1376,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "microsoft-reactor-dapr-aks-durable-agents-2026",
+    jsonLd: {name: "Durable AI Agents with Dapr on AKS"},
     addedAt: "2026-12-13T03:40:01Z",
     title: "Microsoft Reactor: Durable AI Agents with Dapr on AKS",
     format: "Webinar",
@@ -1229,6 +1393,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "cncf-dubai-relaunch-december-2026",
+    jsonLd: {name: "CNCF Dubai"},
     addedAt: "2026-12-13T03:40:01Z",
     title: "CNCF Dubai: Cloud Native Community Relaunch",
     format: "In-person meetup",
@@ -1245,6 +1410,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "devfest-yenagoa-2026",
+    jsonLd: {name: "DevFest Yenagoa 2026"},
     addedAt: "2026-12-13T03:40:01Z",
     title: "DevFest Yenagoa 2026: AI Breakout, Demos and Developer Talks",
     format: "Developer conference",
@@ -1261,6 +1427,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "github-copilot-day-december-2026",
+    jsonLd: {name: "GitHub Copilot Day"},
     addedAt: "2026-12-14T03:30:00Z",
     title: "GitHub Copilot Day: Fusion, SDK Workflows and Code Review",
     format: "Livestream",
@@ -1277,6 +1444,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "microsoft-reactor-azure-functions-agents-2026",
+    jsonLd: {name: "Azure Functions for AI Agents"},
     addedAt: "2026-12-14T03:30:00Z",
     title: "Azure Functions for AI Agents: Spanish Microsoft Reactor Livestream",
     format: "Livestream",
@@ -1293,6 +1461,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "cncf-k0s-year-in-review-2026",
+    jsonLd: {name: "CNCF k0s Year in Review"},
     addedAt: "2026-12-14T03:30:00Z",
     title: "CNCF k0s Year in Review: Kubernetes Upgrades and GPU Workloads",
     format: "On-demand webinar",
@@ -1309,6 +1478,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "devfest-lleida-2026",
+    jsonLd: {name: "DevFest Lleida 2026"},
     addedAt: "2026-12-14T03:30:00Z",
     title: "DevFest Lleida 2026: Public AI Tech Talks and Student Demos",
     format: "Hybrid developer conference",
@@ -1325,6 +1495,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "microsoft-reactor-fabric-workplace-app-2026",
+    jsonLd: {name: "Build a Workplace App with Fabric"},
     addedAt: "2026-12-16T03:30:00Z",
     title: "Microsoft Reactor: Build a Workplace App with Fabric",
     format: "Livestream",
@@ -1341,6 +1512,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "devfest-open-lima-2026",
+    jsonLd: {name: "DevFest Open Lima 2026"},
     addedAt: "2026-12-16T03:30:00Z",
     title: "DevFest Open Lima 2026: AI, Web and Cloud in Callao",
     format: "Developer conference",
@@ -1357,6 +1529,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "devfest-sri-lanka-codelabs-2026",
+    jsonLd: {name: "DevFest Sri Lanka 2026"},
     addedAt: "2026-12-16T03:30:00Z",
     title: "DevFest Sri Lanka 2026: Codelabs Day in Colombo",
     format: "Hands-on workshops",
@@ -1373,6 +1546,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "devfest-cuenca-2026",
+    jsonLd: {name: "DevFest Cuenca 2026"},
     addedAt: "2026-12-17T15:49:00Z",
     title: "DevFest Cuenca 2026: AI Pipelines, Cloud and Secure Design",
     format: "Developer conference",
@@ -1389,6 +1563,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "microsoft-reactor-copilot-sessions-pull-requests-2027",
+    jsonLd: {name: "GitHub Copilot App Hands-On: From Sessions to Pull Requests"},
     addedAt: "2026-12-17T15:49:00Z",
     title: "GitHub Copilot App Hands-On: From Sessions to Pull Requests",
     format: "Livestream",
@@ -1405,6 +1580,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "microsoft-reactor-copilot-skills-agents-mcp-2027",
+    jsonLd: {name: "GitHub Copilot App Hands-On: Skills, Custom Agents, MCP, and Plugins"},
     addedAt: "2026-12-17T15:49:00Z",
     title: "GitHub Copilot App Hands-On: Skills, Custom Agents, MCP, and Plugins",
     format: "Livestream",
@@ -1421,6 +1597,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "devfest-bujumbura-2026",
+    jsonLd: {name: "DevFest Bujumbura 2026"},
     addedAt: "2026-12-19T07:05:00Z",
     title: "DevFest Bujumbura 2026: Building and securing AI agents",
     format: "Developer conference",
@@ -1437,6 +1614,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "nvidia-ces-2027-physical-ai-orbital-compute",
+    jsonLd: {name: "NVIDIA at CES 2027"},
     addedAt: "2026-12-19T07:05:00Z",
     title: "NVIDIA at CES 2027: Robotics, RTX Spark labs and orbital computing",
     format: "Technology expo",
@@ -1453,6 +1631,7 @@ export const events: PortfolioEvent[] = [
   },
   {
     slug: "microsoft-reactor-copilot-canvases-automations-2027",
+    jsonLd: {name: "GitHub Copilot App Hands-On: Canvases and Automations"},
     addedAt: "2026-12-19T07:05:00Z",
     title: "GitHub Copilot App Hands-On: Canvases and Automations",
     format: "Livestream",
@@ -1500,6 +1679,65 @@ const eventPageCopy = {
   missing: {title: eventCopy.unavailable, description: eventCopy.fallbackDescription},
 };
 
+/**
+ * The article is the portfolio's work. Only describe the underlying programme
+ * as an Event when its listing supplies the physical location and attendance details.
+ * The source may instead point at a recording or an application form.
+ */
+function guideSubject(event: PortfolioEvent) {
+  const {name, place} = event.jsonLd;
+  if (!place) return {"@type": "Thing", name};
+
+  const {name: venue, livestream, ...address} = place;
+  const location = {"@type": "Place", name: venue, address: {"@type": "PostalAddress", ...address}};
+  return {
+    "@type": "Event",
+    name,
+    url: event.source.href,
+    startDate: event.start,
+    endDate: event.end,
+    description: event.summary,
+    eventAttendanceMode: livestream
+      ? "https://schema.org/MixedEventAttendanceMode"
+      : "https://schema.org/OfflineEventAttendanceMode",
+    location: livestream ? [location, {"@type": "VirtualLocation", url: livestream}] : location,
+  };
+}
+
+/** Keep the guide publication date distinct from the organiser's schedule. */
+function eventStructuredData(event: PortfolioEvent | keyof typeof eventPageCopy) {
+  if (event === "missing") return undefined;
+  if (event === "archive") {
+    return collection(pastEvents().map(guide => ({name: guide.title, path: eventHref("", guide.slug)})));
+  }
+  if (event === "index") {
+    // Featured events and filters change the displayed order of this calendar.
+    return {
+      "@type": "CollectionPage",
+      hasPart: upcomingEvents().map(guide => ({
+        "@type": "Article",
+        name: guide.title,
+        url: SITE_ORIGIN + eventHref("", guide.slug),
+      })),
+    };
+  }
+
+  // Use the same inclusive calendar days as the guide, even when the end is midnight.
+  const day = new Intl.DateTimeFormat("sv-SE", {timeZone: event.timeZone});
+  const first = day.format(Date.parse(event.start));
+  const last = day.format(Date.parse(event.end) - 1);
+  return {
+    "@type": "Article",
+    headline: event.title,
+    datePublished: event.addedAt,
+    ...(event.updated ? {dateModified: event.updated} : {}),
+    articleSection: event.format,
+    temporalCoverage: first === last ? first : `${first}/${last}`,
+    about: guideSubject(event),
+    citation: event.source.href,
+  };
+}
+
 /** Supplies the page metadata for the calendar, archive and guide permalinks. */
 export function eventSeo(event: PortfolioEvent | keyof typeof eventPageCopy): PageSeoContent {
   const article = typeof event === "object" ? event : undefined;
@@ -1510,6 +1748,7 @@ export function eventSeo(event: PortfolioEvent | keyof typeof eventPageCopy): Pa
   return {
     title,
     description,
+    jsonLd: eventStructuredData(event),
     keywords: article?.keywords ?? ["developer conferences", "technology events", siteIdentity.name],
     ogTitle: title,
     ogDescription: description,
