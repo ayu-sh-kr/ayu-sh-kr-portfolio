@@ -1,16 +1,11 @@
-# Qoder DevCon Singapore 2027: builder talks and hands-on labs
+# Qoder DevCon Singapore 2027 attendance update
 
-**Qoder DevCon Singapore** has closed registration for its **12 January 2027** conference at Marina Bay Sands Expo & Convention. For developers with a confirmed place, the day splits into two quite different experiences: hearing what other teams shipped with Qoder, or putting its coding agent to work on their own laptop.
+If you registered for **Qoder DevCon Singapore** on **Tuesday, 12 January 2027**, check with Alibaba Cloud before travelling to Marina Bay Sands. As of 29 December 2026, the original Luma registration page is unavailable and [Moments lists the event as cancelled](https://moments.community/event/6a068c5b-688f-45ce-8d7c-4f57e02113f3).
 
-Badge pickup and expo access begin at **08:30 Singapore time**, ahead of the main forum. Bring the confirmation QR code and a photo ID to 10 Bayfront Avenue. Sessions are in English.
+Alibaba Cloud has yet to confirm the cancellation publicly on its [Singapore events calendar](https://luma.com/calendar/cal-j4sMR32di6AFkBk). Check your registration email for updates from the organisers before making travel plans.
 
-## Choose talks or a reserved lab
+## What the original programme included
 
-| Track | What to expect |
-| --- | --- |
-| Builder Stories | Teams from fields including gaming and fintech explain what they built, how they measured it and where development broke down. |
-| Hands-on Lab | Small groups work through a feature, an agent workflow or a multimodal build on their laptops. The 100 lab places were allocated at registration. |
+The organisers had scheduled badge pickup and expo access from 08:30 Singapore time at Marina Bay Sands Expo & Convention. The programme included demonstrations of Qoder’s coding agent and the hackathon finals.
 
-The main forum brings both groups together. Among the planned demonstrations is a developer taking a feature from an empty file to delivery with an agent. Another shows a local agent working against a repository with the developer’s own tools. The lab is the place to try the workflow rather than watch it.
-
-The hackathon finalists will present their solutions to enterprise problems, with the winner announced at Builder Night. If you’re booked, check your confirmation for your lab allocation and the final attendee guide by email. If you aren’t, the [organiser’s event page](https://luma.com/omw0f935) has a host contact and calendar updates.
+Teams from gaming and fintech were due to discuss what they shipped and where development broke down in the **Builder Stories** track. The **hands-on labs** had 100 places, allocated at registration, for developers to try an agent workflow on their own laptops.
