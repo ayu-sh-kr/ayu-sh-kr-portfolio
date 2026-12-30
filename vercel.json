@@ -124,6 +124,31 @@
       "permanent": true
     },
     {
+      "source": "/events/gdg-hurghada-cloud-ai-kickstart-2027",
+      "destination": "/events/gdg-hurghada-cloud-ai-kickstart-2027/",
+      "permanent": true
+    },
+    {
+      "source": "/events/codex-community-meetup-concepcion-2027",
+      "destination": "/events/codex-community-meetup-concepcion-2027/",
+      "permanent": true
+    },
+    {
+      "source": "/events/daytona-ai-builders-nyc-january-2027",
+      "destination": "/events/daytona-ai-builders-nyc-january-2027/",
+      "permanent": true
+    },
+    {
+      "source": "/events/nijmegen-jug-jvm-quarkus-graalvm-2027",
+      "destination": "/events/nijmegen-jug-jvm-quarkus-graalvm-2027/",
+      "permanent": true
+    },
+    {
+      "source": "/events/odsc-iceberg-tables-bigquery-kafka-2027",
+      "destination": "/events/odsc-iceberg-tables-bigquery-kafka-2027/",
+      "permanent": true
+    },
+    {
       "source": "/events/amsterdam-jug-picnic-java-robotics-2027",
       "destination": "/events/amsterdam-jug-picnic-java-robotics-2027/",
       "permanent": true

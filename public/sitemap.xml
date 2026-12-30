@@ -1208,7 +1208,7 @@
     </url>
     <url>
         <loc>https://www.ayu-sh-kr.com/events/</loc>
-        <lastmod>2026-12-29</lastmod>
+        <lastmod>2026-12-30</lastmod>
     </url>
     <url>
         <loc>https://www.ayu-sh-kr.com/events/archive/</loc>
@@ -1308,6 +1308,26 @@
     <url>
         <loc>https://www.ayu-sh-kr.com/events/cloud-native-computing-zurich-january-2027/</loc>
         <lastmod>2026-12-28</lastmod>
+    </url>
+    <url>
+        <loc>https://www.ayu-sh-kr.com/events/gdg-hurghada-cloud-ai-kickstart-2027/</loc>
+        <lastmod>2026-12-30</lastmod>
+    </url>
+    <url>
+        <loc>https://www.ayu-sh-kr.com/events/codex-community-meetup-concepcion-2027/</loc>
+        <lastmod>2026-12-30</lastmod>
+    </url>
+    <url>
+        <loc>https://www.ayu-sh-kr.com/events/daytona-ai-builders-nyc-january-2027/</loc>
+        <lastmod>2026-12-30</lastmod>
+    </url>
+    <url>
+        <loc>https://www.ayu-sh-kr.com/events/nijmegen-jug-jvm-quarkus-graalvm-2027/</loc>
+        <lastmod>2026-12-30</lastmod>
+    </url>
+    <url>
+        <loc>https://www.ayu-sh-kr.com/events/odsc-iceberg-tables-bigquery-kafka-2027/</loc>
+        <lastmod>2026-12-30</lastmod>
     </url>
     <url>
         <loc>https://www.ayu-sh-kr.com/events/amsterdam-jug-picnic-java-robotics-2027/</loc>
