@@ -134,6 +134,11 @@
       "permanent": true
     },
     {
+      "source": "/events/daytona-ai-builders-nyc-january-2027",
+      "destination": "/events/daytona-ai-builders-nyc-january-2027/",
+      "permanent": true
+    },
+    {
       "source": "/events/amsterdam-jug-picnic-java-robotics-2027",
       "destination": "/events/amsterdam-jug-picnic-java-robotics-2027/",
       "permanent": true
