@@ -1,17 +1,17 @@
-# NijmegenJUG explores JVM optimisation and six years of native Java with Quarkus
+# NijmegenJUG explores JVM performance and native Java with Quarkus
 
-The Nijmegen Java User Group’s first meetup of 2027 pairs two talks. At **18:00**, Merijn Vogel explains how the JVM speeds up a running application. At **19:00**, DevTribe takes stock of six years building native Java applications with Quarkus and GraalVM.
+The **Nijmegen Java User Group** has two talks on **Wednesday, 20 January 2027**. Join Merijn Vogel for a look at how the JVM speeds up running applications, then hear how DevTribe took native Java from its first experiments with Quarkus and GraalVM to production.
 
-[RSVP with NijmegenJUG](https://www.meetup.com/nl-nl/nijmegen-java-user-group/events/317845888/) by **16:30 CET on Wednesday, 20 January 2027**. Doors open an hour later for food and drinks at First8 Conclusion, Jonkerbosplein 52, 6534 AB Nijmegen, Netherlands.
+[RSVP with NijmegenJUG](https://www.meetup.com/nl-nl/nijmegen-java-user-group/events/317845888/) by **16:30 CET on 20 January**. Doors open at **17:30** for food and drinks at [First8 Conclusion](https://nl.linkedin.com/posts/first8_java-jvm-quarkus-activity-7541125103019962368-6Dx4) in the 52Degrees building, Jonkerbosplein 52, 6534 AB Nijmegen, Netherlands.
 
-## What the JVM learns at runtime
+## 18:00–18:45 · How the JVM speeds up Java code
 
-A Java method might run twice during startup or thousands of times a second under load. [HotSpot’s adaptive compiler](https://docs.oracle.com/en/java/javase/16/vm/java-virtual-machine-technology-overview.html) can observe which code paths get the most use and focus its effort there. Vogel’s 45-minute session looks at how the JVM makes those optimisations automatically.
+A method might run once at startup or thousands of times a second under load. Vogel will explain how the JVM uses what it learns at runtime to speed up Java code. For example, [HotSpot’s adaptive compiler](https://docs.oracle.com/en/java/javase/16/vm/java-virtual-machine-technology-overview.html) can concentrate on the methods an application calls most often.
 
-## Six years with Quarkus and GraalVM
+## 19:00–20:00 · Six years with Quarkus and GraalVM
 
-After a 15-minute break, **Antek Drzewiecki and Frank de Jong** of DevTribe will trace six years of native Java development. Their hour-long session follows the move from experiments to production, including how they chose an architecture and organised the work.
+DevTribe’s **Antek Drzewiecki and Frank de Jong** will share what changed as native Java became part of their day-to-day work. Their examples cover decisions about application architecture and how the team organised development.
 
-How much work can a native build save on the first request? For context before the talk, [GraalVM vs Project Leyden](/blog/java-native-builds-graalvm-vs-leyden/) follows a Spring Boot endpoint through three deployments. It shows what still has to happen after the application reports it has started.
+Some of the work a JVM does at startup can happen during a native build. [GraalVM vs Project Leyden](/blog/java-native-builds-graalvm-vs-leyden/) shows how that affects the first request to a Spring Boot endpoint across three deployments.
 
-At **20:00**, NijmegenJUG will raffle off two tickets to Voxxed Days Amsterdam 2027. You need to be there to win. Networking follows until 21:00.
+At **20:00**, NijmegenJUG will raffle off two tickets to Voxxed Days Amsterdam 2027 among attendees. Networking runs until 21:00.
