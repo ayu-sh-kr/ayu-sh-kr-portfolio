@@ -63,6 +63,23 @@ export interface PortfolioEvent {
 /** Each event owns its schedule and article so both routes agree. */
 export const events: PortfolioEvent[] = [
   {
+    slug: "gdg-hurghada-cloud-ai-kickstart-2027",
+    jsonLd: {name: "Cloud & AI Kickstart: From Zero to Your First Automated App"},
+    addedAt: "2026-12-30T03:25:00Z",
+    title: "Build a Gemini app at GDG Hurghada’s Cloud & AI Kickstart",
+    format: "Hands-on workshop",
+    start: "2027-01-03T09:00:00+02:00",
+    end: "2027-01-06T15:30:00+02:00",
+    timeZone: "Africa/Cairo",
+    venue: "Red Sea Governorate Conference Hall, Hurghada, Egypt",
+    summary: "From 3 to 6 January, beginners will connect Firestore to the Gemini API and automate a task. Check the conflicting start times before travelling.",
+    document: "/events/gdg-hurghada-cloud-ai-kickstart-2027.md",
+    minutes: 2,
+    source: {label: "RSVP with GDG Hurghada", href: "https://gdg.community.dev/events/details/google-gdg-hurghada-presents-cloud-amp-ai-kickstart-from-zero-to-your-first-automated-app/"},
+    relatedSlugs: ["devfest-london-2026", "microsoft-ignite-localhost-abu-dhabi-2027"],
+    keywords: ["GDG Hurghada Cloud & AI Kickstart 2027", "Gemini API workshop Egypt", "Firestore and Cloud Functions", "Google AI Studio"],
+  },
+  {
     slug: "amsterdam-jug-picnic-java-robotics-2027",
     jsonLd: {
       name: "Amsterdam JUG Meetup at Picnic",

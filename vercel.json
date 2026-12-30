@@ -124,6 +124,11 @@
       "permanent": true
     },
     {
+      "source": "/events/gdg-hurghada-cloud-ai-kickstart-2027",
+      "destination": "/events/gdg-hurghada-cloud-ai-kickstart-2027/",
+      "permanent": true
+    },
+    {
       "source": "/events/amsterdam-jug-picnic-java-robotics-2027",
       "destination": "/events/amsterdam-jug-picnic-java-robotics-2027/",
       "permanent": true
