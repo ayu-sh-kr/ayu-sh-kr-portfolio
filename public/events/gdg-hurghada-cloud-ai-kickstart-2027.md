@@ -1,22 +1,26 @@
-# Build a Gemini app at GDG Hurghada’s Cloud & AI Kickstart
+# Build a Gemini app in four days at GDG Hurghada’s Cloud & AI Kickstart
 
-Set aside **3–6 January 2027** for Cloud & AI Kickstart in Hurghada. Each lab builds on the previous day’s work. By Wednesday, you’ll have a small app that can respond to an event and use Gemini to process the data you stored on Sunday.
+At **Cloud & AI Kickstart**, you’ll spend four days building one app. The data you store on Sunday becomes the input for Monday’s Gemini lab. By Wednesday, you’ll be ready to show how the app can analyse new data and send an alert automatically.
 
-[RSVP with GDG Hurghada](https://gdg.community.dev/events/details/google-gdg-hurghada-presents-cloud-amp-ai-kickstart-from-zero-to-your-first-automated-app/) for the workshop at the Conference Hall, Red Sea Governorate Headquarters, Hurghada, Egypt. Both the Arabic and English programmes give **09:00–15:30 EET daily**. As of 30 December, the calendar header shows **21:00** on 3 January. Confirm the start time with the organisers before travelling.
+[RSVP with GDG Hurghada](https://gdg.community.dev/events/details/google-gdg-hurghada-presents-cloud-amp-ai-kickstart-from-zero-to-your-first-automated-app/) for **3–6 January 2027** at the Conference Hall, Red Sea Governorate Headquarters, Hurghada, Egypt.
 
-## How the four labs fit together
+The daily labs run from **09:00 to 15:30 EET** according to the programme. The calendar lists 21:00 for 3 January, so check the first day’s start time when you register.
+
+## The four-day workshop schedule
 
 <div class="event-table" role="region" aria-label="Cloud and AI Kickstart daily labs in Hurghada" tabindex="0">
 
-| Date | What you’ll build |
+| Date | Lab |
 | :--- | :--- |
-| Sun 3 Jan | Set up Cloud Storage and Firestore, organise the app’s data and write access rules. |
-| Mon 4 Jan | Try prompts in Google AI Studio, then use the Gemini API to summarise or analyse the stored data. |
-| Tue 5 Jan | Use Cloud Functions or Apps Script to trigger the task automatically and send an alert. |
-| Wed 6 Jan | Connect the pieces and demo the app to mentors and Google Developer Experts in three to five minutes. |
+| Sun 3 Jan | Set up Cloud Storage and Firestore, then decide who can read or change the data. |
+| Mon 4 Jan | Test prompts in Google AI Studio, then use the Gemini API to summarise the stored data. |
+| Tue 5 Jan | Use Cloud Functions or Apps Script to trigger the analysis and send an alert. |
+| Wed 6 Jan | Finish the prototype. You’ll have three to five minutes to show it to mentors and Google Developer Experts. |
 
 </div>
 
 ## What to bring
 
-Basic programming knowledge will help. You can start without previous experience of Google Cloud or Gemini. Bring a **valid national ID** for entry, a laptop and charger, and a Google account ready to use with Google Cloud and Google AI Studio.
+You can join even if you’re new to Google Cloud and Gemini. Basic programming knowledge helps.
+
+Bring a **valid national ID** for entry. For the labs, you’ll need a laptop, a charger and a Google account with access to Google Cloud and Google AI Studio.
