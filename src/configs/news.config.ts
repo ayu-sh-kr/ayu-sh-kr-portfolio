@@ -73,13 +73,13 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
 export const newsNotes: readonly NewsNote[] = [
   {
     slug: "zero-csharp-wasm-maze-microvm-dotnet",
-    jsonLd: {type: "NewsArticle", subjects: ["Zero C#", "Beacon", "WebAssembly", "MicroVM.NET", "Redis"], image: "/news/assets/zero-csharp-wasm-maze-microvm-dotnet/beacon-maze.svg"},
+    jsonLd: {type: "NewsArticle", subjects: ["Zero C#", "F#", "WebAssembly", "MicroVM.NET", "OCI images", "Linux virtual machines"], image: "/news/assets/zero-csharp-wasm-maze-microvm-dotnet/beacon-maze.svg"},
     date: "2026-12-30",
-    title: "Zero C# builds a tiny Wasm maze and MicroVM.NET runs Redis without Docker",
-    summary: "Beacon’s maze fits in 1,579 bytes of WebAssembly without the .NET runtime. MicroVM.NET 1.0 lets C# tests start an OCI image in its own Linux VM.",
+    title: "Zero C# skips the .NET runtime. MicroVM.NET runs OCI images without Docker",
+    summary: "Zero C#’s new browser demo uses 1,579 bytes of WebAssembly. MicroVM.NET 1.0 lets C# apps run each container image in its own Linux VM.",
     kind: "shipped",
     document: "/news/zero-csharp-wasm-maze-microvm-dotnet.md",
-    keywords: ["Zero C# Beacon", "C# to WebAssembly", "C# without the .NET runtime", "MicroVM.NET 1.0.0", "OCI images without Docker", "Redis integration tests", "Linux microVMs"],
+    keywords: ["Zero C#", "C# and F# without the .NET runtime", "C# to WebAssembly", "Zero C# Beacon", ".NET Native AOT", "MicroVM.NET 1.0.0", "run OCI images without Docker", "Linux microVMs"],
     minutes: 4,
     reference: {label: "MicroVM.NET source and quick start", href: "https://github.com/Vake93/MicroVM.NET#quick-start"},
   },

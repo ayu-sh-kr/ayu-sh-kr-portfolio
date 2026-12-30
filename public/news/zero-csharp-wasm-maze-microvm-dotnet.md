@@ -1,45 +1,49 @@
-# Zero C# builds a tiny Wasm maze and MicroVM.NET runs Redis without Docker
+# Zero C# skips the .NET runtime. MicroVM.NET runs OCI images without Docker
 
-[Zero C#](https://github.com/OnurGumus/zero-csharp) can compile C# and F# programs that run without the .NET runtime or a garbage collector. On 29 December, Onur Gumus [added Beacon](https://github.com/OnurGumus/zero-csharp/pull/740), a first-person maze you can play in a browser. The entire game comes to **3,331 bytes uncompressed**.
+[Zero C#](https://github.com/OnurGumus/zero-csharp) compiles **C# and F#** into programs that run without the .NET runtime or a garbage collector. On 29 December, its developer Onur Gumus [released Beacon](https://github.com/OnurGumus/zero-csharp/pull/740), a first-person maze game that shows how small a C# program can be in a browser. The whole game takes **3,331 bytes uncompressed**.
 
-That same day, [MicroVM.NET shipped its first release](https://github.com/Vake93/MicroVM.NET/commit/e3bc26d19525d08ae31cf958e4671c5af01487f1). It keeps .NET on the host and lets a C# application run a Linux container image without installing Docker or starting a Docker daemon.
+On the same day, [MicroVM.NET released version 1.0.0](https://github.com/Vake93/MicroVM.NET/commit/e3bc26d19525d08ae31cf958e4671c5af01487f1). The new .NET library lets a C# application start a Linux container image in its own virtual machine on macOS, Linux or Windows. It runs **without Docker or a background daemon**.
 
-In Beacon, C# draws every pixel you see. In the second project’s Redis example, a few lines of C# decide how long an entire Linux machine stays up.
+Zero gives developers a way to ship C# code to devices where installing .NET would be impractical. The new library keeps .NET on the host and gives applications a way to run Linux tools, builds and tests on demand.
+
+## How Zero C# builds standalone programs
+
+Developers still use the [.NET SDK to build a project](https://onurgumus.github.io/zero-csharp/get-started/install-with-dotnet.html). Zero supplies its own core library, [zerocore](https://github.com/OnurGumus/zero-csharp/tree/master/zerocore), which defines familiar types such as strings and integers and handles operations such as allocating objects and checking casts.
+
+The same toolchain can produce native executables for Linux, Windows and macOS, [firmware for a Raspberry Pi Pico 2](https://github.com/OnurGumus/zero-csharp#targets) or a WebAssembly module for a browser.
+
+> **Note** — [**.NET Native AOT**](https://learn.microsoft.com/en-us/dotnet/core/deploying/native-aot/) also produces an executable that runs without a separate .NET installation. It bundles a runtime that includes a garbage collector. Zero leaves both out.
+
+That difference matters for a server that handles thousands of requests. By default, objects that Zero allocates on the heap stay there until the process exits. Even after a server sends a response, the memory it used to assemble that response can remain occupied.
+
+Developers can open a [**temporary scope**](https://onurgumus.github.io/zero-csharp/memory/temporary/temporary-scopes.html) for each request. When the scope closes, Zero frees that memory in one go. The SDK can flag code that tries to keep using those objects afterwards.
+
+For teams considering a move, the project’s [compatibility checker](https://onurgumus.github.io/zero-csharp/from-dotnet/check-compatibility.html) can scan an existing C# or F# project. It points to the lines that will fail to compile and flags code that may behave differently.
 
 ## What fits in 1,579 bytes of WebAssembly?
 
-[Open Beacon](https://onurgumus.github.io/zero-csharp/beacon/) and turn with the arrow keys. The white dot on the little map shows which way you’re facing. Turn east and you can see a striped sun over the walls. Both the dot and the sun come from the same **1,579-byte Wasm module**.
+In [**Beacon**](https://onurgumus.github.io/zero-csharp/beacon/), the player navigates a maze to reach an amber gate. The [C# code](https://github.com/OnurGumus/zero-csharp/blob/master/web/Beacon/Beacon.cs) generates the maze, checks for collisions and draws every pixel of the 640 × 480 view.
 
-One reason the game fits in so little space is how the [C# code](https://github.com/OnurGumus/zero-csharp/blob/master/web/Beacon/Beacon.cs) decides where to put a wall. Beacon lays out 36 rooms on a 13 × 13 grid. The rooms along the top and left edges already have open corridors back to the start. For each of the 25 remaining rooms, a single bit decides whether to open a passage north or west.
+![In Beacon, each interior room opens north or west, guaranteeing a path from the amber gate back to the start.](/news/assets/zero-csharp-wasm-maze-microvm-dotnet/beacon-maze.svg)
 
-![A route from the amber gate in the bottom right follows north and west passages back to the start in the top left.](/news/assets/zero-csharp-wasm-maze-microvm-dotnet/beacon-maze.svg)
+The game uses a [custom build step](https://onurgumus.github.io/zero-csharp/platforms/web/build-for-webassembly.html#a-canvas-game-under-2-kb-of-webassembly) that skips startup code and removes unused functions. That brings the WebAssembly module down to **1,579 bytes**. Another 1,020 bytes of [JavaScript](https://github.com/OnurGumus/zero-csharp/blob/master/web/Beacon/wwwroot/game.js) handle input and display the frames. The HTML adds 732 bytes, bringing the complete game to **3,331 bytes uncompressed**.
 
-Start at the amber gate and follow those openings. You’ll eventually reach one of the two clear corridors, which guarantees a route back to the start. The game can tell whether any tile is a wall from its coordinates and the maze seed alone.
+## How C# apps can run OCI images without Docker
 
-The renderer calls the `Wall` function as it traces a ray through the maze for each column of the screen. Before a move, the game checks the same function at all four corners of a small square around the player. The wall you see, the line on the map and the spot where you stop walking all agree.
+[**MicroVM.NET 1.0.0**](https://www.nuget.org/packages/MicroVM.NET/1.0.0) is available on NuGet for **.NET 10**. It can pull images from public or private registries, including Docker Hub, or load a local image archive.
 
-[JavaScript](https://github.com/OnurGumus/zero-csharp/blob/master/web/Beacon/wwwroot/game.js) takes another **1,020 bytes**. It reads the controls, calls `render` and copies the pixels onto a canvas. The last **732 bytes** are HTML. Those figures describe the download. A single 640 × 480 frame at four bytes per pixel occupies 1,228,800 bytes in memory.
+An **Open Container Initiative (OCI) image** packages an application, its filesystem and instructions for starting it. A Linux image still needs a Linux kernel. The library supplies one for each virtual machine, along with Microsoft’s OpenVMM virtual machine monitor and a small program that starts the application inside the VM.
 
-## Compiling C# without the .NET runtime
+The host application can run commands, collect their output, forward ports and share folders with the guest. Each VM runs as a [child process of the .NET application](https://github.com/Vake93/MicroVM.NET/blob/main/docs/how-it-works.md#the-big-picture). Disposing of the VM object shuts it down.
 
-You still use the .NET SDK to [build a Zero C# project](https://onurgumus.github.io/zero-csharp/get-started/install-with-dotnet.html). Beacon gets its size down with a [custom linking step](https://onurgumus.github.io/zero-csharp/platforms/web/build-for-webassembly.html#a-canvas-game-under-2-kb-of-webassembly) that skips the usual startup code and strips out unused functions. Open the module and you’ll find just two exports, `render` and `memory`. It imports nothing.
+That gives developers a different way to use existing images. Tools such as [Kiri](/news/kiri-rust-container-runtime/) implement the Docker Engine API so teams can keep using Docker Compose. With this library, **the C# application manages each VM directly**.
 
-Leaving out the garbage collector changes how you write a loop that allocates memory. By default, Zero keeps ordinary heap allocations until the program exits. In the project’s [C# and F# examples](https://onurgumus.github.io/zero-csharp/memory/temporary/temporary-scopes.html), a function builds a list for each café order and returns the number of dishes. Opening a temporary scope with `Temporary.Open()` lets Zero reclaim the list as soon as the function returns. The caller only needs the count.
+The project’s [integration test example](https://github.com/Vake93/MicroVM.NET/blob/main/samples/redis.cs) uses **Redis**, an in-memory data store. Two tests can start separate Redis instances from the same cached image and write to the same key without affecting each other. Each test gets a fresh database.
 
-## Running Redis from C# without Docker
+## Which hosts does the first release support?
 
-In [MicroVM.NET 1.0.0](https://www.nuget.org/packages/MicroVM.NET/1.0.0), a similar bit of C# syntax controls the lifetime of a virtual machine. The [Redis sample](https://github.com/Vake93/MicroVM.NET/blob/main/samples/redis.cs) passes `redis:alpine` to `LinuxVm.StartAsync`. It declares the resulting VM with `await using`, so leaving the scope shuts down Linux along with Redis.
+The [supported configurations](https://github.com/Vake93/MicroVM.NET#requirements) include **macOS 13 or later** on Apple silicon, **Windows 11** on x64 with Windows Hypervisor Platform and **Linux** on x64 or Arm64 with KVM. Linux hosts also need glibc 2.34 or later and OpenSSL 3. On all three platforms, the image must match the host’s processor architecture.
 
-An OCI image supplies the files and the command to run. The NuGet package brings the other pieces with it, including a Linux kernel, Microsoft’s OpenVMM and a small guest agent. The library [combines the image layers](https://github.com/Vake93/MicroVM.NET/blob/main/docs/how-it-works.md#from-image-to-disk) into a read-only disk and starts a separate OpenVMM process for each VM. Inside the VM, the agent starts Redis.
+OpenVMM runs with the permissions of the user who launched the application, so the project is intended for **trusted workloads** such as a team’s own builds and tests.
 
-Tools such as [Kiri](/news/kiri-rust-container-runtime/) implement the Docker Engine API so you can keep using Docker Compose. Here, the C# test itself decides when to start the VM and which ports to forward.
-
-The sample forwards Redis port 6379 to a free port on the host’s loopback address. Two tests can each use 6379 inside their own VM and connect through different ports on the host.
-
-**The VM can be up before Redis is ready.** `StartAsync` returns once the process has launched. The client retries the connection and sends a ping before it writes the first key.
-
-## Which machines can run the test?
-
-The [supported hosts](https://github.com/Vake93/MicroVM.NET#requirements) are Apple silicon Macs running macOS 13 or later, Linux on x64 or Arm64 with KVM, and Windows 11 x64 with Windows Hypervisor Platform. The library requires .NET 10 and a Linux image matching the host CPU. The project is intended for trusted workloads such as your own integration tests. Each OpenVMM process runs with your user privileges.
-
-Once the sample runs, try it a second time. It increments a Redis counter called `visits`, yet you should see `visits = 1` both times. The library [reuses the cached image](https://github.com/Vake93/MicroVM.NET/blob/main/docs/guide.md#images), but each run gets a fresh database. The first test’s writes disappear with its VM.
+Developers can check a workstation or build server before downloading an image. The library’s `LinuxVm.GetCapabilities()` method reports whether the host can start a VM and, if it can’t, explains why.
