@@ -139,6 +139,11 @@
       "permanent": true
     },
     {
+      "source": "/events/nijmegen-jug-jvm-quarkus-graalvm-2027",
+      "destination": "/events/nijmegen-jug-jvm-quarkus-graalvm-2027/",
+      "permanent": true
+    },
+    {
       "source": "/events/amsterdam-jug-picnic-java-robotics-2027",
       "destination": "/events/amsterdam-jug-picnic-java-robotics-2027/",
       "permanent": true
