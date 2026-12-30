@@ -1,19 +1,19 @@
-# ODSC AI shows how to build real-time Iceberg tables in BigQuery with Kafka
+# ODSC AI shows how Kafka streams become Iceberg tables in BigQuery
 
-How soon after a payment reaches Kafka can a risk analyst see it in BigQuery? In **Build Real-Time Iceberg Tables in BigQuery**, ODSC AI will follow a fictional payments processor from the first event to a question about a customer’s exposure.
+How soon can a risk analyst see the effect of a new payment in BigQuery? In **Build Real-Time Iceberg Tables in BigQuery**, ODSC AI will show how a payments processor can update its tables throughout the day instead of waiting for an overnight batch.
 
-[Watch free on StreamYard](https://streamyard.com/watch/YhU9hsJMcRuQ) on **Wednesday, 27 January 2027, from 18:00 to 19:00 GMT**. The first 15 minutes cover where overnight batch updates leave gaps. Join at **18:15** for the live build or **18:45** for questions.
+[Watch the free webinar on StreamYard](https://streamyard.com/watch/YhU9hsJMcRuQ) on **Wednesday, 27 January 2027**, from **18:00 to 19:00 GMT**. Join at **18:15** for the live demo or **18:45** for the Q&A.
 
-## From a payment to a risk score
+Confluent senior product manager **Kasun Indrasiri Gamage** is one of the speakers. Google Cloud, IBM and Confluent are supporting the webinar.
 
-The [Kafka meetup in Lucknow](/events/apache-kafka-meetup-lucknow-2027/) introduces how several services can read the same stream. Here, the next step is to turn that stream into a table an analyst can query.
+## From a payment to an Iceberg table
 
-Payment events arrive in Apache Kafka on Confluent Cloud alongside changes that Debezium captures from PostgreSQL. Apache Flink processes the streams to update risk scores and customer exposure. Confluent Tableflow makes the results available to BigQuery as Apache Iceberg tables.
+In the demo, a fictional payments company publishes events to [Apache Kafka](/events/apache-kafka-meetup-lucknow-2027/) on Confluent Cloud. Debezium captures changes in PostgreSQL and sends them to Kafka as a second stream.
 
-The [ODSC AI programme](https://www.meetup.com/odsc-hyderabad-data-science/events/317789511/) sets a **five-minute freshness target** for those tables. The demo ends with Gemini Data Agents answering questions about risk. If a payment has just arrived, the answer depends on whether the latest table snapshot includes it.
+Apache Flink processes both streams to update risk scores and track the company’s exposure to each customer. Confluent Tableflow publishes the results as **Apache Iceberg tables** that analysts can query in BigQuery.
 
-## A question for the speakers
+The presenters will then use Gemini Data Agents to ask about risk in plain language.
 
-ODSC AI is hosting with support from Confluent, Google Cloud and IBM. As of 30 December, the programme names **Kasun Indrasiri Gamage**, senior product manager at Confluent. Google Cloud’s speaker is still to be announced.
+## How fresh is the data in BigQuery?
 
-When does the five-minute clock start? Ask whether it includes the time between a change in PostgreSQL and its arrival in Kafka.
+The [ODSC AI programme](https://www.meetup.com/odsc-hyderabad-data-science/events/317789511/) sets a **five-minute freshness target** for the tables. Flink can recalculate a risk score before the dashboard shows it. The score becomes visible to the analyst when BigQuery reads an [Iceberg snapshot](/news/cloudflare-basin-sql-iceberg-metadata-cache/) that includes the update.
