@@ -129,6 +129,11 @@
       "permanent": true
     },
     {
+      "source": "/events/codex-community-meetup-concepcion-2027",
+      "destination": "/events/codex-community-meetup-concepcion-2027/",
+      "permanent": true
+    },
+    {
       "source": "/events/amsterdam-jug-picnic-java-robotics-2027",
       "destination": "/events/amsterdam-jug-picnic-java-robotics-2027/",
       "permanent": true
