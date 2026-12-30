@@ -14,6 +14,11 @@
   ],
   "redirects": [
     {
+      "source": "/news/zero-csharp-wasm-maze-microvm-dotnet",
+      "destination": "/news/zero-csharp-wasm-maze-microvm-dotnet/",
+      "permanent": true
+    },
+    {
       "source": "/news/neurolens-pytorch-activation-patching",
       "destination": "/news/neurolens-pytorch-activation-patching/",
       "permanent": true
