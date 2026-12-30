@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="360" viewBox="0 0 660 360" role="img" aria-labelledby="title desc">
+  <title id="title">Why Beacon’s maze always has a solution</title>
+  <desc id="desc">One possible 13 by 13 maze. From the gate in the lower right, the highlighted route follows passages north or west to the top corridor and back to the start.</desc>
+  <style>
+    text { font: 400 18px -apple-system, BlinkMacSystemFont, "SF Pro Display", Inter, "Segoe UI", system-ui, sans-serif; fill: #bdce8a; }
+    .title { fill: #fafaf8; font-size: 21px; letter-spacing: -.4px; }
+    .note { fill: #d0d0cd; font-size: 17px; }
+    .leader { fill: none; stroke: #8b8b88; stroke-linecap: round; }
+  </style>
+  <rect x="1" y="1" width="658" height="358" rx="17" fill="#161618" stroke="#404044"/>
+  <text class="title" x="330" y="32" text-anchor="middle">Why Beacon’s maze always has a solution</text>
+  <rect x="200" y="52" width="260" height="260" rx="8" fill="#242427" stroke="#545457"/>
+  <!-- Each segment connects one room to its neighbour for seed 0x1eab6bb. -->
+  <g fill="none" stroke-linejoin="round">
+    <path stroke="#545457" stroke-width="20" stroke-linecap="square" d="
+      M270 82h-40 M310 82h-40 M350 82h-40 M390 82h-40 M430 82h-40
+      M230 122v-40 M270 122v-40 M310 122v-40 M350 122h-40 M390 122v-40 M430 122v-40
+      M230 162v-40 M270 162v-40 M310 162h-40 M350 162v-40 M390 162h-40 M430 162v-40
+      M230 202v-40 M270 202v-40 M310 202h-40 M350 202v-40 M390 202v-40 M430 202h-40
+      M230 242v-40 M270 242v-40 M310 242h-40 M350 242v-40 M390 242h-40 M430 242v-40
+      M230 282v-40 M270 282h-40 M310 282v-40 M350 282v-40 M390 282v-40 M430 282v-40"/>
+    <path stroke="#bdce8a" stroke-width="4" d="M430 282v-40v-40h-40v-40h-40v-40h-40v-40h-40h-40"/>
+    <path stroke="#f8faf2" stroke-linecap="round" stroke-width="2.5" d="M424 228l6-6 6 6 M376 168l-6-6 6-6 M304 108l6-6 6 6 M276 88l-6-6 6-6"/>
+  </g>
+  <circle cx="230" cy="82" r="6" fill="#f8faf2" stroke="#242c12"/>
+  <rect x="423" y="275" width="14" height="14" rx="2" fill="#ffc1a3" stroke="#2c2722"/>
+  <path class="leader" d="M177 82H218 M442 282H483"/>
+  <text x="166" y="88" text-anchor="end">Start</text>
+  <text x="494" y="288" style="fill:#ffc1a3">Amber gate</text>
+  <text class="note" x="330" y="340" text-anchor="middle">From the gate, follow the open passages north or west.</text>
+</svg>
