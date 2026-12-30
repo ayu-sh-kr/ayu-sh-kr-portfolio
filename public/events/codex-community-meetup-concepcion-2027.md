@@ -1,11 +1,13 @@
-# Codex Community Meetup in Concepción welcomes prototype demos
+# Codex Community Meetup returns to Concepción for live demos
 
-Have a prototype you’re still testing with Codex? You can offer to show it at the **Codex Community Meetup** in Concepción, Chile, on **Wednesday, 6 January 2027**. Mention your demo when you register. First-time users are welcome to come with a question and watch.
+The **Codex Community Meetup** returns to Concepción, Chile, on **Wednesday, 6 January 2027**. Local developers will show how they use Codex and other coding agents in their projects, including prototypes they’re still testing.
 
-Codex ambassador Alonso Astroza and the Faculty of Engineering at Universidad del Desarrollo are hosting the meetup on campus from **18:00 to 21:00 CLST**. Local developers will show how they use Codex and other coding agents, share lessons from their projects and then gather for questions over food and drinks.
+Codex ambassador **Alonso Astroza** and the Faculty of Engineering at Universidad del Desarrollo will host the evening on campus from **18:00 to 21:00 CLST**. If you’re trying Codex for the first time, bring a question for the informal discussion over food and drinks after the demos.
 
-## Registration and campus entry
+## How to present or attend
 
-[Request a free place on Luma](https://luma.com/codex-concepcion) using your full name. Wait for the host’s **confirmation email** before heading to the university. Registered attendees can see the exact address. Arrive a few minutes early with your identity card for the campus entrance check.
+[Request a free place on Luma](https://luma.com/codex-concepcion) with your full name. If you’d like to present, mention it when you sign up.
 
-The [Faculty of Engineering](https://ingenieria.udd.cl/eventos/inscripcion-codex-community-meetup-concepcion/) says each person who attends will receive **US$50 in Codex credits**.
+The hosts approve registrations by email and share the exact location with confirmed attendees. Bring your **identity card** for campus entry.
+
+The [Faculty of Engineering](https://ingenieria.udd.cl/eventos/inscripcion-codex-community-meetup-concepcion/) says everyone who attends will receive **US$50 in Codex credits**.
