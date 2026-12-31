@@ -225,6 +225,11 @@ export class NewsArticleComponent extends BaseElement {
                     <time class="news-meta news-number" datetime="${note.date}">${formatNewsDate(
       note.date
     )}</time>
+                    ${note.updated ? `
+                      <time class="news-meta news-number" datetime="${note.updated}">
+                        ${newsContent.article.updatedPrefix} ${formatNewsDate(note.updated)}
+                      </time>
+                    ` : ""}
                     <span class="news-meta">·</span>
                     <span class="news-meta">${note.minutes} min read</span>
                   </div>

@@ -67,6 +67,7 @@ describe("page SEO", () => {
         datePublished: note.date,
         description: note.summary,
       });
+      expect(data.dateModified, note.slug).toBe(note.updated);
       expect(data.about.length).toBeGreaterThan(0);
       expect(data.citation).toBe(note.reference?.href);
       checkImage(note.document, data.image);

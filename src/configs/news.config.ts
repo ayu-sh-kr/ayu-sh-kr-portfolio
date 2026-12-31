@@ -37,6 +37,8 @@ export type NewsNote = {
   slug: string;
   /** ISO publication date used for ordering and machine-readable time elements. */
   date: string;
+  /** ISO date of a substantive revision. Archive ordering still uses the publication date. */
+  updated?: string;
   /** Permalink heading and linked feed title. */
   title: string;
   /** Complete feed summary reused verbatim as the article standfirst. */
@@ -2669,6 +2671,7 @@ export const getNewsSeo = (note?: NewsNote, page = 1): PageSeoContent => {
       "@type": note.jsonLd.type,
       headline: note.title,
       datePublished: note.date,
+      ...(note.updated ? {dateModified: note.updated} : {}),
       articleSection: labelForNewsKind(note.kind),
       ...articleTopics(note.jsonLd),
       ...(note.reference ? {citation: note.reference.href} : {}),
