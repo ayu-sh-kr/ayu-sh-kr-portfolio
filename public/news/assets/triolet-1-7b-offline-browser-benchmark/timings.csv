@@ -1,0 +1,113 @@
+engine,session,run,language,task,input_tokens,first_ms,output_tokens,last_token_ms,decode_tokens_per_second,question
+webgpu,1,1,en,generation,36,47.815,128,1638.17,79.856,Explain in 200 words how to read a CSV file in a browser without sending it to a server. Include an example.
+webgpu,1,1,fr,generation,41,51.225,128,1639.245,79.974,Explique en 200 mots comment lire un fichier CSV dans un navigateur sans l’envoyer à un serveur. Donne un exemple.
+webgpu,1,2,fr,generation,41,48.64,128,1622.395,80.699,Explique en 200 mots comment lire un fichier CSV dans un navigateur sans l’envoyer à un serveur. Donne un exemple.
+webgpu,1,2,en,generation,36,48.125,128,1605.76,81.534,Explain in 200 words how to read a CSV file in a browser without sending it to a server. Include an example.
+webgpu,1,3,en,generation,36,48.575,128,1620.835,80.775,Explain in 200 words how to read a CSV file in a browser without sending it to a server. Include an example.
+webgpu,1,3,fr,generation,41,48.96,128,1610.655,81.322,Explique en 200 mots comment lire un fichier CSV dans un navigateur sans l’envoyer à un serveur. Donne un exemple.
+webgpu,1,4,fr,generation,41,49.18,128,1666.17,78.541,Explique en 200 mots comment lire un fichier CSV dans un navigateur sans l’envoyer à un serveur. Donne un exemple.
+webgpu,1,4,en,generation,36,48.755,128,1676.075,78.042,Explain in 200 words how to read a CSV file in a browser without sending it to a server. Include an example.
+webgpu,1,5,en,generation,36,48.56,128,1726.335,75.695,Explain in 200 words how to read a CSV file in a browser without sending it to a server. Include an example.
+webgpu,1,5,fr,generation,41,49.805,128,1703.78,76.785,Explique en 200 mots comment lire un fichier CSV dans un navigateur sans l’envoyer à un serveur. Donne un exemple.
+webgpu,1,6,fr,generation,41,49.855,128,1650.72,79.332,Explique en 200 mots comment lire un fichier CSV dans un navigateur sans l’envoyer à un serveur. Donne un exemple.
+webgpu,1,6,en,generation,36,47.79,128,1631.98,80.167,Explain in 200 words how to read a CSV file in a browser without sending it to a server. Include an example.
+webgpu,1,7,en,generation,36,48.475,128,1602.36,81.731,Explain in 200 words how to read a CSV file in a browser without sending it to a server. Include an example.
+webgpu,1,7,fr,generation,41,49.055,128,1613.92,81.157,Explique en 200 mots comment lire un fichier CSV dans un navigateur sans l’envoyer à un serveur. Donne un exemple.
+webgpu,1,1,en,full_csv,611,623.815,16,824.92,74.588,Which bin holds roll R1020? Return only the bin code.
+webgpu,1,1,en,single_csv,50,54.975,3,79.24,82.423,Which bin holds roll R1020? Return only the bin code.
+webgpu,1,2,en,single_csv,50,55.765,3,79.98,82.593,Which bin holds roll R1020? Return only the bin code.
+webgpu,1,2,en,full_csv,611,612.57,16,812.56,75.004,Which bin holds roll R1020? Return only the bin code.
+webgpu,1,3,en,full_csv,611,620.38,16,830.42,71.415,Which bin holds roll R1020? Return only the bin code.
+webgpu,1,3,en,single_csv,50,57.76,3,83.54,77.58,Which bin holds roll R1020? Return only the bin code.
+webgpu,1,4,en,single_csv,50,57.285,3,82.82,78.324,Which bin holds roll R1020? Return only the bin code.
+webgpu,1,4,en,full_csv,611,630.555,16,833.35,73.966,Which bin holds roll R1020? Return only the bin code.
+webgpu,1,5,en,full_csv,611,619.175,16,824.365,73.103,Which bin holds roll R1020? Return only the bin code.
+webgpu,1,5,en,single_csv,50,54.535,3,79.38,80.499,Which bin holds roll R1020? Return only the bin code.
+webgpu,1,6,en,single_csv,50,54.945,3,79.74,80.661,Which bin holds roll R1020? Return only the bin code.
+webgpu,1,6,en,full_csv,611,615.075,16,821.345,72.72,Which bin holds roll R1020? Return only the bin code.
+webgpu,1,7,en,full_csv,611,634.225,16,847.94,70.187,Which bin holds roll R1020? Return only the bin code.
+webgpu,1,7,en,single_csv,50,57.705,3,83.375,77.912,Which bin holds roll R1020? Return only the bin code.
+wasm8,1,1,en,generation,36,86.79,128,623.155,236.779,Explain in 200 words how to read a CSV file in a browser without sending it to a server. Include an example.
+wasm8,1,1,fr,generation,41,102.015,128,644.725,234.011,Explique en 200 mots comment lire un fichier CSV dans un navigateur sans l’envoyer à un serveur. Donne un exemple.
+wasm8,1,2,fr,generation,41,102.87,128,649.635,232.275,Explique en 200 mots comment lire un fichier CSV dans un navigateur sans l’envoyer à un serveur. Donne un exemple.
+wasm8,1,2,en,generation,36,82.275,128,612.6,239.476,Explain in 200 words how to read a CSV file in a browser without sending it to a server. Include an example.
+wasm8,1,3,en,generation,36,82.035,128,617.38,237.23,Explain in 200 words how to read a CSV file in a browser without sending it to a server. Include an example.
+wasm8,1,3,fr,generation,41,102.075,128,641.68,235.357,Explique en 200 mots comment lire un fichier CSV dans un navigateur sans l’envoyer à un serveur. Donne un exemple.
+wasm8,1,4,fr,generation,41,101.08,128,637.595,236.713,Explique en 200 mots comment lire un fichier CSV dans un navigateur sans l’envoyer à un serveur. Donne un exemple.
+wasm8,1,4,en,generation,36,81.87,128,626.465,233.201,Explain in 200 words how to read a CSV file in a browser without sending it to a server. Include an example.
+wasm8,1,5,en,generation,36,82.48,128,623.76,234.629,Explain in 200 words how to read a CSV file in a browser without sending it to a server. Include an example.
+wasm8,1,5,fr,generation,41,101.66,128,634.425,238.379,Explique en 200 mots comment lire un fichier CSV dans un navigateur sans l’envoyer à un serveur. Donne un exemple.
+wasm8,1,6,fr,generation,41,102.125,128,648.88,232.28,Explique en 200 mots comment lire un fichier CSV dans un navigateur sans l’envoyer à un serveur. Donne un exemple.
+wasm8,1,6,en,generation,36,82.325,128,627.69,232.872,Explain in 200 words how to read a CSV file in a browser without sending it to a server. Include an example.
+wasm8,1,7,en,generation,36,83.245,128,626.52,233.767,Explain in 200 words how to read a CSV file in a browser without sending it to a server. Include an example.
+wasm8,1,7,fr,generation,41,101.625,128,634.55,238.307,Explique en 200 mots comment lire un fichier CSV dans un navigateur sans l’envoyer à un serveur. Donne un exemple.
+wasm8,1,1,en,full_csv,611,1384.335,16,1451.12,224.601,Which bin holds roll R1020? Return only the bin code.
+wasm8,1,1,en,single_csv,50,111.61,3,120.25,231.481,Which bin holds roll R1020? Return only the bin code.
+wasm8,1,2,en,single_csv,50,111.93,3,120.565,231.616,Which bin holds roll R1020? Return only the bin code.
+wasm8,1,2,en,full_csv,611,1388.295,16,1454.075,228.033,Which bin holds roll R1020? Return only the bin code.
+wasm8,1,3,en,full_csv,611,1410.13,16,1478.26,220.167,Which bin holds roll R1020? Return only the bin code.
+wasm8,1,3,en,single_csv,50,116.05,3,124.67,232.019,Which bin holds roll R1020? Return only the bin code.
+wasm8,1,4,en,single_csv,50,112.905,3,121.455,233.918,Which bin holds roll R1020? Return only the bin code.
+wasm8,1,4,en,full_csv,611,1386.895,16,1454.54,221.746,Which bin holds roll R1020? Return only the bin code.
+wasm8,1,5,en,full_csv,611,1389.305,16,1457.075,221.337,Which bin holds roll R1020? Return only the bin code.
+wasm8,1,5,en,single_csv,50,114.025,3,122.915,224.972,Which bin holds roll R1020? Return only the bin code.
+wasm8,1,6,en,single_csv,50,112.62,3,121.44,226.757,Which bin holds roll R1020? Return only the bin code.
+wasm8,1,6,en,full_csv,611,1392.81,16,1459.675,224.333,Which bin holds roll R1020? Return only the bin code.
+wasm8,1,7,en,full_csv,611,1398.68,16,1466.965,219.668,Which bin holds roll R1020? Return only the bin code.
+wasm8,1,7,en,single_csv,50,113.29,3,121.83,234.192,Which bin holds roll R1020? Return only the bin code.
+webgpu,2,1,en,generation,36,47.93,128,1604.1,81.611,Explain in 200 words how to read a CSV file in a browser without sending it to a server. Include an example.
+webgpu,2,1,fr,generation,41,49.64,128,1603.695,81.722,Explique en 200 mots comment lire un fichier CSV dans un navigateur sans l’envoyer à un serveur. Donne un exemple.
+webgpu,2,2,fr,generation,41,48.815,128,1619.36,80.864,Explique en 200 mots comment lire un fichier CSV dans un navigateur sans l’envoyer à un serveur. Donne un exemple.
+webgpu,2,2,en,generation,36,49.2,128,1609.815,81.378,Explain in 200 words how to read a CSV file in a browser without sending it to a server. Include an example.
+webgpu,2,3,en,generation,36,48.085,128,1613.03,81.153,Explain in 200 words how to read a CSV file in a browser without sending it to a server. Include an example.
+webgpu,2,3,fr,generation,41,49.375,128,1597.305,82.045,Explique en 200 mots comment lire un fichier CSV dans un navigateur sans l’envoyer à un serveur. Donne un exemple.
+webgpu,2,4,fr,generation,41,49.12,128,1621.275,80.781,Explique en 200 mots comment lire un fichier CSV dans un navigateur sans l’envoyer à un serveur. Donne un exemple.
+webgpu,2,4,en,generation,36,48.575,128,1593.215,82.22,Explain in 200 words how to read a CSV file in a browser without sending it to a server. Include an example.
+webgpu,2,5,en,generation,36,48.02,128,1610.16,81.299,Explain in 200 words how to read a CSV file in a browser without sending it to a server. Include an example.
+webgpu,2,5,fr,generation,41,49.245,128,1588.745,82.494,Explique en 200 mots comment lire un fichier CSV dans un navigateur sans l’envoyer à un serveur. Donne un exemple.
+webgpu,2,6,fr,generation,41,49.21,128,1610.425,81.347,Explique en 200 mots comment lire un fichier CSV dans un navigateur sans l’envoyer à un serveur. Donne un exemple.
+webgpu,2,6,en,generation,36,48.245,128,1593.45,82.19,Explain in 200 words how to read a CSV file in a browser without sending it to a server. Include an example.
+webgpu,2,7,en,generation,36,49.37,128,1633.46,80.172,Explain in 200 words how to read a CSV file in a browser without sending it to a server. Include an example.
+webgpu,2,7,fr,generation,41,49.005,128,1603.81,81.682,Explique en 200 mots comment lire un fichier CSV dans un navigateur sans l’envoyer à un serveur. Donne un exemple.
+webgpu,2,1,en,full_csv,611,624.54,16,833.085,71.927,Which bin holds roll R1020? Return only the bin code.
+webgpu,2,1,en,single_csv,50,55.91,3,81.305,78.756,Which bin holds roll R1020? Return only the bin code.
+webgpu,2,2,en,single_csv,50,56.46,3,81.865,78.725,Which bin holds roll R1020? Return only the bin code.
+webgpu,2,2,en,full_csv,611,629.325,16,838.905,71.572,Which bin holds roll R1020? Return only the bin code.
+webgpu,2,3,en,full_csv,611,618.37,16,827.95,71.572,Which bin holds roll R1020? Return only the bin code.
+webgpu,2,3,en,single_csv,50,55.025,3,81.08,76.761,Which bin holds roll R1020? Return only the bin code.
+webgpu,2,4,en,single_csv,50,55.265,3,80.545,79.114,Which bin holds roll R1020? Return only the bin code.
+webgpu,2,4,en,full_csv,611,628.365,16,844.26,69.478,Which bin holds roll R1020? Return only the bin code.
+webgpu,2,5,en,full_csv,611,629.5,16,841.24,70.842,Which bin holds roll R1020? Return only the bin code.
+webgpu,2,5,en,single_csv,50,55.735,3,81.405,77.912,Which bin holds roll R1020? Return only the bin code.
+webgpu,2,6,en,single_csv,50,55.66,3,80.805,79.539,Which bin holds roll R1020? Return only the bin code.
+webgpu,2,6,en,full_csv,611,622.025,16,839.155,69.083,Which bin holds roll R1020? Return only the bin code.
+webgpu,2,7,en,full_csv,611,620.755,16,836.315,69.586,Which bin holds roll R1020? Return only the bin code.
+webgpu,2,7,en,single_csv,50,56.44,3,82.11,77.912,Which bin holds roll R1020? Return only the bin code.
+wasm8,2,1,en,generation,36,88.43,128,664.255,220.553,Explain in 200 words how to read a CSV file in a browser without sending it to a server. Include an example.
+wasm8,2,1,fr,generation,41,110.86,128,689.15,219.613,Explique en 200 mots comment lire un fichier CSV dans un navigateur sans l’envoyer à un serveur. Donne un exemple.
+wasm8,2,2,fr,generation,41,110.53,128,686.445,220.519,Explique en 200 mots comment lire un fichier CSV dans un navigateur sans l’envoyer à un serveur. Donne un exemple.
+wasm8,2,2,en,generation,36,89.01,128,656.795,223.676,Explain in 200 words how to read a CSV file in a browser without sending it to a server. Include an example.
+wasm8,2,3,en,generation,36,92.23,128,673.165,218.613,Explain in 200 words how to read a CSV file in a browser without sending it to a server. Include an example.
+wasm8,2,3,fr,generation,41,111.37,128,684.625,221.542,Explique en 200 mots comment lire un fichier CSV dans un navigateur sans l’envoyer à un serveur. Donne un exemple.
+wasm8,2,4,fr,generation,41,112.255,128,683.71,222.24,Explique en 200 mots comment lire un fichier CSV dans un navigateur sans l’envoyer à un serveur. Donne un exemple.
+wasm8,2,4,en,generation,36,90.015,128,662.19,221.96,Explain in 200 words how to read a CSV file in a browser without sending it to a server. Include an example.
+wasm8,2,5,en,generation,36,89.685,128,665.04,220.733,Explain in 200 words how to read a CSV file in a browser without sending it to a server. Include an example.
+wasm8,2,5,fr,generation,41,112.165,128,692.09,218.994,Explique en 200 mots comment lire un fichier CSV dans un navigateur sans l’envoyer à un serveur. Donne un exemple.
+wasm8,2,6,fr,generation,41,117.685,128,750.79,200.599,Explique en 200 mots comment lire un fichier CSV dans un navigateur sans l’envoyer à un serveur. Donne un exemple.
+wasm8,2,6,en,generation,36,101.275,128,735.875,200.126,Explain in 200 words how to read a CSV file in a browser without sending it to a server. Include an example.
+wasm8,2,7,en,generation,36,90.71,128,680.36,215.382,Explain in 200 words how to read a CSV file in a browser without sending it to a server. Include an example.
+wasm8,2,7,fr,generation,41,112.785,128,702.885,215.218,Explique en 200 mots comment lire un fichier CSV dans un navigateur sans l’envoyer à un serveur. Donne un exemple.
+wasm8,2,1,en,full_csv,611,1547.405,16,1625.875,191.156,Which bin holds roll R1020? Return only the bin code.
+wasm8,2,1,en,single_csv,50,137.365,3,146.815,211.64,Which bin holds roll R1020? Return only the bin code.
+wasm8,2,2,en,single_csv,50,131.92,3,141.255,214.247,Which bin holds roll R1020? Return only the bin code.
+wasm8,2,2,en,full_csv,611,1561.78,16,1634.885,205.184,Which bin holds roll R1020? Return only the bin code.
+wasm8,2,3,en,full_csv,611,1547.315,16,1621.13,203.211,Which bin holds roll R1020? Return only the bin code.
+wasm8,2,3,en,single_csv,50,124.81,3,134.31,210.526,Which bin holds roll R1020? Return only the bin code.
+wasm8,2,4,en,single_csv,50,124.31,3,133.755,211.752,Which bin holds roll R1020? Return only the bin code.
+wasm8,2,4,en,full_csv,611,1556.175,16,1632.77,195.835,Which bin holds roll R1020? Return only the bin code.
+wasm8,2,5,en,full_csv,611,1538.4,16,1612.355,202.826,Which bin holds roll R1020? Return only the bin code.
+wasm8,2,5,en,single_csv,50,124.62,3,134,213.22,Which bin holds roll R1020? Return only the bin code.
+wasm8,2,6,en,single_csv,50,135.95,3,145.9,201.005,Which bin holds roll R1020? Return only the bin code.
+wasm8,2,6,en,full_csv,611,1686.735,16,1763.82,194.59,Which bin holds roll R1020? Return only the bin code.
+wasm8,2,7,en,full_csv,611,1589.075,16,1665.735,195.669,Which bin holds roll R1020? Return only the bin code.
+wasm8,2,7,en,single_csv,50,125.685,3,135.47,204.394,Which bin holds roll R1020? Return only the bin code.
