@@ -1224,10 +1224,30 @@
     </url>
     <url>
         <loc>https://www.ayu-sh-kr.com/events/</loc>
-        <lastmod>2026-12-30</lastmod>
+        <lastmod>2026-12-31</lastmod>
     </url>
     <url>
         <loc>https://www.ayu-sh-kr.com/events/archive/</loc>
+    </url>
+    <url>
+        <loc>https://www.ayu-sh-kr.com/events/jug-noord-leeuwarden-asyncapi-kafka-2027/</loc>
+        <lastmod>2026-12-31</lastmod>
+    </url>
+    <url>
+        <loc>https://www.ayu-sh-kr.com/events/gdg-cloud-riyadh-mcp-a2a-cloud-run-2027/</loc>
+        <lastmod>2026-12-31</lastmod>
+    </url>
+    <url>
+        <loc>https://www.ayu-sh-kr.com/events/microsoft-reactor-redmond-aks-container-apps-2027/</loc>
+        <lastmod>2026-12-31</lastmod>
+    </url>
+    <url>
+        <loc>https://www.ayu-sh-kr.com/events/nvidia-gtc-summit-sao-paulo-2027/</loc>
+        <lastmod>2026-12-31</lastmod>
+    </url>
+    <url>
+        <loc>https://www.ayu-sh-kr.com/events/claude-build-day-singapore-2027/</loc>
+        <lastmod>2026-12-31</lastmod>
     </url>
     <url>
         <loc>https://www.ayu-sh-kr.com/events/devcarnival-chennai-2027/</loc>
@@ -1319,7 +1339,7 @@
     </url>
     <url>
         <loc>https://www.ayu-sh-kr.com/events/microsoft-nvidia-nemotron-research-agent-2027/</loc>
-        <lastmod>2026-12-28</lastmod>
+        <lastmod>2026-12-31</lastmod>
     </url>
     <url>
         <loc>https://www.ayu-sh-kr.com/events/cloud-native-computing-zurich-january-2027/</loc>
