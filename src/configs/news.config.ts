@@ -72,6 +72,18 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "rebut-1-0-mutation-testing-ai-pull-requests",
+    jsonLd: {type: "NewsArticle", subjects: ["Rebut 1.0", "Mutation testing", "AI coding agents", "Regression testing"]},
+    date: "2026-12-31",
+    title: "Rebut 1.0 flags weak or deleted tests in AI-generated pull requests",
+    summary: "The Rust tool uses mutation testing to find gaps in passing tests and checks for regressions in other modules. It runs without calling a language model.",
+    kind: "shipped",
+    document: "/news/rebut-1-0-mutation-testing-ai-pull-requests.md",
+    keywords: ["Rebut 1.0", "mutation testing for pull requests", "AI-generated tests", "deleted tests", "cross-module regressions", "seeitfail"],
+    minutes: 1.4,
+    reference: {label: "Rebut 1.0.0 release and downloads", href: "https://github.com/tensegral/rebut/releases/tag/v1.0.0"},
+  },
+  {
     slug: "qoolr-vs-qr-code-text-capacity",
     jsonLd: {type: "NewsArticle", subjects: ["qoolr", "QR code capacity", "Text compression", "Error correction"], image: "/news/assets/qoolr-vs-qr-code-text-capacity/packing-list.png"},
     date: "2026-12-31",

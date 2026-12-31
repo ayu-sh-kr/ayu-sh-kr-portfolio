@@ -14,6 +14,11 @@
   ],
   "redirects": [
     {
+      "source": "/news/rebut-1-0-mutation-testing-ai-pull-requests",
+      "destination": "/news/rebut-1-0-mutation-testing-ai-pull-requests/",
+      "permanent": true
+    },
+    {
       "source": "/news/qoolr-vs-qr-code-text-capacity",
       "destination": "/news/qoolr-vs-qr-code-text-capacity/",
       "permanent": true
