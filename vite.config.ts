@@ -43,6 +43,7 @@ const showcaseRoutes = [
   "/showcase/dota-rest",
 ];
 const newsRoutes = [
+  "/news/triolet-1-7b-offline-browser-benchmark",
   "/news/qoolr-vs-qr-code-text-capacity",
   "/news/zero-csharp-wasm-maze-microvm-dotnet",
   "/news/neurolens-pytorch-activation-patching",

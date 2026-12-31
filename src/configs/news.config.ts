@@ -72,6 +72,18 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "triolet-1-7b-offline-browser-benchmark",
+    jsonLd: {type: "TechArticle", subjects: ["Triolet 1.7B", "WebAssembly", "WebGPU", "Offline inference", "Apple M5 Pro"], image: "/news/assets/triolet-1-7b-offline-browser-benchmark/first-tokens.svg"},
+    date: "2026-12-31",
+    title: "Triolet 1.7B runs offline in a browser. Is WebGPU faster?",
+    summary: "On an Apple M5 Pro, WebGPU delivered the first token sooner. Eight WebAssembly threads reached 128 tokens in less than half the time.",
+    kind: "explainer",
+    document: "/news/triolet-1-7b-offline-browser-benchmark.md",
+    keywords: ["Triolet 1.7B benchmark", "offline browser LLM", "WebGPU vs WebAssembly", "time to first token", "Apple M5 Pro", "ternary language model"],
+    minutes: 3,
+    reference: {label: "Triolet 1.7B model card and browser downloads", href: "https://huggingface.co/LISNlab/Triolet-1.7B"},
+  },
+  {
     slug: "qoolr-vs-qr-code-text-capacity",
     jsonLd: {type: "NewsArticle", subjects: ["qoolr", "QR code capacity", "Text compression", "Error correction"], image: "/news/assets/qoolr-vs-qr-code-text-capacity/packing-list.png"},
     date: "2026-12-31",
