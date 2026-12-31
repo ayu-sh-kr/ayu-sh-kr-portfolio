@@ -144,6 +144,31 @@
       "permanent": true
     },
     {
+      "source": "/events/jug-noord-leeuwarden-asyncapi-kafka-2027",
+      "destination": "/events/jug-noord-leeuwarden-asyncapi-kafka-2027/",
+      "permanent": true
+    },
+    {
+      "source": "/events/gdg-cloud-riyadh-mcp-a2a-cloud-run-2027",
+      "destination": "/events/gdg-cloud-riyadh-mcp-a2a-cloud-run-2027/",
+      "permanent": true
+    },
+    {
+      "source": "/events/microsoft-reactor-redmond-aks-container-apps-2027",
+      "destination": "/events/microsoft-reactor-redmond-aks-container-apps-2027/",
+      "permanent": true
+    },
+    {
+      "source": "/events/nvidia-gtc-summit-sao-paulo-2027",
+      "destination": "/events/nvidia-gtc-summit-sao-paulo-2027/",
+      "permanent": true
+    },
+    {
+      "source": "/events/claude-build-day-singapore-2027",
+      "destination": "/events/claude-build-day-singapore-2027/",
+      "permanent": true
+    },
+    {
       "source": "/events/gdg-hurghada-cloud-ai-kickstart-2027",
       "destination": "/events/gdg-hurghada-cloud-ai-kickstart-2027/",
       "permanent": true
