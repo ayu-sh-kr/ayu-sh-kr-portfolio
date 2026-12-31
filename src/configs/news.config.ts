@@ -818,15 +818,16 @@ export const newsNotes: readonly NewsNote[] = [
   },
   {
     slug: "rocket-new-anything-ai-app-builder-shutdowns",
-    jsonLd: {type: "TechArticle", subjects: ["Rocket.new", "Anything", "Hosting migration"]},
+    jsonLd: {type: "TechArticle", subjects: ["Rocket.new", "Anything", "App migration", "Replit", "Vibecode", "Stripe"]},
     date: "2026-12-06",
-    title: "How to migrate your app before Rocket.new and Anything end hosting",
-    summary: "Rocket.new hosting ends December 31, 2026. Anything hosting ends January 4, 2027. See what to export and which AI app builders can import your existing code.",
+    updated: "2026-12-31",
+    title: "How to migrate your app from Rocket.new or Anything",
+    summary: "Rocket.new scheduled its shutdown for December 31, 2026. Anything ends hosting on January 4, 2027, but you can still export projects until March 4.",
     kind: "infra",
     document: "/news/rocket-new-anything-ai-app-builder-shutdowns.md",
-    keywords: ["Rocket.new shutdown", "Anything app builder shutdown", "AI app builder migration", "import an existing app", "Replit alternatives"],
-    minutes: 4,
-    reference: {label: "Anything’s project migration guide", href: "https://www.create.xyz/docs/closure"}
+    keywords: ["Rocket.new shutdown", "Rocket.new code export", "Anything app builder shutdown", "Anything to Replit migration", "Vibecode mobile app import", "Anything Stripe migration"],
+    minutes: 5,
+    reference: {label: "Anything’s closure dates and migration guide", href: "https://www.anything.com/docs/closure"}
   },
   {
     slug: "glamscribe-browser-ocr-library-scans",
