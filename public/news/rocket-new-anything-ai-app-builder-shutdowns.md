@@ -101,6 +101,6 @@ Anything’s built-in Stripe connection doesn’t transfer in the ZIP. Set up St
 
 If you’re choosing a new host or working out how to move customer accounts, tell me which builder you used and what your app needs to keep doing. I can help you choose a destination and plan the move.
 
-<a data-migration-email href="mailto:hello@ayu-sh-kr.com?subject=Moving%20my%20app%20from%20Rocket.new%20or%20Anything&amp;body=Hi%20Ayush%2C%0D%0A%0D%0AI%20built%20my%20app%20with%20%5BRocket.new%20or%20Anything%5D.%20It%20handles%20%5Bwhat%20the%20app%20does%5D.%0D%0AThe%20part%20I%20need%20help%20moving%20is%20%5Bcode%2C%20customer%20data%2C%20sign-in%20or%20payments%5D.">Email Ayush about your migration</a>.
+<a data-migration-email href="mailto:hello@ayu-sh-kr.com?subject=Moving%20my%20app%20from%20Rocket.new%20or%20Anything&amp;body=Hi%20Ayush%2C%0D%0A%0D%0AI%20built%20my%20app%20with%20%5BRocket.new%20or%20Anything%5D.%20It%20handles%20%5Bwhat%20the%20app%20does%5D.%0D%0AThe%20part%20I%20need%20help%20moving%20is%20%5Bcode%2C%20customer%20data%2C%20sign-in%20or%20payments%5D.">Email me</a>.
 
 Please leave ZIP files, passwords and customer records out of the email. You can also review my [consulting options and pricing](/pricing/).
