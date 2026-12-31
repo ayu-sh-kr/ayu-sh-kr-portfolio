@@ -1,6 +1,6 @@
 # How to migrate your app from Rocket.new or Anything
 
-Rocket.new’s [project ZIP](https://docs.rocket.new/help/migrate-to-vercel/code-download/) gives you the source code. If your app uses Supabase, that service holds your customer accounts, database and uploaded files. Make sure you can sign in to the Supabase project directly.
+Rocket.new’s [project ZIP](https://docs.rocket.new/help/migrate-to-vercel/code-download/) contains your source code. If your app uses Supabase, sign in directly and check which customer accounts, records and uploaded files you need to preserve.
 
 Anything’s [full export](https://www.anything.com/migrate) includes the code, database, uploads and secrets in one archive. The download in the Code tab only saves the source. You can now [move a published mobile app to Vibecode](#where-to-move-an-anything-app) or import the project into Replit.
 
@@ -62,6 +62,20 @@ An installed app can still open after January 4 while requests to Anything’s s
 
 Choose **Export → Continue to export**, select the projects and click **Export selected**. Anything emails a download link. Open the ZIP and check for source code, database files, uploads and secrets. Keep this archive private.
 
+## Migration checklist
+
+Open the replacement app at its new address before changing your domain. For a booking app, an existing customer should be able to see past appointments and book a new one.
+
+1. **Sign in with an existing account.** Open a previous appointment and any files attached to it.
+2. **Make a test booking.** Sign out and back in. The new booking should appear exactly once, alongside the old one.
+3. **Test checkout.** If you moved to Replit, [reconnect Stripe manually](#when-to-release-stripe-on-anything). Run a [sandbox payment](https://docs.stripe.com/testing) and confirm the app marks the booking as paid.
+4. **Sync the latest changes.** If you copied the database, temporarily pause writes and reconcile records created, updated or deleted since the export.
+5. **Switch the domain.** Point your DNS records at the new host and repeat the sign-in check using the address customers use.
+
+If customers use a `.created.app` address, send them the replacement link before January 4. The old link can stop working that day.
+
+If you bought your domain through Anything, its recommended dates for a move to Name.com (December 21) or another registrar (December 28) have passed. Check **Domains** in your team account and contact Anything if you still lack access.
+
 ## AI app builders that can import your existing code
 
 If you want to keep editing the source, check the framework first. Rocket generates Next.js web apps and Flutter mobile apps. [Anything’s mobile projects use Expo and React Native](https://tpc.anything.com/task/blog/ai-app-builder-full-source-code-export). Before uploading code to one of these builders, remove credentials and customer data from the copy you share.
@@ -76,20 +90,6 @@ If you want to keep editing the source, check the framework first. Rocket genera
 | [Lovable](https://docs.lovable.dev/features/projects/import-project) | Web source ZIP up to 250 MB | Lovable rebuilds the app on TanStack Start. Import records separately. Users you move to its backend need new passwords. |
 
 </div>
-
-## Migration checklist
-
-Open the replacement app at its new address before changing your domain. For a booking app, an existing customer should be able to see past appointments and book a new one.
-
-1. **Sign in with an existing account.** Open a previous appointment and any files attached to it.
-2. **Make a test booking.** Sign out and back in. The new booking should appear exactly once, alongside the old one.
-3. **Test checkout.** If you moved to Replit, [reconnect Stripe manually](#when-to-release-stripe-on-anything). Run a [sandbox payment](https://docs.stripe.com/testing) and confirm the app marks the booking as paid.
-4. **Catch up on recent changes.** If you copied the database, pause new bookings briefly and transfer any records created since the export.
-5. **Switch the domain.** Point your DNS records at the new host and repeat the sign-in check using the address customers use.
-
-If customers use a `.created.app` address, send them the replacement link before January 4. The old link can stop working that day.
-
-If you bought your domain through Anything, its recommended dates for a move to Name.com (December 21) or another registrar (December 28) have passed. Check **Domains** in your team account and contact Anything if you still lack access.
 
 ## When to release Stripe on Anything
 
