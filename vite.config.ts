@@ -44,6 +44,7 @@ const showcaseRoutes = [
 ];
 const newsRoutes = [
   "/news/triolet-1-7b-offline-browser-benchmark",
+  "/news/rebut-1-0-mutation-testing-ai-pull-requests",
   "/news/qoolr-vs-qr-code-text-capacity",
   "/news/zero-csharp-wasm-maze-microvm-dotnet",
   "/news/neurolens-pytorch-activation-patching",
