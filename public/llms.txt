@@ -152,6 +152,7 @@
 
 ## Recent Dispatch notes
 
+- [Triolet 1.7B runs offline in a browser. Is WebGPU faster?](https://www.ayu-sh-kr.com/news/triolet-1-7b-offline-browser-benchmark/): On an Apple M5 Pro, WebGPU delivered the first token sooner. Eight WebAssembly threads reached 128 tokens in less than half the time. [Article Markdown](https://www.ayu-sh-kr.com/news/triolet-1-7b-offline-browser-benchmark.md).
 - [Rebut 1.0 flags weak or deleted tests in AI-generated pull requests](https://www.ayu-sh-kr.com/news/rebut-1-0-mutation-testing-ai-pull-requests/): The Rust tool uses mutation testing to find gaps in passing tests and checks for regressions in other modules. It runs without calling a language model. [Article Markdown](https://www.ayu-sh-kr.com/news/rebut-1-0-mutation-testing-ai-pull-requests.md).
 - [qoolr uses colour and compression to fit more text than a QR code](https://www.ayu-sh-kr.com/news/qoolr-vs-qr-code-text-capacity/): Max Woolf’s new barcode format can recover data from a cropped label. The first release includes an offline web reader and libraries for Rust, Python and JavaScript. [Article Markdown](https://www.ayu-sh-kr.com/news/qoolr-vs-qr-code-text-capacity.md).
 - [Zero C# skips the .NET runtime. MicroVM.NET runs OCI images without Docker](https://www.ayu-sh-kr.com/news/zero-csharp-wasm-maze-microvm-dotnet/): Zero C#’s new browser demo uses 1,579 bytes of WebAssembly. MicroVM.NET 1.0 lets C# apps run each container image in its own Linux VM. [Article Markdown](https://www.ayu-sh-kr.com/news/zero-csharp-wasm-maze-microvm-dotnet.md).
