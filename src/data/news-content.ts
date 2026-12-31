@@ -35,7 +35,7 @@ export const newsContent = {
     more: "More from the Dispatch",
     migrationHelp: {
       message: "Need help moving your app?",
-      action: "Email Ayush",
+      action: "Email me",
     },
     subscription: {
       ariaLabel: "Subscribe to the Dispatch",
