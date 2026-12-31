@@ -74,17 +74,3 @@
     transition: none;
   }
 }
-
-/* Leave room for the first recovery steps above the fixed notices. */
-[data-news-article-body]:has(.migration-checklist) > header {
-  padding-block: var(--layout-stick) var(--layout-space-4);
-
-  & .news-article-block {
-    gap: var(--layout-space-2);
-    padding-block: var(--layout-space-2) 0;
-  }
-
-  & .news-article-title {
-    font-size: var(--type-subsection-size);
-  }
-}

@@ -24,7 +24,6 @@ export const newsContent = {
   },
   article: {
     back: "The Dispatch",
-    updatedPrefix: "Updated",
     eyebrow: "The Dispatch",
     notFoundEyebrow: "404",
     notFoundTitle: "Dispatch note not found",
