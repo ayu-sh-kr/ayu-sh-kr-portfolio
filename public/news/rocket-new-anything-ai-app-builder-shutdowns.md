@@ -1,21 +1,16 @@
 # How to migrate your app from Rocket.new or Anything
 
-<div class="migration-checklist">
+Rocket.new’s [project ZIP](https://docs.rocket.new/help/migrate-to-vercel/code-download/) gives you the source code. If your app uses Supabase, that service holds your customer accounts, database and uploaded files. Make sure you can sign in to the Supabase project directly.
 
-## Migration checklist
+Anything’s [full export](https://www.anything.com/migrate) includes the code, database, uploads and secrets in one archive. The download in the Code tab only saves the source. You can now [move a published mobile app to Vibecode](#where-to-move-an-anything-app) or import the project into Replit.
 
-1. Export from [Rocket.new](#how-to-recover-a-rocket.new-project) or [Anything](#where-to-move-an-anything-app).
-2. Back up data, files and keys.
-3. Deploy and test sign-in and checkout.
-4. Update your [domain’s DNS](#how-to-check-the-app-before-switching-your-domain).
-
-</div>
+If you’ve already moved the code, use the [migration checklist](#migration-checklist) to verify that customers can still sign in, find their records and pay.
 
 ## How to recover a Rocket.new project
 
 In its November 28 [shutdown notice](https://www.moneycontrol.com/news/business/startup/ai-vibe-coding-startup-rocket-new-informs-users-it-is-shutting-down-by-end-of-year-14091142.html), Rocket.new said it would close on **December 31, 2026**. Owners lose access to projects when the platform closes. Sites that Rocket hosts go offline even if you bought the domain yourself.
 
-If the dashboard still opens, go to **Preview → … → Code** in a browser and [download the project ZIP](https://docs.rocket.new/help/migrate-to-vercel/code-download/). You can also [sync the project to GitHub](https://docs.rocket.new/help/migrate-to-vercel/github-sync/). [Rocket’s FAQ](https://docs.rocket.new/help/faq/) lists both options as paid features.
+If the dashboard still opens, go to **Preview → … → Code** in a browser and click the download icon. You can also [sync the project to GitHub](https://docs.rocket.new/help/migrate-to-vercel/github-sync/). [Rocket’s FAQ](https://docs.rocket.new/help/faq/) lists both options as paid features.
 
 If you’ve lost access, look for the most recent copy in your downloads or GitHub history. Check that it includes your last published change before you deploy it.
 
@@ -25,7 +20,7 @@ If you have a ZIP, extract it and upload the source to a private GitHub reposito
 
 Rocket’s [exported environment files contain placeholders](https://docs.rocket.new/build/editor/code/). Get the real keys from each service and set them as environment variables on the host.
 
-If you control the original Supabase project, reconnect the app to it. That keeps your accounts, records and uploaded files in place. Check that the sign-in redirect points to the new site.
+If you control the original Supabase project, reconnect the app to it. Update the sign-in redirect URL so users return to the new site.
 
 ### Replace Rocket’s AI services in a mobile app
 
@@ -33,9 +28,9 @@ In a Flutter app, check `env.json` for AI features that call Rocket’s servers.
 
 ## Where to move an Anything app
 
-Anything closed its editor on December 11, 2026. Published apps go offline on **January 4, 2027**. You can still [export your projects](https://www.anything.com/migrate) after that date. Download them before **March 4, 2027**, when Anything permanently deletes the remaining projects, databases, assets and secrets.
+Anything closed its editor on December 11, 2026. Published apps go offline on **January 4, 2027**. You can still export projects after that date. Download them before **March 4, 2027**, when Anything permanently deletes the remaining projects, databases, assets and secrets.
 
-Anything’s [closure guide](https://www.anything.com/docs/closure#move-your-app) now lists **Vibecode** alongside Replit and the full file export. All three routes are open to free and paid accounts. The upload limits apply to one project ZIP at a time.
+Anything’s [closure guide](https://www.anything.com/docs/closure#move-your-app) lists three options for free and paid accounts. The upload limits apply to a single project ZIP.
 
 <div class="schema-comparison">
 
@@ -53,7 +48,7 @@ On Anything’s migration page, choose **Replit → Continue to Replit**. Export
 
 **If the ZIP exceeds 200 MB**, follow [Replit’s instructions for large exports](https://docs.replit.com/build/import-from-providers). Export the code and secrets first, then download the database and assets separately.
 
-In Replit’s importer, select **Anything**, upload your ZIP and paste the prompt into Replit Agent. Restore the records and files, then add any missing keys in Secrets. If you use Stripe, [reconnect it manually](#when-to-release-stripe-on-anything).
+In Replit’s importer, select **Anything**, upload your ZIP and paste the prompt into Replit Agent. Restore the records and files, then add any missing keys in Secrets. You’ll also need to reconnect Stripe manually if the app takes payments.
 
 ### Moving a published mobile app to Vibecode
 
@@ -65,7 +60,7 @@ An installed app can still open after January 4 while requests to Anything’s s
 
 ### A full backup for another host
 
-Choose **Export → Continue to export**, select the projects and click **Export selected**. Anything emails a download link. Open the ZIP and check for source code, database files, uploads and secrets. Keep this archive private. The Code tab’s **Download Project** option only gives you the code.
+Choose **Export → Continue to export**, select the projects and click **Export selected**. Anything emails a download link. Open the ZIP and check for source code, database files, uploads and secrets. Keep this archive private.
 
 ## AI app builders that can import your existing code
 
@@ -82,21 +77,25 @@ If you want to keep editing the source, check the framework first. Rocket genera
 
 </div>
 
-## How to check the app before switching your domain
+## Migration checklist
 
-Use an existing account on the new deployment. For a booking app, check that an old appointment still appears. Make a test booking, sign out and sign back in. You should see both appointments exactly once.
+Open the replacement app at its new address before changing your domain. For a booking app, an existing customer should be able to see past appointments and book a new one.
 
-If you copied the database, check for bookings that arrived after the export. Pause new bookings briefly while you bring those last records across.
+1. **Sign in with an existing account.** Open a previous appointment and any files attached to it.
+2. **Make a test booking.** Sign out and back in. The new booking should appear exactly once, alongside the old one.
+3. **Test checkout.** If you moved to Replit, [reconnect Stripe manually](#when-to-release-stripe-on-anything). Run a [sandbox payment](https://docs.stripe.com/testing) and confirm the app marks the booking as paid.
+4. **Catch up on recent changes.** If you copied the database, pause new bookings briefly and transfer any records created since the export.
+5. **Switch the domain.** Point your DNS records at the new host and repeat the sign-in check using the address customers use.
 
-Update your domain’s DNS records to point to the new host. If customers use a `.created.app` address, send them the replacement link before January 4. The old link can stop working that day.
+If customers use a `.created.app` address, send them the replacement link before January 4. The old link can stop working that day.
 
 If you bought your domain through Anything, its recommended dates for a move to Name.com (December 21) or another registrar (December 28) have passed. Check **Domains** in your team account and contact Anything if you still lack access.
 
 ## When to release Stripe on Anything
 
-Anything’s built-in payment connection doesn’t transfer in the ZIP. Reconnect Stripe manually on Replit and [test checkout in a Stripe sandbox](https://docs.stripe.com/testing). Check that the app marks the order as paid.
+Anything’s built-in Stripe connection doesn’t transfer in the ZIP. Set up Stripe on Replit and verify that the new app is live and ready to take payments.
 
-**Release Stripe last.** Wait until the new app is live and verified. Then return to Anything’s migration page and choose **Payments → Release Stripe account**. That stops Anything from processing new charges. [Replit warns](https://docs.replit.com/build/import-from-anything) that payments may pause briefly during the switch.
+**Release Stripe last.** On Anything’s migration page, choose **Payments → Release Stripe account**. That stops Anything from processing new charges. [Replit warns](https://docs.replit.com/build/import-from-anything) that payments may pause briefly during the switch.
 
 ## Get help moving your app
 
