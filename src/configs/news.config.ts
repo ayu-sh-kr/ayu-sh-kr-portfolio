@@ -72,6 +72,18 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "qoolr-vs-qr-code-text-capacity",
+    jsonLd: {type: "NewsArticle", subjects: ["qoolr", "QR code capacity", "Text compression", "Error correction"], image: "/news/assets/qoolr-vs-qr-code-text-capacity/packing-list.png"},
+    date: "2026-12-31",
+    title: "How much more text can qoolr store than a QR code?",
+    summary: "A 40×40 colour code held a packing list for 40 rugs. A standard QR code needed 145×145 squares. Reading the smaller label takes a qoolr decoder.",
+    kind: "shipped",
+    document: "/news/qoolr-vs-qr-code-text-capacity.md",
+    keywords: ["qoolr vs QR code", "QR code text capacity", "qoolr reader", "offline packing list", "colour barcodes", "QR code error correction"],
+    minutes: 3,
+    reference: {label: "qoolr source and library documentation", href: "https://github.com/minimaxir/qoolr"},
+  },
+  {
     slug: "zero-csharp-wasm-maze-microvm-dotnet",
     jsonLd: {type: "NewsArticle", subjects: ["Zero C#", "F#", "WebAssembly", "MicroVM.NET", "OCI images", "Linux virtual machines"], image: "/news/assets/zero-csharp-wasm-maze-microvm-dotnet/beacon-maze.svg"},
     date: "2026-12-30",

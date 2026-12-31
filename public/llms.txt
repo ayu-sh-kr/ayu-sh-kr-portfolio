@@ -152,6 +152,7 @@
 
 ## Recent Dispatch notes
 
+- [How much more text can qoolr store than a QR code?](https://www.ayu-sh-kr.com/news/qoolr-vs-qr-code-text-capacity/): A 40×40 colour code held a packing list for 40 rugs. A standard QR code needed 145×145 squares. Reading the smaller label takes a qoolr decoder. [Article Markdown](https://www.ayu-sh-kr.com/news/qoolr-vs-qr-code-text-capacity.md).
 - [Zero C# skips the .NET runtime. MicroVM.NET runs OCI images without Docker](https://www.ayu-sh-kr.com/news/zero-csharp-wasm-maze-microvm-dotnet/): Zero C#’s new browser demo uses 1,579 bytes of WebAssembly. MicroVM.NET 1.0 lets C# apps run each container image in its own Linux VM. [Article Markdown](https://www.ayu-sh-kr.com/news/zero-csharp-wasm-maze-microvm-dotnet.md).
 - [NeuroLens 0.2.0 lets you patch individual attention heads in PyTorch](https://www.ayu-sh-kr.com/news/neurolens-pytorch-activation-patching/): NeuroLens rewrites PyTorch graphs to test how individual model components influence predictions. Version 0.2.0 adds support for GPT-2, Gemma, Qwen3 and Mistral. [Article Markdown](https://www.ayu-sh-kr.com/news/neurolens-pytorch-activation-patching.md).
 - [Browsernetes runs a multi-node Kubernetes cluster in browser tabs](https://www.ayu-sh-kr.com/news/browsernetes-kubernetes-browser-tabs/): Close a worker tab and Podinfo can still answer requests. The demo shows why Kubernetes needs another node to bring the app back to three replicas. [Article Markdown](https://www.ayu-sh-kr.com/news/browsernetes-kubernetes-browser-tabs.md).

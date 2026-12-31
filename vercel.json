@@ -14,6 +14,11 @@
   ],
   "redirects": [
     {
+      "source": "/news/qoolr-vs-qr-code-text-capacity",
+      "destination": "/news/qoolr-vs-qr-code-text-capacity/",
+      "permanent": true
+    },
+    {
       "source": "/news/zero-csharp-wasm-maze-microvm-dotnet",
       "destination": "/news/zero-csharp-wasm-maze-microvm-dotnet/",
       "permanent": true
