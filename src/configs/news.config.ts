@@ -72,6 +72,18 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "qoolr-vs-qr-code-text-capacity",
+    jsonLd: {type: "NewsArticle", subjects: ["qoolr", "QR code capacity", "Text compression", "Error correction"], image: "/news/assets/qoolr-vs-qr-code-text-capacity/packing-list.png"},
+    date: "2026-12-31",
+    title: "qoolr uses colour and compression to fit more text than a QR code",
+    summary: "Max Woolf’s new barcode format can recover data from a cropped label. The first release includes an offline web reader and libraries for Rust, Python and JavaScript.",
+    kind: "shipped",
+    document: "/news/qoolr-vs-qr-code-text-capacity.md",
+    keywords: ["qoolr vs QR code", "QR code text capacity", "qoolr reader", "offline packing list", "colour barcodes", "QR code error correction"],
+    minutes: 2,
+    reference: {label: "qoolr source and library documentation", href: "https://github.com/minimaxir/qoolr"},
+  },
+  {
     slug: "zero-csharp-wasm-maze-microvm-dotnet",
     jsonLd: {type: "NewsArticle", subjects: ["Zero C#", "F#", "WebAssembly", "MicroVM.NET", "OCI images", "Linux virtual machines"], image: "/news/assets/zero-csharp-wasm-maze-microvm-dotnet/beacon-maze.svg"},
     date: "2026-12-30",
