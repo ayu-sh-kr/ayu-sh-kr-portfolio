@@ -1,6 +1,6 @@
 # Durable Execution for Any Agent on Microsoft Foundry: Dapr workflow recovery
 
-An agent calls five tools to complete a task. The fourth call succeeds, but the process restarts before the fifth. Mark Fussell and Yaron Schneider of Diagrid will discuss how to resume that work without sending the agent back to the beginning.
+For developers running long-lived AI agents on Azure, Microsoft Reactor’s **Durable Execution for Any Agent on Microsoft Foundry** session will explore how to resume work after a failure rather than restarting an entire task. Diagrid’s Mark Fussell and Yaron Schneider will present the approach.
 
 Their **Microsoft Reactor livestream on Wednesday, 6 January 2027**, runs from **19:00 to 20:00 UTC** in English. [Register with Microsoft Reactor](https://reactor.microsoft.com/en-us/reactor/events/27780/) to attend the session.
 
