@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
+        <loc>https://www.ayu-sh-kr.com/news/jolt-intellij-rust-gpui-editor/</loc>
+        <lastmod>2027-01-01</lastmod>
+    </url>
+    <url>
+        <loc>https://www.ayu-sh-kr.com/news/seedx-rust-gpui-desktop-framework/</loc>
+        <lastmod>2027-01-01</lastmod>
+    </url>
+    <url>
         <loc>https://www.ayu-sh-kr.com/news/perplexity-cli-verified-coding-loops/</loc>
         <lastmod>2027-01-01</lastmod>
     </url>

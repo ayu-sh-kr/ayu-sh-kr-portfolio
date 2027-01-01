@@ -43,6 +43,8 @@ const showcaseRoutes = [
   "/showcase/dota-rest",
 ];
 const newsRoutes = [
+  "/news/jolt-intellij-rust-gpui-editor",
+  "/news/seedx-rust-gpui-desktop-framework",
   "/news/perplexity-cli-verified-coding-loops",
   "/news/watchgoose-rust-file-watcher-watchman",
   "/news/tinyasr-mosaico-esp32-s31-offline-transcription",
