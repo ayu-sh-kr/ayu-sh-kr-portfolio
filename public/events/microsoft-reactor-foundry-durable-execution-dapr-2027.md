@@ -8,7 +8,7 @@ Their **Microsoft Reactor livestream on Wednesday, 6 January 2027**, runs from *
 
 The session explores durable execution, which records workflow progress so it can reconstruct the state after an interruption. With deterministic replay, a workflow uses recorded results when revisiting completed steps. The speakers will show how Dapr and Diagrid bring this approach to agent workloads on Microsoft Foundry.
 
-The planned examples include Microsoft Agent Framework in .NET and the Python frameworks LangGraph and CrewAI. The workflow engine can keep state in Azure Database for PostgreSQL. For an application that makes external writes, an important engineering question is how to handle an operation that succeeds just before its completion is recorded.
+The organisers describe support for Microsoft Agent Framework in .NET and the Python frameworks LangGraph and CrewAI. The workflow engine can keep state in Azure Database for PostgreSQL. For an application that makes external writes, an important engineering question is how to handle an operation that succeeds just before its completion is recorded.
 
 ## Where this session fits
 
