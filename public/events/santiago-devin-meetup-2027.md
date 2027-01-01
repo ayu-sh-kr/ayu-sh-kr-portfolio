@@ -8,4 +8,4 @@ Developers in Santiago can see Devin in action at the **Santiago Devin Meetup on
 
 The organisers also list Devin credits for attendees, though they have not specified the amount. Bring a question about a task you want to delegate to an agent: how to give it context about an unfamiliar repository, for example, or how to review its proposed changes.
 
-The previous evening, [GDG CDMX and Devin’s Mexico City community](/events/gdg-cdmx-devin-meetup-2027/) will discuss specifications and repository-level instructions for coding agents. For developers elsewhere in Chile, the [Codex Community Meetup in Concepción](/events/codex-community-meetup-concepcion-2027/) takes place on 6 January.
+On 8 January, [GDG CDMX and Devin’s Mexico City community](/events/gdg-cdmx-devin-meetup-2027/) will discuss specifications and repository-level instructions for coding agents. For developers elsewhere in Chile, the [Codex Community Meetup in Concepción](/events/codex-community-meetup-concepcion-2027/) takes place on 6 January.
