@@ -169,6 +169,16 @@
       "permanent": true
     },
     {
+      "source": "/events/microsoft-reactor-foundry-durable-execution-dapr-2027",
+      "destination": "/events/microsoft-reactor-foundry-durable-execution-dapr-2027/",
+      "permanent": true
+    },
+    {
+      "source": "/events/santiago-devin-meetup-2027",
+      "destination": "/events/santiago-devin-meetup-2027/",
+      "permanent": true
+    },
+    {
       "source": "/events/gdg-cloud-port-harcourt-prompt-engineering-2027",
       "destination": "/events/gdg-cloud-port-harcourt-prompt-engineering-2027/",
       "permanent": true
