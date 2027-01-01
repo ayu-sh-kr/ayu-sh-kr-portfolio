@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" role="img" aria-labelledby="title desc">
 <title id="title">Rune’s rendering pipeline</title>
-<desc id="desc">Three isometric stations show how Rust views feed Taffy layout, then send scene updates to the renderer, which animates and draws the interface on the GPU.</desc>
+<desc id="desc">Three isometric stations show Rust view commits feeding rune-layout to calculate target geometry, then retained motion and paint preparing drawing instances for GPU presentation. The general frame pipeline runs on the UI thread.</desc>
 <style>
   .packet { opacity: 0; }
   @media (prefers-reduced-motion: reduce) { .packet { display: none; } }
@@ -11,7 +11,7 @@
 <rect x="1" y="1" width="758" height="518" rx="21" fill="#101011" stroke="#3e3e41" stroke-width="2"/>
 <g font-family="Arial,sans-serif" fill="#f7f7f6">
   <text x="30" y="44" font-size="26" font-weight="600">How Rune renders a window</text>
-  <text x="30" y="73" font-size="17" fill="#c4c4c7">Rust views, layout, and GPU rendering on one shared scene</text>
+  <text x="30" y="73" font-size="17" fill="#c4c4c7">View commits, retained motion, and GPU presentation</text>
 </g>
 <g stroke="#97979c" stroke-width="1.35" stroke-linejoin="round">
 <polygon points="683.11,281.00 380.00,456.00 380.00,445.00 683.11,270.00" fill="#28282b"/>
@@ -127,7 +127,7 @@
 <path d="M186 352v-26" stroke="#828287" stroke-width="1.2"/>
 <text x="186" y="376" font-size="21">Rust views</text><text x="186" y="399" font-size="17" fill="#c4c4c7">Describe controls</text>
 <path d="M380 353v-10" stroke="#828287" stroke-width="1.2"/>
-<text x="380" y="377" font-size="21">Taffy layout</text><text x="380" y="400" font-size="17" fill="#c4c4c7">Sizes and positions</text>
+<text x="380" y="377" font-size="21">rune-layout</text><text x="380" y="400" font-size="17" fill="#c4c4c7">Sizes and positions</text>
 <path d="M574 352v-26" stroke="#828287" stroke-width="1.2"/>
-<text x="574" y="376" font-size="21">GPU rendering</text><text x="574" y="399" font-size="17" fill="#c4c4c7">Animates and draws</text>
-<path d="M30 464H730" stroke="#3e3e41"/><text x="380" y="496" font-size="17" font-family="monospace">View tree → Target layout → GPU frames</text></g></svg>
+<text x="574" y="376" font-size="21">Motion + GPU</text><text x="574" y="399" font-size="17" fill="#c4c4c7">Paint and present</text>
+<path d="M30 464H730" stroke="#3e3e41"/><text x="380" y="496" font-size="17" font-family="monospace">View commit → Target layout → Motion + paint → GPU</text></g></svg>
