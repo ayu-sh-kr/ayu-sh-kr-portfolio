@@ -6,13 +6,13 @@ Building a native desktop interface means getting text input, scrolling, keyboar
 
 ## How Rune renders a Rust interface
 
-Rune splits the work between the application and the renderer. The application describes what the interface should look like. The renderer draws the result and handles movement between states. That handoff connects the Rust view tree to the settings window shown below.
+Rune’s [current architecture](https://github.com/anomalyco/rune/blob/dev/ARCHITECTURE.md#one-frame-os-event-to-present) puts the application’s view, layout and drawing preparation in a synchronous frame pipeline, normally on the UI thread. When a state change requires an interface update, a commit runs the view for its controls and target styles. Rune shapes and measures the text, then its own **`rune-layout` engine** computes the sizes and positions.
 
-![Isometric illustration of Rune’s rendering pipeline, from Rust views and Taffy layout through scene updates to a GPU-rendered settings window.](/news/assets/rune-native-ui-framework/rendering-pipeline.svg)
+![Isometric illustration of Rune’s frame pipeline: Rust view commits feed rune-layout, then retained motion and paint prepare the GPU-rendered settings window.](/news/assets/rune-native-ui-framework/rendering-pipeline.svg)
 
-**Rust views** describe the controls and their hierarchy. **Taffy** calculates their sizes and positions. The application then sends scene updates and animation targets through a command channel to the render thread.
+A sliding panel does not need a fresh view on every frame. Between commits, Rune advances its retained animation tracks, scroll physics and live bindings, builds drawing instances and submits them to the GPU. On macOS, it defaults to its own Metal backend and also offers wgpu.
 
-The **render thread** advances animations and draws each frame on the GPU. When a panel slides open, the app can calculate its destination once. The render thread draws the movement without asking the app to rebuild the view tree for each frame. On macOS, Rune defaults to its own Metal backend and also offers wgpu.
+Taffy and a dedicated rendering thread appeared in Rune’s [design plan](https://github.com/anomalyco/rune/blob/dev/PLAN.md#3-architecture). The [implementation today](https://github.com/anomalyco/rune/blob/dev/ARCHITECTURE.md#single-thread-frame-model-and-background-work) uses `rune-layout` and samples motion on the UI thread. Image decoding, media processing and other background tasks can run on worker or service threads. Two narrower GPU submission and presentation paths already use workers: Android with Vulkan and plain macOS overlays on the wgpu backend.
 
 ## Where Rune runs today: Hex and OpenCode Desktop
 
@@ -26,7 +26,8 @@ For a look at how another Rust framework handles the same rendering work, see [h
 
 - [Rune repository](https://github.com/anomalyco/rune)
 - [Design plan](https://github.com/anomalyco/rune/blob/dev/PLAN.md#7-the-design-language)
-- [Rune architecture](https://github.com/anomalyco/rune/blob/dev/PLAN.md)
+- [Rune implementation architecture](https://github.com/anomalyco/rune/blob/dev/ARCHITECTURE.md)
+- [Rune architecture plan and render-thread target](https://github.com/anomalyco/rune/blob/dev/PLAN.md#3-architecture)
 - [Rune core crate](https://github.com/anomalyco/rune/tree/dev/crates/rune)
 - [Hex desktop UI notes](https://github.com/anomalyco/hex/blob/dev/AGENTS.md)
 - [OpenCode Desktop roadmap](https://github.com/anomalyco/rune/blob/dev/PLAN.md#11-where-rune-fits-at-anomaly)

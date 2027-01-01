@@ -66,11 +66,13 @@ The screen recorder Cap has already taken this approach into a shipped release. 
 
 The GPUI build reported **17.5% CPU and 440 MiB of memory**, against Tauri’s 76.6% and 3,724 MiB. The result reflects a redesigned application path: on macOS, video frames could stay on the GPU instead of travelling through regular memory and back into the browser. The Electron experiment also had its own optimizations. These are Cap’s implementation measurements, rather than scores every app will inherit by switching frameworks.
 
-## Rune pursues a separate native stack at Anomaly
+## GPUI vs Rune: two native Rust UI stacks
 
 GPUI is one route into this newer native stack. [Anomaly’s Rune](/news/rune-native-ui-framework/) develops another, with its own renderer, text, layout and animation systems. Anomaly already uses it for desktop surfaces in Hex, its voice dictation app. Recreating OpenCode Desktop is a flagship test in Rune’s roadmap; a completed migration of that client has not been announced. Rune remains pre-release.
 
-Rune places particular emphasis on what happens between two interface states. Views describe the destination. Taffy, its layout library, calculates sizes and positions, while a separate drawing thread advances movement toward those targets. Opening a panel can therefore animate without rebuilding the application view on every frame. Interrupted movements preserve their velocity as they head toward a new target.
+Rune places particular emphasis on what happens between two interface states. Its [current architecture](https://github.com/anomalyco/rune/blob/dev/ARCHITECTURE.md#single-thread-frame-model-and-background-work) uses `rune-layout` for target sizes and positions. The runtime retains the scene so opening a panel can animate between view commits, without running the view function again for every frame.
+
+Rune’s design plan describes a future dedicated rendering thread, but today the general frame pipeline samples animation and prepares drawing work on the UI thread. Background tasks handle work such as image decoding; Android Vulkan and plain macOS overlays using wgpu have narrower worker-thread submission and presentation paths. That is how Rune’s **retained motion model** keeps a panel moving between state changes without requiring a dedicated render thread.
 
 Rune can also produce screenshots and expose its interface structure for scripted checks without opening an interactive window. That gives coding agents a way to inspect the interfaces they generate, making verification part of Anomaly’s native development workflow.
 
@@ -84,4 +86,4 @@ Zed established a working foundation, Cap has shipped a migration with measurabl
 - [GPUI 0.2.2 package manifest](https://docs.rs/crate/gpui/0.2.2/source/Cargo.toml), which records the earlier license and repository.
 - [GPUI documentation](https://gpui.rs/), [framework release notes](https://github.com/zed-industries/gpui/blob/main/RELEASE_NOTES.md) and [Zed’s original rendering architecture](https://zed.dev/blog/videogame).
 - [GPUI Kit component collection](https://gpui-kit.com/component/), [repository](https://github.com/longbridge/gpui-kit) and [architecture](https://github.com/longbridge/gpui-kit/blob/main/docs/ARCHITECTURE.md).
-- [Rune’s repository](https://github.com/anomalyco/rune), [core documentation](https://github.com/anomalyco/rune/blob/dev/crates/rune/README.md), [roadmap](https://github.com/anomalyco/rune/blob/dev/PLAN.md) and [Hex integration](https://github.com/anomalyco/hex/blob/dev/AGENTS.md).
+- [Rune’s repository](https://github.com/anomalyco/rune), [core documentation](https://github.com/anomalyco/rune/blob/dev/crates/rune/README.md), [current frame architecture](https://github.com/anomalyco/rune/blob/dev/ARCHITECTURE.md), [roadmap](https://github.com/anomalyco/rune/blob/dev/PLAN.md) and [Hex integration](https://github.com/anomalyco/hex/blob/dev/AGENTS.md).
