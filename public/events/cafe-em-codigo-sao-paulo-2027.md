@@ -2,7 +2,7 @@
 
 Developers trying to explain an AI agent’s bill can catch two consecutive talks at **Tech Summit Café em Código** on Saturday, **9 January 2027**. The first looks at what the agent actually did; the second asks which design decisions made that work expensive.
 
-The in-person programme runs **09:30–14:00 Brasília time** at AWS Builder Loft, Rua Girassol 555, Vila Madalena, São Paulo. [Register with Café em Código](https://luma.com/mo6prh79) for the morning.
+The in-person programme runs **09:30–14:00 Brasília time** at AWS Builder Loft, Rua Girassol 555, Vila Madalena, São Paulo. The [organiser’s event page](https://luma.com/mo6prh79) shows **registration closed** as of 1 January. If you do not have a place yet, the separate [16 January Café em Código Experience workshop](/events/cafe-em-codigo-experience-devin-sao-paulo-2027/) is accepting registrations for a hands-on day with Devin.
 
 ## From agent traces to the bill
 
