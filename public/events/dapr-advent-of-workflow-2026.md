@@ -10,15 +10,15 @@ Dapr Workflow keeps track of both the incoming message and the timer. Even a res
 
 ## Challenge dates
 
-Diagrid is publishing twelve self-paced challenges about rebuilding its fictional North Pole Station. Each brief is a GitHub issue. Participants can also [register with Diagrid](https://www.diagrid.io/advent-of-workflow) to receive each brief by email.
+All twelve self-paced challenges about rebuilding Diagrid’s fictional North Pole Station are now available. Each brief is a GitHub issue. There is still time to start: the [challenge rules](https://www.diagrid.io/advent-of-workflow) accept entries until 23:59 CET on 3 January, regardless of when you began. No Diagrid account is required to earn the digital badge.
 
 | Milestone | Date |
 | --- | --- |
 | First four challenges | 1, 3, 5 and 7 December 2026 |
 | Remaining eight | Every other day from 9 to 23 December |
-| Submission deadline | 3 January 2027 at 23:59 CET (4 January at 4:29 a.m. IST) |
+| Submission deadline | 3 January 2027 at 23:59 CET |
 | Results | 13 January 2027 |
 
 ## Submitting an entry
 
-Participants can start with any published brief and run it locally on Dapr 1.19 or later. Each entry gets its own [leaderboard issue](https://github.com/diagrid-labs/advent-of-workflow-leaderboard), with the code and evidence from the run. Everyone who passes all twelve challenges earns the digital badge.
+Participants can start with any published brief and run it locally on Dapr 1.19 or later. Each entry gets its own [leaderboard issue](https://github.com/diagrid-labs/advent-of-workflow-leaderboard), with the code and evidence from the run. Everyone who passes all twelve challenges earns the digital badge. If a submission fails review, the organisers allow one corrected attempt in the same issue before the deadline.
