@@ -14,6 +14,26 @@
   ],
   "redirects": [
     {
+      "source": "/news/perplexity-cli-verified-coding-loops",
+      "destination": "/news/perplexity-cli-verified-coding-loops/",
+      "permanent": true
+    },
+    {
+      "source": "/news/watchgoose-rust-file-watcher-watchman",
+      "destination": "/news/watchgoose-rust-file-watcher-watchman/",
+      "permanent": true
+    },
+    {
+      "source": "/news/tinyasr-mosaico-esp32-s31-offline-transcription",
+      "destination": "/news/tinyasr-mosaico-esp32-s31-offline-transcription/",
+      "permanent": true
+    },
+    {
+      "source": "/news/manicule-local-first-typesetting-editable-pdf",
+      "destination": "/news/manicule-local-first-typesetting-editable-pdf/",
+      "permanent": true
+    },
+    {
       "source": "/news/triolet-1-7b-offline-browser-benchmark",
       "destination": "/news/triolet-1-7b-offline-browser-benchmark/",
       "permanent": true
@@ -126,6 +146,11 @@
     {
       "source": "/news/13",
       "destination": "/news/13/",
+      "permanent": true
+    },
+    {
+      "source": "/news/14",
+      "destination": "/news/14/",
       "permanent": true
     },
     {

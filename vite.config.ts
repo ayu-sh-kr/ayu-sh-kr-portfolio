@@ -43,6 +43,10 @@ const showcaseRoutes = [
   "/showcase/dota-rest",
 ];
 const newsRoutes = [
+  "/news/perplexity-cli-verified-coding-loops",
+  "/news/watchgoose-rust-file-watcher-watchman",
+  "/news/tinyasr-mosaico-esp32-s31-offline-transcription",
+  "/news/manicule-local-first-typesetting-editable-pdf",
   "/news/triolet-1-7b-offline-browser-benchmark",
   "/news/rebut-1-0-mutation-testing-ai-pull-requests",
   "/news/qoolr-vs-qr-code-text-capacity",

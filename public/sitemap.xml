@@ -1,6 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
+        <loc>https://www.ayu-sh-kr.com/news/perplexity-cli-verified-coding-loops/</loc>
+        <lastmod>2027-01-01</lastmod>
+    </url>
+    <url>
+        <loc>https://www.ayu-sh-kr.com/news/watchgoose-rust-file-watcher-watchman/</loc>
+        <lastmod>2027-01-01</lastmod>
+    </url>
+    <url>
+        <loc>https://www.ayu-sh-kr.com/news/tinyasr-mosaico-esp32-s31-offline-transcription/</loc>
+        <lastmod>2027-01-01</lastmod>
+    </url>
+    <url>
+        <loc>https://www.ayu-sh-kr.com/news/manicule-local-first-typesetting-editable-pdf/</loc>
+        <lastmod>2027-01-01</lastmod>
+    </url>
+    <url>
         <loc>https://www.ayu-sh-kr.com/news/triolet-1-7b-offline-browser-benchmark/</loc>
         <lastmod>2026-12-31</lastmod>
     </url>
@@ -819,6 +835,10 @@
     <url>
         <loc>https://www.ayu-sh-kr.com/news/13/</loc>
         <lastmod>2026-12-26</lastmod>
+    </url>
+    <url>
+        <loc>https://www.ayu-sh-kr.com/news/14/</loc>
+        <lastmod>2027-01-01</lastmod>
     </url>
     <url>
         <loc>https://www.ayu-sh-kr.com/news/</loc>
