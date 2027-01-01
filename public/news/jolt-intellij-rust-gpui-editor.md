@@ -1,4 +1,4 @@
-# Jolt 0.1.0 brings the IntelliJ editing workflow to a native Rust editor
+# Jolt 0.1.0 ports IntelliJ’s editing workflow to Rust and GPUI
 
 [Jolt 0.1.0](https://github.com/jolteditor/jolt/releases/tag/v0.1.0) is the first release of an independent, open-source code editor built in Rust. In his [1 January introduction](https://news.ycombinator.com/item?id=51146650), developer Chandler Newman says he wants to retain the layout and editing habits of JetBrains IDEs while moving the interface away from the JVM. Jolt uses GPUI, the GPU-rendered UI framework behind Zed, and targets macOS, Windows and Linux.
 
@@ -20,7 +20,7 @@ Jolt will feel familiar to a JetBrains user without offering the same Java and K
 
 The editor also separates its interface from the processes operating on a project. Its [remote development architecture](https://github.com/jolteditor/jolt/blob/v0.1.0/docs/remote.md) describes a Linux worker that can be reached over SSH. Files, Git operations, search, language servers and terminals run where the project lives; editor rendering, typing, selection and syntax highlighting stay on the local machine.
 
-Local projects use the same worker protocol. The worker owns the files rather than maintaining a full synchronised copy on the client. That matters when a project is large or its development tools are already configured on another machine.
+Local projects use the same worker protocol. Protobuf messages carry worker state and stream responses such as terminal output. The worker owns the files rather than maintaining a full synchronised copy on the client. That matters when a project is large or its development tools are already configured on another machine.
 
 Jolt shares a rendering lineage with [Zed and other apps built on GPUI](/news/rust-native-apps-discord-gpui-rune/). Its porting work is largely above that renderer: matching familiar interactions while replacing parts of the editor infrastructure.
 

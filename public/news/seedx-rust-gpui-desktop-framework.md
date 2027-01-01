@@ -1,4 +1,4 @@
-# SeedX makes starting a native Rust desktop app with GPUI simpler
+# SeedX scaffolds native Rust desktop apps with GPUI
 
 [SeedX](https://github.com/RelayHQX/SeedX) is a new MIT-licensed application framework built on GPUI. It adds an application structure, view and state wrappers, themed controls and a developer CLI to the same Rust UI library that powers Zed. The initial packages appeared on crates.io on 1 January; the latest library is 0.1.1 and the CLI is 0.1.2.
 
@@ -8,7 +8,7 @@ The important distinction is that SeedX is an application layer, not a new rende
 
 GPUI lets a Rust view produce elements from application state and then notifies the framework when that state changes. SeedX adds conventions for pages, components and shared state, alongside helpers such as rows, columns, cards and buttons.
 
-The [counter example](https://github.com/RelayHQX/SeedX/blob/bc81d77685f0434d944d9c4a0a54f06b21ea3574/examples/hello-world/src/main.rs) shows how the pieces fit together. A view holds a `State<u32>`, reads the current value into a text element and updates it from a button's click handler. This compact excerpt illustrates the two child elements inside the view:
+The [counter example](https://github.com/RelayHQX/SeedX/blob/bc81d77685f0434d944d9c4a0a54f06b21ea3574/examples/hello-world/src/main.rs) shows how the pieces fit together. A view holds a `State<u32>`, reads the current value into a text element and updates it from a button's click handler. This adapted example illustrates the two child elements inside the view:
 
 ```rust
 .child(text(format!("Count: {}", self.count.get())))
