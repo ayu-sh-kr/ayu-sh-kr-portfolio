@@ -144,6 +144,31 @@
       "permanent": true
     },
     {
+      "source": "/events/gdg-cloud-port-harcourt-prompt-engineering-2027",
+      "destination": "/events/gdg-cloud-port-harcourt-prompt-engineering-2027/",
+      "permanent": true
+    },
+    {
+      "source": "/events/devfest-sri-lanka-2026-main-conference",
+      "destination": "/events/devfest-sri-lanka-2026-main-conference/",
+      "permanent": true
+    },
+    {
+      "source": "/events/liquid-galaxy-gemini-robotics-lleida-2027",
+      "destination": "/events/liquid-galaxy-gemini-robotics-lleida-2027/",
+      "permanent": true
+    },
+    {
+      "source": "/events/codex-community-hackathon-victoria-2027",
+      "destination": "/events/codex-community-hackathon-victoria-2027/",
+      "permanent": true
+    },
+    {
+      "source": "/events/aaif-rio-de-janeiro-ai-agents-2027",
+      "destination": "/events/aaif-rio-de-janeiro-ai-agents-2027/",
+      "permanent": true
+    },
+    {
       "source": "/events/jug-noord-leeuwarden-asyncapi-kafka-2027",
       "destination": "/events/jug-noord-leeuwarden-asyncapi-kafka-2027/",
       "permanent": true
