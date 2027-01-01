@@ -2,7 +2,7 @@
 
 Robotics with Gemini was on the student programme at [DevFest Lleida](/events/devfest-lleida-2026/) in December. On **Monday, 4 January 2027**, GDG Lleida is opening a hands-on workshop where developers will use Gemini to design control policies for **XLeRobot**.
 
-The Liquid Galaxy workshop runs from **09:00 to 13:00 CET** at Parc Agrobiotech in Lleida, Spain. [RSVP with GDG Lleida](https://gdg.community.dev/events/details/google-gdg-lleida-presents-taller-de-liquid-galaxy-y-robotica-con-gemini/) for the in-person session in the auditorium of **building 23A** (*edifici 23A, sala de actos*).
+The Liquid Galaxy workshop runs from **09:00 to 13:00 CET** at Parc Agrobiotech, **Parc de Gardeny, edifici 23A**, 25003 Lleida, Spain. [RSVP with GDG Lleida](https://gdg.community.dev/events/details/google-gdg-lleida-presents-taller-de-liquid-galaxy-y-robotica-con-gemini/) for the in-person session in the building's auditorium (*sala de actos*).
 
 ## How a robot chooses its next move
 
