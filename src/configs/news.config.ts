@@ -74,6 +74,30 @@ export const newsFilters: readonly {value: NewsKind | "all"; label: string}[] = 
  */
 export const newsNotes: readonly NewsNote[] = [
   {
+    slug: "jolt-intellij-rust-gpui-editor",
+    jsonLd: {type: "NewsArticle", subjects: ["Jolt", "IntelliJ Platform", "Rust", "GPUI", "Language Server Protocol", "SSH remote development"]},
+    date: "2027-01-01",
+    title: "Jolt 0.1.0 brings the IntelliJ editing workflow to a native Rust editor",
+    summary: "Jolt ports parts of IntelliJ’s interface and editing behaviour to Rust and GPUI, with Tree-sitter and language servers instead of IntelliJ’s own code engine.",
+    kind: "shipped",
+    document: "/news/jolt-intellij-rust-gpui-editor.md",
+    keywords: ["Jolt 0.1.0", "Jolt Rust code editor", "IntelliJ alternative Rust", "GPUI editor", "Jolt language server support", "remote development SSH"],
+    minutes: 2.2,
+    reference: {label: "Jolt 0.1.0 release", href: "https://github.com/jolteditor/jolt/releases/tag/v0.1.0"},
+  },
+  {
+    slug: "seedx-rust-gpui-desktop-framework",
+    jsonLd: {type: "NewsArticle", subjects: ["SeedX", "Rust", "GPUI", "Desktop application development", "UI components"]},
+    date: "2027-01-01",
+    title: "SeedX makes starting a native Rust desktop app with GPUI simpler",
+    summary: "SeedX 0.1.1 wraps GPUI with views, state and UI components. Its 0.1.2 CLI scaffolds a Rust desktop project with an initial counter and development watcher.",
+    kind: "shipped",
+    document: "/news/seedx-rust-gpui-desktop-framework.md",
+    keywords: ["SeedX Rust framework", "GPUI desktop app", "SeedX CLI", "Rust native desktop application", "GPUI components", "Rust desktop app scaffold"],
+    minutes: 2.4,
+    reference: {label: "SeedX source and project setup", href: "https://github.com/RelayHQX/SeedX"},
+  },
+  {
     slug: "perplexity-cli-verified-coding-loops",
     jsonLd: {type: "NewsArticle", subjects: ["Perplexity CLI", "AI coding agents", "Automated testing", "Model escalation"]},
     date: "2027-01-01",
