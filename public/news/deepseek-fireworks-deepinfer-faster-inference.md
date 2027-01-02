@@ -1,14 +1,32 @@
-# Fireworks Ultra-fast and DeepSeek: what faster inference buys a coding agent
+# Fireworks Ultra-fast DeepSeek V4.1 Flash: speed, pricing and agent latency
 
-Fireworks first showed DeepSeek building a game of Tetris in 11 seconds. Now that **DeepSeek V4.1 Flash 1017** is generally available on its Ultra-fast endpoint, there’s a more useful comparison: the same model, solving the same set of coding problems on two endpoints.
+Fireworks' Ultra-fast endpoint for **DeepSeek V4.1 Flash 1017** delivers over 1,200 generated tokens per second, according to the December general-availability tests. The more interesting question for an engineering team is how much of that speed survives a coding agent's tool calls and test runs.
 
-## Fireworks Ultra-fast moves from demo to deployment
+## Fireworks Ultra-fast vs standard
 
-In its [October Tetris demo](https://x.com/FireworksAI_HQ/status/2112973992097468795), Fireworks reported a generation rate above 1,521 tokens per second. For the [general release](https://fireworks.ai/blog/ultra-fast-now-generally-available), it ran the same DeepSeek weights on its standard and Ultra-fast endpoints across 40 competitive programming attempts. A typical answer took **56 seconds on standard and 12 seconds on Ultra-fast**. Across all attempts, generation took 65 minutes on standard and 17 on Ultra-fast.
+Fireworks first [demonstrated Tetris generated in 11 seconds](https://x.com/FireworksAI_HQ/status/2112973992097468795) in October. In its [December 2 release](https://fireworks.ai/blog/ultra-fast-now-generally-available), the provider published two comparisons using the same DeepSeek model weights: 40 attempts at 20 LiveCodeBench problems, and eight difficult SWE-bench Verified repository issues using mini-swe-agent.
 
-Fireworks reports generation above 1,200 tokens per second on the new endpoint. That gets the code onto the screen sooner. In an agent session, the next stretch of waiting comes from applying the patch, calling tools and running tests.
+| Measure | Standard | Ultra-fast |
+| --- | --- | --- |
+| Output rate (tokens/s) | ~250 | ~1,200 |
+| Typical LiveCodeBench answer | 56 s | 12 s |
+| All 40 LiveCodeBench attempts | 65 min | 17 min |
+| SWE-bench model wait | 14.8 min | 6.0 min |
+| SWE-bench issues solved | 8/8 | 8/8 |
 
-The model ID is `accounts/fireworks/routers/deepseek-v4p1-flash-1017-ultrafast`. Per million tokens, Fireworks charges **$1.20 for input, $0.024 for cached input and $4.80 for output**. Cached input matters on a long coding session because each turn can reuse instructions and conversation history.
+On the agent tasks, time spent waiting for the model fell by about 59%. That is less than the almost fivefold generation-speed gain, because each new model call has to process context and emit a first token. The reported median time to first token improved by 1.4×. Tool execution and test runs come after that.
+
+## Ultra-fast API pricing
+
+Fireworks' [serverless pricing](https://docs.fireworks.ai/serverless/pricing) lists the following rates in USD per million tokens for Flash 1017 as of 2 January:
+
+| Token type | Standard | Ultra-fast |
+| --- | --- | --- |
+| Input | $0.30 | $1.20 |
+| Cached input | $0.006 | $0.024 |
+| Output | $1.20 | $4.80 |
+
+The endpoint ID is `accounts/fireworks/routers/deepseek-v4p1-flash-1017-ultrafast`. Cached input matters during a long coding session: its price is one-fiftieth of fresh input, so reusing instructions and context can substantially change the cost. Ultra-fast costs four times as much per token as standard on Flash 1017. A team paying for reduced waiting time should weigh those savings against the extra inference cost. Flash 1214 also has an Ultra-fast preview listed at $0.375 input, $0.0075 cached input and $1.50 output per million tokens; the speed results above describe 1017, not that newer variant.
 
 The speedup shows up at the API, but much of the work happens earlier: in the GPU operations and in how the serving system schedules requests. Meta’s kernel challenge and DeepSeek’s inference engine show what developers can change at each level.
 
