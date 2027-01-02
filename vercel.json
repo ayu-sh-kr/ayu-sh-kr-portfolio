@@ -179,6 +179,26 @@
       "permanent": true
     },
     {
+      "source": "/events/devops-maven-nix-for-developers-2027",
+      "destination": "/events/devops-maven-nix-for-developers-2027/",
+      "permanent": true
+    },
+    {
+      "source": "/events/gdg-hudson-java-adk-gemini-2027",
+      "destination": "/events/gdg-hudson-java-adk-gemini-2027/",
+      "permanent": true
+    },
+    {
+      "source": "/events/platform-engineering-meetup-tokyo-17-2027",
+      "destination": "/events/platform-engineering-meetup-tokyo-17-2027/",
+      "permanent": true
+    },
+    {
+      "source": "/events/ai-agents-hub-brasil-meetup-02-2027",
+      "destination": "/events/ai-agents-hub-brasil-meetup-02-2027/",
+      "permanent": true
+    },
+    {
       "source": "/events/microsoft-reactor-foundry-durable-execution-dapr-2027",
       "destination": "/events/microsoft-reactor-foundry-durable-execution-dapr-2027/",
       "permanent": true
