@@ -1,6 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
+        <loc>https://www.ayu-sh-kr.com/news/rfc-10025-http-cookies-samesite/</loc>
+        <lastmod>2027-01-02</lastmod>
+    </url>
+    <url>
+        <loc>https://www.ayu-sh-kr.com/news/agentcarry-ai-coding-handoff-verification/</loc>
+        <lastmod>2027-01-02</lastmod>
+    </url>
+    <url>
+        <loc>https://www.ayu-sh-kr.com/news/elephant-1-123m-million-token-context/</loc>
+        <lastmod>2027-01-02</lastmod>
+    </url>
+    <url>
+        <loc>https://www.ayu-sh-kr.com/news/delta-arm64-webassembly-runtime-wasmtime/</loc>
+        <lastmod>2027-01-02</lastmod>
+    </url>
+    <url>
         <loc>https://www.ayu-sh-kr.com/news/jolt-intellij-rust-gpui-editor/</loc>
         <lastmod>2027-01-01</lastmod>
     </url>
