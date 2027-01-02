@@ -43,6 +43,10 @@ const showcaseRoutes = [
   "/showcase/dota-rest",
 ];
 const newsRoutes = [
+  "/news/rfc-10025-http-cookies-samesite",
+  "/news/agentcarry-ai-coding-handoff-verification",
+  "/news/elephant-1-123m-million-token-context",
+  "/news/delta-arm64-webassembly-runtime-wasmtime",
   "/news/jolt-intellij-rust-gpui-editor",
   "/news/seedx-rust-gpui-desktop-framework",
   "/news/perplexity-cli-verified-coding-loops",
