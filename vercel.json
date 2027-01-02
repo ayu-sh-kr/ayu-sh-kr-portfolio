@@ -14,6 +14,26 @@
   ],
   "redirects": [
     {
+      "source": "/news/rfc-10025-http-cookies-samesite",
+      "destination": "/news/rfc-10025-http-cookies-samesite/",
+      "permanent": true
+    },
+    {
+      "source": "/news/agentcarry-ai-coding-handoff-verification",
+      "destination": "/news/agentcarry-ai-coding-handoff-verification/",
+      "permanent": true
+    },
+    {
+      "source": "/news/elephant-1-123m-million-token-context",
+      "destination": "/news/elephant-1-123m-million-token-context/",
+      "permanent": true
+    },
+    {
+      "source": "/news/delta-arm64-webassembly-runtime-wasmtime",
+      "destination": "/news/delta-arm64-webassembly-runtime-wasmtime/",
+      "permanent": true
+    },
+    {
       "source": "/news/jolt-intellij-rust-gpui-editor",
       "destination": "/news/jolt-intellij-rust-gpui-editor/",
       "permanent": true
