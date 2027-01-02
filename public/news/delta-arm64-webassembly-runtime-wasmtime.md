@@ -1,8 +1,8 @@
-# Delta targets faster WebAssembly execution on ARM64
+# Delta vs Wasmtime: an ARM64-only WebAssembly runtime
 
-[Delta](https://github.com/ziggy42/delta), an experimental WebAssembly runtime presented on 2 January, takes a deliberately narrow approach to execution speed. It targets ARM64 on macOS and Linux, emits native ARM64 instructions through its own JIT, and is designed for embedding in another application.
+[Delta](https://github.com/ziggy42/delta), an experimental WebAssembly runtime [presented on 2 January](https://news.ycombinator.com/item?id=51154340), takes a deliberately narrow approach to execution speed. It targets ARM64 on macOS and Linux, emits native ARM64 instructions through its own JIT, and is designed for embedding in another application.
 
-The project supports WebAssembly 2.0 and 3.0, shared-memory atomics and WASI Preview 1. Its C library lets a host create an engine, load a module, instantiate it and invoke an exported Wasm function.
+The project lists support for WebAssembly 2.0 and 3.0, shared-memory atomics and WASI Preview 1. Its C library lets a host create an engine, load a module, instantiate it and invoke an exported Wasm function.
 
 ## What the M4 Max benchmark measures
 

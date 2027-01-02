@@ -82,7 +82,7 @@ export const newsNotes: readonly NewsNote[] = [
     kind: "infra",
     document: "/news/rfc-10025-http-cookies-samesite.md",
     keywords: ["RFC 10025 cookies", "RFC 6265 replacement", "SameSite cookie rules", "__Host- cookie prefix", "HTTP cookie expiry"],
-    minutes: 2.1,
+    minutes: 2.3,
     reference: {label: "RFC 10025: Cookies", href: "https://www.rfc-editor.org/rfc/rfc10025.html"},
   },
   {
@@ -94,7 +94,7 @@ export const newsNotes: readonly NewsNote[] = [
     kind: "shipped",
     document: "/news/agentcarry-ai-coding-handoff-verification.md",
     keywords: ["AgentCarry", "AI coding agent handoff", "Codex Claude Code handoff", "Git verification snapshot", "AI agent test protection"],
-    minutes: 2.1,
+    minutes: 2.3,
     reference: {label: "AgentCarry source and verification documentation", href: "https://github.com/cheah505-cyber/AgentCarry"},
   },
   {
@@ -113,7 +113,7 @@ export const newsNotes: readonly NewsNote[] = [
     slug: "delta-arm64-webassembly-runtime-wasmtime",
     jsonLd: {type: "NewsArticle", subjects: ["Delta", "WebAssembly", "ARM64", "Wasmtime", "JIT compilation"]},
     date: "2027-01-02",
-    title: "Delta targets faster WebAssembly execution on ARM64",
+    title: "Delta vs Wasmtime: an ARM64-only WebAssembly runtime",
     summary: "The experimental embeddable JIT reports a 1.25× geometric-mean speedup over Wasmtime on 43 warmed workloads on an Apple M4 Max.",
     kind: "infra",
     document: "/news/delta-arm64-webassembly-runtime-wasmtime.md",

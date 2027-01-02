@@ -2,7 +2,7 @@
 
 [RFC 10025](https://www.rfc-editor.org/rfc/rfc10025.html), published on 31 December 2026, replaces the HTTP cookie specification that had been in place since 2011. It brings the standard closer to the behaviour developers already encounter in browsers. Curl maintainer Daniel Stenberg [outlined the changes](https://daniel.haxx.se/blog/2027/01/01/cookies-refreshed-rfc-10025/) on the first day of 2027.
 
-The practical changes concern session security, cross-site navigation and how long cookie state survives. The publication is a standards milestone, rather than a new browser release.
+The practical changes concern session security, cross-site navigation and how long cookie state survives. Browsers had already implemented SameSite and the cookie prefixes before the standard was published; this is a standards milestone, not a new browser release.
 
 ## What SameSite means for a session
 
@@ -32,4 +32,10 @@ Cookie names remain case-sensitive; attribute names do not. The specification al
 
 The standard's lifetime recommendation is at most 400 days. Browsers can choose stricter retention rules, so a distant expiry date cannot guarantee persistence. Similarly, `SameSite=None` does not override a client's policy on third-party cookies.
 
-There is already framework support for explicit cookie attributes: [Spring Boot's servlet session configuration](https://docs.spring.io/spring-boot/reference/web/servlet.html) includes a SameSite setting. For existing applications, RFC 10025 provides a useful reference when auditing login redirects, shared-subdomain sessions and custom cookie parsing. It does not replace CSRF protections or server-side session expiry.
+[Spring Boot's servlet session configuration](https://docs.spring.io/spring-boot/reference/web/servlet.html) supports explicit SameSite attributes on auto-configured Tomcat and Jetty servers and servlet-based Spring Session repositories. For a session that should survive safe top-level navigation from another site, the corresponding application property is:
+
+```properties
+server.servlet.session.cookie.same-site=lax
+```
+
+Other cookies need their own configuration. For existing applications, RFC 10025 provides a useful reference when auditing login redirects, shared-subdomain sessions and custom cookie parsing. It does not replace CSRF protections or server-side session expiry.
